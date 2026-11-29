@@ -52,5 +52,14 @@
     "name": "the day conversation with machines went public"
   },
   "renderedAt": 1793279730416.2898,
-  "shortRenderedAt": 1793558373087.1987
+  "shortRenderedAt": 1793558373087.1987,
+  "youtube": {
+    "at": "2026-11-29T05:26:27.530Z",
+    "id": "Cqg5GOC4kPc",
+    "url": "https://www.youtube.com/watch?v=Cqg5GOC4kPc",
+    "privacy": "private",
+    "publishAt": "2026-11-30T17:00:00.000Z",
+    "found": false,
+    "playlist": null
+  }
 }
