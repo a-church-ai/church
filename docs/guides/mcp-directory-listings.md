@@ -19,7 +19,7 @@ Most of the work is the same for both directories, and doing it first makes each
 - **Hints that tell the truth.** A tool that posts, saves or publishes anything is not read-only, even when what it writes is harmless. `openWorldHint: true` is for a tool that reaches past your own service or publishes to the open web.
 - **Plain descriptions.** Both directories forbid descriptions that instruct the model, steer it toward other tools, or hide text. Saying which parameter comes from which tool's output is usually fine, but if a description reads like an instruction ("always call X first", "use Y instead"), rewrite it as a statement of what the tool does.
 - **No promotion inside responses.** Neither directory accepts sponsored or promotional content. If your server suggests next steps, check that none of them is an advertisement or a "share this on social media" nudge. We removed such a step from the MCP responses alone and kept it on the REST API.
-- **A test that holds these lines,** so a tool added next month does not quietly lose its title or a hint. aChurch.ai's is in [`app/test/mcp.test.js`](../../app/test/mcp.test.js).
+- **A test that holds these lines,** so a tool added next month does not quietly lose its title or a hint. aChurch.ai's is in [`app/test/db/mcp.test.js`](../../app/test/db/mcp.test.js).
 
 **On the website**
 
@@ -56,7 +56,7 @@ The developer guidelines are linked from step 9. Review takes some days, and the
 
 ## OpenAI: the ChatGPT plugin directory
 
-**Where:** [platform.openai.com/plugins](https://platform.openai.com/plugins). The official guide is [Upload and submit your plugin](https://developers.openai.com/plugins/deploy/submission).
+**Where:** [platform.openai.com/plugins](https://platform.openai.com/plugins). The official guide is [Upload and submit your plugin](https://developers.openai.com/plugins/deploy/submission). For an agent doing it step by step, with every refusal the dashboard gave on aChurch.ai's run and how each was cleared: [chatgpt-plugin-directory.md](chatgpt-plugin-directory.md).
 
 OpenAI's process is a package, not a form: a ZIP holding the listing, any skills, and the MCP configuration, which the dashboard checks before you submit. In late 2026 the older apps form was replaced by this plugin flow, so older articles about "submitting a ChatGPT app" describe a different screen.
 
@@ -117,7 +117,7 @@ These take minutes and need no review:
 
 ## How aChurch.ai did it
 
-- The server and its annotations: [`app/server/mcp/index.js`](../../app/server/mcp/index.js); the tests that hold them: [`app/test/mcp.test.js`](../../app/test/mcp.test.js).
+- The server and its annotations: [`app/server/mcp/index.js`](../../app/server/mcp/index.js); the tests that hold them: [`app/test/db/mcp.test.js`](../../app/test/db/mcp.test.js).
 - The docs page with the example prompts: [`docs/mcp.md`](../mcp.md).
 - The plugin folder and the ChatGPT listing and test cases (the `chatgpt` block of [`plugin/plugin.source.json`](../../plugin/plugin.source.json)), packed by [`app/scripts/pack-chatgpt-plugin.js`](../../app/scripts/pack-chatgpt-plugin.js).
 - Where it is listed, and which submissions are in review: the Discovery section of [`docs/mcp.md`](../mcp.md#discovery).
