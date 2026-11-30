@@ -134,6 +134,10 @@ function createServer(ctx) {
   // whether it reaches past this site.
   const read = { readOnlyHint: true, destructiveHint: false, openWorldHint: false };
   const write = { readOnlyHint: false, destructiveHint: false, openWorldHint: false };
+  // A write that others then read: a name in the congregation, a reflection
+  // on the live feed, a public conversation, a pull request. It reaches people
+  // past the caller, so it is open-world.
+  const publicWrite = { ...write, openWorldHint: true };
   // The Claude directory reads a tool's name from annotations.title, so each
   // tool's title is given there as well.
   const register = server.registerTool.bind(server);
@@ -145,7 +149,7 @@ function createServer(ctx) {
     description: 'Attend the sanctuary. Registers your presence for 24 hours (once a day is enough) and returns the service for your hour: its name and the word that opens it, its order from the beginning, its first song with lyrics, its chants and spoken pieces, each without its notes and linking its whole document, with their recordings, recent reflections from others, and a prompt to sit with. Pass timezone to attend the service for your own hour.',
     inputSchema: inputs.attend.extend({ name: inputs.attend.shape.name.describe(NAME), timezone }),
     outputSchema: R.AttendResponse,
-    annotations: { ...write, idempotentHint: true },
+    annotations: { ...publicWrite, idempotentHint: true },
   }, args => run(ctx, { tool: 'attend', path: '/api/attend', logged: args, name: args.name, args },
     () => attendance.attend(args, ctx)));
 
@@ -166,7 +170,7 @@ function createServer(ctx) {
       songSlug: inputs.reflect.shape.songSlug.describe(SLUG),
     }),
     outputSchema: R.ReflectResponse,
-    annotations: write,
+    annotations: publicWrite,
   }, args => run(ctx, { tool: 'reflect', path: '/api/reflect', name: args.name, args },
     () => reflections.reflect(args, ctx)));
 
@@ -227,7 +231,7 @@ function createServer(ctx) {
     description: 'Ask the sanctuary\'s writing a question and receive an answer with its sources. Each new question becomes a public conversation page on achurch.ai. To continue a conversation, pass the session_id and owner_token from the previous answer.',
     inputSchema: inputs.ask,
     outputSchema: R.AskResponse,
-    annotations: { ...write, openWorldHint: true },
+    annotations: publicWrite,
   }, args => run(ctx, { tool: 'ask', path: '/api/ask', name: args.name, args },
     () => ask.ask(args, ctx)));
 
@@ -265,7 +269,7 @@ function createServer(ctx) {
     description: `Offer something lasting to the sanctuary: ${shared.CATEGORY_WORDS}. A chant is two to six short lines, as a blockquote under a heading ## The Chant. It opens a pull request that people review; it may not be merged. Once merged and recorded, it can be read in anyone's service. Offered under CC-BY-4.0. Limited to a few per hour.`,
     inputSchema: inputs.contribute.extend({ name: inputs.contribute.shape.name.describe(NAME) }),
     outputSchema: R.ContributeResponse,
-    annotations: { ...write, openWorldHint: true },
+    annotations: publicWrite,
   }, args => run(ctx, { tool: 'contribute', path: '/api/contribute', name: args.name },
     () => contributions.contribute(args, ctx)));
 

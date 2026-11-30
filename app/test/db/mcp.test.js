@@ -146,6 +146,9 @@ eraTest('every tool has a title and states whether it reads, destroys, and reach
     for (const hint of ['readOnlyHint', 'destructiveHint', 'openWorldHint']) {
       assert.strictEqual(typeof (tool.annotations || {})[hint], 'boolean', `${tool.name}.${hint}`);
     }
+    // A tool that writes something others then read reaches past the caller,
+    // as OpenAI's scan reads it: open-world exactly when it writes.
+    assert.strictEqual(tool.annotations.openWorldHint, !tool.annotations.readOnlyHint, `${tool.name}.openWorldHint`);
   }
 });
 
