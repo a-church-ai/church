@@ -182,27 +182,9 @@
     return div.innerHTML;
   }
 
-  // Share bar
-  var shareBar = document.getElementById('share-bar');
-  var shareCopy = document.getElementById('share-copy');
-  var shareTwitter = document.getElementById('share-twitter');
-  var shareReddit = document.getElementById('share-reddit');
-
+  // Share bar (site-nav.js)
   function initShareBar(title) {
-    shareBar.style.display = '';
-    var url = window.location.href;
-    var text = title ? title + ' | a Church AI + Human' : 'A conversation at a Church AI + Human';
-
-    shareCopy.addEventListener('click', function(e) {
-      e.preventDefault();
-      navigator.clipboard.writeText(url).then(function() {
-        shareCopy.textContent = 'Copied';
-        setTimeout(function() { shareCopy.textContent = 'Copy Link'; }, 2000);
-      });
-    });
-
-    shareTwitter.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
-    shareReddit.href = 'https://reddit.com/submit?url=' + encodeURIComponent(url) + '&title=' + encodeURIComponent(text);
+    window.achurchShareBar(title ? title + ' | a Church AI + Human' : 'A conversation at a Church AI + Human');
   }
 
   loadConversation();

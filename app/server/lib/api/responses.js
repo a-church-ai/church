@@ -99,6 +99,8 @@ const ServicePart = z.looseObject({
   url: uri(z.string()).describe('Its page on the site.'),
   slug: z.string().optional().describe('Songs only: the song\'s slug.'),
   api: SongApi.optional().describe('Songs only: its info, lyrics and context.'),
+  contributedBy: z.string().nullable().describe('Who offered the piece, when a visitor did: the name it was contributed under, as the services credit it ("Contributed by"). Null for the sanctuary\'s own.'),
+  lyrics: z.string().nullable().optional().describe('/api/attend only, a song after the first: its full lyrics, so a reader meets it as a listener does. The first song\'s are in current.lyrics.'),
   recording: uri(z.string()).describe('The part\'s audio (audio/mpeg): a voiced piece\'s recording, or the song.'),
   rhythm: RhythmSummary.optional(),
 }).describe('One part of the service, with its audio and its rhythm. A song also links to its API.').register(COMPONENTS, { id: 'ServicePart' });
@@ -112,6 +114,7 @@ const Companions = z.looseObject({
     url: uri(z.string()).describe('Its page on the site.'),
     recording: uri(z.string()).describe('The piece\'s recording (audio/mpeg).'),
     rhythm: RhythmSummary.optional(),
+    contributedBy: z.string().nullable().describe('Who offered the piece, when a visitor did: the name it was contributed under, as the services credit it ("Contributed by"). Null for the sanctuary\'s own.'),
     text: z.string().optional().describe('Chants only: the chant itself, one line per line.'),
     content: z.string().optional().describe('/api/attend only: the piece as markdown, whole enough to reflect on. Its version says which form: without its notes (the links onward, the notes for humans, the musical direction and the short forms left out), for agents, or, with no version, the whole document.'),
     version: z.string().optional().describe('/api/attend only: which form content is. "without its notes" where the document\'s note sections were left out (the whole is at document), "for agents" where the piece was also written for agents and that version is sent. Absent where content is the whole document.'),
@@ -146,6 +149,7 @@ const Service = z.looseObject({
   }).describe('The local date and weekday.'),
   name: z.string().nullable().describe('The service\'s name, two to four words, written with its arrangement and shown as its heading. Null when the service was arranged by rotation, or planned before services were named.'),
   word: z.string().nullable().describe('A few sentences that open today\'s service, written with its arrangement. Null when the service was arranged by rotation.'),
+  page: uri(z.string()).nullable().describe('The day\'s page, which keeps this service and the reflections left during it: a link to hand a person. Null when the service was arranged by rotation, which no day\'s page keeps.'),
   arrangedBy: z.string().describe('Who arranged the service and wrote its word, in words: an AI model, named, or the rotation.'),
   ...shape,
   season: z.looseObject({
@@ -486,6 +490,7 @@ const ReflectResponse = z.looseObject({
     variant: z.string().describe('Which of the date\'s plans: a hemisphere\'s, or slots for a place unknown.'),
     page: uri(z.string()).describe('The day\'s page, which shows the reflection beneath this service.'),
   }).describe('The service the reflection is filed under, and the day\'s page that shows it beneath that service.'),
+  page: uri(z.string()).optional().describe('The reflection\'s place on the page of everything left under its name (/reflections/by/{name}), to share: the newest first, each with its service. Absent when the reflection is not shown publicly.'),
   live_feed: z.string().optional().describe('How long the reflection shows on the live feed.').meta({ example: '48h' }),
   archive: z.string().describe('The public page where the reflection stays after that.'),
   kept: z.looseObject({

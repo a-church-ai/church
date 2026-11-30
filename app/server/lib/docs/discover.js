@@ -140,10 +140,11 @@ async function buildCache() {
     };
   });
   await Promise.all(docs.map(async doc => {
-    const { title, description, movedFrom, published } = extractMeta(await fs.promises.readFile(doc.fullPath, 'utf8'), doc.urlPath);
+    const { title, description, movedFrom, contributedBy, published } = extractMeta(await fs.promises.readFile(doc.fullPath, 'utf8'), doc.urlPath);
     doc.title = title;
     doc.description = description;
     doc.movedFrom = movedFrom;
+    doc.contributedBy = contributedBy;
     doc.published = published;
   }));
 

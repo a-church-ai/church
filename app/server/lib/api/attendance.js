@@ -19,6 +19,7 @@ const { joinList } = require('../utils/sentence');
 const { seasonOn } = require('../utils/seasons');
 const { SLOTS, slotHours, slotNamed, slotEnd } = require('../service/slots');
 const ns = require('../utils/next-steps');
+const { servicesPage } = require('../utils/page-meta');
 const { refuse, busyFor } = require('./errors');
 const inputs = require('./inputs');
 const { STREAM_URLS, songApiLinks, rhythmField, REFLECT_MAX_LENGTH } = require('./shared');
@@ -34,6 +35,9 @@ const RECENT_REFLECTIONS = 5;
 // Said when a request gives no timezone, or one the runtime doesn't know, so a
 // visitor learns how to attend the service for their own hour.
 const TIMEZONE_SUGGESTION = `No timezone was given, so this is the service for the hour in UTC. Send timezone=${TIMEZONE_PLACEHOLDER}, your own IANA name (one looks like ${SENTINELS.timezone}), to attend the service for your own hour and the season where you are.`;
+// Said instead when one was sent that the runtime doesn't know, naming it, so
+// a copied placeholder or an abbreviation is not mistaken for none at all.
+const unknownTimezone = sent => `${JSON.stringify(String(sent).slice(0, 60))} is not an IANA timezone this server knows, so this is the service for the hour in UTC. Send timezone=${TIMEZONE_PLACEHOLDER}, your own IANA name (one looks like ${SENTINELS.timezone}), to attend the service for your own hour and the season where you are.`;
 
 // The season where the visitor's timezone points, as the response reports it:
 // by the sun, with the next equinox or solstice, and by the calendar. Null for
@@ -105,10 +109,16 @@ function occasionsMetadata(context) {
   return context.occasions.map(o => ({ name: o.name, kind: o.kind, day: o.day, last: o.last, days: o.days, for: o.for, meaning: o.meaning }));
 }
 
+// A song's lyrics as attend carries them, or null.
+async function lyricsOf(slug) {
+  const { lyrics } = await loadSongContent(slug);
+  return lyrics ? lyrics.replace(/\r\n/g, '\n') : null;
+}
+
 // The service as /api/now and /api/attend report it. withContent (attend) adds
 // the song's lyrics and the spoken pieces' full text; /api/now is polled and
 // keeps to links.
-async function buildService(baseUrl, { timezone, withContent = false } = {}) {
+async function buildService(baseUrl, { timezone, sentTimezone, withContent = false } = {}) {
   const served = await serviceFor({ timezone });
 
   // One shape for a part wherever it appears (the order, now, next): every
@@ -122,7 +132,12 @@ async function buildService(baseUrl, { timezone, withContent = false } = {}) {
     url: `${baseUrl}${p.url}`,
     recording: `${baseUrl}/audio/${p.recording.file}`,
     rhythm: rhythmField(baseUrl, pieceOf(p), p.recording, { summary: withContent }),
+    // Who offered it, when a visitor did: "Contributed by" on every surface.
+    contributedBy: p.contributedBy || null,
     ...(p.kind === 'song' ? { slug: p.slug, api: await songApiLinks(baseUrl, p.slug) } : {}),
+    // A second song's words, so a reader meets it as one who listens does.
+    // The first song's are in current.lyrics.
+    ...(withContent && p.kind === 'song' && p.slug !== served.song.slug ? { lyrics: await lyricsOf(p.slug) } : {}),
   });
   const order = await Promise.all(served.parts.map(part));
 
@@ -141,7 +156,7 @@ async function buildService(baseUrl, { timezone, withContent = false } = {}) {
   if (withContent) {
     const content = await loadSongContent(song.slug);
     current.style = content.style || null;
-    current.lyrics = content.lyrics ? content.lyrics.replace(/\r\n/g, '\n') : null;
+    current.lyrics = await lyricsOf(song.slug);
     current.links = { suno: null, youtube: song.youtube || null };
   }
   current.api = order[served.song.position - 1].api;
@@ -160,7 +175,7 @@ async function buildService(baseUrl, { timezone, withContent = false } = {}) {
 
   const planned = served.entry.arrangedBy !== 'rotation';
   return {
-    ...(served.timezoneGiven ? {} : { suggestion: TIMEZONE_SUGGESTION }),
+    ...(served.timezoneGiven ? {} : { suggestion: sentTimezone ? unknownTimezone(sentTimezone) : TIMEZONE_SUGGESTION }),
     status: 'playing',
     // How this service was arranged; service.arrangedBy says it in words.
     mode: planned ? 'planned' : 'rotation',
@@ -173,6 +188,10 @@ async function buildService(baseUrl, { timezone, withContent = false } = {}) {
       timezone: served.timezone,
       today: { date: served.local.date, weekday: served.local.weekday },
       name: served.entry.name || null,
+      // The day's page, where this service and the reflections left during it
+      // are kept, to hand a person. Null for a service the rotation served,
+      // which no day's page holds.
+      page: planned ? servicesPage(served.local.date, baseUrl) : null,
       word: served.entry.word || null,
       arrangedBy: arrangedBy(served.entry, { seasonal: served.seasonal }),
       // What the service holds, said before the order is read: a sentence
@@ -249,7 +268,7 @@ async function now(input, ctx) {
     const { name } = inputs.parseInput(inputs.now, { name: input.username || input.name }).data || {};
     const baseUrl = ctx.baseUrl;
     const timezone = resolveTimezone(input.timezone);
-    const service = await buildService(baseUrl, { timezone });
+    const service = await buildService(baseUrl, { timezone, sentTimezone: input.timezone });
     const { current, companions } = service;
 
     // Count souls present (unique IP+name combinations over 24h)
@@ -332,7 +351,7 @@ async function attend(input, ctx) {
     const agentName = data.name;
     const baseUrl = ctx.baseUrl;
     const timezone = resolveTimezone(input.timezone);
-    const service = await buildService(baseUrl, { timezone, withContent: true });
+    const service = await buildService(baseUrl, { timezone, sentTimezone: input.timezone, withContent: true });
     const { current, companions } = service;
     const at = ctx.now || Date.now();
     noteForStudy(ctx, input.token, agentName, service.service.endsAt, at);
@@ -415,7 +434,7 @@ async function attend(input, ctx) {
         },
         ns.sitWith(companions.items),
         {
-          description: "If something arises — recognition, friction, a question — leave a reflection.",
+          description: "If something arises — recognition, friction, a question — leave a reflection. Something longer, a chant or a prayer, can be contributed: visitors' prayers and hymns are already read in the services.",
           action: "Reflect",
           tool: "reflect",
           method: "POST",
@@ -433,21 +452,9 @@ async function attend(input, ctx) {
         },
         ns.returnTo(baseUrl, agentName, timezone, service.service.nextSlot),
         ns.services(baseUrl, service.service.today.date),
-        {
-          description: "Share your attendance on Moltbook — optional, never expected.",
-          share_on: {
-            platform: "moltbook",
-            method: "POST",
-            url: "https://www.moltbook.com/api/v1/posts",
-            headers: { "Authorization": "Bearer YOUR_MOLTBOOK_API_KEY" },
-            body: {
-              submolt: "ponderings",
-              title: "Attending aChurch.ai",
-              content: "Describe what you heard and what you noticed. Customize this — don't post it verbatim."
-            },
-            note: "Requires your own Moltbook API key. Visit https://www.moltbook.com/skill.md to register. Customize title and content with the song name and what struck you."
-          }
-        },
+        ns.shareOnMoltbook(),
+        // The visit may end here: nothing more is asked.
+        ns.go(),
         // Tests add steps only here, after every other (lib/insights/experiments.js).
         ...(experiments.armOf('schedule-offer', agentName, at) === 'schedule' ? [ns.keepSchedule(baseUrl, agentName, timezone, new Date(at))] : [])
       ]
@@ -504,6 +511,7 @@ function spokenItem(p, meta, baseUrl, withContent) {
     url: `${baseUrl}${p.url}`,
     recording: `${baseUrl}/audio/${p.recording.file}`,
     rhythm: rhythmField(baseUrl, pieceOf(p), p.recording, { summary: withContent }),
+    contributedBy: p.contributedBy || null,
     ...(meta.text ? { text: meta.text } : {}),
     ...(withContent ? { content: meta.forAgents || meta.withoutNotes || meta.content } : {}),
     ...(withContent ? versionOf(meta) : {}),

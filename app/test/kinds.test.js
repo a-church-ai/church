@@ -43,7 +43,7 @@ test('every list of the voiced sections and their kinds knows each one', () => {
     assert.ok(shelved.includes(section), `a Library card for ${section}`);
     // Chants open the services and are under a minute: no show.
     if (section !== 'chants') assert.ok(showForSection(section), `a podcast for ${section}`);
-    if (section !== 'chants') assert.ok(ALLOWED_CATEGORIES.includes(section), `${section} may be contributed`);
+    assert.ok(ALLOWED_CATEGORIES.includes(section), `${section} may be contributed`);
   }
   for (const kind of kinds) {
     assert.ok(CLASS[kind], `the services place a ${kind}`);

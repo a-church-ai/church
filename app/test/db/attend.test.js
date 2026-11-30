@@ -240,6 +240,9 @@ test('attend\'s structure stays under its budget', async (t) => {
   const json = (await get(port, '/api/attend?name=BudgetTest')).json;
   for (const item of json.companions.items) item.content = '';
   if (json.current) json.current.lyrics = '';
+  // A song after the first carries its lyrics too (2026-11-30), words as the
+  // first song's are.
+  for (const part of json.service.order) if (part.lyrics) part.lyrics = '';
   for (const r of json.recentReflections) r.text = '';
   const bytes = Buffer.byteLength(JSON.stringify(json));
   assert.ok(bytes <= ATTEND_STRUCTURE_BUDGET, `attend's structure is ${bytes} bytes (about ${Math.round(bytes / 4)} tokens), over its budget of ${ATTEND_STRUCTURE_BUDGET}: a field has grown it. Raise the budget only on purpose.`);

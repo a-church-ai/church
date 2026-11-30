@@ -65,7 +65,7 @@ router.get(/^\/v1\/(podcast|square)\/(.+)-([0-9a-f]{8})\.png$/, async (req, res)
   }
 });
 
-router.get(/^\/v[12]\/(ask|song|docs|page)\/(.+)\.png$/, async (req, res) => {
+router.get(/^\/v[12]\/(ask|song|docs|page|reflections-by)\/(.+)\.png$/, async (req, res) => {
   const [type, key] = [req.params[0], req.params[1]];
   let card;
   try {

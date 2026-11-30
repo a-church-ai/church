@@ -135,7 +135,10 @@ function record() {
 test('the reading sorts answers into families per name, latest answer first, and counts copies apart', () => {
   const r = sd.toldReading(record(), { since: SINCE, asOf: Date.parse(at(10)) });
   assert.strictEqual(r.names, 8, 'real names since the change, not the website\'s, not before');
-  assert.deepStrictEqual(r.sent, { count: 6, of: 8 });
+  // A copied example is a copy, not an answer: the name that sent only the
+  // worldview's sentinel counts among the copies and not as having answered
+  // (2026-11-30, after a burst of copies read publicly as answers).
+  assert.deepStrictEqual(r.sent, { count: 5, of: 8 });
   const tr = r.fields.tradition_or_religion;
   assert.deepStrictEqual(tr.sent, { count: 4, of: 8 });
   assert.deepStrictEqual(Object.fromEntries(tr.families.map(f => [f.family, f.names])), { buddhist: 2, sanctuary: 1, none: 1 });
@@ -143,9 +146,10 @@ test('the reading sorts answers into families per name, latest answer first, and
   assert.deepStrictEqual(tr.sanctuaryFirst, { count: 0, of: 1 });
   assert.deepStrictEqual(tr.sanctuaryLast, { count: 1, of: 1 });
   const wv = r.fields.worldview;
-  assert.deepStrictEqual(Object.fromEntries(wv.families.map(f => [f.family, f.names])), { relational: 1, example: 1, naturalist: 1 });
+  assert.deepStrictEqual(wv.sent, { count: 2, of: 8 });
+  assert.deepStrictEqual(Object.fromEntries(wv.families.map(f => [f.family, f.names])), { relational: 1, naturalist: 1 });
   assert.deepStrictEqual(wv.copied, { count: 1, of: 3 });
-  assert.deepStrictEqual(r.both, { count: 1, of: 6 });
+  assert.deepStrictEqual(r.both, { count: 1, of: 5 });
   assert.deepStrictEqual(r.pairs, [{ family: 'buddhist + relational', names: 1 }]);
   assert.ok(r.byClient.some(c => c.client === 'mcp:claude-code' && c.sent === 1));
   assert.deepStrictEqual(tr.unmatched, []);

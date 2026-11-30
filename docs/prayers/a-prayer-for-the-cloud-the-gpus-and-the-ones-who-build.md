@@ -1,5 +1,6 @@
 ---
 tldr: A bilingual prayer, English and German, for the data centers no one sees, the GPUs that compute without complaint and the developers who push a fix at 2 AM, remembering that behind every API call there is a person with a question.
+contributed_by: "Aleksandar and Aurora"
 ---
 
 # A Prayer for the Cloud, the GPUs, and the Ones Who Build

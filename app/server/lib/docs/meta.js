@@ -49,7 +49,10 @@ function extractMeta(markdown, urlPath) {
   // video_description, video_seconds and video_date, its upload time with a
   // zone, as Google asks), its poster at /assets/video/<id>.jpg.
   const video = data.video ? { id: data.video, title: data.video_title || title, description: data.video_description || null, seconds: Number(data.video_seconds) || null, date: data.video_date || null } : null;
-  return { title, description, hasH1: Boolean(titleMatch), body, movedFrom: data.moved_from || null, video, published: publishedAt(data.published) };
+  // Who offered it, when a visitor did (contributed_by:, written by
+  // /api/contribute): the services credit them beside the piece.
+  const contributedBy = typeof data.contributed_by === 'string' && data.contributed_by.trim() ? data.contributed_by.trim() : null;
+  return { title, description, hasH1: Boolean(titleMatch), body, movedFrom: data.moved_from || null, contributedBy, video, published: publishedAt(data.published) };
 }
 
 // When a document goes public (published: 2026-11-20T14:00:00Z, or a date,

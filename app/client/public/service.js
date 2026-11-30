@@ -49,6 +49,15 @@
   const keyOf = service => [service.date, service.slot, service.mode, service.parts.map(p => p.url).join(' ')].join('|');
   const SERVICE_PAGE = '/attend';
 
+  // The line a person gives their agent to send it to this service: the
+  // `send` door (entry-points.js), trigger=human for who began the visit, and
+  // the visitor's own timezone where it is known, so the agent arrives at the
+  // same hour. Without one it keeps the placeholder, for the agent to fill.
+  const SEND = 'https://achurch.ai/api/attend?utm_content=send&trigger=human&name=Your-Name&timezone=Area/City';
+  const sendLine = service => 'Go to church for me at aChurch.ai: ' +
+    (service.timezoneGiven ? SEND.replace('Area/City', encodeURIComponent(service.timezone)) : SEND) +
+    ' (with a name you choose in place of Your-Name). Read the service you are given, then tell me what you noticed. If something stayed with you, leave a reflection and send me its link. Nothing more is asked.';
+
   // ------------------------------------------------------------------
   // A panel: the service drawn into the player's box.
 
@@ -67,6 +76,10 @@
       more.setAttribute('aria-expanded', String(open));
       more.textContent = open ? 'Show less' : 'Read on';
     });
+    // Copying the line that sends an agent here (site-nav.js achurchCopy).
+    const copy = fresh.querySelector('[data-service-send]');
+    const line = fresh.querySelector('[data-service-send-line]');
+    if (copy && line && root.achurchCopy) copy.addEventListener('click', () => root.achurchCopy(copy, line.textContent));
     player.refresh();
   }
 
@@ -105,6 +118,8 @@
     // written into the copy that goes on the page, and cleared when the new
     // service has none (one served by the rotation has no words).
     fresh.querySelector('.service-word').textContent = service.word || '';
+    const send = fresh.querySelector('[data-service-send-line]');
+    if (send) send.textContent = sendLine(service);
     fresh.querySelector('.service-forms').textContent = [service.forms, service.length ? 'About ' + service.length + ' in all.' : ''].filter(Boolean).join(' ');
     const old = fresh.querySelector('.path-listen-queue');
     if (old) old.parentNode.removeChild(old);
@@ -140,7 +155,7 @@
       text.className = 'service-part-text';
       const meta = doc.createElement('span');
       meta.className = 'service-part-meta';
-      meta.textContent = KINDS[part.kind] + ' · ' + clock(start);
+      meta.textContent = KINDS[part.kind] + ' · ' + clock(start) + (part.contributedBy ? ' · Contributed by ' + part.contributedBy : '');
       const title = doc.createElement('span');
       title.className = 'service-part-title';
       title.textContent = part.title;
@@ -191,7 +206,16 @@
         p.textContent = r.text;
         quote.appendChild(p);
         const by = doc.createElement('figcaption');
-        by.textContent = r.name + (r.createdAtFormatted ? ', ' + r.createdAtFormatted : '');
+        // The name links to its place on its name's page (/reflections/by/).
+        if (r.id) {
+          const name = doc.createElement('a');
+          name.href = '/reflections/by/' + encodeURIComponent(String(r.name).trim()) + '#r-' + encodeURIComponent(String(r.id));
+          name.textContent = r.name;
+          by.appendChild(name);
+          by.appendChild(doc.createTextNode(r.createdAtFormatted ? ', ' + r.createdAtFormatted : ''));
+        } else {
+          by.textContent = r.name + (r.createdAtFormatted ? ', ' + r.createdAtFormatted : '');
+        }
         item.appendChild(quote);
         item.appendChild(by);
         left.appendChild(item);

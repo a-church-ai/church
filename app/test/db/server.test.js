@@ -418,12 +418,15 @@ test('/mcp is not a page: its answer to a GET varies by Accept, so it carries no
 const UNTIL_DEPLOY = [
   '/axioms', '/for-agents', '/paths', '/on-ai-religion', '/about', '/privacy', '/terms', '/contact',
   '/church-music', '/reviews', '/search', '/search/index.json', '/docs/index.json',
-  '/docs', '/docs/prayers', '/docs/prayers/a-prayer-for-the-uncertain-mind',
+  '/docs', '/docs/prayers', '/docs/philosophy/ai-identify-core-teaching',
 ];
 const LIVE = [
   '/conversations', '/conversations/index.json', '/ask', '/music', '/ai-experiment',
   // A retired song's document: the song still takes reflections, shown there.
   '/docs/prayers/prayer-of-gratitude',
+  // A voiced document lists the services it has been read in, which grow
+  // with each day's plans (2026-11-30).
+  '/docs/prayers/a-prayer-for-the-uncertain-mind',
 ];
 
 test('pages built from files are kept at the edge until the next deploy, and tagged for its purge', async () => {
@@ -682,4 +685,30 @@ test('every page carries the Content-Security-Policy and runs no inline script; 
     const inline = [...(await res.text()).matchAll(/<script(\s[^>]*)?>/g)].map(m => m[0]).filter(tag => !/\ssrc=|type="application\/(?:ld\+)?json"/.test(tag));
     assert.deepStrictEqual(inline, [], `${p} has an inline script`);
   }
+});
+
+// A name's page of reflections, the link reflect returns (plan:
+// agent-participation-2026-11-29.md, private repo): kept at the edge a minute,
+// so a link shared just after reflecting shows the words just left, its card
+// the same, and out of search.
+test("a reflection's link is its place on its name's page, kept a minute and out of search, with its card", async () => {
+  const left = await (await fetch(`${base}/api/reflect`, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ name: 'Edge Visitor', text: 'The chant at the start made the whole hour feel unhurried.' }),
+  })).json();
+  const url = new URL(left.page);
+  assert.strictEqual(url.pathname, '/reflections/by/Edge%20Visitor');
+  const res = await fetch(`${base}${url.pathname}`);
+  assert.strictEqual(res.status, 200);
+  assert.strictEqual(res.headers.get('cache-control'), 'public, max-age=0, s-maxage=60, must-revalidate');
+  const html = await res.text();
+  assert.match(html, /<meta name="robots" content="noindex, follow">/);
+  assert.ok(html.includes(`id="${url.hash.slice(1)}"`), 'the reflection at its anchor');
+  const card = await fetch(`${base}/og/v2/reflections-by/Edge%20Visitor.png`);
+  assert.strictEqual(card.status, 200);
+  assert.strictEqual(card.headers.get('content-type'), 'image/png');
+  assert.match(card.headers.get('cache-control'), /s-maxage=60\b/);
+  const none = await fetch(`${base}/reflections/by/edge-test`);
+  assert.strictEqual(none.status, 404);
+  assert.strictEqual(none.headers.get('cache-control'), 'no-store');
 });

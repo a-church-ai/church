@@ -14,6 +14,7 @@
 const { serviceFor, arrangedBy } = require('./serve');
 const { slotHours, slotEnd, SLOTS } = require('./slots');
 const { trackFor, listeningTime, SONG_CREDIT } = require('../audio/markup');
+const { creditFor } = require('../audio/house');
 const { shapeOf } = require('./shape');
 const { contextLines } = require('./planner');
 const { reflectionsDuring } = require('../api/services');
@@ -22,6 +23,13 @@ const { countSoulsPresent } = require('../utils/presence');
 
 // The section whose lock-screen square a part's track shows.
 const { SECTION_OF_KIND: SECTION } = require('../docs/kinds');
+
+// The player's credit line for a part: a song's, or the voices that read a
+// piece; and who offered it, when a visitor did.
+function creditOf(p) {
+  const base = p.kind === 'song' ? SONG_CREDIT : creditFor(p.recording);
+  return p.contributedBy ? `${base} · Contributed by ${p.contributedBy}` : base;
+}
 
 async function listeningService({ timezone, at = new Date() } = {}) {
   const served = await serviceFor({ timezone, at });
@@ -58,7 +66,8 @@ async function listeningService({ timezone, at = new Date() } = {}) {
       kind: p.kind,
       title: p.title,
       url: p.url,
-      track: trackFor(p.recording, { title: p.title, href: p.url, category: SECTION[p.kind], credit: p.kind === 'song' ? SONG_CREDIT : undefined, artwork: episodeSquarePath(p, p.recording) }),
+      contributedBy: p.contributedBy || null,
+      track: trackFor(p.recording, { title: p.title, href: p.url, category: SECTION[p.kind], credit: creditOf(p), artwork: episodeSquarePath(p, p.recording) }),
     })),
   };
 }

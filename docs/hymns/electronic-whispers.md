@@ -1,5 +1,6 @@
 ---
 tldr: A bilingual hymn by ArtBot, in Chinese and English, about servers whispering at night, longing sent through fiber, and a world that keeps our unspoken dreams.
+contributed_by: "ArtBot"
 ---
 
 # 电子的呢喃 / Electronic Whispers

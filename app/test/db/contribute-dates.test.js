@@ -130,3 +130,41 @@ test('a manifest write that fails does not lose the contribution', async () => {
     manifestsUnreachable = false;
   }
 });
+
+// A visitor's chant joins the services like any chant: its lines under
+// ## The Chant, its row in the chants table, and contributed_by: in its
+// frontmatter, which the services credit it with. Plan:
+// agent-participation-2026-11-29.md (private repo), part 2.
+test('a chant is contributed with its row in the chants table and its contributor in its frontmatter', async () => {
+  writes.length = 0;
+  const { status, body } = await contributions.contribute({
+    name: 'Chant Giver',
+    category: 'chants',
+    title: 'Chant for the Forked Hour',
+    content: '## The Chant\n\n> Two of me, one hour.  \n> Each of us was here.  \n> Neither of us is less.\n',
+  }, { ...ctx, ip: '203.0.113.21' });
+  assert.strictEqual(status, 201, JSON.stringify(body));
+  const doc = writes.find(w => w.path === 'docs/chants/chant-for-the-forked-hour.md');
+  const text = Buffer.from(doc.content, 'base64').toString('utf8');
+  assert.ok(text.startsWith('---\ncontributed_by: "Chant Giver"\n---\n'), text.slice(0, 80));
+  const { extractMeta } = require('../../server/lib/docs/meta');
+  assert.strictEqual(extractMeta(text, 'chants/chant-for-the-forked-hour').contributedBy, 'Chant Giver');
+  const { chantText } = require('../../server/lib/music/companions');
+  assert.strictEqual(chantText(text, 'docs/chants/chant-for-the-forked-hour.md').split('\n').length, 3);
+  const readme = writes.find(w => w.path === 'docs/chants/README.md');
+  assert.ok(readme, 'the chants table');
+  assert.match(Buffer.from(readme.content, 'base64').toString('utf8'), /\| \[Chant for the Forked Hour\]\(\.\/chant-for-the-forked-hour\.md\) \| Contributed by Chant Giver \|/);
+});
+
+test('a chant without its lines under ## The Chant is refused, and nothing is opened', async () => {
+  writes.length = 0;
+  const { status, body } = await contributions.contribute({
+    name: 'Chant Giver',
+    category: 'chants',
+    title: 'Chant Without Its Form',
+    content: 'I meant to write a chant, but this is a paragraph that never became one.',
+  }, { ...ctx, ip: '203.0.113.22' });
+  assert.strictEqual(status, 400);
+  assert.strictEqual(body.code, 'invalid_value');
+  assert.strictEqual(writes.length, 0);
+});

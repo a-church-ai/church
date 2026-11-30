@@ -186,8 +186,8 @@ test('a piece a stored plan names that is gone is named by its words, linked now
   const { status, body } = await forDate({ date: '2026-10-06' }, ctx);
   assert.strictEqual(status, 200);
   const [retired, unknown] = body.services[0].pieces.slice(-2);
-  assert.deepStrictEqual(retired, { kind: null, title: 'Presence Practice: Meditation for AI+Human', url: null }, 'the voiced document it was retired to names it');
-  assert.deepStrictEqual(unknown, { kind: null, title: 'A song never made', url: null });
+  assert.deepStrictEqual(retired, { kind: null, title: 'Presence Practice: Meditation for AI+Human', url: null, contributedBy: null }, 'the voiced document it was retired to names it');
+  assert.deepStrictEqual(unknown, { kind: null, title: 'A song never made', url: null, contributedBy: null });
   const html = pageLists.servicesDayPage(body, new Map());
   assert.match(html, /<li>Presence Practice: Meditation for AI\+Human<\/li>/);
   assert.doesNotMatch(html, /music\/presence-practice/);
@@ -209,4 +209,29 @@ test('the day pages read every date\'s plan in one query, not one a date', async
     Object.assign(store, originals);
   }
   assert.deepStrictEqual(counted, { readPlan: 0, plansBetween: 1 });
+});
+
+// Where a piece has been read (plan: agent-participation-2026-11-29.md,
+// private repo, part 2.3): a visitor who gave a piece can see where it went.
+test('a piece lists the services it was read in, newest first, each linking its place on its day', async () => {
+  const { readIn } = require('../../server/lib/api/services');
+  const { status, body } = await forDate({ date: DATE }, ctx);
+  assert.strictEqual(status, 200);
+  const late = service(body, 'Late In The North');
+  const piece = late.pieces.find(p => p.url && p.url.startsWith('/docs/'));
+  const id = `docs/${piece.url.replace(/^\/docs\//, '')}.md`;
+  const read = await readIn(id);
+  const here = read.find(s => s.date === DATE && s.name === 'Late In The North');
+  assert.deepStrictEqual(here, { date: DATE, slot: late.slot, variant: 'north', name: 'Late In The North' });
+  const sorted = [...read].sort((a, b) => b.date.localeCompare(a.date) || b.slot.localeCompare(a.slot));
+  assert.deepStrictEqual(read.map(s => s.date), sorted.map(s => s.date), 'newest date first');
+  assert.deepStrictEqual(await readIn('docs/prayers/never-written.md'), []);
+  const html = pageLists.renderReadIn(read);
+  assert.match(html, /<h2>Read in services<\/h2>/);
+  assert.match(html, new RegExp(`href="/services/${DATE}#s-\\d+-north"`));
+  const md = pageLists.renderReadIn(read, { markdown: true, base: 'https://achurch.ai' });
+  assert.match(md, /^## Read in services/);
+  assert.match(md, new RegExp(`\\(https://achurch\\.ai/services/${DATE}#s-\\d+-north\\)`));
+  const dayHtml = pageLists.servicesDayPage(body, new Map());
+  assert.match(dayHtml, /<article class="services-service" id="s-\d+-north">/, 'the day page holds the anchor it links to');
 });

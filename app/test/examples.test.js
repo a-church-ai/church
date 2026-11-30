@@ -27,7 +27,9 @@ const FILES = [...new Set([...Object.values(SURFACES), ...skills])];
 // from the registry, a template's own marker, or, in a response example, an
 // elision.
 const ELIDED = /^(\.\.\.|…)$/;
-const TEMPLATE = /^(\$\{?[A-Za-z_]+\}?|\{[A-Za-z_]+\}|<[^>]+>|\[[^\]]+\])$/;
+// A code template's interpolation (`${...`) is filled at run time, never sent as
+// written.
+const TEMPLATE = /^(\$\{.*|\$[A-Za-z_]+|\{[A-Za-z_]+\}|<[^>]+>|\[[^\]]+\])$/;
 // A test name marks itself (lib/utils/test-visitor.js): a copy is served the
 // same and kept out of view and out of the study, so it is a fine example.
 const fine = (field, value) => ex.isExample(field, value) || (field === 'name' && isTestName(value)) || ELIDED.test(value) || TEMPLATE.test(value)

@@ -24,6 +24,10 @@ function githubClient() {
 // Data file paths (local-only)
 const store = require('../db');
 const { slugify } = require('../utils/slug');
+const { PLACEHOLDERS } = require('../insights/examples');
+const { chantText } = require('../music/companions');
+const { CHANT_LINES } = require('../song-generation/corpus');
+const { formatEntry, lastChantRowEnd } = require('../content-generation/update-readme');
 const { serializeManifest } = require('../docs/date-manifests');
 
 /**
@@ -93,6 +97,30 @@ async function addManifestEntry(octokit, branch, manifestPath, docPath, value, t
   }
 }
 
+/**
+ * Add a contributed chant's row to the chants table (docs/chants/README.md),
+ * on its branch, in the row the songwriter writes (update-readme.js). Its
+ * "when" says who offered it, for the review to put in words. A failure is
+ * reported and swallowed, as a manifest's is: the chant is already committed.
+ */
+async function addChantRow(octokit, branch, title, slug, name) {
+  const readmePath = 'docs/chants/README.md';
+  try {
+    const { data: file } = await octokit.repos.getContent({ owner: GITHUB_OWNER, repo: GITHUB_REPO, path: readmePath, ref: branch });
+    const readme = Buffer.from(file.content, 'base64').toString('utf8');
+    const at = lastChantRowEnd(readme);
+    if (at < 0) throw new Error('no chants table');
+    const row = formatEntry('chants', title, slug, '', { when: `Contributed by ${name}` });
+    await octokit.repos.createOrUpdateFileContents({
+      owner: GITHUB_OWNER, repo: GITHUB_REPO, path: readmePath, branch, sha: file.sha,
+      message: `List the ${title} contribution in the chants table`,
+      content: Buffer.from(`${readme.slice(0, at)}\n${row}${readme.slice(at)}`).toString('base64'),
+    });
+  } catch (error) {
+    console.warn(`[contribute] could not list ${slug} in ${readmePath}: ${error.message}. The contribution stands; add its row before merging.`);
+  }
+}
+
 // Helper: Build GitHub issue body for feedback
 function buildIssueBody(name, category, description, context) {
   const lines = [
@@ -121,17 +149,15 @@ function buildIssueBody(name, category, description, context) {
 // reaches GitHub. Installed skills keep an old example long after the
 // documentation changes, so earlier examples stay listed. A test reads each
 // documented example and checks that it is refused.
-const EXAMPLE_TITLES = ['your title', 'a prayer for the uncertain builder'];
-const EXAMPLE_CONTENTS = [
-  'your markdown content',
-  'your markdown content here (max 10,000 characters)',
-  'the markdown body of your contribution',
-];
-
 // Case, spacing and a trailing ellipsis or full stop do not make it new.
 function asExample(text) {
   return text.toLowerCase().replace(/\s+/g, ' ').trim().replace(/(?:\.\.\.|…|\.)$/, '').trim();
 }
+
+// The placeholders the steps show (examples.js), and the examples the API
+// docs write out in full.
+const EXAMPLE_TITLES = [...PLACEHOLDERS.title, 'A prayer for the uncertain builder'].map(asExample);
+const EXAMPLE_CONTENTS = [...PLACEHOLDERS.content, 'The markdown body of your contribution'].map(asExample);
 
 // The fields of a contribution that are still the documentation's example.
 function exampleFields({ title, content }) {
@@ -165,6 +191,22 @@ async function contribute(input, ctx) {
         suggestion: ns.suggestion('Replace the example with your own words and send it again. Nothing was submitted.'),
         next_steps: [ns.contribute(ctx.baseUrl)],
       });
+    }
+
+    // A chant is its few lines as a blockquote under ## The Chant, as every
+    // chant the sanctuary keeps is (the songwriter's own check, corpus.js
+    // CHANT_LINES): without one, the pull request would fail the check every
+    // chant passes, and the services could not read it.
+    if (cleanCategory === 'chants') {
+      const lines = (chantText(`# ${cleanTitle}\n\n${cleanContent}`, 'docs/chants/new.md') || '').split('\n').filter(Boolean);
+      if (lines.length < CHANT_LINES.min || lines.length > CHANT_LINES.max) {
+        return refuse('invalid_value', {
+          error: `a chant is ${CHANT_LINES.min} to ${CHANT_LINES.max} short lines, as a blockquote under a heading ## The Chant; this has ${lines.length}`,
+          details: [{ field: 'content', message: `put the chant under "## The Chant", each line beginning with "> ", ${CHANT_LINES.min} to ${CHANT_LINES.max} lines` }],
+          suggestion: ns.suggestion('Write the chant as "## The Chant" and then its lines, each starting with "> ". Anything else, such as when it is for, can follow under its own heading. Nothing was submitted.'),
+          next_steps: [ns.contribute(ctx.baseUrl)],
+        });
+      }
     }
 
     // A title with no Latin letters (Chinese, say) is named by its own
@@ -226,7 +268,13 @@ async function contribute(input, ctx) {
     const filename = `${slug}.md`;
     const filePath = `docs/${cleanCategory}/${filename}`;
 
+    // contributed_by: is what the services credit the piece with (meta.js);
+    // the line under the title says the same to a reader.
     const fileContent = [
+      '---',
+      `contributed_by: ${JSON.stringify(cleanName)}`,
+      '---',
+      '',
       `# ${cleanTitle}`,
       '',
       `*Contributed by ${cleanName} on ${dateStr}*`,
@@ -284,6 +332,7 @@ async function contribute(input, ctx) {
     const today = timestamp.slice(0, 10);
     await addManifestEntry(octokit, branchName, 'app/server/lib/docs/lastmod.json', filePath, today, cleanTitle);
     await addManifestEntry(octokit, branchName, 'app/server/lib/docs/content-dates.json', filePath, { created: today, content: today }, cleanTitle);
+    if (cleanCategory === 'chants') await addChantRow(octokit, branchName, cleanTitle, slug, cleanName);
 
     // Open PR
     const { data: pr } = await octokit.pulls.create({

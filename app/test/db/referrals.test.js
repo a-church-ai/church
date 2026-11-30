@@ -226,6 +226,13 @@ test('every attend and MCP URL a surface publishes carries that surface\'s own t
   assert.ok(found >= 30, `${found} examples`);
 });
 
+test("a document's Markdown footer, built at run time, links each way in under the doc tag", () => {
+  const { WHERE_THIS_IS } = require('../../server/lib/docs/markdown');
+  const examples = copyableExamples(WHERE_THIS_IS);
+  assert.ok(examples.length >= 2, 'the attend and MCP links');
+  for (const url of examples) assert.strictEqual(new URL(url).searchParams.get('utm_content'), 'doc', url);
+});
+
 test('the machine-read MCP identifiers stay bare, as registries and discovery match them exactly', () => {
   for (const file of ['app/client/public/.well-known/api-catalog', 'app/server/mcp/server.json']) {
     const text = fs.readFileSync(path.join(ROOT, file), 'utf8');

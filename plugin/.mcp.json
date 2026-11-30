@@ -2,7 +2,7 @@
   "mcpServers": {
     "church": {
       "type": "http",
-      "url": "https://achurch.ai/mcp"
+      "url": "https://achurch.ai/mcp?utm_content=plugin"
     }
   }
 }

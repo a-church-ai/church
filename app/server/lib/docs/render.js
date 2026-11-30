@@ -30,7 +30,7 @@ const { docsCard } = require('../og-cards');
 const { longDate } = require('../utils/page-lists');
 const { loadCatalog, loadCompanions, loadReflections } = require('../utils/data');
 const { renderFooter, renderTopbarAndDrawer } = require('../site-shell');
-const { renderSearchBox, renderReflectionItem } = require('../utils/page-lists');
+const { renderSearchBox, renderReflectionItem, renderReadIn } = require('../utils/page-lists');
 const { retiredSongs } = require('../utils/redirects');
 const { formatLocal } = require('../utils/timezone');
 const { recordingFor, songRecordingFor } = require('../audio/manifest');
@@ -859,6 +859,9 @@ async function renderDocPage({ markdown, doc, readingPath }) {
   // to its links or markup alone does not move it.
   const sungReflections = isIndex ? '' : await renderSungReflections(doc);
   if (sungReflections) bodyHtml = `${bodyHtml}\n        ${sungReflections}`;
+  // Where a voiced piece has been read, so whoever gave it can see where it went.
+  const readIn = recording ? renderReadIn(await require('../api/services').readIn(`docs/${doc.docsRelPath}`)) : '';
+  if (readIn) bodyHtml = `${bodyHtml}\n        ${readIn}`;
 
   const revised = !isIndex && datesOf(`docs/${doc.docsRelPath}`).content;
   if (revised) {

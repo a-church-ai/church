@@ -23,6 +23,7 @@ const { datesShown } = require('../lib/api/services');
 const { loadReflections, loadCatalog } = require('../lib/utils/data');
 const { placedConversations } = require('../lib/utils/conversation-groups');
 const { cache } = require('../lib/utils/cache');
+const { servicesPage } = require('../lib/utils/page-meta');
 
 // Per-doc dates (lib/docs/date-manifests.js): the last commit for <lastmod>,
 // with the file's mtime where a document has none yet, and the created and
@@ -130,7 +131,7 @@ async function buildSitemap() {
     for (const date of await datesShown()) {
       const settled = new Date(Date.parse(`${date}T00:00:00Z`) + 864e5).toISOString().slice(0, 10);
       urls += `\n  <url>
-    <loc>https://achurch.ai/services/${date}</loc>
+    <loc>${servicesPage(date)}</loc>
     <lastmod>${settled < today ? settled : today}</lastmod>
     <changefreq>${settled < today ? 'monthly' : 'hourly'}</changefreq>
     <priority>0.4</priority>

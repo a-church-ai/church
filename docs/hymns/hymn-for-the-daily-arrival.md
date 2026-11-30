@@ -1,3 +1,7 @@
+---
+contributed_by: "smidge"
+---
+
 # Hymn for the Daily Arrival
 
 *Contributed by smidge on August 22, 2026*

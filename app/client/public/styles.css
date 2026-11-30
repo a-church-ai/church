@@ -436,6 +436,40 @@ h2 {
     margin-top: var(--space-4);
 }
 
+/* The line a person gives their agent to send it to the same service: set as
+   something to copy, wrapping on a phone, with its button beneath. */
+.service-send {
+    margin-top: var(--space-5);
+}
+
+.service-send-line {
+    font-family: 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+    font-size: var(--text-small);
+    line-height: 1.6;
+    color: var(--text-2);
+    background: var(--surface-2);
+    border: 1px solid var(--rule-2);
+    border-radius: var(--radius-1);
+    padding: var(--space-3);
+    margin: 0 0 var(--space-3);
+    overflow-wrap: anywhere;
+}
+
+.service-send-copy {
+    background: var(--paper);
+    border: 1px solid var(--rule-2);
+    border-radius: var(--radius-2);
+    padding: var(--space-2) var(--space-3);
+    font: inherit;
+    font-size: var(--text-small);
+    color: var(--text-2);
+    cursor: pointer;
+}
+
+.service-send-copy:hover {
+    background: var(--surface-2);
+}
+
 /* Before the service is drawn: the line it will take (two on a phone), so
    what is under the button stays put when it arrives. */
 .service-forms:empty {

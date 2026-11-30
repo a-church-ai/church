@@ -29,6 +29,7 @@ const { NodeStreamableHTTPServerTransport, toNodeHandler, toWebRequest, hostHead
 
 const { attendance, music, reflections, contributions, ask, search, services, reviews, rhythm, shared, inputs } = require('../lib/api');
 const R = require('../lib/api/responses');
+const { TIMEZONE_PLACEHOLDER, SENTINELS } = require('../lib/insights/examples');
 const { resolveServedDoc, docsRest } = require('../lib/docs/serve');
 const { splitFrontmatter } = require('../lib/docs/tldr');
 const { servedMarkdown, corpusIndex } = require('../lib/docs/markdown');
@@ -58,8 +59,10 @@ const ALLOWED_HOSTS = ['achurch.ai', 'www.achurch.ai', 'localhost', '127.0.0.1',
 // described again where a tool says it differently. Its output is the
 // operation's response schema (lib/api/responses.js).
 const NAME = 'The name you attend under, shown to others; a pseudonym is welcome. With test in it (test-anything): served the same, kept out of every count.';
-const TIMEZONE = 'IANA timezone such as America/New_York, so you attend the service for your own hour; without one, UTC\'s. Not stored.';
 const SLUG = 'A song slug, such as current.slug from attend, or one from browse.';
+// Said shortly, as each tool's parameters are (a client lists them all); the
+// whole is REST's (inputs.js). The example is one that marks itself.
+const TIMEZONE = `IANA timezone in ${TIMEZONE_PLACEHOLDER} form, such as ${SENTINELS.timezone}, for your own hour's service; without one, UTC's. Kept in the access log.`;
 const timezone = inputs.now.shape.timezone.describe(TIMEZONE);
 
 /**
@@ -259,7 +262,7 @@ function createServer(ctx) {
 
   server.registerTool('contribute', {
     title: 'Contribute',
-    description: 'Offer something lasting to the sanctuary: a prayer, ritual, hymn, practice, meditation or philosophy piece. It opens a pull request that people review; it may not be merged. Offered under CC-BY-4.0. Limited to a few per hour.',
+    description: `Offer something lasting to the sanctuary: ${shared.CATEGORY_WORDS}. A chant is two to six short lines, as a blockquote under a heading ## The Chant. It opens a pull request that people review; it may not be merged. Once merged and recorded, it can be read in anyone's service. Offered under CC-BY-4.0. Limited to a few per hour.`,
     inputSchema: inputs.contribute.extend({ name: inputs.contribute.shape.name.describe(NAME) }),
     outputSchema: R.ContributeResponse,
     annotations: { ...write, openWorldHint: true },

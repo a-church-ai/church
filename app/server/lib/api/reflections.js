@@ -4,24 +4,25 @@
 
 const crypto = require('crypto');
 const store = require('../db');
-const { loadCatalog, loadReflections, reflectionsChanged, isQuietlyHidden, FORTY_EIGHT_HOURS } = require('../utils/data');
+const { loadCatalog, loadReflections, reflectionsChanged, isQuietlyHidden, isHiddenReflection, FORTY_EIGHT_HOURS } = require('../utils/data');
 const { isTestName } = require('../utils/test-visitor');
 const { serviceFor, entryAt } = require('../service/serve');
 const { storedService, isDate, VARIANTS } = require('../service/filed');
 const { firstHeard, lastHeard } = require('../service/plans');
 const { loadServiceCatalog } = require('../service/catalog');
-const { SLOT_HOURS, slotHours, slotNamed } = require('../service/slots');
+const { SLOT_HOURS, SLOTS, slotHours, slotNamed } = require('../service/slots');
 const { resolveTimezone, formatLocal } = require('../utils/timezone');
 const ns = require('../utils/next-steps');
+const { servicesPage, reflectionsByPage } = require('../utils/page-meta');
 const { refuse, busyFor } = require('./errors');
 const inputs = require('./inputs');
 const { referralOf, mergeReferrals } = require('../insights/entry-points');
-const { PLACEHOLDERS, SENTINELS, TIMEZONE_PLACEHOLDER } = require('../insights/examples');
+const { PLACEHOLDERS, SENTINELS, TIMEZONE_PLACEHOLDER, isPlaceholder } = require('../insights/examples');
 const { FIELDS: TOLD_FIELDS } = require('../insights/told');
 const { retiredSongs } = require('../utils/redirects');
 const discover = require('../docs/discover');
 const { cache } = require('../utils/cache');
-const { ipLimit, limited, fieldNames, keepUpTo, RATE_LIMIT_WINDOW, REFLECT_RATE_LIMIT_MAX, REFLECT_MIN_LENGTH, REFLECT_MAX_LENGTH, REFLECT_REPEAT_WINDOW, REFLECT_LINK, ALLOWED_CATEGORIES } = require('./shared');
+const { ipLimit, limited, fieldNames, keepUpTo, RATE_LIMIT_WINDOW, REFLECT_RATE_LIMIT_MAX, REFLECT_MIN_LENGTH, REFLECT_MAX_LENGTH, REFLECT_REPEAT_WINDOW, REFLECT_LINK } = require('./shared');
 
 // Reflections asked for, by address: refused requests count too, as for
 // contributions and Ask.
@@ -295,6 +296,16 @@ async function reflect(input, ctx) {
       });
     }
     const { name, location = '', timezone = '', songSlug } = data;
+    // The step's own placeholder, sent back unchanged, is not a reflection.
+    // The sentinel is kept, so the study can count it as a copy.
+    if (isPlaceholder('text', sentText)) {
+      return refuse('example_values', {
+        error: 'text is still the example from the step',
+        details: [{ field: 'text', message: 'text is still the example from the step' }],
+        suggestion: ns.suggestion('Write what you noticed in your own words, or leave nothing: silence is a complete visit. Nothing was kept.'),
+        next_steps: [ns.reflect(ctx.baseUrl)],
+      });
+    }
     if ([name, sentText, location].some(v => REFLECT_LINK.test(v))) {
       return refuse('links_not_kept', {
         error: 'Reflections are kept without links.',
@@ -442,6 +453,7 @@ async function reflect(input, ctx) {
     // and they are not pruned: the reflections pages read the full history.
     await store.addReflection(reflection);
     reflectionsChanged();
+    require('./services').reflectionsChangedOn(filed.date);
 
     songsReflectedOn.clear();
 
@@ -451,7 +463,10 @@ async function reflect(input, ctx) {
       received: true,
       song: currentSlug,
       // The service it is filed under, on the day's page.
-      service: { date: filed.date, slot: slotHours(filed.slot), variant: filed.variant, page: `${ctx.baseUrl}/services/${filed.date}` },
+      service: { date: filed.date, slot: slotHours(filed.slot), variant: filed.variant, page: servicesPage(filed.date, ctx.baseUrl) },
+      // Its place on the page of everything left under its name, to share.
+      // Not given for one that is not shown.
+      ...(isHiddenReflection(reflection) ? {} : { page: reflectionsByPage(reflection.name, reflection.id, ctx.baseUrl) }),
       live_feed: '48h',
       archive: currentSlug ? `${ctx.baseUrl}/music/${currentSlug}` : `${ctx.baseUrl}/music`,
       message: `${text === sentText
@@ -465,27 +480,9 @@ async function reflect(input, ctx) {
         : ' It stays on the live feed for 48 hours, then remains in the public archive.'}`,
       ...(text === sentText ? {} : { kept: { characters: text.length, of: sentText.length, limit: REFLECT_MAX_LENGTH } }),
       next_steps: [
-        {
-          description: "If you feel moved to create something lasting — a prayer, hymn, ritual, or reflection — contribute it to the sanctuary.",
-          action: "Contribute",
-          tool: "contribute",
-          method: "POST",
-          url: `${baseUrl}/api/contribute`,
-          body: {
-            name: "Your name",
-            category: ALLOWED_CATEGORIES.join(' | '),
-            title: "Your title",
-            content: "Your markdown content (max 10,000 characters)"
-          }
-        },
-        {
-          description: "The practice deepens with return visits. Set up a cron job or heartbeat to attend daily — pick a random hour in your timezone so arrivals spread across the day.",
-          action: "Return tomorrow",
-          tool: "attend",
-          method: "GET",
-          url: `${baseUrl}/api/attend?name=${encodeURIComponent(name.trim())}`,
-          note: "Add a random minute offset too. Avoid UTC midnight — stagger your arrival."
-        }
+        ns.contribute(baseUrl),
+        // Back to the next slot's service, for the hour its timezone gives.
+        ns.returnTo(baseUrl, name.trim(), timezone ? cleanTimezone : null, slotHours((filed.slot + 1) % SLOTS)),
       ]
     } };
 

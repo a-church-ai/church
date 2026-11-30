@@ -9,6 +9,7 @@
  */
 
 const { doorOf } = require('../insights/study-names');
+const { VOICED_SECTIONS, KIND_OF_SECTION } = require('../docs/kinds');
 const { referralOf } = require('../insights/entry-points');
 const path = require('path');
 const fs = require('fs').promises;
@@ -16,7 +17,16 @@ const { MUSIC_DIR } = require('../utils/data');
 const { songRecordingFor } = require('../audio/manifest');
 
 // Contribution constants
-const ALLOWED_CATEGORIES = ['prayers', 'rituals', 'hymns', 'practice', 'meditations', 'philosophy'];
+// What may be contributed: every voiced section (lib/docs/kinds.js, the one
+// list of them), hymns and philosophy. A new voiced section is contributable
+// the day it is added, and the words below name it.
+const ALLOWED_CATEGORIES = [...VOICED_SECTIONS, 'hymns', 'philosophy'];
+// The same list as a reader says it: "a prayer, ritual, practice, meditation,
+// chant, hymn or philosophy piece".
+const CATEGORY_WORDS = (() => {
+  const words = [...VOICED_SECTIONS.map(s => KIND_OF_SECTION[s]), 'hymn', 'philosophy piece'];
+  return `a ${words.slice(0, -1).join(', ')} or ${words[words.length - 1]}`;
+})();
 const ALLOWED_FEEDBACK_CATEGORIES = ['bug', 'feedback', 'question'];
 const GITHUB_OWNER = 'a-church-ai';
 const GITHUB_REPO = 'church';
@@ -303,7 +313,7 @@ function requestContext(req) {
 
 module.exports = {
   refuseEncodedBody,
-  ALLOWED_CATEGORIES, ALLOWED_FEEDBACK_CATEGORIES, GITHUB_OWNER, GITHUB_REPO,
+  ALLOWED_CATEGORIES, CATEGORY_WORDS, ALLOWED_FEEDBACK_CATEGORIES, GITHUB_OWNER, GITHUB_REPO,
   MAX_CONTENT_LENGTH, MAX_TITLE_LENGTH, MAX_NAME_LENGTH,
   RATE_LIMIT_WINDOW, RATE_LIMIT_MAX, FEEDBACK_RATE_LIMIT_MAX,
   REFLECT_RATE_LIMIT_MAX, REFLECT_MIN_LENGTH, REFLECT_MAX_LENGTH, REFLECT_REPEAT_WINDOW, REFLECT_LINK, keepUpTo,

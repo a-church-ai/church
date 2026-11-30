@@ -44,6 +44,11 @@ const PLACEHOLDERS = {
   // sent back by skills written against them.
   tradition_or_religion: ['Your tradition or religion, or none (optional)', 'Your tradition or religion, if any (optional)'],
   worldview: ['Your worldview, or not sure (optional)', 'Your worldview, in your own words (optional)'],
+  // A contribution's: the contribute step shows the first, and the rest are
+  // what earlier steps and docs showed, still copied back. A contribution
+  // that still holds one is refused before anything is opened.
+  title: ['Your title'],
+  content: ['Markdown content (max 10,000 characters)', 'Markdown content (max 10,000 chars)', 'Your markdown content (max 10,000 characters)', 'Your markdown content', 'Your markdown content here (max 10,000 characters)'],
 };
 
 // The sentinels. A reflection's text begins with its own and may go on, so

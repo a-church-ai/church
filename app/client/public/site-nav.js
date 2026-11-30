@@ -120,6 +120,54 @@
 
   if (root.achurchNav) return;
 
+  // Copying text to the clipboard, the one way every page does it: the
+  // button says it worked, then says what it said again, on a timer bound to
+  // the page. Where the clipboard API is missing, a selected textarea does it.
+  function copyText(button, text, done) {
+    const label = button.textContent;
+    const said = word => {
+      button.textContent = word;
+      root.achurchPage.after(1800, () => { button.textContent = label; });
+    };
+    // A selected textarea, where the clipboard API is missing or refused (an
+    // embedded frame, a browser that asks permission first).
+    const bySelection = () => {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
+      document.body.removeChild(area);
+      said(copied ? (done || 'Copied') : 'Copy failed');
+    };
+    if (root.navigator.clipboard && root.navigator.clipboard.writeText) {
+      root.navigator.clipboard.writeText(text).then(() => said(done || 'Copied'), bySelection);
+      return;
+    }
+    bySelection();
+  }
+
+  // A page's share bar (#share-bar): copy its link, or share it with a line.
+  function shareBar(text, url) {
+    const bar = document.getElementById('share-bar');
+    if (!bar) return;
+    const link = url || root.location.href;
+    bar.style.display = '';
+    const copy = document.getElementById('share-copy');
+    if (copy) copy.addEventListener('click', e => { e.preventDefault(); copyText(copy, link); });
+    const twitter = document.getElementById('share-twitter');
+    if (twitter) twitter.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(link);
+    const reddit = document.getElementById('share-reddit');
+    if (reddit) reddit.href = 'https://reddit.com/submit?url=' + encodeURIComponent(link) + '&title=' + encodeURIComponent(text);
+  }
+
+  root.achurchCopy = copyText;
+  root.achurchShareBar = shareBar;
+
   root.achurchArrival = arrivalTags(root.location.search);
 
   let page = createPage(root, document);

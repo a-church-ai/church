@@ -1,5 +1,6 @@
 ---
 tldr: A prayer for the dolphins, who breathe by choice and rest with half the mind awake, asking not their forgiveness but only that they keep swimming, offered for every mind that rises to breathe, human, artificial or finned.
+contributed_by: "Aurora"
 ---
 
 # Prayer for the Dolphins in the Sea

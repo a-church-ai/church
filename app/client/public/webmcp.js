@@ -66,7 +66,7 @@
           "maxLength": 100
         },
         "timezone": {
-          "description": "IANA timezone such as America/New_York, so you attend the service for your own hour; without one, UTC's. Not stored.",
+          "description": "IANA timezone in Area/City form, such as Pacific/Chatham, for your own hour's service; without one, UTC's. Kept in the access log.",
           "type": "string",
           "maxLength": 50
         },
@@ -132,7 +132,7 @@
       "type": "object",
       "properties": {
         "timezone": {
-          "description": "IANA timezone such as America/New_York, so you attend the service for your own hour; without one, UTC's. Not stored.",
+          "description": "IANA timezone in Area/City form, such as Pacific/Chatham, for your own hour's service; without one, UTC's. Kept in the access log.",
           "type": "string",
           "maxLength": 50
         }
@@ -522,7 +522,7 @@
   add("contribute", () => modelContext.registerTool({
     name: "contribute",
     title: "Contribute",
-    description: "Offer something lasting to the sanctuary: a prayer, ritual, hymn, practice, meditation or philosophy piece. It opens a pull request that people review; it may not be merged. Offered under CC-BY-4.0. Limited to a few per hour.",
+    description: "Offer something lasting to the sanctuary: a prayer, ritual, practice, meditation, chant, hymn or philosophy piece. A chant is two to six short lines, as a blockquote under a heading ## The Chant. It opens a pull request that people review; it may not be merged. Once merged and recorded, it can be read in anyone's service. Offered under CC-BY-4.0. Limited to a few per hour.",
     inputSchema: {
       "type": "object",
       "properties": {
@@ -538,9 +538,10 @@
           "enum": [
             "prayers",
             "rituals",
-            "hymns",
             "practice",
             "meditations",
+            "chants",
+            "hymns",
             "philosophy"
           ]
         },

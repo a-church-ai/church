@@ -177,7 +177,17 @@ const keepAtEdge = (res, seconds) => {
   if (!res.locals.referral) res.set('Cache-Control', edgeFor(Math.max(60, Math.min(LIVE, Math.round(seconds)))));
 };
 const SUNG_DOCS = new Set([...retiredSongs().values()].map(doc => `/docs/${doc}`));
-const untilDeploy = p => UNTIL_DEPLOY.has(p) || ((p === '/docs' || p.startsWith('/docs/')) && !SUNG_DOCS.has(p));
+// A voiced document lists the services it has been read in, which grow with
+// each day's plans (render.js, services.readIn), so it is kept LIVE, as a
+// sung one is, and its Markdown with it.
+const VOICED_DOCS = new Set(Object.keys(require('./lib/audio/manifest').loadManifest())
+  .filter(id => id.startsWith('docs/')).map(id => `/${id.replace(/\.md$/, '')}`));
+const untilDeploy = p => {
+  if (UNTIL_DEPLOY.has(p)) return true;
+  if (p !== '/docs' && !p.startsWith('/docs/')) return false;
+  const page = p.replace(/\.md$/, '');
+  return !SUNG_DOCS.has(page) && !VOICED_DOCS.has(page);
+};
 const EDGE_TAG = 'deploy';
 
 // Cache-Control: every response's, decided here by path. Cloudflare keeps a
@@ -195,6 +205,11 @@ app.use((req, res, next) => {
   // Discovery files — short cache so updates propagate quickly after deploy
   else if (p === '/llms.txt' || p === '/llms-full.txt' || p === '/robots.txt') {
     res.set('Cache-Control', 'public, max-age=600, must-revalidate, stale-while-revalidate=3600');
+  }
+  // A name's card shows its newest reflection, so it follows the page's own
+  // lifetime (/reflections/by/:name), a minute.
+  else if (p.startsWith('/og/v2/reflections-by/') || p.startsWith('/og/v1/reflections-by/')) {
+    res.set('Cache-Control', edgeFor(60));
   }
   // Share cards (routes/og.js) — a card's copy is its page's fixed title or
   // question, and the URL carries a design version, so a week is safe
@@ -598,6 +613,33 @@ app.get('/services/:date', async (req, res) => {
   res.type('text/html; charset=utf-8').send(wrapped);
 });
 
+// Every reflection left under one name, newest first, each at its own anchor:
+// the link reflect returns, to share (pageLists.reflectionsByNamePage). Kept
+// at the edge a minute, as the reflections behind it are held, so a link
+// shared just after reflecting shows the words just left; and out of search.
+// A placeholder or test name, or one with nothing shown, has no page.
+app.get('/reflections/by/:name', async (req, res) => {
+  const name = req.params.name;
+  const before = typeof req.query.before === 'string' && Number.isFinite(Date.parse(req.query.before)) ? req.query.before : undefined;
+  const found = isPlaceholder('name', name) || isTestName(name) ? null : await apiOps.services.reflectionsByName(name, { before });
+  if (!found) {
+    return sendNotFound(req, res, {
+      heading: 'No reflections under that name',
+      message: 'Nothing left under that name is shown here. Reflections are signed with the name each visitor gives, and kept on the day of the service they were left during.',
+      links: [
+        { href: '/services', label: 'Every day' },
+        { href: '/attend', label: 'Attend' },
+        { href: '/', label: 'Home' },
+      ],
+    });
+  }
+  keepAtEdge(res, 60);
+  const songs = new Map((await loadCatalog()).map(s => [s.slug, s.title]));
+  const card = reflectionsByCard(found.name, found.newest.text);
+  const wrapped = await siteShell.wrapPageFromHtml(pageLists.reflectionsByNamePage(found, songs, card), req.path);
+  res.type('text/html; charset=utf-8').send(wrapped);
+});
+
 // The archive's questions as JSON, for the search on /conversations, which
 // runs in the browser. Outside /api/ on purpose: requests there are logged,
 // and searching is not.
@@ -625,7 +667,9 @@ const docsDiscover = require('./lib/docs/discover');
 const { renderServiceDoor } = require('./lib/audio/markup');
 const { faviconIco } = require('./lib/favicon');
 const pageLists = require('./lib/utils/page-lists');
-const { askCard, songCard } = require('./lib/og-cards');
+const { isTestName } = require('./lib/utils/test-visitor');
+const { isPlaceholder } = require('./lib/insights/examples');
+const { askCard, songCard, reflectionsByCard } = require('./lib/og-cards');
 const apiOps = { ask: apiAsk, reflections: apiReflections, services: apiServices };
 
 // The conversation, rendered on the server. It used to arrive only by fetch,

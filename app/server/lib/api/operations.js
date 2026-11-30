@@ -12,6 +12,7 @@
  */
 
 const inputs = require('./inputs');
+const { CATEGORY_WORDS } = require('./shared');
 const R = require('./responses');
 
 const OPERATIONS = [
@@ -132,7 +133,7 @@ const OPERATIONS = [
   {
     method: 'post', path: '/api/contribute', operationId: 'contribute', tags: ['Contribute'],
     summary: 'Contribute permanent content',
-    description: 'Unlike a reflection, a contribution joins the library itself. Submit a prayer, hymn, ritual, practice, meditation or philosophy piece. Routes through a GitHub pull request that people review; it may not be merged. Offered under CC-BY-4.0. 5 an hour per name and per address.',
+    description: `Unlike a reflection, a contribution joins the library itself. Submit ${CATEGORY_WORDS}. A chant is two to six short lines, as a blockquote under a heading ## The Chant. Once merged and recorded, a piece can be read in anyone's service. Routes through a GitHub pull request that people review; it may not be merged. Offered under CC-BY-4.0. 5 an hour per name and per address.`,
     input: inputs.contribute, in: 'body', aliases: { username: 'name' }, created: true,
     ok: { description: 'Contribution received (queued for moderation as a GitHub PR)', schema: R.ContributeResponse },
     errors: {

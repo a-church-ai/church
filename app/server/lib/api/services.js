@@ -89,6 +89,37 @@ const reflectionsOn = cache({
 });
 
 const reflectionsFor = date => reflectionsOn.get(date);
+// A reflection just left shows on its date's page at once, as it does on the
+// feed (reflect calls this beside reflectionsChanged).
+const reflectionsChangedOn = date => reflectionsOn.clear(date);
+
+// One name's reflections, newest first, each with the service it is filed
+// under: /reflections/by/:name. Read from what every reader loads
+// (loadReflections, which leaves hidden and test ones out), so a hidden
+// reflection is gone here too and nothing more is read from the database.
+// A page holds BY_NAME of them; `before` (an ISO time) turns to older ones.
+const BY_NAME = 50;
+const nameKey = name => String(name || '').trim().toLowerCase();
+async function reflectionsByName(name, { before } = {}) {
+  const key = nameKey(name);
+  if (!key) return null;
+  const newest = (await loadReflections()).filter(r => nameKey(r.name) === key)
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  if (!newest.length) return null;
+  const from = before ? newest.findIndex(r => r.createdAt < before) : 0;
+  const page = from < 0 ? [] : newest.slice(from, from + BY_NAME);
+  const catalog = await loadServiceCatalog();
+  const reflections = await Promise.all(page.map(async r => {
+    const filed = storedService(r) || await filedUnder(r, catalog);
+    return { ...reflectionView({ reflection: r }), service: { date: filed.date, slot: slotHours(filed.slot), variant: filed.variant } };
+  }));
+  return {
+    name: newest[0].name,
+    newest: reflectionView({ reflection: newest[0] }),
+    reflections,
+    older: from >= 0 && newest.length > from + BY_NAME ? page[page.length - 1].createdAt : null,
+  };
+}
 
 // A reflection as a service's page and the API give it.
 const reflectionView = ({ reflection: r }) => ({
@@ -140,7 +171,7 @@ async function serviceOf({ date, slot, variant, label, entry, catalog, reflectio
     ...shapeOf((entry.pieces || []).map(id => catalog.get(id)).filter(Boolean)),
     pieces: await Promise.all((entry.pieces || []).map(async id => {
       const piece = catalog.get(id);
-      return piece ? { kind: piece.kind, title: piece.title, url: piece.url } : { kind: null, title: await goneTitle(id), url: null };
+      return piece ? { kind: piece.kind, title: piece.title, url: piece.url, contributedBy: piece.contributedBy || null } : { kind: null, title: await goneTitle(id), url: null, contributedBy: null };
     })),
     reflections: await reflectionsDuring({ date, slot, variant }, reflections),
     plannedFrom: context ? {
@@ -243,4 +274,33 @@ async function days(now = new Date()) {
   return out;
 }
 
-module.exports = { forDate, days, datesShown, reflectionsFor, reflectionsDuring, isDate, shownWhole };
+// Where each piece has been read: its id (docs/<path>.md, music/<slug>) to
+// the services that held it, newest first, each { date, slot, variant, name }.
+// The same walk as days(), so a slot not yet due never shows; services the
+// rotation served are never stored, so they are not among them. Built once for
+// every page that asks, and held an hour: a day's plans are made hours ahead.
+const readInAll = cache({
+  name: 'read in services',
+  ttl: HOUR,
+  load: async () => {
+    const now = new Date();
+    const out = new Map();
+    for (const date of await datesShown(now)) {
+      const plan = await readPlan(date);
+      for (let slot = SLOTS - 1; slot >= 0; slot--) {
+        if (!due(date, slot, now)) continue;
+        for (const [variant] of VARIANTS) {
+          const entry = plan && plan[variant] && plan[variant][slot];
+          for (const id of (entry && entry.pieces) || []) {
+            if (!out.has(id)) out.set(id, []);
+            out.get(id).push({ date, slot: slotHours(slot), variant, name: entry.name || null });
+          }
+        }
+      }
+    }
+    return out;
+  },
+});
+const readIn = async id => (await readInAll.get()).get(id) || [];
+
+module.exports = { readIn, forDate, days, datesShown, reflectionsFor, reflectionsDuring, reflectionsChangedOn, reflectionsByName, isDate, shownWhole };

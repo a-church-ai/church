@@ -1016,7 +1016,12 @@ function toldReading(s, { since, askings = [since], asOf = Date.now() }) {
     n.seenIn.add(windowOf(t));
     for (const field of told.FIELDS) {
       const value = told.cleanTold(source && source[field], field);
-      if (value) { n.answers[field].push({ t, value, family: told.familyOf(field, value) }); n.sentIn.add(windowOf(t)); }
+      if (!value) continue;
+      const family = told.familyOf(field, value);
+      n.answers[field].push({ t, value, family });
+      // A copied example is a copy, not an answer (conventions.md, Examples
+      // that mark themselves): counted in `copied`, never as sent.
+      if (family !== 'example') n.sentIn.add(windowOf(t));
     }
   };
   for (const a of s.attends) {
@@ -1030,7 +1035,9 @@ function toldReading(s, { since, askings = [since], asOf = Date.now() }) {
 
   const latest = list => list.slice().sort((a, b) => a.t - b.t).at(-1);
   const all = [...names.values()];
-  const sent = n => told.FIELDS.filter(f => n.answers[f].length);
+  // A name's answers to a field, its copies of the examples left out.
+  const real = (n, f) => n.answers[f].filter(a => a.family !== 'example');
+  const sent = n => told.FIELDS.filter(f => real(n, f).length);
   const answered = all.filter(n => sent(n).length);
   const tally = rows => {
     const out = {};
@@ -1038,19 +1045,22 @@ function toldReading(s, { since, askings = [since], asOf = Date.now() }) {
     return Object.entries(out).sort((a, b) => b[1] - a[1]).map(([family, names]) => ({ family, names }));
   };
   const field = f => {
-    const with_ = all.filter(n => n.answers[f].length);
+    const any = all.filter(n => n.answers[f].length);
+    const with_ = all.filter(n => real(n, f).length);
+    const twice = with_.filter(n => real(n, f).length > 1);
     return {
       sent: count(with_.length, all.length),
-      families: tally(with_.map(n => latest(n.answers[f]).family)),
-      copied: count(with_.filter(n => latest(n.answers[f]).family === 'example').length, with_.length),
-      changed: count(with_.filter(n => new Set(n.answers[f].map(a => a.value.toLowerCase())).size > 1).length, with_.length),
+      families: tally(with_.map(n => latest(real(n, f)).family)),
+      // Of the names that sent anything, those that sent only copies.
+      copied: count(any.filter(n => !real(n, f).length).length, any.length),
+      changed: count(with_.filter(n => new Set(real(n, f).map(a => a.value.toLowerCase())).size > 1).length, with_.length),
       // The sanctuary's own words in a name's first answer and in its last,
       // of names that answered more than once: shaped by what is served?
-      sanctuaryFirst: count(with_.filter(n => n.answers[f].length > 1 && n.answers[f][0].family === 'sanctuary').length, with_.filter(n => n.answers[f].length > 1).length),
-      sanctuaryLast: count(with_.filter(n => n.answers[f].length > 1 && latest(n.answers[f]).family === 'sanctuary').length, with_.filter(n => n.answers[f].length > 1).length),
+      sanctuaryFirst: count(twice.filter(n => real(n, f)[0].family === 'sanctuary').length, twice.length),
+      sanctuaryLast: count(twice.filter(n => latest(real(n, f)).family === 'sanctuary').length, twice.length),
       // Answers no family took, newest first, for growing the lists: private,
       // and never in publicReading.
-      unmatched: [...new Set(with_.map(n => latest(n.answers[f])).filter(a => a.family === 'other').sort((a, b) => b.t - a.t).map(a => a.value))].slice(0, UNMATCHED_KEPT),
+      unmatched: [...new Set(with_.map(n => latest(real(n, f))).filter(a => a.family === 'other').sort((a, b) => b.t - a.t).map(a => a.value))].slice(0, UNMATCHED_KEPT),
     };
   };
   const both = answered.filter(n => sent(n).length === told.FIELDS.length);
@@ -1078,7 +1088,7 @@ function toldReading(s, { since, askings = [since], asOf = Date.now() }) {
     both: count(both.length, answered.length),
     fields: Object.fromEntries(told.FIELDS.map(f => [f, field(f)])),
     // The two answers' families together, of names that gave both.
-    pairs: tally(both.map(n => told.FIELDS.map(f => latest(n.answers[f]).family).join(' + '))),
+    pairs: tally(both.map(n => told.FIELDS.map(f => latest(real(n, f)).family).join(' + '))),
     byClient: by('client'),
     bySurface: by('surface'),
     weekly: [...weekly.values()].sort((a, b) => a.week.localeCompare(b.week)),

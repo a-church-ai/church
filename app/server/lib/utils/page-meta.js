@@ -170,6 +170,15 @@ function songPageDescription(song) {
 const SITE_URL = 'https://achurch.ai';
 const SITE_NAME = 'a Church AI + Human';
 
+// A day's services page, and a name's reflections page with a reflection's
+// place on it: the one place each address is written. `base` is the origin
+// to prefix, '' for a link within the site.
+const servicesPage = (date, base = SITE_URL) => `${base}/services/${date}`;
+const reflectionsByPage = (name, id, base = SITE_URL) =>
+  `${base}/reflections/by/${encodeURIComponent(String(name).trim())}${id ? `#${reflectionAnchor(id)}` : ''}`;
+// An id is any text up to 100 characters, so its anchor is encoded.
+const reflectionAnchor = id => `r-${encodeURIComponent(String(id))}`;
+
 // A page's <title>. A results page shows about 70 characters of a title, and
 // the page's own words are what a searcher matches, so the site's name follows
 // them only as far as it fits: the whole name, else its short form
@@ -207,8 +216,8 @@ function shareCardUrl(type, key) {
 
 // A card: what it draws (label, text), and the share image that describes it,
 // whose alt text is the card's own copy.
-function shareCard(type, key, { label, text }) {
-  return { label, text, url: shareCardUrl(type, key), type: 'image/png', width: 1200, height: 630, alt: `${label}: ${text}` };
+function shareCard(type, key, { label, text, byline }) {
+  return { label, text, ...(byline ? { byline } : {}), url: shareCardUrl(type, key), type: 'image/png', width: 1200, height: 630, alt: `${label}: ${text}${byline ? ` (${byline})` : ''}` };
 }
 
 function renderShareImageTags(image = SITE_SHARE_IMAGE) {
@@ -544,6 +553,9 @@ function breadcrumbTrail(crumbs, canonicalUrl) {
 
 module.exports = {
   SITE_URL,
+  servicesPage,
+  reflectionsByPage,
+  reflectionAnchor,
   SITE_NAME,
   SITE_SHORT_NAME,
   siteTitle,

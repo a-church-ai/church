@@ -18,9 +18,10 @@ const VOICED_SECTIONS = Object.keys(KIND_OF_SECTION);
 
 // A prayer is a blessing when its title says so ("Blessing for...", "Blessings
 // and Benedictions", "Benediction for..."), and a blessing closes a service as
-// a ritual can; any other prayer is a reading. By title rather than by a
-// frontmatter tag, because the audio pipeline fingerprints a document's whole
-// source, and a tag would send four finished recordings back to be voiced.
+// a ritual can; any other prayer is a reading. By title, which the reader
+// hears; the audio pipeline fingerprints only the spoken body, without its
+// frontmatter (audio/adapt.js sourceHashOf), so a frontmatter field such as
+// contributed_by: sends nothing back to be voiced.
 // Read here, so the services and the rhythm name a piece alike.
 const BLESSING_TITLE = /^(Blessings?|Benediction)\b/;
 function kindOfDoc(section, title) {

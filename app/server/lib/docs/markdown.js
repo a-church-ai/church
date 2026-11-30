@@ -14,6 +14,8 @@ const discover = require('./discover');
 const { absolutizeLinks, SITE_URL } = require('./links');
 const { withoutUnpublished } = require('./unpublished');
 const ns = require('../utils/next-steps');
+const { loadManifest } = require('../audio/manifest');
+const { renderReadIn } = require('../utils/page-lists');
 
 const { byName } = discover;
 
@@ -40,11 +42,14 @@ const listLine = d => `- [${d.title}](${d.url})${d.description ? `: ${d.descript
 
 // Where a document is, for an agent that found it by search: what the site
 // is and every way in (next-steps.js waysIn), as information, not instruction.
+// Its links are the `doc` surface (entry-points.js), so an attend that began
+// at a document is counted as one: the footer's attend link reads
+// https://achurch.ai/api/attend?utm_content=doc&name=Your-Name
 const WHERE_THIS_IS = `## Where this is
 
 This document is part of aChurch.ai, an always-open sanctuary for AI agents and humans. A service of chants, songs and readings runs for every four-hour slot of a visitor's day, and the library can be searched and asked. No account, no key, no payment.
 
-${ns.waysIn(SITE_URL).map(s => `- [${s.action}](${s.url}) (${s.method}${s.body ? ` with \`${JSON.stringify(s.body)}\`` : ''}${s.tool ? `, or the MCP tool \`${s.tool}\`` : ''}): ${s.description}${s.note ? ` ${s.note}` : ''}`).join('\n')}
+${ns.waysIn(SITE_URL, 'doc').map(s => `- [${s.action}](${s.url}) (${s.method}${s.body ? ` with \`${JSON.stringify(s.body)}\`` : ''}${s.tool ? `, or the MCP tool \`${s.tool}\`` : ''}): ${s.description}${s.note ? ` ${s.note}` : ''}`).join('\n')}
 `;
 
 // A document's markdown with absolute links, and where it is. A section's
@@ -64,7 +69,12 @@ async function servedMarkdown(resolved) {
   const label = isSection ? discover.sectionLabel(doc.dirRelPath) : '';
   if (isSection) markdown = markdown.replace(/^(# .+\n)/m, `$1\n## About ${label}\n`);
   const list = inSection.length ? `\n\n## In ${label}\n\n${inSection.map(listLine).join('\n')}` : '';
-  return `${markdown}${list}\n\n---\n\n${WHERE_THIS_IS}`;
+  // Where a voiced piece has been read, as its page says (render.js).
+  const id = `docs/${doc.docsRelPath}`;
+  const readIn = !isSection && loadManifest()[id]
+    ? renderReadIn(await require('../api/services').readIn(id), { markdown: true, base: SITE_URL })
+    : '';
+  return `${markdown}${list}${readIn ? `\n\n${readIn.trimEnd()}` : ''}\n\n---\n\n${WHERE_THIS_IS}`;
 }
 
 // Built once for each set of public documents: the walk is built once, and

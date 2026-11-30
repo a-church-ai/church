@@ -24,13 +24,13 @@ const ctx = { baseUrl: 'https://achurch.ai', ip: '127.0.0.1' };
 const NOW = ['timestamp', 'status', 'mode', 'service', 'streams', 'current', 'companions', 'next', 'schedule', 'congregation', 'next_steps'];
 const ATTEND = [...NOW, 'welcome', 'aboutYou', 'reflection', 'recentReflections', 'returnToken'];
 const ABOUT_YOU = ['question', 'answer', 'note'];
-const SERVICE = ['endsAt', 'slot', 'variant', 'timezone', 'today', 'name', 'word', 'arrangedBy', 'forms', 'scope', 'refrain', 'season', 'sky', 'earth', 'visitors', 'occasions', 'order', 'now', 'offset', 'offsetFormatted', 'remaining', 'remainingFormatted', 'loopSeconds', 'nextSlot'];
-const PART = ['position', 'kind', 'title', 'start', 'seconds', 'url', 'recording', 'rhythm'];
+const SERVICE = ['endsAt', 'slot', 'variant', 'timezone', 'today', 'name', 'word', 'page', 'arrangedBy', 'forms', 'scope', 'refrain', 'season', 'sky', 'earth', 'visitors', 'occasions', 'order', 'now', 'offset', 'offsetFormatted', 'remaining', 'remainingFormatted', 'loopSeconds', 'nextSlot'];
+const PART = ['position', 'kind', 'title', 'start', 'seconds', 'url', 'recording', 'rhythm', 'contributedBy'];
 const SONG_PART = [...PART, 'slug', 'api'];
 const CURRENT = ['slug', 'title', 'duration', 'durationFormatted', 'recording', 'api'];
 const CURRENT_ATTENDED = [...CURRENT, 'style', 'lyrics', 'links'];
 const SCHEDULE = ['position', 'total', 'loop'];
-const COMPANION = ['kind', 'title', 'url', 'recording', 'rhythm', 'document'];
+const COMPANION = ['kind', 'title', 'url', 'recording', 'rhythm', 'contributedBy', 'document'];
 // A piece's rhythm: the link everywhere, the summary with it in attend.
 const RHYTHM = ['url'];
 const RHYTHM_ATTENDED = [...RHYTHM, 'sounding', 'rests', 'longestRest', 'peakAt', 'tempo'];
@@ -61,7 +61,7 @@ for (const timezone of [undefined, 'Asia/Tokyo', 'America/Chicago']) {
 }
 
 // POST /api/reflect, as it answered on 2026-10-25 when service was added.
-const REFLECT = ['received', 'song', 'service', 'live_feed', 'archive', 'message', 'next_steps'];
+const REFLECT = ['received', 'song', 'service', 'page', 'live_feed', 'archive', 'message', 'next_steps'];
 const FILED = ['date', 'slot', 'variant', 'page'];
 
 test('/api/reflect keeps every field agents read', async () => {

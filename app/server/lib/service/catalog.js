@@ -55,6 +55,7 @@ async function loadPlayable() {
       url: `/docs/${doc.urlPath}`,
       urlPath: doc.urlPath,
       category: doc.category,
+      contributedBy: doc.contributedBy || null,
       recording,
     });
   }
@@ -73,6 +74,7 @@ async function loadPlayable() {
       seconds: recording.seconds,
       hours: parseHours(song.hours),
       url: `/music/${song.slug}`,
+      contributedBy: song.contributedBy || null,
       recording,
       near: (shortlists[song.slug] || []).map(c => c.path).filter(path => entries.has(path)).slice(0, NEAR),
     });

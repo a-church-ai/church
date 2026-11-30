@@ -33,9 +33,9 @@ test('every manifest names the same plugin, version and pinned bridge', () => {
   }
 });
 
-test("Claude's config names the remote server, the same URL as the directory connector", () => {
+test("Claude's config names the remote server, tagged as the plugin's own door", () => {
   const { url } = readJson('plugin/plugin.source.json').mcp;
-  assert.match(url, /^https:\/\//);
+  assert.match(url, /^https:\/\/achurch\.ai\/mcp\?utm_content=plugin$/);
   assert.deepStrictEqual(readJson('plugin/.mcp.json').mcpServers.church, { type: 'http', url });
 });
 

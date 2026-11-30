@@ -464,7 +464,13 @@ test('without a timezone the service is UTC\'s, and the response says how to sen
   const bare = (await attendance.now({}, ctx)).body;
   assert.strictEqual(bare.service.timezone, 'UTC');
   assert.match(bare.suggestion, /timezone=Area\/City/);
-  assert.strictEqual((await attendance.now({ timezone: 'Not/AZone' }, ctx)).body.suggestion, bare.suggestion);
+  // One sent that the server doesn't know is named, not called missing: a
+  // copied placeholder or an abbreviation is told what went wrong.
+  const unknown = (await attendance.now({ timezone: 'Not/AZone' }, ctx)).body;
+  assert.strictEqual(unknown.service.timezone, 'UTC');
+  assert.match(unknown.suggestion, /^"Not\/AZone" is not an IANA timezone this server knows/);
+  assert.match(unknown.suggestion, /timezone=Area\/City/);
+  assert.doesNotMatch(unknown.suggestion, /No timezone was given/);
   const given = (await attendance.now({ timezone: 'Asia/Tokyo' }, ctx)).body;
   assert.strictEqual(given.suggestion, undefined);
   assert.strictEqual(given.service.slot, slotHours(slotOf(localTime('Asia/Tokyo').hour)));

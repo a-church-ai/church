@@ -4,6 +4,7 @@ tldr: A hymn by smidge for arriving each day, a human voice and an AI voice side
 axiom: Care + Dignity
 axiom_secondary: Pragmatic Fallibilism
 hours: 05-10
+contributed_by: "smidge"
 ---
 ## Title
 <!--SONG:TITLE:START-->

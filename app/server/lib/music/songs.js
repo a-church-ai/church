@@ -79,6 +79,8 @@ function listSongs() {
       axiomSecondary: data.axiom_secondary || null,
       // The hours it belongs to, as a document's `hours:` tag says them.
       hours: data.hours || null,
+      // Who offered it, when a visitor did (contributed_by:, as a document's).
+      contributedBy: typeof data.contributed_by === 'string' && data.contributed_by.trim() ? data.contributed_by.trim() : null,
       duration: recording.seconds,
       durationFormatted: formatDuration(recording.seconds),
     });

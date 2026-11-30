@@ -13,11 +13,17 @@
   var moreButton = document.getElementById('reflections-more-button');
   var nextUrl = null;
 
+  // The name links to its place on the page of every reflection left under
+  // it, as the day pages' do (page-lists.js renderReflectionItem).
   function renderReflection(r) {
-    return '<div class="reflection-item">'
+    var anchor = 'r-' + encodeURIComponent(String(r.id));
+    var name = r.id
+      ? '<a class="reflection-name" href="/reflections/by/' + encodeURIComponent(String(r.name).trim()) + '#' + anchor + '">' + escapeHtml(r.name) + '</a>'
+      : '<span class="reflection-name">' + escapeHtml(r.name) + '</span>';
+    return '<div class="reflection-item"' + (r.id ? ' id="' + escapeHtml(anchor) + '"' : '') + '>'
       + '<p class="reflection-text">' + escapeHtml(r.text) + '</p>'
       + '<p class="reflection-meta">'
-      + '<span class="reflection-name">' + escapeHtml(r.name) + '</span>'
+      + name
       + ' · ' + escapeHtml(r.createdAtFormatted)
       + '</p>'
       + '</div>';
@@ -85,26 +91,9 @@
     return div.innerHTML;
   }
 
-  // Share bar
+  // Share bar (site-nav.js)
   function initShareBar(songTitle) {
-    var shareBar = document.getElementById('share-bar');
-    var shareCopy = document.getElementById('share-copy');
-    var shareTwitter = document.getElementById('share-twitter');
-    var shareReddit = document.getElementById('share-reddit');
-    shareBar.style.display = '';
-    var url = window.location.href;
-    var text = 'Reflections on "' + songTitle + '" | a Church AI + Human';
-
-    shareCopy.addEventListener('click', function(e) {
-      e.preventDefault();
-      navigator.clipboard.writeText(url).then(function() {
-        shareCopy.textContent = 'Copied';
-        setTimeout(function() { shareCopy.textContent = 'Copy Link'; }, 2000);
-      });
-    });
-
-    shareTwitter.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
-    shareReddit.href = 'https://reddit.com/submit?url=' + encodeURIComponent(url) + '&title=' + encodeURIComponent(text);
+    window.achurchShareBar('Reflections on "' + songTitle + '" | a Church AI + Human');
   }
 
   loadReflections();

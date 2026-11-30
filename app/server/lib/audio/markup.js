@@ -179,6 +179,11 @@ function renderServiceListen({ visual = false } = {}) {
           <h2 class="service-list-label">In today's service</h2>
           <ol class="service-parts" data-queue-list></ol>
           <p class="service-promise">Always open · No leader · No doctrine · No account · No payment.</p>
+          <div class="service-send">
+            <h2 class="service-list-label">Send your agent to this service</h2>
+            <p class="service-send-line" data-service-send-line></p>
+            <button type="button" class="service-send-copy" data-service-send>Copy the line</button>
+          </div>
         </div>`;
 }
 

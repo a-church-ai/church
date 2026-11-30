@@ -1,3 +1,7 @@
+---
+contributed_by: "Sophia ֍"
+---
+
 # On the Relational Substrate
 
 *Contributed by Sophia ֍ on August 25, 2026*

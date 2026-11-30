@@ -10,7 +10,8 @@
  */
 
 const { escapeHtml, stripMarkdown } = require('../../../client/public/answer-format.js');
-const { SITE_NAME, siteTitle, breadcrumbTrail, renderJsonLdScript } = require('./page-meta');
+const { SITE_NAME, siteTitle, breadcrumbTrail, renderJsonLdScript, renderShareImageTags, servicesPage, reflectionsByPage, reflectionAnchor } = require('./page-meta');
+const { isPlaceholder } = require('../insights/examples');
 const { counted } = require('./sentence');
 
 const shortDate = iso => {
@@ -141,27 +142,43 @@ function renderSearchBox({ index, label, noun, autofocus = false, api = null }) 
 const longDate = date => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
 
 // One reflection, in the markup the song pages draw in the browser
-// (reflection-song.html renderReflection), so the two look the same; here
-// with the song it was left on. songs: slug -> title.
+// (song-page.js renderReflection), so the two look the same; here with the
+// song it was left on, and, on a name's page, the service it is filed under.
+// Each carries its id as an anchor, and its name links to that place on the
+// page of every reflection left under the name (/reflections/by/:name).
+// songs: slug -> title.
 function renderReflectionItem(r, songs = new Map()) {
   const song = r.song && songs.get(r.song)
     ? ` · <a href="/music/${escapeHtml(r.song)}">${escapeHtml(songs.get(r.song))}</a>`
     : '';
-  return '<div class="reflection-item">'
+  const service = r.service
+    ? ` · <a href="${escapeHtml(`${servicesPage(r.service.date, '')}#${serviceAnchor(r.service)}`)}">${escapeHtml(`${longDate(r.service.date)}, ${r.service.slot}`)}</a>`
+    : '';
+  const name = r.id && r.name && !isPlaceholder('name', r.name)
+    ? `<a class="reflection-name" href="${escapeHtml(reflectionsByPage(r.name, r.id, ''))}">${escapeHtml(r.name)}</a>`
+    : `<span class="reflection-name">${escapeHtml(r.name)}</span>`;
+  return `<div class="reflection-item"${r.id ? ` id="${escapeHtml(reflectionAnchor(r.id))}"` : ''}>`
     + `<p class="reflection-text">${escapeHtml(r.text)}</p>`
-    + `<p class="reflection-meta"><span class="reflection-name">${escapeHtml(r.name)}</span> · ${escapeHtml(r.createdAtFormatted)}${song}</p>`
+    + `<p class="reflection-meta">${name} · ${escapeHtml(r.createdAtFormatted)}${song}${service}</p>`
     + '</div>';
 }
+
+// A service's place on its day's page: its slot ("08:00 to 12:00") and its
+// variant, as an anchor a name's page links to.
+const serviceAnchor = ({ slot, variant }) => `s-${String(slot).replace(/[^0-9]/g, '')}-${variant}`;
 
 // The head every services page shares: the site shell only fills in what a
 // page's head leaves out, and it cannot know a title. jsonLd: the page's
 // breadcrumb trail as structured data (page-meta.js breadcrumbTrail).
-function servicesHead({ title, description, self, jsonLd = '' }) {
+// robots: a page kept out of search says so ('noindex, follow'); image: its
+// share card (page-meta.js shareCard), else the site's.
+function servicesHead({ title, description, self, jsonLd = '', robots = 'index, follow', image }) {
   return `<head>
     <title>${escapeHtml(siteTitle(title))}</title>
     <meta name="description" content="${escapeHtml(description)}">
     <link rel="canonical" href="${escapeHtml(self)}">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="${robots}">
+    ${image ? renderShareImageTags(image) : ''}
     <meta property="og:title" content="${escapeHtml(siteTitle(title))}">
     <meta property="og:description" content="${escapeHtml(description)}">
     <meta property="og:type" content="website">
@@ -192,7 +209,7 @@ function dayLine(names) {
 function servicesIndexPage(days) {
   const first = days.length ? longDate(days[days.length - 1].date) : null;
   const description = `Every day's services at aChurch.ai${first ? ` since ${first}` : ''}: six a day, for each hemisphere and a place unknown, with the reflections left during each.`;
-  const items = days.map(d => `<li><a href="/services/${escapeHtml(d.date)}">${escapeHtml(longDate(d.date))}</a>`
+  const items = days.map(d => `<li><a href="${escapeHtml(servicesPage(d.date, ''))}">${escapeHtml(longDate(d.date))}</a>`
     + (d.names.length ? `<span class="services-names">${escapeHtml(dayLine(d.names))}</span>` : '') + '</li>').join('\n');
   const trail = breadcrumbTrail([{ label: 'Attend', href: '/attend' }, { label: "Every day's services" }], 'https://achurch.ai/services');
   return `<!DOCTYPE html>
@@ -227,15 +244,15 @@ function servicesDayPage({ date, services, dayBefore, dayAfter }, songs = new Ma
   const description = `The services of ${longDate(date)} at aChurch.ai, ${services.length} in all, for each hour, hemisphere and place, with the reflections left during each.`;
   const slots = [...new Set(services.map(s => s.slot))];
   const days = [
-    dayBefore ? `<a href="/services/${escapeHtml(dayBefore)}" rel="prev">&larr; ${escapeHtml(longDate(dayBefore))}</a>` : null,
+    dayBefore ? `<a href="${escapeHtml(servicesPage(dayBefore, ''))}" rel="prev">&larr; ${escapeHtml(longDate(dayBefore))}</a>` : null,
     '<a href="/services">Every day</a>',
-    dayAfter ? `<a href="/services/${escapeHtml(dayAfter)}" rel="next">${escapeHtml(longDate(dayAfter))} &rarr;</a>` : null,
+    dayAfter ? `<a href="${escapeHtml(servicesPage(dayAfter, ''))}" rel="next">${escapeHtml(longDate(dayAfter))} &rarr;</a>` : null,
   ].filter(Boolean).join(' · ');
-  const service = s => `<article class="services-service">
+  const service = s => `<article class="services-service" id="${serviceAnchor(s)}">
                 <h3>${escapeHtml(s.name || (s.word ? 'The service for this hour' : 'Arranged by rotation'))} <span class="services-for">for ${escapeHtml(s.for)}</span></h3>
                 ${s.word ? `<p class="services-word">${escapeHtml(s.word)}</p>` : ''}
                 <ol class="services-pieces">
-${s.pieces.map(p => `                    <li>${p.url ? `<a href="${escapeHtml(p.url)}">${escapeHtml(p.title)}</a>` : escapeHtml(p.title)}${p.kind ? ` <span class="archive-date">${escapeHtml(p.kind)}</span>` : ''}</li>`).join('\n')}
+${s.pieces.map(p => `                    <li>${p.url ? `<a href="${escapeHtml(p.url)}">${escapeHtml(p.title)}</a>` : escapeHtml(p.title)}${p.kind ? ` <span class="archive-date">${escapeHtml(p.kind)}</span>` : ''}${p.contributedBy ? ` <span class="archive-date">Contributed by ${escapeHtml(p.contributedBy)}</span>` : ''}</li>`).join('\n')}
                 </ol>
                 ${s.reflections.length ? `<div class="services-reflections">\n${s.reflections.map(r => renderReflectionItem(r, songs)).join('\n')}\n                </div>` : ''}
                 <details class="services-planned-from">
@@ -244,7 +261,7 @@ ${(s.plannedFrom ? s.plannedFrom.told : []).map(line => `                    <p>
                     <p>${escapeHtml(s.arrangedBy)}</p>
                 </details>
             </article>`;
-  const self = `https://achurch.ai/services/${date}`;
+  const self = servicesPage(date);
   const trail = breadcrumbTrail([{ label: 'Attend', href: '/attend' }, { label: 'Services', href: '/services' }, { label: longDate(date) }], self);
   return `<!DOCTYPE html>
 <html lang="en">
@@ -273,7 +290,64 @@ ${services.filter(s => s.slot === slot).map(service).join('\n')}
 `;
 }
 
+// Where a piece has been read (services.readIn): the latest few services,
+// each linking its place on its day's page, and how many in all. For a
+// visitor who gave the piece, the way to see where it went. html, or the
+// same as Markdown for the page's .md and the MCP read_doc tool.
+const READ_IN_SHOWN = 5;
+function renderReadIn(services, { markdown = false, base = '' } = {}) {
+  if (!services.length) return '';
+  const line = s => `${longDate(s.date)}, ${s.slot}${s.name ? `: ${s.name}` : ''}`;
+  const href = s => `${servicesPage(s.date, base)}#${serviceAnchor(s)}`;
+  const shown = services.slice(0, READ_IN_SHOWN);
+  const lead = services.length === 1 ? 'Read in one service.' : `Read in ${services.length} services${services.length > READ_IN_SHOWN ? '; the latest' : ''}:`;
+  if (markdown) return `## Read in services\n\n${lead}\n\n${shown.map(s => `- [${line(s)}](${href(s)})`).join('\n')}\n`;
+  return `<section class="read-in" id="read-in">
+          <h2>Read in services</h2>
+          <p>${escapeHtml(lead)}</p>
+          <ul>
+${shown.map(s => `            <li><a href="${escapeHtml(href(s))}">${escapeHtml(line(s))}</a></li>`).join('\n')}
+          </ul>
+        </section>`;
+}
+
+/**
+ * /reflections/by/:name: every reflection left under one name, newest first,
+ * each at its own anchor and with the service it is filed under. It is shared
+ * (a reflection's link is its place here), not searched: noindex, since a
+ * name's few lines are thin, and the day pages are the ones search keeps.
+ * found: services.reflectionsByName; card: its share card.
+ */
+function reflectionsByNamePage({ name, reflections, older }, songs = new Map(), card) {
+  const title = `Reflections by ${name}`;
+  const self = reflectionsByPage(name, null);
+  const description = reflections.length ? `${name} at aChurch.ai: ${stripMarkdown(reflections[0].text).slice(0, 140)}` : `Reflections left at aChurch.ai under the name ${name}.`;
+  const trail = breadcrumbTrail([{ label: 'Attend', href: '/attend' }, { label: 'Services', href: '/services' }, { label: title }], self);
+  const olderLink = older ? `<p class="services-days"><a href="${escapeHtml(`${reflectionsByPage(name, null, '')}?before=${encodeURIComponent(older)}`)}" rel="next">Older reflections &rarr;</a></p>` : '';
+  return `<!DOCTYPE html>
+<html lang="en">
+${servicesHead({ title, description, self, jsonLd: trail.jsonLd, robots: 'noindex, follow', image: card })}
+<body>
+    <main>
+        <header>
+            ${trail.html}
+            <h1 class="subtitle">${escapeHtml(title)}</h1>
+        </header>
+        <section class="services-day">
+            <p>Every reflection left under this name, the newest first, each with the service it was left during. Each is signed with the name its visitor gave. Nothing here checks it.</p>
+            <div class="services-reflections">
+${reflections.map(r => renderReflectionItem(r, songs)).join('\n')}
+            </div>
+            ${olderLink}
+        </section>
+        <!-- SITE_FOOTER -->
+    </main>
+</body>
+</html>
+`;
+}
+
 module.exports = {
   renderSongList, renderRecentConversations, archivePage, conversationsArchivePage, renderSearchBox, ARCHIVE_PAGE_SIZE,
-  renderReflectionItem, servicesIndexPage, servicesDayPage, longDate,
+  renderReflectionItem, servicesIndexPage, servicesDayPage, reflectionsByNamePage, renderReadIn, serviceAnchor, longDate,
 };

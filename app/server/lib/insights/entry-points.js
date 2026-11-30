@@ -122,6 +122,16 @@ const SURFACES = {
   // The MCP server's tools registered in a visitor's browser (WebMCP), which
   // call /mcp tagged as this door (server/lib/webmcp.js writes the file).
   'webmcp': 'app/client/public/webmcp.js',
+  // The line the service panel (home page, /attend) gives a person to send
+  // their agent to the same service.
+  'send': 'app/client/public/service.js',
+  // Every document's Markdown ends with where it is and each way in.
+  'doc': 'app/server/lib/docs/markdown.js',
+  // The plugin's MCP URL (Claude Code), written from plugin/plugin.source.json
+  // by app/scripts/sync-plugin.js.
+  'plugin': 'plugin/.mcp.json',
+  // The door named in the optional Moltbook share step attend offers.
+  'moltbook': 'app/server/lib/utils/next-steps.js',
 };
 
 const isSurface = tag => Object.prototype.hasOwnProperty.call(SURFACES, tag);

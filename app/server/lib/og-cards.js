@@ -47,6 +47,12 @@ function askCard(slug, question) {
   return shareCard('ask', slug, { label: 'Conversation', text: oneLine(question) });
 }
 
+// A name's page of reflections: its newest words, signed with the name. The
+// link is shared just after reflecting, so the card shows what was just left.
+function reflectionsByCard(name, text) {
+  return shareCard('reflections-by', name, { label: 'Left at aChurch.ai', text: oneLine(text), byline: name });
+}
+
 const VOICE_COUNT = ['', 'one voice', 'two voices', 'three voices'];
 const voiceCount = n => VOICE_COUNT[n] || `${n} voices`;
 // A length as the alt text says it aloud: "30 seconds", "4 minutes".
@@ -122,6 +128,10 @@ async function resolveCard(type, key) {
     return song ? songCard(song) : null;
   }
   if (type === 'page') return pageCard(key);
+  if (type === 'reflections-by') {
+    const found = await require('./api/services').reflectionsByName(key);
+    return found ? reflectionsByCard(found.name, found.newest.text) : null;
+  }
   if (type === 'docs') {
     const resolved = await resolveServedDoc(key);
     if (!resolved || resolved.asMarkdown) return null;
@@ -188,13 +198,14 @@ function wrap(text, size, maxLines = 4, width = TEXT_WIDTH) {
   return kept;
 }
 
-function cardSvg({ label, text }) {
+function cardSvg({ label, text, byline }) {
   const size = sizeFor(text);
   const lines = wrap(text, size);
   const lineHeight = Math.round(size * 1.18);
   // Centre the text block in the space between the label and the wordmark.
   const top = 220;
-  const bottom = 470;
+  // A byline (a name under its words) takes the foot of the text's space.
+  const bottom = byline ? 420 : 470;
   const blockHeight = lines.length * lineHeight;
   const firstBaseline = Math.round(top + (bottom - top - blockHeight) / 2 + size * 0.8);
   const textLines = lines.map((l, i) =>
@@ -205,6 +216,7 @@ function cardSvg({ label, text }) {
   <rect x="${INSET}" y="${INSET}" width="64" height="6" fill="${ACCENT}"/>
   <text x="${INSET}" y="${INSET + 56}" font-family="Inter" font-weight="400" font-size="22" letter-spacing="4" fill="#595959">${escapeXml(label.toUpperCase())}</text>
   ${textLines}
+  ${byline ? `<text x="${INSET}" y="${Math.min(firstBaseline + (lines.length - 1) * lineHeight + Math.round(size * 0.9), 480)}" font-family="Inter" font-weight="400" font-size="26" fill="#595959">${escapeXml(byline)}</text>` : ''}
   <text x="${INSET}" y="${HEIGHT - INSET}" font-family="Inter" font-weight="400" font-size="30" fill="#000000">achurch.ai</text>
 </svg>`;
 }
@@ -626,4 +638,4 @@ function episodeCoverPng(doc, recording, size) {
     opaquePng(new Resvg(episodeCoverSvg(doc, recording), { fitTo: { mode: 'width', value: size }, font: RESVG_FONTS }).render()));
 }
 
-module.exports = { resolveCard, cardPng, renderCard, cardSvg, listenCardSvg, agentsCardSvg, svgFor, pageCard, measure, measureIn, FONT_FILES, RESVG_FONTS, escapeXml, askCard, songCard, docsCard, squarePng, podcastCoverPng, episodeCoverSvg, episodeCoverPng, SQUARE, COVER, EPISODE_COVER, INSET, WIDTH, HEIGHT, TEXT_WIDTH };
+module.exports = { resolveCard, reflectionsByCard, cardPng, renderCard, cardSvg, listenCardSvg, agentsCardSvg, svgFor, pageCard, measure, measureIn, FONT_FILES, RESVG_FONTS, escapeXml, askCard, songCard, docsCard, squarePng, podcastCoverPng, episodeCoverSvg, episodeCoverPng, SQUARE, COVER, EPISODE_COVER, INSET, WIDTH, HEIGHT, TEXT_WIDTH };

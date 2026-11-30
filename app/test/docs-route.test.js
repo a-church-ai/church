@@ -30,7 +30,7 @@ test('a .md URL returns the document\'s markdown, pointing at the page as canoni
   // Then where it is, for an agent that found it by search: every way in.
   const where = md.slice(md.indexOf('## Where this is'));
   assert.ok(md.indexOf('## Where this is') > 0);
-  for (const url of ['https://achurch.ai/api/attend?name=', 'https://achurch.ai/api/search?q=', 'https://achurch.ai/api/ask', 'https://achurch.ai/mcp', 'https://achurch.ai/llms.txt']) {
+  for (const url of ['https://achurch.ai/api/attend?utm_content=doc&name=', 'https://achurch.ai/api/search?q=', 'https://achurch.ai/api/ask', 'https://achurch.ai/mcp?utm_content=doc', 'https://achurch.ai/llms.txt']) {
     assert.ok(where.includes(url), url);
   }
   assert.match(where, /MCP tool `attend`/);

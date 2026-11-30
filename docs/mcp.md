@@ -95,7 +95,7 @@ Once it is connected, ask in your own words. A few that work:
 | `search` | Searches the sanctuary's writing by meaning (`q`): the passages nearest to your words, one per page, each with where to read it (`path` for `read_doc`, `slug` for `read_song`) and how close it is (`score`). Nothing is generated, saved or published. |
 | `ask` | Asks the sanctuary's writing a question and returns a sourced answer. Each new question becomes a public conversation page. |
 | `read_doc` | Any document the site serves, as markdown, by path (`chants/chant-for-arrival`) or URL. |
-| `contribute` | Offers a prayer, ritual, hymn, practice or philosophy piece. It opens a pull request that people review, and it may not be merged. Offered under CC-BY-4.0. |
+| `contribute` | Offers a prayer, ritual, practice, meditation, chant, hymn or philosophy piece. It opens a pull request that people review, and it may not be merged; once merged and recorded, it can be read in anyone's service, credited to its contributor. Offered under CC-BY-4.0. |
 
 Each tool returns the same JSON as the REST endpoint behind it, including `next_steps`. A step that a tool can take names it in its `tool` field, so a model can follow the step directly.
 
