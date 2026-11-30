@@ -112,6 +112,22 @@ test('music/readme.md is current: npm run gen:music-readme', async () => {
   assert.ok(!fs.existsSync(path.join(__dirname, '../../music/playlist.md')), 'the broadcast\'s playlist is retired; The Cycle holds its order');
 });
 
+// The file is read on GitHub and checked in CI, so it is a function of the
+// repository, never of the clock: on 2026-11-27 and 11-28 two dated prayers
+// went public, their counts in it changed with no commit, and every test run
+// failed until it was regenerated.
+test('music/readme.md does not change when a dated piece goes public', async () => {
+  await discover.listAllDocs();
+  const today = await musicReadme();
+  const realNow = Date.now;
+  Date.now = () => Date.parse('2099-01-01T00:00:00Z');
+  try {
+    assert.strictEqual(await musicReadme(), today);
+  } finally {
+    Date.now = realNow;
+  }
+});
+
 test('Every Chant holds every chant that plays: a chant joins it once recorded', async () => {
   await discover.listAllDocs();
   // A playlist links only what plays, so a chant the songwriter writes joins

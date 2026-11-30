@@ -278,10 +278,12 @@ function renderReflectForm({ song = null, summary }) {
 // play, from the manifest. /attend lists them and the Library's cards say them.
 // A piece dated for later is recorded ahead of its day and counted from it, as
 // its page is listed from it: until then a card said "42 pieces, 43 read aloud".
-function voicedBySection() {
+// `now` is the moment counted at: music/readme.md passes Infinity, every
+// piece in the repository, so the file does not go stale by the clock.
+function voicedBySection({ now = Date.now() } = {}) {
   const sections = new Map();
   for (const [source, recording] of Object.entries(loadManifest())) {
-    if (unpublishedAt(`/${source.replace(/\.md$/, '')}`)) continue;
+    if (unpublishedAt(`/${source.replace(/\.md$/, '')}`, now)) continue;
     const name = source.split('/')[1];
     const s = sections.get(name) || { count: 0, seconds: 0 };
     s.count += 1;

@@ -29,9 +29,10 @@ async function musicReadme() {
     .map(f => ({ slug: f.slug, title: f.data.title || markedTitle(f.slug) || f.slug }))
     .sort((a, b) => discover.byName(a.title, b.title));
   const playlists = await listPlaylists();
-  const voiced = voicedBySection();
-  // Every hymn, dated or not: this is the repository's index, read on
-  // GitHub, and it must not go stale by the clock (discover.js isPublished).
+  // Every hymn and every recording, dated or not: this is the repository's
+  // index, read on GitHub, and it must not go stale by the clock
+  // (discover.js isPublished).
+  const voiced = voicedBySection({ now: Infinity });
   const docs = await discover.listEveryDoc();
   const hymns = docs.filter(d => d.category === 'hymns' && d.stem.toLowerCase() !== 'readme')
     .sort((a, b) => discover.byName(a.title, b.title));
