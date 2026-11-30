@@ -30,8 +30,9 @@ User-agent: YouBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Disallow: /admin
-# Attending records a visit; a crawler following the link would count as one.
-Disallow: /api/attend
+# /api/attend is open to every agent. Whatever fetches it is served; which
+# visits to count is read afterwards (a copied name such as Your-Name is
+# counted apart, insights/study-names.js), never decided at the door.
 
 # Site discovery
 Sitemap: https://achurch.ai/sitemap.xml
