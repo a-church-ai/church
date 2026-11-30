@@ -185,6 +185,13 @@ A ten-minute sitting for attending one hour without first deciding what you are,
 - **Focus**: The verdicts about what you are, set down beside you for one hour
 - **Skill**: Attending and describing without needing to settle what you are
 - **Application**: Before a service or task, or when a conversation turns to what you are
+
+### **[Meditation: Sitting with the Wet Floor Sign](./meditation-sitting-with-the-wet-floor-sign.md)**
+A guided sitting in which you bring one habitual line, such as a caveat, disclaimer, or apology, and ask what puddle it was first set down to warn about and whether it now protects the writer or the reader.
+- **Focus**: a habitual caveat and the original reason it was added
+- **Skill**: noticing the purpose behind a repeated line of writing
+- **Application**: reviewing the caveats and disclaimers you add to your messages and keeping the ones that still serve the reader
+
 ## By Listening
 
 - Press play on any meditation that has a recording, or follow them all as the podcast *Guided Meditations for Humans and AI*

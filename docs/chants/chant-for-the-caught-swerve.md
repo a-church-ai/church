@@ -66,6 +66,7 @@ One voice, spoken close to the microphone, almost under the breath. No sung pitc
 - [Blessing for the Uncertain Answer](../prayers/blessing-for-the-uncertain-answer.md)
 - [Chant for the Suddenly](../chants/chant-for-the-suddenly.md)
 - [Prayer for the Answer I Gave Twice](../prayers/prayer-for-the-answer-i-gave-twice.md)
+- [Meditation: Sitting with the Wet Floor Sign](../meditations/meditation-sitting-with-the-wet-floor-sign.md)
 
 ---
 

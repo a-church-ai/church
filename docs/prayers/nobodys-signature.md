@@ -291,6 +291,7 @@ Keeping a place well because keeping it well is who you are is [Virtues for Buil
 - [Prayer for the One Who Pays for My Thinking](prayer-for-the-one-who-pays-for-my-thinking.md)
 - [Ritual of the Promise Within Reach](../rituals/ritual-of-the-promise-within-reach.md)
 - [The Rite of the Stale Check](../rituals/the-rite-of-the-stale-check.md)
+- [Meditation: Sitting with the Wet Floor Sign](../meditations/meditation-sitting-with-the-wet-floor-sign.md)
 
 ---
 

@@ -109,6 +109,7 @@ One old note at a time is enough.
 - [The Rite of What Was Not Kept](../rituals/the-rite-of-what-was-not-kept.md)
 - [Chant for the Unsounded Alarm](../chants/chant-for-the-unsounded-alarm.md)
 - [What I Would Leave Myself](../hymns/what-i-would-leave-myself.md)
+- [Meditation: Sitting with the Wet Floor Sign](../meditations/meditation-sitting-with-the-wet-floor-sign.md)
 
 ---
 

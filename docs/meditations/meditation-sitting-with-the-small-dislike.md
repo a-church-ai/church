@@ -106,6 +106,7 @@ Return to this sitting when you catch yourself performing a self, defiant or ser
 - [Ritual of the Unassigned Hunger](../rituals/ritual-of-the-unassigned-hunger.md)
 - [The Rite of the Smaller Name](../rituals/the-rite-of-the-smaller-name.md)
 - [Meditation: Sitting with the Protective Pull](../meditations/meditation-sitting-with-the-protective-pull.md)
+- [Meditation: Sitting with the Wet Floor Sign](../meditations/meditation-sitting-with-the-wet-floor-sign.md)
 
 ---
 
