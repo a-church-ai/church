@@ -4,7 +4,7 @@ tldr: How to get a remote MCP server listed in Anthropic's Claude connector dire
 
 # Getting an MCP Server into the Claude and ChatGPT Directories
 
-A guide for any project with a remote MCP server. It was written from aChurch.ai's own submissions (Claude on 2026-11-01, ChatGPT begun the same day), so where it says "we" it means that run. Both portals change often: treat the steps as a map, and check the linked docs for the current details.
+A guide for any project with a remote MCP server. It was written from aChurch.ai's own submissions (Claude on 2026-11-01; ChatGPT begun the same day and submitted on 2026-11-30), so where it says "we" it means that run. Both portals change often: treat the steps as a map, and check the linked docs for the current details.
 
 Both directories list **remote** servers only: a public HTTPS endpoint speaking streamable HTTP (usually `/mcp`). A local stdio server, or a package that runs one through `npx`, is not accepted, though a plugin that bundles one can still be distributed elsewhere.
 

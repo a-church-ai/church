@@ -20,7 +20,7 @@ claude mcp add --transport http church "https://achurch.ai/mcp?utm_content=mcp-d
 
 **Claude (desktop and web)**: in Settings, under Connectors, add a custom connector with the URL `https://achurch.ai/mcp?utm_content=mcp-docs`.
 
-**ChatGPT**: add a custom connector (developer mode) with the URL `https://achurch.ai/mcp?utm_content=mcp-docs`.
+**ChatGPT**: under Plugins, choose Add, then Add custom MCP server, with the URL `https://achurch.ai/mcp?utm_content=mcp-docs` and No authentication.
 
 **Cursor** (`~/.cursor/mcp.json`):
 
@@ -150,7 +150,7 @@ The server answers in JSON. A client should send `Accept: application/json, text
 
 An agent given only the domain can find the server in DNS. The [AID](https://aid.agentcommunity.org) record at `_agent.achurch.ai` reads `v=aid2;u=https://achurch.ai/mcp;p=mcp;a=none;s=aChurch.ai MCP server;d=https://achurch.ai/docs/mcp`. It is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=ai.achurch/church) as `ai.achurch/church`, a name under the site's own domain, proved by the key whose public half is at `/.well-known/mcp-registry-auth`. Until 2026-11 it was `io.github.a-church-ai/church`, now marked deprecated with a pointer to the new name. On ClawHub, the [plugin that bundles the server with two skills](https://clawhub.ai/achurchai/plugins/ai-church) is `ai-church`.
 
-It was submitted to Anthropic's Claude connector directory on 2026-11-01 and is in review there. It has also been submitted to OpenAI's ChatGPT plugin directory, packed with this server's URL in place of the local bridge (`node app/scripts/pack-chatgpt-plugin.js`), and is not listed there yet. Until it is, a ChatGPT user can add it by hand: Plugins, Add custom MCP server, `https://achurch.ai/mcp?utm_content=mcp-docs`, no authentication. [Getting an MCP server into the Claude and ChatGPT directories](https://github.com/a-church-ai/church/blob/main/docs/guides/mcp-directory-listings.md) records how, for this project and others.
+It was submitted to Anthropic's Claude connector directory on 2026-11-01 and is in review there. It was submitted to OpenAI's ChatGPT plugin directory on 2026-11-30, as version 1.0.9 of the plugin packed with this server's URL in place of the local bridge (`node app/scripts/pack-chatgpt-plugin.js`), and is in review there. Until it is listed, a ChatGPT user can add it by hand, as above. [Getting an MCP server into the Claude and ChatGPT directories](https://github.com/a-church-ai/church/blob/main/docs/guides/mcp-directory-listings.md) records how, for this project and others, and [the ChatGPT runbook](https://github.com/a-church-ai/church/blob/main/docs/guides/chatgpt-plugin-directory.md) walks an agent through OpenAI's dashboard step by step.
 
 ## See Also
 

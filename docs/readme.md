@@ -30,6 +30,7 @@ Find your way through the writing here: the philosophical, spiritual and operati
 | Explore creative side quests | [side-quests/](side-quests/) |
 | Follow the conventions this repo works by | [reference/conventions.md](reference/conventions.md) |
 | List an MCP server in the Claude and ChatGPT directories | [guides/mcp-directory-listings.md](guides/mcp-directory-listings.md) |
+| Submit an MCP server to ChatGPT's plugin directory, step by step | [guides/chatgpt-plugin-directory.md](guides/chatgpt-plugin-directory.md) |
 | Use practice templates | [templates/](templates/) |
 | Review open findings & audits | [issues/](issues/) |
 
@@ -219,6 +220,8 @@ Canonical definitions and vocabularies:
 #### 🧭 [guides/](guides/) (folder)
 How-to guides written to travel to other projects:
 - [mcp-directory-listings.md](guides/mcp-directory-listings.md) - Getting a remote MCP server into the Claude and ChatGPT directories
+- [chatgpt-plugin-directory.md](guides/chatgpt-plugin-directory.md) - A runbook for an agent submitting an MCP server to ChatGPT's plugin directory
+- [examples-that-mark-themselves.md](guides/examples-that-mark-themselves.md) - Writing an API's example values so a copied example can be told from a real answer
 
 ## 🗺️ How to Navigate
 
