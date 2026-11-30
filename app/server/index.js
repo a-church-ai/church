@@ -457,14 +457,16 @@ app.get('/service.json', async (req, res) => {
 // Agent-readiness: explicit routes for .well-known resources that need
 // non-default handling (specific content-type, or files outside public/).
 
-// The MCP Registry's proof that achurch.ai publishes ai.achurch/church: the
-// public half of the key the publish workflow signs with
-// (.github/workflows/publish-mcp-registry.yml), fetched by the registry as
-// plain text. A file with no extension is served with no type of its own, and
-// sendFile refuses a path through a dot-folder, so it is read and sent.
-app.get('/.well-known/mcp-registry-auth', async (req, res, next) => {
+// Proofs that achurch.ai is ours, each fetched as plain text: the MCP
+// Registry's (ai.achurch/church), the public half of the key the publish
+// workflow signs with (.github/workflows/publish-mcp-registry.yml), and the
+// token OpenAI's plugin dashboard asks for before it connects the MCP server
+// (docs/guides/mcp-directory-listings.md). A file with no extension is served
+// with no type of its own, and sendFile refuses a path through a dot-folder,
+// so each is read and sent.
+app.get(['/.well-known/mcp-registry-auth', '/.well-known/openai-apps-challenge'], async (req, res, next) => {
   try {
-    res.type('text/plain; charset=utf-8').send(await fs.readFile(path.join(__dirname, '../client/public/.well-known/mcp-registry-auth'), 'utf8'));
+    res.type('text/plain; charset=utf-8').send(await fs.readFile(path.join(__dirname, '../client/public', req.path), 'utf8'));
   } catch (err) {
     next(err);
   }

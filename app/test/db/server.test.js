@@ -82,6 +82,11 @@ test('every file in /.well-known is served, with its type', async () => {
   const proof = await fetch(`${base}/.well-known/mcp-registry-auth`);
   assert.match(proof.headers.get('content-type'), /^text\/plain/);
   assert.match(await proof.text(), /^v=MCPv1; k=ed25519; p=[A-Za-z0-9+/]{43}=\n$/);
+  // OpenAI's plugin dashboard reads its challenge token the same way: the
+  // token and nothing else.
+  const challenge = await fetch(`${base}/.well-known/openai-apps-challenge`);
+  assert.match(challenge.headers.get('content-type'), /^text\/plain/);
+  assert.match(await challenge.text(), /^[A-Za-z0-9_-]{20,}$/);
   const catalog = await fetch(`${base}/.well-known/api-catalog`);
   assert.strictEqual(catalog.status, 200);
   assert.match(catalog.headers.get('content-type'), /^application\/linkset\+json/);

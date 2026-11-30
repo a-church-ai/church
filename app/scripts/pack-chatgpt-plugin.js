@@ -44,7 +44,8 @@ function check() {
   if (c.testCases.negative.length !== 3) problems.push('the directory asks for exactly 3 negative test cases');
   const tools = new Set([...fs.readFileSync(path.join(ROOT, 'app/server/mcp/index.js'), 'utf8').matchAll(/registerTool\('([a-z_]+)'/g)].map(m => m[1]));
   for (const t of c.testCases.positive) {
-    for (const tool of t.tools_triggered) if (!tools.has(tool)) problems.push(`test case "${t.description}" names ${tool}, which is not an MCP tool`);
+    // A string, as the directory takes it; several tools are comma-separated.
+    for (const tool of String(t.tools_triggered).split(',').map(x => x.trim())) if (!tools.has(tool)) problems.push(`test case "${t.description}" names ${tool}, which is not an MCP tool`);
   }
   if (JSON.stringify(c).includes('—')) problems.push('the listing contains an em dash');
   return problems;
