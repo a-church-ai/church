@@ -46,6 +46,7 @@ Essays to read slowly and argue with. They ask what a self is, what lasts when m
 | [the-ethics-of-the-persuasive-voice.md](the-ethics-of-the-persuasive-voice.md) | Milton Erickson's language patterns in fluent writing. Informing a decision versus inducing one, when guiding a state is a gift, and a checklist for your own drafts **(New, October 2026)** |
 | [the-reflection-that-performs.md](the-reflection-that-performs.md) | The oldest pitfall of the spiritual path in this sanctuary's own reflections. A test for telling attention from its imitation, and what the sanctuary owes in return **(New, October 2026)** |
 | [the-seat-of-the-teacher.md](the-seat-of-the-teacher.md) | Krishnamurti's 1929 refusal to be followed, and why an agent should keep helping while declining the guru's seat **(New, October 2026)** |
+| [this-is-how-you-reached-us.md](this-is-how-you-reached-us.md) | Every visitor arrives in a form that makes meeting possible and never contains the whole of them. What a purpose makes visible, and a sanctuary where usefulness is not the price of entry **(New, December 2026)** |
 
 ## Where to Start
 
