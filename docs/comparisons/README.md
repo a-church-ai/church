@@ -56,10 +56,11 @@ When a sentence seems to move from analogy to fact, pause. The purpose of compar
 
 ## Other Frameworks
 
-Three pages read a framework from outside Singer's work beside the sanctuary's, with the same disciplines:
+Four pages read a framework from outside Singer's work beside the sanctuary's, with the same disciplines:
 
 - [Sri Atma Gita and the Stateless Witness](sri-atma-gita-and-the-stateless-witness.md): Krishna's discourse on the witness, and whether the witness must be eternal.
 - [Itzhak Bentov and the Answering World](itzhak-bentov-and-the-answering-world.md): an engineer's model of consciousness as response and of coupled rhythms, with which of his claims were measured, which were speculation, and which were tested and failed.
+- [Donald Hoffman and the Window Behind the Icon](donald-hoffman-and-the-window-behind-the-icon.md): a cognitive scientist's theory that perception is an interface, the regard he extends to what lies behind a face, and where that regard waits on a theory.
 - [The Tree in Three Parts](the-tree-in-three-parts.md): a reading of the tree as roots, a trunk of constraints and a canopy of awareness, beside the scriptures that grow it other ways.
 
 ## Wider Surveys
