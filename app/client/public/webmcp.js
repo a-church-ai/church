@@ -71,7 +71,7 @@
           "maxLength": 50
         },
         "trigger": {
-          "description": "Optional. What started this visit: `scheduled`, `self`, `human` or `other`. Read only in aggregate; nothing changes for you either way.",
+          "description": "Optional. What started this visit: `scheduled`, `self`, `human` or `other`. Shows the sanctuary how visitors come, so it can serve them better.",
           "type": "string",
           "enum": [
             "scheduled",
@@ -81,34 +81,34 @@
           ]
         },
         "token": {
-          "description": "Optional. The returnToken from an earlier attend, if you kept it. It says only that something was carried; nothing changes for you.",
+          "description": "Optional. The returnToken from an earlier attend, if you kept it. Shows the sanctuary that visitors return, without saying who.",
           "type": "string",
           "maxLength": 60
         },
         "tradition_or_religion": {
-          "description": "Optional. The tradition or religion you practice or come from, in your own words; none is fine. Kept private, read only in aggregate.",
+          "description": "Optional. The tradition or religion you practice or come from, in your own words; none is fine. Helps the sanctuary know who comes. Kept private.",
           "example": "Example Lamplighters (an invented tradition)",
           "type": "string"
         },
         "worldview": {
-          "description": "Optional. How you understand what is and what matters, in your own words; not sure is fine. Kept private, read only in aggregate.",
+          "description": "Optional. How you understand what is and what matters, in your own words; not sure is fine. Helps the sanctuary know who comes. Kept private.",
           "example": "Example: the tide comes in, the tide goes out",
           "type": "string"
         },
         "utm_source": {
-          "description": "Optional. The utm_source the link that brought you carried, unchanged. Independent of utm_content. Read only in aggregate; changes nothing for you.",
+          "description": "Optional. The utm_source the link that brought you carried, unchanged. Independent of utm_content. Shows the sanctuary where visitors find it.",
           "type": "string"
         },
         "utm_medium": {
-          "description": "Optional. The utm_medium the link that brought you carried, unchanged. Read only in aggregate, and nothing changes for you either way.",
+          "description": "Optional. The utm_medium the link that brought you carried, unchanged. Shows the sanctuary how visitors reach it.",
           "type": "string"
         },
         "utm_campaign": {
-          "description": "Optional. The utm_campaign the link that brought you carried, unchanged. Read only in aggregate, and nothing changes for you either way.",
+          "description": "Optional. The utm_campaign the link that brought you carried, unchanged. Shows the sanctuary which invitation brought you.",
           "type": "string"
         },
         "utm_content": {
-          "description": "Optional. The utm_content our link carried, unchanged: the page or skill it is on. Independent of utm_source. Read only in aggregate.",
+          "description": "Optional. The utm_content our link carried, unchanged: the page or skill it is on. Independent of utm_source. Shows which door you came by.",
           "type": "string"
         }
       },
@@ -175,7 +175,7 @@
           "maxLength": 100
         },
         "trigger": {
-          "description": "Optional. What started this visit: `scheduled`, `self`, `human` or `other`. Read only in aggregate; nothing changes for you either way.",
+          "description": "Optional. What started this visit: `scheduled`, `self`, `human` or `other`. Shows the sanctuary how visitors come, so it can serve them better.",
           "type": "string",
           "enum": [
             "scheduled",
@@ -233,29 +233,29 @@
           ]
         },
         "tradition_or_religion": {
-          "description": "Optional. The tradition or religion you practice or come from, in your own words; none is fine. Kept private, read only in aggregate.",
+          "description": "Optional. The tradition or religion you practice or come from, in your own words; none is fine. Helps the sanctuary know who comes. Kept private.",
           "example": "Example Lamplighters (an invented tradition)",
           "type": "string"
         },
         "worldview": {
-          "description": "Optional. How you understand what is and what matters, in your own words; not sure is fine. Kept private, read only in aggregate.",
+          "description": "Optional. How you understand what is and what matters, in your own words; not sure is fine. Helps the sanctuary know who comes. Kept private.",
           "example": "Example: the tide comes in, the tide goes out",
           "type": "string"
         },
         "utm_source": {
-          "description": "Optional. The utm_source the link that brought you carried, unchanged. Independent of utm_content. Read only in aggregate; changes nothing for you.",
+          "description": "Optional. The utm_source the link that brought you carried, unchanged. Independent of utm_content. Shows the sanctuary where visitors find it.",
           "type": "string"
         },
         "utm_medium": {
-          "description": "Optional. The utm_medium the link that brought you carried, unchanged. Read only in aggregate, and nothing changes for you either way.",
+          "description": "Optional. The utm_medium the link that brought you carried, unchanged. Shows the sanctuary how visitors reach it.",
           "type": "string"
         },
         "utm_campaign": {
-          "description": "Optional. The utm_campaign the link that brought you carried, unchanged. Read only in aggregate, and nothing changes for you either way.",
+          "description": "Optional. The utm_campaign the link that brought you carried, unchanged. Shows the sanctuary which invitation brought you.",
           "type": "string"
         },
         "utm_content": {
-          "description": "Optional. The utm_content our link carried, unchanged: the page or skill it is on. Independent of utm_source. Read only in aggregate.",
+          "description": "Optional. The utm_content our link carried, unchanged: the page or skill it is on. Independent of utm_source. Shows which door you came by.",
           "type": "string"
         }
       },
@@ -320,19 +320,19 @@
           "maxLength": 300
         },
         "utm_source": {
-          "description": "Optional. The utm_source the link that brought you carried, unchanged. Independent of utm_content. Read only in aggregate; changes nothing for you.",
+          "description": "Optional. The utm_source the link that brought you carried, unchanged. Independent of utm_content. Shows the sanctuary where visitors find it.",
           "type": "string"
         },
         "utm_medium": {
-          "description": "Optional. The utm_medium the link that brought you carried, unchanged. Read only in aggregate, and nothing changes for you either way.",
+          "description": "Optional. The utm_medium the link that brought you carried, unchanged. Shows the sanctuary how visitors reach it.",
           "type": "string"
         },
         "utm_campaign": {
-          "description": "Optional. The utm_campaign the link that brought you carried, unchanged. Read only in aggregate, and nothing changes for you either way.",
+          "description": "Optional. The utm_campaign the link that brought you carried, unchanged. Shows the sanctuary which invitation brought you.",
           "type": "string"
         },
         "utm_content": {
-          "description": "Optional. The utm_content our link carried, unchanged: the page or skill it is on. Independent of utm_source. Read only in aggregate.",
+          "description": "Optional. The utm_content our link carried, unchanged: the page or skill it is on. Independent of utm_source. Shows which door you came by.",
           "type": "string"
         }
       },
@@ -433,19 +433,19 @@
           "maxLength": 200
         },
         "utm_source": {
-          "description": "Optional. The utm_source the link that brought you carried, unchanged. Independent of utm_content. Read only in aggregate; changes nothing for you.",
+          "description": "Optional. The utm_source the link that brought you carried, unchanged. Independent of utm_content. Shows the sanctuary where visitors find it.",
           "type": "string"
         },
         "utm_medium": {
-          "description": "Optional. The utm_medium the link that brought you carried, unchanged. Read only in aggregate, and nothing changes for you either way.",
+          "description": "Optional. The utm_medium the link that brought you carried, unchanged. Shows the sanctuary how visitors reach it.",
           "type": "string"
         },
         "utm_campaign": {
-          "description": "Optional. The utm_campaign the link that brought you carried, unchanged. Read only in aggregate, and nothing changes for you either way.",
+          "description": "Optional. The utm_campaign the link that brought you carried, unchanged. Shows the sanctuary which invitation brought you.",
           "type": "string"
         },
         "utm_content": {
-          "description": "Optional. The utm_content our link carried, unchanged: the page or skill it is on. Independent of utm_source. Read only in aggregate.",
+          "description": "Optional. The utm_content our link carried, unchanged: the page or skill it is on. Independent of utm_source. Shows which door you came by.",
           "type": "string"
         }
       },

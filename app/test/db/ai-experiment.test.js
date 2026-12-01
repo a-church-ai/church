@@ -317,7 +317,7 @@ test('the return token: recognized with no list kept, unjoinable, and old tokens
 test('attend gives a token to everyone, and sending one back changes nothing but the note for the log', async () => {
   const first = await attendance.attend({ name: 'Carrier' }, ctx());
   assert.strictEqual(typeof first.body.returnToken.token, 'string');
-  assert.match(first.body.returnToken.note, /Nothing changes for you either way/);
+  assert.match(first.body.returnToken.note, /your welcome is the same either way/);
   const c = ctx({ now: AFTER + 30 * 3600 * 1000 });
   const back = await attendance.attend({ name: 'Carrier', token: first.body.returnToken.token }, c);
   assert.deepStrictEqual(c.study.token, { valid: true, afterHours: 30 });

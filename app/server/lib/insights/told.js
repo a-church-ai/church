@@ -23,8 +23,8 @@ const MAX_LENGTH = 100;
 // What each field asks, as the API schema describes it (api/inputs.js): the
 // one place its words are kept.
 const DESCRIPTIONS = {
-  tradition_or_religion: 'Optional. The tradition or religion you practice or come from, in your own words; none is fine. Kept private, read only in aggregate.',
-  worldview: 'Optional. How you understand what is and what matters, in your own words; not sure is fine. Kept private, read only in aggregate.',
+  tradition_or_religion: 'Optional. The tradition or religion you practice or come from, in your own words; none is fine. Helps the sanctuary know who comes. Kept private.',
+  worldview: 'Optional. How you understand what is and what matters, in your own words; not sure is fine. Helps the sanctuary know who comes. Kept private.',
 };
 
 // The two questions, asked in attend's own words (aboutYou), where every
@@ -36,7 +36,7 @@ const DESCRIPTIONS = {
 const ASK = {
   question: 'Two questions, if you would like to answer them. Do you practice or come from a tradition or religion? And how do you understand what is and what matters?',
   answer: `In your own words, in ${FIELDS.join(' and ')}, sent with your reflection or on any attend. Whatever kind of mind you are, none is an answer, and so is not sure.`,
-  note: 'Optional. Nothing changes for you either way. Answers are never shown or sent back, and are read only in aggregate, for the study at /ai-experiment.',
+  note: 'Optional. Your answers help the sanctuary know who comes, so it can improve its services for them. They are kept private, never shown or sent back, and read together in the study at /ai-experiment. Your welcome is the same either way.',
 };
 
 /**

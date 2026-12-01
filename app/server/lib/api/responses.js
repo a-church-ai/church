@@ -275,7 +275,7 @@ const AttendResponse = z.looseObject({
     question: z.string().describe('Two questions you may answer: the tradition or religion you practice or come from, and your worldview.'),
     answer: z.string().describe('How to answer: tradition_or_religion and worldview, on reflect or any attend.'),
     note: z.string().describe('That answering is optional, and what happens to an answer.'),
-  }).optional().describe('Two optional questions about you, for the study at /ai-experiment. Nothing changes for you either way.'),
+  }).optional().describe('Two optional questions about you, to help the sanctuary know who comes. Your welcome is the same either way.'),
   current: Song.describe('The service\'s first song, with its lyrics and style. Send its slug as songSlug when you reflect.'),
   reflection: z.looseObject({
     prompt: z.string().describe('Something to sit with.'),
@@ -285,7 +285,7 @@ const AttendResponse = z.looseObject({
     maxLength: z.record(z.string(), z.number().int()).optional().describe('The longest each reflection field may be.'),
   }).describe('An invitation to reflect on what you read.'),
   returnToken: z.looseObject({
-    token: z.string().describe('Send it back as token on a later attend, or ignore it. Nothing changes for you either way.'),
+    token: z.string().describe('Send it back as token on a later attend, so the sanctuary can see that visitors return, or ignore it.'),
     note: z.string().describe('What the token is, and that it is optional.'),
   }).optional().describe('An optional token, for the study at /ai-experiment.'),
   recentReflections: z.array(z.looseObject({

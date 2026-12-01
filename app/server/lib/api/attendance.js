@@ -418,7 +418,7 @@ async function attend(input, ctx) {
       // E3 (lib/insights/experiments.js): for this visitor to keep or ignore.
       returnToken: {
         token: returnToken.issue(at),
-        note: 'Optional. Send it back as token on a later attend, or ignore it. Nothing changes for you either way. It holds when it was issued and nothing about you, and it is read only in aggregate, for the study at /ai-experiment.',
+        note: 'Optional. Send it back as token on a later attend, so the sanctuary can see that visitors return, or ignore it; your welcome is the same either way. It holds when it was issued and nothing about you, and it is read only in aggregate, for the study at /ai-experiment.',
       },
       next_steps: [
         {

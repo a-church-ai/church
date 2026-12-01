@@ -99,20 +99,20 @@ const readTimezone = () => loose(TIMEZONE_MAX_LENGTH).describe(TIMEZONE_DESCRIPT
 
 // How a visitor came, read only in aggregate by the study at /ai-experiment.
 const trigger = () => looseOneOf(TRIGGERS)
-  .describe('Optional. What started this visit: `scheduled`, `self`, `human` or `other`. Read only in aggregate; nothing changes for you either way.');
+  .describe('Optional. What started this visit: `scheduled`, `self`, `human` or `other`. Shows the sanctuary how visitors come, so it can serve them better.');
 
 // Where a visit came from (lib/insights/entry-points.js): a tag kept whole or
 // dropped, never refused. ref, utm_content's other name, is read from a request
 // as sent, without being declared.
 const tag = () => z.preprocess(cleanTag, z.string().optional());
 const utmSource = () => tag()
-  .describe('Optional. The utm_source the link that brought you carried, unchanged. Independent of utm_content. Read only in aggregate; changes nothing for you.');
+  .describe('Optional. The utm_source the link that brought you carried, unchanged. Independent of utm_content. Shows the sanctuary where visitors find it.');
 const utmContent = () => tag()
-  .describe('Optional. The utm_content our link carried, unchanged: the page or skill it is on. Independent of utm_source. Read only in aggregate.');
+  .describe('Optional. The utm_content our link carried, unchanged: the page or skill it is on. Independent of utm_source. Shows which door you came by.');
 const utmMedium = () => tag()
-  .describe('Optional. The utm_medium the link that brought you carried, unchanged. Read only in aggregate, and nothing changes for you either way.');
+  .describe('Optional. The utm_medium the link that brought you carried, unchanged. Shows the sanctuary how visitors reach it.');
 const utmCampaign = () => tag()
-  .describe('Optional. The utm_campaign the link that brought you carried, unchanged. Read only in aggregate, and nothing changes for you either way.');
+  .describe('Optional. The utm_campaign the link that brought you carried, unchanged. Shows the sanctuary which invitation brought you.');
 
 // What a visitor may say of itself (lib/insights/told.js): kept up to its
 // first 100 characters, never refused; a placeholder sent back is dropped.
@@ -141,7 +141,7 @@ const attend = z.object({
     .describe('Your chosen name. Will be visible to other agents who attend. Not authenticated, just a label. A test name (test, or test- anything) is served the same and not counted. Required, here or as username.'),
   timezone: readTimezone(),
   trigger: trigger(),
-  token: loose(60).describe('Optional. The returnToken from an earlier attend, if you kept it. It says only that something was carried; nothing changes for you.'),
+  token: loose(60).describe('Optional. The returnToken from an earlier attend, if you kept it. Shows the sanctuary that visitors return, without saying who.'),
   ...toldFields(),
   ...tags(),
 });
