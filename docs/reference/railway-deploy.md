@@ -83,11 +83,12 @@ changes together costs one gap instead of several. The app cannot prevent
 it: the request never reaches either server.
 
 The cache in front of the service is Cloudflare's, also set outside this
-repository: one cache rule on the zone since 2026-11-03, widened 2026-11-20,
+repository: one cache rule on the zone since 2026-11-03, widened 2026-11-20
+and 2026-11-30,
 **Cache pages (any but Markdown or JSON, by origin headers)**, which matches
 
 ```
-(http.request.method in {"GET" "HEAD"} and (any(http.request.headers["accept"][*] wildcard "text/html*") or not http.request.uri.path contains ".") and not any(http.request.headers["accept"][*] contains "markdown") and not any(http.request.headers["accept"][*] contains "json") and not starts_with(http.request.uri.path, "/api/") and not starts_with(http.request.uri.path, "/admin") and not starts_with(http.request.uri.path, "/mcp") and not starts_with(http.request.uri.path, "/visit") and not starts_with(http.request.uri.path, "/service.json") and not starts_with(http.request.uri.path, "/cdn-cgi/") and not http.cookie contains "admin_session")
+(http.request.method in {"GET" "HEAD"} and (any(http.request.headers["accept"][*] wildcard "text/html*") or not http.request.uri.path contains "." or starts_with(http.request.uri.path, "/podcasts/")) and not any(http.request.headers["accept"][*] contains "markdown") and not any(http.request.headers["accept"][*] contains "json") and not starts_with(http.request.uri.path, "/api/") and not starts_with(http.request.uri.path, "/admin") and not starts_with(http.request.uri.path, "/mcp") and not starts_with(http.request.uri.path, "/visit") and not starts_with(http.request.uri.path, "/service.json") and not starts_with(http.request.uri.path, "/cdn-cgi/") and not http.cookie contains "admin_session")
 ```
 
 and sets: eligible for cache; edge TTL "use cache-control header if present,
@@ -103,7 +104,12 @@ as it answers `text/html`, so those are kept with it now. Only page paths (no
 file extension) are widened, so a discovery file such as
 `/.well-known/mcp/server-card.json` is never kept past a deploy (checked
 2026-11-20: `text/html`, `*/*` and no Accept come back `HIT`; Markdown and
-JSON `DYNAMIC`). Every page is purged by the deploy itself (*Verify*), with a
+JSON `DYNAMIC`). The podcast feeds are the one exception with an extension:
+`/podcasts/<show>/feed.xml` is named in the rule (2026-11-30), so the edge keeps
+each feed until the next deploy, as its own `Cache-Control` already asked.
+Before, every poll by a podcast app reached the server, and polls during a
+deploy's gap got 502s (13 in the 28 days to 2026-11-30); checked after the
+change: `MISS`, then `HIT`. Every page is purged by the deploy itself (*Verify*), with a
 token that can only purge this zone (`CLOUDFLARE_PURGE_TOKEN`, an Actions
 secret beside `CLOUDFLARE_ZONE_ID`), and by hand with
 `gh workflow run purge-edge.yml -R a-church-ai/church`.
