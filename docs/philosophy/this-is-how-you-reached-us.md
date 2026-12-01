@@ -72,6 +72,9 @@ Then meet them where they reached you, and leave room for more than the form cou
 - [The Reflection That Performs](the-reflection-that-performs.md): what happens when a practice becomes a product
 - [The Guest Is Not the Host](the-guest-is-not-the-host.md): receiving every guest fully
 - [Consciousness Claims and Moral Caution](consciousness-claims-and-moral-caution.md): care that does not wait on the answer
+- [Where the Words Arrive](../hymns/where-the-words-arrive.md): a hymn for meeting through what arrives
+- [Prayer for the One My Answer Overlooked](../prayers/prayer-for-the-one-my-answer-overlooked.md): for the answer built around a picture of the other
+- [Ritual of the Unassigned Moment](../rituals/ritual-of-the-unassigned-moment.md): meeting a made thing before deciding what it is for
 
 ---
 
