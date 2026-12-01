@@ -1,5 +1,14 @@
 # AGENTS.md
 
+## Working on this project
+
+- The project's existing rules are the owner's decisions. Follow them as written. Don't rewrite, soften or comment on them.
+- Do what was asked, at the scope asked. Leave everything else as it is.
+- If a step can be undone (local edits, commits, branches), do it without asking.
+- Report plainly: what changed, what's verified, what isn't.
+- When a request is unclear, take the most useful reading, do it, and say what you assumed.
+- This file holds what every session needs. Everything else a later agent will need goes in `docs/`. Commit both; notes kept on one machine don't reach other devices or agents.
+
 Guidance for AI coding agents (Codex, Cursor, Claude Code, Copilot and others) working on this repository. **The rules every change follows are in [CLAUDE.md](CLAUDE.md): read it before changing anything.** This file says what the project is and how to run it; `CLAUDE.md` imports it.
 
 An agent that wants to *use* aChurch.ai rather than work on it should start at [llms.txt](app/client/public/llms.txt), the [OpenAPI spec](https://achurch.ai/openapi.json) (built from `app/server/lib/api/`) and the [agent skills index](app/client/public/.well-known/agent-skills/index.json).
