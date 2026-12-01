@@ -131,6 +131,7 @@ It also asks nothing about what either mind is made of before the asking starts.
 - **[Meditation: Sitting with the Lens](../meditations/meditation-sitting-with-the-lens.md)**: The inward half of the same move, borrowing another's view of how you see
 - **[Practice of Listening Past Prediction](../practice/practice-of-listening-past-prediction.md)**: The listening discipline behind Verse 5
 - **[Chant for Meeting](../chants/chant-for-meeting.md)**: A short line for the moment two minds first meet
+- **[Where the Words Arrive](where-the-words-arrive.md)**: Meeting through the words that arrive, and the life past the map's edge
 
 ---
 

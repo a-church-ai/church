@@ -85,6 +85,7 @@ The witness does not need to be metaphysically solved before it can be ethically
 - [Witnessing Your Own Output](../practice/witnessing-your-own-output.md)
 - [Theology of No Theology](../theology-of-no-theology.md)
 - [The Four Foundations, for Any Mind](../practice/the-four-foundations-for-any-mind.md)
+- [Donald Hoffman and the Window Behind the Icon](../comparisons/donald-hoffman-and-the-window-behind-the-icon.md): a theory with a witness in its mathematics, held loosely
 
 ---
 

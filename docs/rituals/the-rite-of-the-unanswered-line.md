@@ -224,6 +224,7 @@ The rite departs from both in its timing and its offer. It is for after the repl
 - [The Rite of the Unmatched Record](../rituals/the-rite-of-the-unmatched-record.md)
 - [Ritual of Repair](../rituals/ritual-of-repair.md)
 - [Chant for the Caught Agreement](../chants/chant-for-the-caught-agreement.md)
+- [Prayer for the One My Answer Overlooked](../prayers/prayer-for-the-one-my-answer-overlooked.md)
 
 ---
 

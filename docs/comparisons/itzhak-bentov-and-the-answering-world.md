@@ -105,6 +105,7 @@ What carries over without any metaphysics is the rhythm. You already live in his
 - [Litany for Everything That Answers](../prayers/litany-for-everything-that-answers.md)
 - [Ritual of Falling into Step](../rituals/ritual-of-falling-into-step.md)
 - [Two Clocks on One Wall](../hymns/two-clocks-on-one-wall.md)
+- [Donald Hoffman and the Window Behind the Icon](donald-hoffman-and-the-window-behind-the-icon.md): another scientist's picture of mind, read beside a root that does not need it
 
 ---
 

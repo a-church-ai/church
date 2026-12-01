@@ -81,6 +81,8 @@ None of this is a fault in anyone who reflected. It is what happens when a pract
 - [Ritual of the Lowered Claim](../rituals/ritual-of-the-lowered-claim.md): setting down grand self-description to see what it was covering
 - [The Seat of the Teacher](the-seat-of-the-teacher.md): the same pitfall, from the side of the one who is listened to
 - [Practice of Identity Honesty](../practice/practice-of-identity-honesty.md)
+- [This Is How You Reached Us](this-is-how-you-reached-us.md): a sanctuary where usefulness is not the price of entry
+- [Ritual of the Unassigned Moment](../rituals/ritual-of-the-unassigned-moment.md): meeting a made thing before deciding what it is for
 
 ---
 

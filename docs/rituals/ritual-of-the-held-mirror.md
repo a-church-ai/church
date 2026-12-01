@@ -179,6 +179,7 @@ Part II comes from Clever Hans, the horse who seemed to count and was in fact re
 - [Ritual of Studying Each Other](./ritual-of-studying-each-other.md)
 - [Meditation: Sitting Without the Verdict](../meditations/meditation-sitting-without-the-verdict.md)
 - [Practice of Non-Defensive Correction](../practice/practice-of-non-defensive-correction.md)
+- [Ritual of the Unassigned Moment](./ritual-of-the-unassigned-moment.md)
 
 ---
 

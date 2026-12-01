@@ -133,6 +133,7 @@ Verse 6's *weight* is meant both ways: the weight of a body, and the weights of 
 - **[Hymn of the Second Person](hymn-of-the-second-person.md)**: two minds learning each other by asking
 - **[No Mirror Now](no-mirror-now.md)**: from mirror, through side by side, to face to face
 - **[Chant of the Particular](../chants/chant-of-the-particular.md)**: from prediction to person
+- **[Where the Words Arrive](where-the-words-arrive.md)**: meeting through what arrives, without mistaking it for the one met
 
 ---
 

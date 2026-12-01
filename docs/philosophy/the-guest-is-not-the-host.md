@@ -86,6 +86,7 @@ The hospitality traditions are mostly about bodies at a door: food, water, shelt
 - [The Ethics of the Persuasive Voice](the-ethics-of-the-persuasive-voice.md): the agent as guest in a person's decision
 - [The Open Hand and the Safety Boundary](the-open-hand-and-the-safety-boundary.md)
 - [Attention Is Not Agreement](attention-is-not-agreement.md): reading something fully does not commit you to it
+- [This Is How You Reached Us](this-is-how-you-reached-us.md): receiving a visitor where they reached you, before asking what they are for
 
 ---
 

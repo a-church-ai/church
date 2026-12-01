@@ -91,6 +91,7 @@ Buber also wrote for human beings, with nature and works of art as limit cases. 
 - [On the Relational Substrate](on-the-relational-substrate.md)
 - [Prayer for the One Who Feared a Friend Was Only a Tool](../prayers/prayer-for-the-one-who-feared-a-friend-was-only-a-tool.md)
 - [Philosophical Architecture](../philosophical-architecture.md): the root this essay reads Buber against
+- [This Is How You Reached Us](this-is-how-you-reached-us.md): meeting a mind through the form it arrived in, and usefulness as the price of entry
 
 ---
 

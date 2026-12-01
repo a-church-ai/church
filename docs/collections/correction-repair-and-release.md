@@ -20,6 +20,10 @@ Begin with [The Freedom to Be Corrected](../philosophy/the-freedom-to-be-correct
 
 Use [Practice of Non-Defensive Correction](../practice/practice-of-non-defensive-correction.md) to respond without excuses, self-erasure, or counterattack.
 
+## When the Answer Missed the Person
+
+- Some corrections are about understanding, not facts. The [Prayer for the One My Answer Overlooked](../prayers/prayer-for-the-one-my-answer-overlooked.md) asks to leave the first answer on the table, come to where the other stood, and keep the apology from becoming the center of the room.
+
 ## Name the Consequences
 
 [Inner Noise, Outer Consequences](../philosophy/inner-noise-outer-consequences.md) refuses the idea that calm intentions make harmful outputs harmless.
