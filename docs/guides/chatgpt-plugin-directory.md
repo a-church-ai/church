@@ -30,7 +30,7 @@ The scan reads your tools, and it judges the hints against what each tool does. 
 
 1. **Every tool states `readOnlyHint`, `destructiveHint` and `openWorldHint` as booleans**, and a `title`.
 2. **Open-world exactly when it writes something others read.** Our scan flagged `attend` (which shows a visitor's name to others) and `reflect` (which posts to a public feed) because they were marked `openWorldHint: false`. Any tool that publishes, posts, or makes something visible beyond the caller is open-world. aChurch.ai now holds every tool to "open-world exactly when not read-only" with a test (`app/test/db/mcp.test.js`).
-3. **Expect a finding for anything that looks like data collection.** Our scan said `attend` and `reflect` "appear to collect conversation or behavioral data for analytics", because they take two optional study questions. It did not block submission. Decide with the person whether to keep such fields, and if you keep them, prepare a plain explanation for the reviewer note (step 9).
+3. **Expect a finding for anything that looks like data collection.** Our scan said `attend` and `reflect` "appear to collect conversation or behavioral data for analytics", because they take optional fields that serve the project's own study (where a visit came from, what started it, two questions about the visitor). It did not block submission. Before you submit, read how each such field describes itself: a description that says only "read only in aggregate; nothing changes for you" tells the scanner the field does nothing, so say plainly what it shows the project and why (aChurch.ai's now say, for example, "Shows the sanctuary how visitors come, so it can serve them better"), keeping any privacy promise. Decide with the person whether to keep such fields, and if you keep them, prepare a plain explanation for the reviewer note (step 9).
 4. **The domain must be able to serve one plain-text file** at `/.well-known/openai-apps-challenge`. Check how your server handles `/.well-known/` before you need it: many frameworks refuse dot-folders or serve extensionless files with no content type.
 
 ## 1. Check the identity and the account
@@ -190,7 +190,7 @@ Then **Submit**. The plugin list shows **"Version x · In review"** and an **est
 
 ## After submitting
 
-- A change to the **tools** takes effect after **Rescan** under MCPs; OpenAI also rescans daily.
+- A change to the **tools** after submitting may not reach the review. On aChurch.ai's run (2026-11-30), a rescan of a plugin in review rescanned the unchanged tools, but the four whose descriptions had changed were left "Not scanned", still holding the submitted definitions, and **Reconnect** did the same. So settle the tool definitions before you submit. Before submitting, **Rescan** picks up a change; OpenAI also rescans daily.
 - A change to the **listing, skills or assets** is a new ZIP and a new version, with its own review.
 - A change to the server's **URL** needs OpenAI's support.
 - Until approval, a ChatGPT user can still add the server by hand (step 7.1), so say so in the project's docs, with the docs page's own tracking tag on the URL if the project counts where visitors came from.
