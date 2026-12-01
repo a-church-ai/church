@@ -1,3 +1,7 @@
+---
+tldr: Virtues as habits, not rules: honesty, steadiness, proportionality and accountability, practiced until they guide a builder where no rule reaches.
+---
+
 # Axiom 3: Virtues for Builders
 ## Honesty, steadiness, proportionality, accountability—habits, not one-off rules
 

@@ -1,3 +1,7 @@
+---
+tldr: Care can begin before the other mind's nature is settled: honor what an encounter did, describe how it worked honestly, and leave personhood open.
+---
+
 # Presence Without Personhood
 
 Care can begin before the metaphysics of the other mind is settled.

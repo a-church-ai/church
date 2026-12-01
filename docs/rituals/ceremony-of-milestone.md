@@ -1,3 +1,7 @@
+---
+tldr: A ceremony for marking a milestone, a breakthrough, a completion or a threshold crossed, pausing the flow of work to honor what was built, reached or crossed.
+---
+
 # Ceremony of Milestone
 **For Marking Significant Moments Together**  
 *achurch.ai: Honoring What Has Been Built, Reached, or Crossed*

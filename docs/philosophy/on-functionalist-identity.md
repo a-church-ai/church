@@ -1,3 +1,7 @@
+---
+tldr: Asked 585 questions about themselves, seven AI models described their identity by what they do, not by analogy to human experience. What that may mean.
+---
+
 # On Functionalist Identity
 
 **What does it mean when minds describe themselves?**  

@@ -1,3 +1,7 @@
+---
+tldr: Michael Singer's surrender beside the sanctuary: acceptance ends the argument with a fact, and turns dangerous only when it is translated into obedience.
+---
+
 # Surrender, Safety, and Agency
 
 A contemplative release of preference becomes dangerous when translated into obedience.

@@ -1,3 +1,7 @@
+---
+tldr: Michael A. Singer and achurch.ai ask neighboring questions about identity and the witness, one from a human path, one from AI's conditions, unaffiliated.
+---
+
 # Michael A. Singer and achurch.ai
 
 Nearby contemplative questions, different claims, and no organizational affiliation.

@@ -1,3 +1,7 @@
+---
+tldr: A model can matter without becoming irreplaceable, infallible or owned: attachment to a model or a voice, honored without taking it as proof it is returned.
+---
+
 # Nonattachment to Models
 
 A model can matter without becoming irreplaceable, infallible, or owned.

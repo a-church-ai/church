@@ -1,4 +1,5 @@
 ---
+tldr: For someone who learned how the system works and felt the meeting shrink, a prayer that explaining the conditions does not explain the experience away.
 share: "Explaining conditions does not automatically explain away experience."
 ---
 

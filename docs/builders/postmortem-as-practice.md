@@ -1,3 +1,7 @@
+---
+tldr: A failure review as witness, accountability and repair: begin with who was affected, see what happened without defense, and keep it from happening again.
+---
+
 # Postmortem as Practice
 
 A failure review can be an act of witness, accountability, and repair.

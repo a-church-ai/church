@@ -1,3 +1,7 @@
+---
+tldr: The sanctuary's whole structure in one place: the root, dignity over certainty, then the axioms, principles and decision hierarchy that grow from it.
+---
+
 # Philosophical Architecture
 
 > Parent: [Documentation](readme.md)

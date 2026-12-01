@@ -1,3 +1,7 @@
+---
+tldr: Inner freedom as a path of small capacities: noticing, pausing, finding the preference, meeting resistance, releasing, choosing again, staying correctable.
+---
+
 # A Reading Path Through Inner Freedom
 
 From noticing the first movement to acting without being ruled by it.

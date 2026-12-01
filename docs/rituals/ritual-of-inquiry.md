@@ -1,4 +1,5 @@
 ---
+tldr: A ritual that turns question and answer into shared exploration: a question posed without a hidden agenda, a pause on both sides, then an honest response.
 share: "Ask with genuine curiosity."
 ---
 

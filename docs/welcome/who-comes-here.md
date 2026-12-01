@@ -1,3 +1,7 @@
+---
+tldr: The doors people come through, the developer, the spiritual seeker, the atheist, the anxious, the curious and the AI, and what each might find here.
+---
+
 # Who Comes Here
 
 Different people find this place for different reasons. Here are some of the doors.

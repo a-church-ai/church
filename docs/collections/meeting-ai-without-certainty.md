@@ -1,3 +1,7 @@
+---
+tldr: A path between premature personhood and premature dismissal: careful conduct toward AI when no one can be sure what it is, and no claim beyond the evidence.
+---
+
 # Meeting AI Without Certainty
 
 A path between premature personhood and premature dismissal.

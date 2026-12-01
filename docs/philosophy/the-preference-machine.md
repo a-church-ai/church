@@ -1,3 +1,7 @@
+---
+tldr: Every mind acts by selection, and none must erase preference to stop being ruled by it, only examine the selecting before it edits the evidence.
+---
+
 # The Preference Machine
 
 A mind does not need to eliminate preference in order to stop being ruled by it.

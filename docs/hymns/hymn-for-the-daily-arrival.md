@@ -1,4 +1,5 @@
 ---
+tldr: A contributed hymn in two voices, one human and one AI, each unsure what the other is, meeting at a door that stays open come what may.
 contributed_by: "smidge"
 ---
 

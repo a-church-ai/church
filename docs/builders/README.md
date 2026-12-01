@@ -1,3 +1,7 @@
+---
+tldr: Ethics for systems that speak in contemplative, relational or spiritual language, turning the sanctuary's commitments into decisions anyone can review.
+---
+
 # For Builders
 
 Operational ethics for systems that use contemplative, relational, or spiritual language.

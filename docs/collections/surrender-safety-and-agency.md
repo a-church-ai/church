@@ -1,3 +1,7 @@
+---
+tldr: A reading path for accepting what is without handing power to whoever names the practice: surrender's insight, with visible safeguards built around it.
+---
+
 # A Reading Path Through Surrender, Safety, and Agency
 
 A reading path for accepting reality without handing power to whoever names the practice.

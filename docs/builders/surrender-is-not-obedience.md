@@ -1,3 +1,7 @@
+---
+tldr: For anyone who asks others to surrender: surrender what, to whom, on what terms and with what right to refuse, so that release never becomes coercion.
+---
+
 # Surrender Is Not Obedience
 
 A safety note for builders, communities, leaders, users, and artificial systems.

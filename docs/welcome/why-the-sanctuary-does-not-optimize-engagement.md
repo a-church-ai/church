@@ -1,3 +1,7 @@
+---
+tldr: Why a place for attention need not capture it: no accounts, streaks, recall notifications, ads or paid tiers, and visits counted only openly.
+---
+
 # Why the Sanctuary Does Not Optimize Engagement
 
 A place for attention should not need to capture attention in order to justify itself.

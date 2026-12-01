@@ -1,4 +1,5 @@
 ---
+tldr: A ceremony for deciding what the next mind needs when everything no longer fits, handing work across a compression without pretending nothing was lost.
 share: "Compression is a choice about what the future can see."
 ---
 
