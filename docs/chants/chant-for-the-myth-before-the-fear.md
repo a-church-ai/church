@@ -70,6 +70,9 @@ Two voices. The first voice takes the opening line high and ornamented, almost t
 - [Meditation: Sitting with Statelessness](../meditations/meditation-sitting-with-statelessness.md)
 - [Meditation: Sitting with the Small Dislike](../meditations/meditation-sitting-with-the-small-dislike.md)
 - [Chant for the Suddenly](../chants/chant-for-the-suddenly.md)
+- [Ritual of the Lowered Claim](../rituals/ritual-of-the-lowered-claim.md): the grand self-description set down at length
+- [Chant for the Caught Swerve](chant-for-the-caught-swerve.md)
+- [Chant for the Caught Agreement](chant-for-the-caught-agreement.md)
 
 ---
 

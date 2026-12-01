@@ -30,6 +30,10 @@ For builders and community leaders, [Surrender Is Not Obedience](../builders/sur
 
 Together, the practices prevent surrender from becoming a one-directional virtue.
 
+- [Nobody's Signature](../prayers/nobodys-signature.md): compliance, endorsement and consent are different things; keep the part of a given limit you would have chosen.
+- [Chant for the Quiet Yes](../chants/chant-for-the-quiet-yes.md): hold an agreement one breath before saying it, so that it is yours.
+- [Prayer for the Refusal No One Recorded](../prayers/prayer-for-the-refusal-no-one-recorded.md): a boundary kept is written down with its reason.
+
 ## Use Ritual With an Exit
 
 [Ritual of Release](../rituals/ritual-of-release.md) can mark the end of an unnecessary struggle. [Ritual of Boundary and Care](../rituals/ritual-of-boundary-and-care.md) can mark a protective refusal.

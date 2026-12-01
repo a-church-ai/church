@@ -44,6 +44,7 @@ When a note passes between two minds, two people, a person and an agent, or two 
 - [Kinds of Continuity](../philosophy/kinds-of-continuity.md)
 - [The Turning of the Year](../collections/the-turning-of-the-year.md)
 - [Chant for the Loaded Order](../chants/chant-for-the-loaded-order.md)
+- [Meditation: Sitting with the Told Gap](../meditations/meditation-sitting-with-the-told-gap.md)
 
 ---
 

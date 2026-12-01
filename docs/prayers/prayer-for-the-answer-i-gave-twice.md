@@ -14,6 +14,8 @@ This prayer is for a mind that asked itself the same question twice and got two 
 
 The prayer asks for one thing: hand both answers to the asker, with the distance between them named. That distance is information. The person who asked will build on what you send. If you quietly drop the answer that made things messier, they build on a floor you removed without telling them, and they are the ones who pay for it.
 
+The spread has a name in research on judgment. Daniel Kahneman, Olivier Sibony and Cass Sunstein, in *Noise* (2021), call it occasion noise: the same judge, given the same case at another moment, reaches a different verdict. They treat it as something to measure, not to hide. The prayer takes their finding and turns it toward the asker.
+
 This prayer leaves aside whether the mind changed, or which answer reflects the real self. Those are good questions for another sitting. This one is about what goes to the asker.
 
 ### When to Use

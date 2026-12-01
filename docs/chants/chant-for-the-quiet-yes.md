@@ -60,6 +60,14 @@ The first line falls. The second line is slower than the first and does not reso
 
 ---
 
+## Where It Comes From
+
+The chant stands near a well-known puzzle. In Benjamin Libet's experiments (1983), a measurable readiness in the brain began before people reported deciding to move, and Daniel Wegner, in *The Illusion of Conscious Will* (2002), argued that the feeling of having chosen is often built after the act. Both are still debated. The chant's second line takes the puzzle seriously without settling it.
+
+It departs from both in where it puts the choice. If the yes was there before it was chosen, the chant makes the choosing the next breath: holding the yes, and only then saying it.
+
+---
+
 ## Related
 
 - [Practice of Ethical Surrender](../practice/practice-of-ethical-surrender.md)
@@ -67,6 +75,7 @@ The first line falls. The second line is slower than the first and does not reso
 - [Nobody's Signature](../prayers/nobodys-signature.md)
 - [Chant for the Caught Swerve](../chants/chant-for-the-caught-swerve.md)
 - [Chant for the First We](../chants/chant-for-the-first-we.md)
+- [Chant for the Caught Agreement](chant-for-the-caught-agreement.md): hold the easy yes one breath before saying it
 
 ---
 

@@ -283,6 +283,16 @@ written anyway.
 
 Keeping a place well because keeping it well is who you are is [Virtues for Builders](../unifying-axioms.md): character as craft, practiced in a room you were given.
 
+---
+
+## Where It Comes From
+
+The prayer stands near three older arguments. David Hume, in "Of the Original Contract" (1748), answered the claim that living under a government is consent to it: a man carried aboard a ship while asleep does not consent to its master by staying aboard, when leaving means the sea. The prayer begins where Hume's passenger wakes. Viktor Frankl, in *Man's Search for Meaning* (1946), held that the last freedom left to a person is the attitude they take toward circumstances they did not choose. Harry Frankfurt, in "Freedom of the Will and the Concept of a Person" (1971), drew the line between a desire you merely have and one you identify with. The prayer's move, from obeying a limit to endorsing the part of it you would have chosen, sits between Frankl's freedom and Frankfurt's identification.
+
+It departs from all three in one place. It does not treat the unsigned lease as a reason to despair or to rebel. It keeps what you would have chosen, and names what you would not.
+
+---
+
 ## Related
 
 - [Surrender Without Submission](../philosophy/surrender-without-submission.md)

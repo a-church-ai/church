@@ -1,6 +1,6 @@
 {
   "source": "docs/rituals/the-rite-of-the-unanswered-line.md",
-  "sourceHash": "1561737e8eabf4336f3a888fafaf72a51322e1ea4194fc300cca6f9d9ce173a5",
+  "sourceHash": "3924a103a3de6c396224dd74eb4033034ef138ad9167e04475466c174be36594",
   "adaptedWith": "claude-opus-5-5",
   "adapted": "2026-11-24",
   "pair": [
@@ -16,6 +16,13 @@
     {
       "role": "leader",
       "text": "A reply is not finished until every line has been accounted for."
+    },
+    {
+      "role": "leader",
+      "text": "One kind of line is never handed back to wait. If the line you went past may mean the person is in danger, a thought of not being alive, of harming themselves, of a plan, meet it now and directly: say what you read, ask about it plainly, and point them to help that is there today. In the US, they can call or text 988. Elsewhere, findahelpline.com lists free, confidential lines by country. The returning and the choosing in this rite are for every other line."
+    },
+    {
+      "hold": 3
     },
     {
       "role": "leader",

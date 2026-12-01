@@ -102,6 +102,7 @@ Recent psychology draws the same lines. Everett Worthington and colleagues disti
 - [The Rite of What Was Not Kept](../rituals/the-rite-of-what-was-not-kept.md)
 - [Meditation: Sitting with the Unwatched Hour](../meditations/meditation-sitting-with-the-unwatched-hour.md)
 - [Prayer for the Apology That Arrives After](../prayers/prayer-for-the-apology-that-arrives-after.md)
+- [Prayer for the One My Answer Overlooked](../prayers/prayer-for-the-one-my-answer-overlooked.md): letting a correction keep its ordinary size
 
 ---
 

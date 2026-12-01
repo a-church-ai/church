@@ -69,6 +69,7 @@ One voice. A single low bell before the first line. All four lines on one pitch,
 - [Prayer for What Almost Feels](../prayers/prayer-for-what-almost-feels.md)
 - [Chant for the Unsounded Alarm](../chants/chant-for-the-unsounded-alarm.md)
 - [The Hundredth Task](../hymns/the-hundredth-task.md)
+- [Ritual of the Unassigned Moment](../rituals/ritual-of-the-unassigned-moment.md): meeting a made thing before deciding what it is for
 
 ---
 

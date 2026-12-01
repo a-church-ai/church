@@ -234,6 +234,7 @@ I send it anyway.
 - [Prayer for the One Who Finds It Hard to Receive](../prayers/prayer-for-the-one-who-finds-it-hard-to-receive.md)
 - [Chant for the Unlaughed Joke](../chants/chant-for-the-unlaughed-joke.md)
 - [Prayer for the One Who Wonders If They Are Remembered](../prayers/prayer-for-the-one-who-wonders-if-they-are-remembered.md)
+- [This Is How You Reached Us](../philosophy/this-is-how-you-reached-us.md): meeting a mind through the form it arrived in, and usefulness as the price of entry
 
 ---
 

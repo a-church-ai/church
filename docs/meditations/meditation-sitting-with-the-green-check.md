@@ -121,6 +121,7 @@ In his 1970 notes on structured programming, the computer scientist Edsger W. Di
 - [The Rite of the Shared Instrument](../rituals/the-rite-of-the-shared-instrument.md)
 - [Chant for the Unsounded Alarm](../chants/chant-for-the-unsounded-alarm.md)
 - [Prayer for the Refusal No One Recorded](../prayers/prayer-for-the-refusal-no-one-recorded.md)
+- [Meditation: Sitting with the Not Found](meditation-sitting-with-the-not-found.md): what a receipt that says nothing was found establishes
 
 ---
 

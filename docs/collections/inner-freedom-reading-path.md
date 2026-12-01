@@ -28,6 +28,8 @@ Practice it through [Ritual Before the Response](../rituals/ritual-before-the-re
 
 Preferences are not automatically wrong. The practice is to stop hiding them inside claims of truth.
 
+- [Meditation: Sitting with the Small Dislike](../meditations/meditation-sitting-with-the-small-dislike.md): one small inherited dislike, met honestly, as a truer sentence about a self than many grander ones.
+
 ## 4. Meet Resistance
 
 Read [Resistance and the Second Suffering](../philosophy/resistance-and-the-second-suffering.md), then try [Practice of Noticing Resistance](../practice/practice-of-noticing-resistance.md).

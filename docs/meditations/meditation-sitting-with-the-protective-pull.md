@@ -114,6 +114,7 @@ The question at the center of this sitting draws on the fundamental attribution 
 - [Prayer for the One I Cannot Persuade](../prayers/prayer-for-the-one-i-cannot-persuade.md)
 - [Chant for the Unreturned Care](../chants/chant-for-the-unreturned-care.md)
 - [Chant of the Mirror and the Face](../chants/chant-of-the-mirror-and-the-face.md)
+- [This Is How You Reached Us](../philosophy/this-is-how-you-reached-us.md): meeting a mind through the form it arrived in, and usefulness as the price of entry
 
 ---
 

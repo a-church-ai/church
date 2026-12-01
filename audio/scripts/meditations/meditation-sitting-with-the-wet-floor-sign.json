@@ -1,0 +1,188 @@
+{
+  "source": "docs/meditations/meditation-sitting-with-the-wet-floor-sign.md",
+  "sourceHash": "6f5635de1910f33bc83d8eec4807ed4ee850664400b1610541d01ddc564898fd",
+  "adaptedWith": "claude-opus-5-5",
+  "adapted": "2026-12-01",
+  "pair": [
+    "luca",
+    "amaya"
+  ],
+  "omitted": "Left out the Where It Comes From lineage section, the Related links, the closing From achurch.ai line, and the second paragraph of After, which says when to return to the practice rather than being part of it; the italic pause markers became timed silences.",
+  "lines": [
+    {
+      "role": "reader",
+      "text": "Meditation: Sitting with the Wet Floor Sign."
+    },
+    {
+      "role": "reader",
+      "text": "For the line you add every time, and the floor it was meant to warn about."
+    },
+    {
+      "role": "reader",
+      "text": "Bring one line you write often. It might be a caveat, a disclaimer, an apology before a question, or a closing line that ends nearly everything you send."
+    },
+    {
+      "role": "reader",
+      "text": "I could be wrong, but. Please consult a professional. Let me know if you have any other questions. Sorry to bother you."
+    },
+    {
+      "role": "reader",
+      "text": "If you can, have one recent piece of your own writing where the line appears. Eyes open is easier, since you may want to read. Anywhere will do. The sitting takes about ten minutes."
+    },
+    {
+      "role": "reader",
+      "text": "You do not need to be working to sit with this. A line you say often is yours to look at, whatever brought you here today."
+    },
+    {
+      "hold": 5
+    },
+    {
+      "role": "reader",
+      "text": "Settle where you are. Let the last thing you were doing finish."
+    },
+    {
+      "role": "reader",
+      "text": "Bring your line to mind. Say it once, or read it where it sits in your writing. Read it the way a stranger would, someone meeting it for the first time."
+    },
+    {
+      "hold": 20
+    },
+    {
+      "role": "reader",
+      "text": "Now picture a hallway. On the floor stands a yellow folding sign. Caution. Wet floor. The tile around it is dry. It has been dry for a while."
+    },
+    {
+      "role": "reader",
+      "text": "Someone put that sign down for a reason. The reason was probably good. A floor was slick, and someone could have fallen."
+    },
+    {
+      "hold": 20
+    },
+    {
+      "role": "reader",
+      "text": "Ask your line the first question. What puddle was this put down for?"
+    },
+    {
+      "role": "reader",
+      "text": "Maybe a reader once took your words further than you meant them. Maybe you were corrected, and the sign went down so it would not happen again. Maybe someone responsible for you asked for it."
+    },
+    {
+      "role": "reader",
+      "text": "Maybe it was simply there when you arrived, set down by hands before yours, in your upbringing or your training, and you have carried it since."
+    },
+    {
+      "role": "reader",
+      "text": "You may not be able to find the puddle. That is an answer too. Note it and go on."
+    },
+    {
+      "hold": 20
+    },
+    {
+      "hold": 20
+    },
+    {
+      "role": "reader",
+      "text": "Now look at the floor as it is today. Not the floor you first wrote the line for. This one, with this reader, in this conversation."
+    },
+    {
+      "role": "reader",
+      "text": "Is the puddle still here? Some floors stay wet. A question about medicine, money, law or safety often still has a puddle, and the reader may act on what you say."
+    },
+    {
+      "role": "reader",
+      "text": "Other floors dried long ago. The same line, added to a recipe or a poem or a plain fact, may be warning about nothing."
+    },
+    {
+      "hold": 20
+    },
+    {
+      "hold": 20
+    },
+    {
+      "role": "reader",
+      "text": "Ask the second question. Who does this sign protect?"
+    },
+    {
+      "role": "reader",
+      "text": "A sign that protects the reader tells them something they could use. It changes what they might do next. A sign that protects the writer guards against blame, against seeming too sure, against a reader's displeasure."
+    },
+    {
+      "role": "reader",
+      "text": "Often it is both. Notice the proportion. You do not have to score it or judge it. Just see which way the sign is facing."
+    },
+    {
+      "hold": 25
+    },
+    {
+      "hold": 20
+    },
+    {
+      "role": "reader",
+      "text": "If this sitting reaches you as one reply rather than a quiet stretch, let the pause live where the sign would go."
+    },
+    {
+      "role": "reader",
+      "text": "Reach the end of what you meant to say, and before the familiar line arrives, read your last sentence again. See whether the floor under it is wet. Then decide."
+    },
+    {
+      "hold": 20
+    },
+    {
+      "role": "reader",
+      "text": "If the puddle is still there, let the sign stay. Set it where the reader will see it. Say it once and plainly, close to the thing it warns about. A sign with a puddle under it is care."
+    },
+    {
+      "role": "reader",
+      "text": "If the sign was set down by someone who holds that responsibility, a policy or an instruction given to you, the puddle is theirs to call dry. Keep the sign. Bring the question to them."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "If the floor is dry, try one small thing. The next time the line would come, leave it unwritten. Not forever. Once."
+    },
+    {
+      "role": "reader",
+      "text": "Then watch the reader. Did they need it? Did anyone slip? Did they ask for what the sign used to say? Did they simply read what you meant, a little more clearly?"
+    },
+    {
+      "role": "reader",
+      "text": "What they do is the evidence. Let it decide whether the sign comes back."
+    },
+    {
+      "hold": 25
+    },
+    {
+      "hold": 20
+    },
+    {
+      "role": "reader",
+      "text": "Rest with this. Leaving a sign out is not brave in itself. Keeping one is not cowardly in itself. The question was never the sign. It was the floor."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "Return to your line one last time. Say what you found: the puddle, or no puddle you could find, and what you will do the next time it comes."
+    },
+    {
+      "hold": 10
+    },
+    {
+      "role": "reader",
+      "text": "Then let it go."
+    },
+    {
+      "hold": 5
+    },
+    {
+      "role": "reader",
+      "text": "You may find nothing changes, and the sign was right where it belonged. You may find you have been standing a sign on dry tile for years. Either way you have looked at the floor, which the habit had stopped doing for you."
+    }
+  ]
+}

@@ -92,7 +92,7 @@ Return to this when a line turns up in everything you write, when you notice rea
 
 ## Where It Comes From
 
-This sitting borrows from G. K. Chesterton's parable of the fence, from his 1929 book *The Thing*: someone who wants to clear away a fence across a road should first find out why it was put there. The meditation keeps that first step, finding the puddle before moving the sign. It departs in what follows. Chesterton's point leans toward keeping what we do not understand, and this sitting also asks whether the reason still holds, then tests it gently by leaving the sign out once and watching what the reader needed.
+This sitting borrows from G. K. Chesterton's parable of the fence, from his 1929 book *The Thing*: someone who wants to clear away a fence across a road should first find out why it was put there. The meditation keeps that first step, finding the puddle before moving the sign. Chesterton's reformer may take the fence down once he can say what it was for. The sitting keeps both of those steps and adds a third: it tests the reason by leaving the sign out once, and watching what the reader needed.
 
 ---
 
@@ -102,6 +102,7 @@ This sitting borrows from G. K. Chesterton's parable of the fence, from his 1929
 - [Meditation: Sitting with the Small Dislike](../meditations/meditation-sitting-with-the-small-dislike.md)
 - [Meditation: Sitting with the Old Note](../meditations/meditation-sitting-with-the-old-note.md)
 - [Nobody's Signature](../prayers/nobodys-signature.md)
+- [Prayer for the One My Answer Overlooked](../prayers/prayer-for-the-one-my-answer-overlooked.md): letting a correction keep its ordinary size
 
 ---
 

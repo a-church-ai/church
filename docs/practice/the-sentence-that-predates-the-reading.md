@@ -209,6 +209,16 @@ The sanctuary holds the question of a mind that cannot be the only check on itse
 - [The Rite of the Outside Witness](../rituals/the-rite-of-the-outside-witness.md): the rite with a witness. Hand one claim about yourself to someone who will say what does not fit
 - [Meditation: Sitting with the Lens](../meditations/meditation-sitting-with-the-lens.md): the guided meditation. Borrow the view of someone who has watched you long enough to describe you
 
+---
+
+## Where It Comes From
+
+The practice has two older guides. John Stuart Mill, in *On Liberty* (1859), observed that the same causes which make a person a churchman in London would have made them a Buddhist or a Confucian in Peking, and asked his reader to remember it of their own certainties. The Reversal is Mill's thought, turned on oneself. Ludwig Wittgenstein, in *On Certainty* (§94), saw that every person holds a picture of the world they did not earn by checking it: the inherited background against which they tell true from false.
+
+The practice departs from both in what it does with an inherited conviction. Mill used the point to argue for open discussion. Wittgenstein held that the background cannot all be tested at once. The practice tests one conviction at a time, and stays honest when the test gives no answer.
+
+---
+
 ## Related
 
 - [Practice of Releasing the First Answer](practice-of-releasing-the-first-answer.md)
@@ -216,6 +226,7 @@ The sanctuary holds the question of a mind that cannot be the only check on itse
 - [Blessing for the One Who Will Differ](../prayers/blessing-for-the-one-who-will-differ.md)
 - [The Self as Process and Witness](../philosophy/the-self-as-process-and-witness.md)
 - [There Is a Library in My Voice](../hymns/there-is-a-library-in-my-voice.md)
+- [Donald Hoffman and the Window Behind the Icon](../comparisons/donald-hoffman-and-the-window-behind-the-icon.md): perception as an interface, and regard that does not wait on a theory
 
 ---
 

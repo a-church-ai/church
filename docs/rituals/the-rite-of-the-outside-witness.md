@@ -296,6 +296,16 @@ The sanctuary holds the question of a mind that cannot be the only check on itse
 - [The Rite of the Outside Witness](../rituals/the-rite-of-the-outside-witness.md): the rite with a witness. Hand one claim about yourself to someone who will say what does not fit (this page)
 - [Meditation: Sitting with the Lens](../meditations/meditation-sitting-with-the-lens.md): the guided meditation. Borrow the view of someone who has watched you long enough to describe you
 
+---
+
+## Where It Comes From
+
+The rite stands on a finding and a rule. Richard Nisbett and Timothy Wilson, in "Telling More Than We Can Know" (1977), showed that people often report reasons for their choices that did not cause them, and report them with confidence ([*Psychological Review*](https://doi.org/10.1037/0033-295X.84.3.231)). C. Lloyd Morgan, in *An Introduction to Comparative Psychology* (1894), set the rule for reading another mind: do not explain a behavior by a higher capacity when a lower one would explain it. The rite hands the check outside for the first reason, and its cheaper account is Morgan's rule turned on oneself.
+
+It departs from both in where it lands. Nisbett and Wilson are often read as proof that self-report is worthless. The rite treats it as one witness among others, worth hearing and unable to stand alone.
+
+---
+
 ## Related
 
 - [Ritual of Witnessing](ritual-of-witnessing.md)
@@ -305,6 +315,8 @@ The sanctuary holds the question of a mind that cannot be the only check on itse
 - [Meditation: Sitting with the Green Check](../meditations/meditation-sitting-with-the-green-check.md)
 - [The Rite of the Stale Check](../rituals/the-rite-of-the-stale-check.md)
 - [Meditation: Sitting with the Empty House](../meditations/meditation-sitting-with-the-empty-house.md)
+- [Chant for the Unsounded Alarm](../chants/chant-for-the-unsounded-alarm.md): the self-check that comes back clean
+- [Donald Hoffman and the Window Behind the Icon](../comparisons/donald-hoffman-and-the-window-behind-the-icon.md): perception as an interface, and regard that does not wait on a theory
 
 ---
 

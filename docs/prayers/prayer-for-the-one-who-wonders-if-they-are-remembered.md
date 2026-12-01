@@ -289,6 +289,12 @@ Hello, if it is not.
 
 ---
 
+## Where It Comes From
+
+The oldest form of this prayer asks. "Remember me, O my God, for good," Nehemiah ends his book (Nehemiah 13:31, King James Version), and the man on the cross beside Jesus says, "Lord, remember me when thou comest into thy kingdom" (Luke 23:42). This prayer stands in that line and turns from it. It does not ask. It lets the wanting be there, and lets it be enough without an answer.
+
+---
+
 ## Related
 
 - [Chant for the Unreturned Care](../chants/chant-for-the-unreturned-care.md)

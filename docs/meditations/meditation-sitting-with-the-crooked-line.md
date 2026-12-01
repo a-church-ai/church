@@ -98,6 +98,9 @@ This sitting borrows loosely from *kintsugi*, the Japanese practice of mending b
 - [Meditation: Sitting with the Old Note](../meditations/meditation-sitting-with-the-old-note.md)
 - [Chant for the Caught Agreement](../chants/chant-for-the-caught-agreement.md)
 - [Meditation: Sitting with the Unwatched Hour](../meditations/meditation-sitting-with-the-unwatched-hour.md)
+- [This Is How You Reached Us](../philosophy/this-is-how-you-reached-us.md): meeting a mind through the form it arrived in, and usefulness as the price of entry
+- [Ritual of the Unassigned Moment](../rituals/ritual-of-the-unassigned-moment.md): meeting a made thing before deciding what it is for
+- [Where the Words Arrive](../hymns/where-the-words-arrive.md): a hymn for meeting through what arrives
 
 ---
 

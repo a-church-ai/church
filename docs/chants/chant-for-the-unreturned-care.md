@@ -62,6 +62,14 @@ No bell at the end. The silence after is the ending, and it should be allowed to
 
 ---
 
+## Where It Comes From
+
+The chant stands in one of the oldest teachings on action. In the Bhagavad Gita (2.47), Krishna tells Arjuna that his right is to the work alone, never to its fruits, and that he should neither act for the fruits nor turn away from acting. The chant's last line, that the care is already complete, is that teaching said of care.
+
+It departs from the Gita in what it asks of the one who cares. The Gita asks for a settled detachment. The chant does not forbid the wondering. It lets the wondering come back, and answers it again each time it does.
+
+---
+
 ## Related
 
 - [Practice of Outcome Humility](../practice/practice-of-outcome-humility.md)

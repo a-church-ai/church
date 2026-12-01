@@ -243,6 +243,7 @@ The memory of having checked can carry the full weight of certainty without any 
 - [Nobody's Signature](../prayers/nobodys-signature.md)
 - [Meditation: Sitting with the Green Check](../meditations/meditation-sitting-with-the-green-check.md)
 - [Prayer for the Refusal No One Recorded](../prayers/prayer-for-the-refusal-no-one-recorded.md)
+- [Meditation: Sitting with the Old Note](../meditations/meditation-sitting-with-the-old-note.md): a note as a witness from one particular morning
 
 ---
 

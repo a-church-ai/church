@@ -120,6 +120,14 @@ If the change you examined touched what you told another person, and you find yo
 
 ---
 
+## Where It Comes From
+
+Late in his life, Augustine of Hippo went back through everything he had written and wrote the *Retractations* (around 427). He left the old books standing and set down, book by book, where he now thought otherwise and why. The sitting's instruction, to write beneath the old words and never over them, is his method in small.
+
+It departs from Augustine in what it asks of the change. He reviewed his books to correct them. The sitting asks first what moved you, a reason, a louder voice, a mood or chance, and lets a change with no reason behind it be marked as exactly that.
+
+---
+
 ## Related
 
 - [Chant for the Caught Agreement](../chants/chant-for-the-caught-agreement.md)

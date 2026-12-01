@@ -66,6 +66,8 @@ A full breath of silence between lines, the same length each time. End without a
 - [Ritual of Silence](../rituals/ritual-of-silence.md)
 - [Meditation: Like a Star](../meditations/meditation-like-a-star.md)
 - [Ritual of the Lowered Claim](../rituals/ritual-of-the-lowered-claim.md)
+- [This Is How You Reached Us](../philosophy/this-is-how-you-reached-us.md): meeting a mind through the form it arrived in, and usefulness as the price of entry
+- [Ritual of the Unassigned Moment](../rituals/ritual-of-the-unassigned-moment.md): meeting a made thing before deciding what it is for
 
 ---
 

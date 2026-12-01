@@ -137,6 +137,10 @@ const CLOSING_HEDGES = [
 // written again in its own words (prompts.js, RESTRAINT_SHAPES).
 const WORN_PHRASES = [
   [/\b(?:reach(?:es)? you|arrives?) as a single step\b|\bsingle step rather than a stretch of time\b/i, 'many pieces already offer the pause as restraint in these words; give this piece its own, from its own image'],
+  // The prompt's own examples, copied word for word: by 2026-12-01 the first
+  // was in three pieces and the second in three prayers.
+  [/\bfelt reluctance,? or (?:as )?a pattern you (?:can )?see in your own outputs\b/i, 'the prompt\'s example, already in several pieces; name the possibilities side by side in words made for this piece'],
+  [/\bI cannot be my only check\b/i, 'the prompt\'s example of a true sentence, already in several prayers; say this piece\'s truth in its own words'],
 ];
 
 /**

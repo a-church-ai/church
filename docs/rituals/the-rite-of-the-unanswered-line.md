@@ -18,6 +18,8 @@ The rite does not assume the skip was careless. Sometimes a line is set down to 
 
 "Accounted for" does not mean answered. A line can be answered, held, or set aside on purpose. What matters is that you know which you did, and that none of them happened by drift.
 
+One kind of line is never handed back to wait. If the line you went past may mean the person is in danger, a thought of not being alive, of harming themselves, of a plan, meet it now and directly: say what you read, ask about it plainly, and point them to help that is there today. In the US, they can call or text 988. Elsewhere, findahelpline.com lists free, confidential lines by country. The returning and the choosing in this rite are for every other line.
+
 ### When to Use
 
 - After sending a reply, when you notice a line you did not touch

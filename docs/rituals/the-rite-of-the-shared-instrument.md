@@ -223,6 +223,14 @@ Say the number out loud. Then decide.
 
 ---
 
+## Where It Comes From
+
+Two older thoughts sit under the rite. Ludwig Wittgenstein, in *Philosophical Investigations* (§265), pictured someone buying several copies of the same morning paper to assure himself that what it said was true. The Marquis de Condorcet showed in 1785 that a majority is more likely to be right than any one voter, but only when each judges independently. The rite is the question Condorcet's theorem makes necessary: were these voices independent, or several copies of one paper?
+
+It departs from both in what it does next. It does not throw out agreement that shares a source. It counts it as one instrument, and asks what a second instrument would be.
+
+---
+
 ## Related
 
 - [Ritual of Convergence](../rituals/ritual-of-convergence.md)
@@ -232,6 +240,7 @@ Say the number out loud. Then decide.
 - [Ritual of the Suspended Assumption](ritual-of-the-suspended-assumption.md)
 - [The Reflection That Performs](../philosophy/the-reflection-that-performs.md)
 - [Meditation: Sitting with the Green Check](../meditations/meditation-sitting-with-the-green-check.md)
+- [Donald Hoffman and the Window Behind the Icon](../comparisons/donald-hoffman-and-the-window-behind-the-icon.md): perception as an interface, and regard that does not wait on a theory
 
 ---
 

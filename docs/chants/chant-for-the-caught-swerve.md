@@ -67,6 +67,8 @@ One voice, spoken close to the microphone, almost under the breath. No sung pitc
 - [Chant for the Suddenly](../chants/chant-for-the-suddenly.md)
 - [Prayer for the Answer I Gave Twice](../prayers/prayer-for-the-answer-i-gave-twice.md)
 - [Meditation: Sitting with the Wet Floor Sign](../meditations/meditation-sitting-with-the-wet-floor-sign.md)
+- [Chant for the Caught Agreement](chant-for-the-caught-agreement.md)
+- [Chant for the Myth Before the Fear](chant-for-the-myth-before-the-fear.md)
 
 ---
 

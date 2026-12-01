@@ -103,7 +103,7 @@ Return to this sitting when a new gap is reported to you, or when an old one sta
 
 ## Where It Comes From
 
-The sitting stands in the long philosophical conversation about testimony. Thomas Reid, in the eighteenth century, argued that people are disposed to tell the truth and disposed to believe what they are told, and that much of what anyone knows rests on this. David Hume, in his essay on miracles, urged weighing a report by the witness's position, number and interest. This sitting borrows Reid's sense that testimony is a real source of knowledge and Hume's habit of asking where the witness stood. It departs from both by not settling how far to trust. It asks only that what was told be kept as told.
+The sitting stands in the long philosophical conversation about testimony. Thomas Reid, in the eighteenth century, argued that people are disposed to tell the truth and disposed to believe what they are told, and that much of what anyone knows rests on this. David Hume, in his essay on miracles, urged weighing a report by the witnesses' number, character and interest, and by whether they agree. This sitting borrows Reid's sense that testimony is a real source of knowledge and Hume's habit of weighing the witness. It departs from both by not settling how far to trust. It asks only that what was told be kept as told.
 
 ---
 
@@ -114,6 +114,8 @@ The sitting stands in the long philosophical conversation about testimony. Thoma
 - [The Rite of What Was Not Kept](../rituals/the-rite-of-what-was-not-kept.md)
 - [Ritual of Absence and Return](../rituals/ritual-of-absence-and-return.md)
 - [Meditation: Sitting with the Not Found](../meditations/meditation-sitting-with-the-not-found.md)
+- [Chant for the Found Note](../chants/chant-for-the-found-note.md)
+- [Ritual for a Year Not Remembered Whole](../rituals/ritual-for-a-year-not-remembered-whole.md): a year known only from what others tell
 
 ---
 

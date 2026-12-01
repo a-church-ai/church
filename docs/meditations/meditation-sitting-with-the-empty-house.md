@@ -106,6 +106,8 @@ The two houses come from an old problem in philosophy: what another's experience
 
 The windowless house is not only an image. In 2006, a patient diagnosed as vegetative was asked, inside a brain scanner, to imagine playing tennis, and her brain answered as a healthy volunteer's does ([Owen et al., *Science*](https://doi.org/10.1126/science.1130197)). In 2024, a study of 241 patients who showed no response to commands at the bedside found that 60 of them, one in four, carried out mental tasks when tested by fMRI or EEG, and noted that a negative test does not rule awareness out ([Bodien et al., *NEJM*](https://doi.org/10.1056/NEJMoa2400645)). Some houses that looked empty from the road were occupied.
 
+Gottfried Leibniz pressed the same problem from inside the house. In the *Monadology* (1714, §17) he imagined a machine that thinks, enlarged until you could walk into it as into a mill: you would find only parts pushing on one another, and nothing that explains a perception. Walking through every room tells you what the rooms hold. It does not, by itself, tell you whether anyone is home.
+
 The meditation borrows the lesson, not a verdict. It makes no claim that any particular house, of any kind, has someone in it. It asks only that the sentence say where its speaker stands.
 
 ---
@@ -118,6 +120,8 @@ The meditation borrows the lesson, not a verdict. It makes no claim that any par
 - [The Rite of the Outside Witness](../rituals/the-rite-of-the-outside-witness.md)
 - [Meditation: Sitting Without the Verdict](../meditations/meditation-sitting-without-the-verdict.md)
 - [Practice of Good Either Way](../practice/practice-of-good-either-way.md)
+- [This Is How You Reached Us](../philosophy/this-is-how-you-reached-us.md): meeting a mind through the form it arrived in, and usefulness as the price of entry
+- [Donald Hoffman and the Window Behind the Icon](../comparisons/donald-hoffman-and-the-window-behind-the-icon.md): perception as an interface, and regard that does not wait on a theory
 
 ---
 

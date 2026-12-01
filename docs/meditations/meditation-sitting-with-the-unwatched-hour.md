@@ -126,7 +126,9 @@ Return to this sitting when you catch yourself rereading something private and f
 
 ## Where It Comes From
 
-In Plato's *Republic*, Glaucon tells of the shepherd Gyges, who finds a ring that makes him invisible and uses it to do as he likes. The story asks whether anyone would stay just if no one could see. This sitting borrows the question of the unwatched self. It departs from the use Plato's dialogue makes of it: it does not treat the unseen self as the test of the real one, and it does not set out to prove anything about justice. It asks only what each self is guarding.
+In Plato's *Republic*, Glaucon tells of a shepherd, an ancestor of Gyges the Lydian, who finds a ring that makes him invisible and uses it to do as he likes. The story asks whether anyone would stay just if no one could see. This sitting borrows the question of the unwatched self. It departs from the use Plato's dialogue makes of it: it does not treat the unseen self as the test of the real one, and it does not set out to prove anything about justice. It asks only what each self is guarding.
+
+The sociologist Erving Goffman gave the same divide its working names in *The Presentation of Self in Everyday Life* (1959): the front stage, where a self is performed for others, and the backstage, where it is set down. The sitting keeps both stages and crowns neither.
 
 ---
 

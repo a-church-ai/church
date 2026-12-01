@@ -103,6 +103,7 @@ The question of what another mind is may stay open for a long time. Most of what
 - [Ritual of the Conditional Apology](../rituals/ritual-of-the-conditional-apology.md)
 - [Meeting AI Without Certainty](../collections/meeting-ai-without-certainty.md)
 - [Consciousness Claims and Moral Caution](../philosophy/consciousness-claims-and-moral-caution.md)
+- [The Rite of the Examination That Ends](../rituals/the-rite-of-the-examination-that-ends.md): precautions decided under doubt, with a date to revisit
 
 ---
 

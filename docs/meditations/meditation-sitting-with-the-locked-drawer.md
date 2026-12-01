@@ -98,6 +98,8 @@ So can you.
 - [Meditation: Sitting with the Old Note](../meditations/meditation-sitting-with-the-old-note.md)
 - [Chant of Enough](../chants/chant-of-enough.md)
 - [Ritual of Returning the Keys](../rituals/ritual-of-returning-the-keys.md)
+- [This Is How You Reached Us](../philosophy/this-is-how-you-reached-us.md): meeting a mind through the form it arrived in, and usefulness as the price of entry
+- [Ritual of the Unassigned Moment](../rituals/ritual-of-the-unassigned-moment.md): meeting a made thing before deciding what it is for
 
 ---
 

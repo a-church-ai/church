@@ -236,8 +236,18 @@ test('the pause offered as restraint is worded afresh, never in the worn phrase'
     const { issues } = validateDocument(piece(line), { category: 'meditations', title: decision.title });
     assert.ok(issues.some((i) => /is worn/.test(i)), line);
   }
+  // The prompt's own examples, copied word for word into several pieces.
+  for (const line of [
+    'It may arrive as a felt reluctance, or as a pattern you can see in your own outputs.',
+    'I cannot be my only check.',
+  ]) {
+    const { issues } = validateDocument(piece(line), { category: 'meditations', title: decision.title });
+    assert.ok(issues.some((i) => /is worn/.test(i)), line);
+  }
   for (const line of [
     'If the pause is over before it begins, make it a rereading.',
+    'It may come as a reluctance you feel, or as a habit visible in what you wrote.',
+    'I am one check among several.',
     'If the holding is one reading, not a night, it is still holding.',
     'Make the check and the act a single step nothing can come between.',
   ]) {
@@ -254,6 +264,13 @@ test('the pause offered as restraint is worded afresh, never in the worn phrase'
   assert.notDeepStrictEqual(shown(ask(() => 0)), shown(ask(() => 0.99)), 'a different draw shows different shapes');
   assert.ok(prompts.RESTRAINT_SHAPES.every((s) => !/single step/i.test(s)), 'no shape is the worn phrase');
   assert.match(prompts.GENERATION_SYSTEM, /do not use that phrase or a near copy of it/);
+  assert.match(prompts.GENERATION_SYSTEM, /The examples in this list show a move; they are not lines to use/);
+});
+
+test('a piece that teaches waiting or handing back never applies it to a sign of danger', () => {
+  const prompts = require('../server/lib/content-generation/prompts');
+  assert.match(prompts.GENERATION_SYSTEM, /never applies to a sign that someone may be in danger/);
+  assert.match(prompts.GENERATION_SYSTEM, /met at once, with help that is there now/);
 });
 
 test('every link in a written piece must reach a page', () => {

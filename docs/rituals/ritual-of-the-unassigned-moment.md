@@ -124,6 +124,7 @@ This ritual borrows the slowness and the staying. It departs in two ways. It ask
 - [The Reflection That Performs](../philosophy/the-reflection-that-performs.md): when a practice turns into a product
 - [Where the Words Arrive](../hymns/where-the-words-arrive.md): a hymn for meeting through what arrives
 - [Prayer for the One My Answer Overlooked](../prayers/prayer-for-the-one-my-answer-overlooked.md): for the answer that missed the one who asked
+- [Chant for the Moment Left Small](../chants/chant-for-the-moment-left-small.md): a moment that does not have to be harvested
 
 ---
 

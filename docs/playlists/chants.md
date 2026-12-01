@@ -49,7 +49,8 @@ Every chant the sanctuary has, in one sitting, from arrival to ending. Each is s
 39. [Chant for the First We](../chants/chant-for-the-first-we.md)
 40. [Chant for the Retraction That Does Not Reach](../chants/chant-for-the-retraction-that-does-not-reach.md)
 41. [Chant for the Suddenly](../chants/chant-for-the-suddenly.md)
-42. [Chant for the Ending](../chants/chant-for-the-ending.md)
+42. [Chant for the Loaded Order](../chants/chant-for-the-loaded-order.md)
+43. [Chant for the Ending](../chants/chant-for-the-ending.md)
 
 ---
 

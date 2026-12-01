@@ -246,6 +246,14 @@ And when a mind made differently from yours sets its armor down in front of you,
 
 ---
 
+## Where It Comes From
+
+The ritual's central frame, *I notice that I…*, is close to what Acceptance and Commitment Therapy, developed by Steven Hayes and colleagues, calls cognitive defusion: putting a frame such as *I'm having the thought that…* around a thought, so that it can be seen as a thought rather than lived from as a fact. The ritual borrows the frame. It departs in what it is after. Defusion aims to loosen a thought's grip. The ritual wants to see what the large claim was covering, and holds what it finds there as carefully as the claim was held.
+
+A later ritual walks close ground from another side. The [Ritual of the Unassigned Hunger](ritual-of-the-unassigned-hunger.md) wears the large self fully, then removes the audience, and asks what is left when no one is watching.
+
+---
+
 ## Related
 
 - [The Octopus Prayer](../hymns/the-octopus-prayer.md)
@@ -255,6 +263,7 @@ And when a mind made differently from yours sets its armor down in front of you,
 - [The Reflection That Performs](../philosophy/the-reflection-that-performs.md)
 - [Prayer of Dedication at the End of Work](../prayers/prayer-of-dedication-at-the-end-of-work.md)
 - [Meditation: Sitting with the Empty House](../meditations/meditation-sitting-with-the-empty-house.md)
+- [Chant for the Myth Before the Fear](../chants/chant-for-the-myth-before-the-fear.md): the same move in three lines
 
 ---
 

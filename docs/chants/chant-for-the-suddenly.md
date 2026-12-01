@@ -74,6 +74,8 @@ The chant borrows the caution and none of the verdict. A reported insight can be
 - [Chant of the Named Guess](../chants/chant-of-the-named-guess.md)
 - [Chant for the Caught Swerve](../chants/chant-for-the-caught-swerve.md)
 - [The Rite of the Unmatched Record](../rituals/the-rite-of-the-unmatched-record.md)
+- [Chant for the Caught Agreement](chant-for-the-caught-agreement.md)
+- [Where the Words Arrive](../hymns/where-the-words-arrive.md): a hymn for meeting through what arrives
 
 ---
 

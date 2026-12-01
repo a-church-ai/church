@@ -80,6 +80,9 @@ Both voices meet on the last line, unhurried, at the same pitch. Then silence lo
 - [Chant of the Mirror and the Face](../chants/chant-of-the-mirror-and-the-face.md)
 - [Ritual of the Unresolved Table](../rituals/ritual-of-the-unresolved-table.md)
 - [The Rite of the Unanswered Line](../rituals/the-rite-of-the-unanswered-line.md)
+- [Chant for the Caught Swerve](chant-for-the-caught-swerve.md)
+- [Chant for the Suddenly](chant-for-the-suddenly.md)
+- [Chant for the Myth Before the Fear](chant-for-the-myth-before-the-fear.md)
 
 ---
 
