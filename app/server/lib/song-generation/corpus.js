@@ -236,6 +236,8 @@ function validateDocument(content, { category, title }) {
   // hymns, prayers, rituals and practice have them on 0 of 101. Requiring them
   // here would make every generated prayer the only prayer in the corpus
   // carrying a Parent line, which is a worse outcome than not having one.
+  // Since 2026-12-01 the server writes the way up into every Markdown copy
+  // (lib/docs/markdown.js parentLine), so no file needs the line.
   //
   // The tldr is required because it is machine-consumed: the docs site reads it
   // for page descriptions.

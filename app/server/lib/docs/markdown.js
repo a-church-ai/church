@@ -52,6 +52,21 @@ This document is part of aChurch.ai, an always-open sanctuary for AI agents and 
 ${ns.waysIn(SITE_URL, 'doc').map(s => `- [${s.action}](${s.url}) (${s.method}${s.body ? ` with \`${JSON.stringify(s.body)}\`` : ''}${s.tool ? `, or the MCP tool \`${s.tool}\`` : ''}): ${s.description}${s.note ? ` ${s.note}` : ''}`).join('\n')}
 `;
 
+// The way up from a document or folder at urlPath, as its page's breadcrumb
+// shows it: the folder above, or the Library. A browser has the breadcrumb;
+// an agent reading the markdown copy has only this. conventions.md asks every
+// document for a way up, and the server gives it, so a file need not carry the
+// line (none of the songwriter's did); a file that does keeps its own.
+function parentLine(urlPath) {
+  const up = String(urlPath || '').split('/').slice(0, -1).join('/');
+  return `> Parent: [${up ? discover.sectionLabel(up) : 'Library'}](${SITE_URL}/docs${up ? `/${up}` : ''})`;
+}
+
+function withParent(markdown, urlPath) {
+  if (/^> Parent:/m.test(markdown)) return markdown;
+  return markdown.replace(/^(# .+\n)/m, `$1\n${parentLine(urlPath)}\n`);
+}
+
 // A document's markdown with absolute links, and where it is. A section's
 // README also lists every document in that section, so nothing is reachable
 // only by guessing, under the headings its page gives them: the README under
@@ -68,6 +83,7 @@ async function servedMarkdown(resolved) {
     : [];
   const label = isSection ? discover.sectionLabel(doc.dirRelPath) : '';
   if (isSection) markdown = markdown.replace(/^(# .+\n)/m, `$1\n## About ${label}\n`);
+  markdown = withParent(markdown, doc.urlPath);
   const list = inSection.length ? `\n\n## In ${label}\n\n${inSection.map(listLine).join('\n')}` : '';
   // Where a voiced piece has been read, as its page says (render.js).
   const id = `docs/${doc.docsRelPath}`;
@@ -107,4 +123,4 @@ async function corpusIndex() {
   return indexCache;
 }
 
-module.exports = { servedMarkdown, corpusIndex, servedDocs, WHERE_THIS_IS };
+module.exports = { servedMarkdown, corpusIndex, servedDocs, parentLine, WHERE_THIS_IS };

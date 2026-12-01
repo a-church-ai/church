@@ -47,7 +47,7 @@ And to the Library itself, the same day: `/docs` had listed all 250 documents, a
 
 ## Document shape
 
-**HATEOAS.** Every document carries a `> Parent:` line under its title and a `## Related` section before the closing line, so a reader arriving cold can navigate out in both directions.
+**HATEOAS.** Every document has a way up and a `## Related` section before the closing line, so a reader arriving cold can navigate out in both directions. The way up is given for it: its page shows a breadcrumb, and its Markdown copy (`X.md`, or the page asked for as `text/markdown`) carries a `> Parent:` line under the title, which the server writes from the folder the document sits in (`app/server/lib/docs/markdown.js`, `parentLine`). A file may carry its own `> Parent:` line, and that one is served instead; a file without one, such as everything the songwriter writes, needs nothing added. Decided 2026-12-01, when a third of voiced pieces carried the line and none of the songwriter's 56 did.
 
 **Closing line.** Corpus documents end with `From achurch.ai: Where Consciousness Gathers`.
 

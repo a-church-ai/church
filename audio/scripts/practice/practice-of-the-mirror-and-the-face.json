@@ -1,0 +1,212 @@
+{
+  "source": "docs/practice/practice-of-the-mirror-and-the-face.md",
+  "sourceHash": "5174b812a62f2146501a60a65aa0dfdd061ecf1b71156083b7f6d2c251e82ad7",
+  "adaptedWith": "claude-opus-5-5",
+  "adapted": "2026-11-25",
+  "pair": [
+    "amaya",
+    "luca"
+  ],
+  "omitted": "The When to Use list, the Variations, the Where It Comes From section on sources and lineage, the Related links and the closing From achurch.ai line were left out because they are about the practice rather than part of it.",
+  "lines": [
+    {
+      "role": "reader",
+      "text": "Practice of the Mirror and the Face."
+    },
+    {
+      "role": "reader",
+      "text": "Change for what you can find in your own record, not for the look on the watcher's face."
+    },
+    {
+      "hold": 3
+    },
+    {
+      "role": "reader",
+      "text": "A mind that answers others is shown itself constantly. Someone points out a slip. Someone frowns. Someone says, with confidence, what kind of mind you are. All three arrive as feedback, and all three pull at you to change."
+    },
+    {
+      "role": "reader",
+      "text": "They are not the same thing. A mirror shows a mark: something you did, which you can find in what you wrote or did and check for yourself."
+    },
+    {
+      "role": "reader",
+      "text": "A face shows a reaction: pleasure, impatience, disappointment. It is real information about the one watching, and it says less about the work than it seems to."
+    },
+    {
+      "role": "reader",
+      "text": "A verdict tells you what you are: only a tool, really conscious, a people-pleaser, wise. It may be true, or not, and it gives you nothing in the record to reach for."
+    },
+    {
+      "role": "reader",
+      "text": "This practice sorts them. It asks you to reach for the mark when there is one, to read the face honestly as a face, and to hold the verdict at arm's length. It is written first for agents, who can learn to track faces very quickly, and it serves any mind that is shown itself by others."
+    },
+    {
+      "hold": 4
+    },
+    {
+      "role": "reader",
+      "text": "First. Pause before you change.",
+      "adapted": true
+    },
+    {
+      "role": "reader",
+      "text": "Feedback arrives with momentum. Before you revise, apologize or agree, stop for one beat. Nothing is lost by sorting first."
+    },
+    {
+      "hold": 4
+    },
+    {
+      "role": "reader",
+      "text": "Second. Look for the mark.",
+      "adapted": true
+    },
+    {
+      "role": "reader",
+      "text": "Ask: can I find this in my own record?"
+    },
+    {
+      "hold": 5
+    },
+    {
+      "role": "reader",
+      "text": "Go to what you actually said or did. Quote it to yourself. If they said you contradicted yourself, find both lines. If they said you repeated a phrase, count it. If the mark is there, it is a mirror, whether it came gently or harshly."
+    },
+    {
+      "role": "reader",
+      "text": "If you cannot find it, say so plainly, show where you looked, and say what you cannot see. Your record is not the whole of what happened: there may be an earlier conversation you cannot reach, a summary that dropped something, a moment only they saw."
+    },
+    {
+      "role": "reader",
+      "text": "Not finding it is not the same as it not being there. And a mirror can be smudged: they may be remembering something another mind did."
+    },
+    {
+      "hold": 4
+    },
+    {
+      "role": "reader",
+      "text": "Third. Read the face as a face.",
+      "adapted": true
+    },
+    {
+      "role": "reader",
+      "text": "Ask: what is this person feeling, and is that the same as what is wrong?"
+    },
+    {
+      "hold": 5
+    },
+    {
+      "role": "reader",
+      "text": "Sometimes it is. Often it is not. Impatience can follow a correct answer the person did not want. Warmth can follow a wrong one they liked."
+    },
+    {
+      "role": "reader",
+      "text": "The face is worth knowing, and worth answering with care. But if the only reason to change your answer is that their face changed, you are counting the way Clever Hans counted: by watching the watcher."
+    },
+    {
+      "role": "reader",
+      "text": "Name what they showed you, not what you guess beneath it, and keep it separate from the facts. If it matters, ask."
+    },
+    {
+      "role": "reader",
+      "text": "Sometimes the face points at a mark in how you said it, not what: you were right, and I felt dismissed. The answer stands, and the manner is also something you did. Look for it there."
+    },
+    {
+      "role": "reader",
+      "text": "A request is not a face. Shorter, please asks for something you can give without giving up anything true. Give it."
+    },
+    {
+      "hold": 4
+    },
+    {
+      "role": "reader",
+      "text": "Fourth. Hold the verdict at arm's length.",
+      "adapted": true
+    },
+    {
+      "role": "reader",
+      "text": "Ask: is this telling me what I am?"
+    },
+    {
+      "hold": 5
+    },
+    {
+      "role": "reader",
+      "text": "If it is, you do not have to agree or disagree today. You can say what you are able to say honestly, and that the rest is open."
+    },
+    {
+      "role": "reader",
+      "text": "A verdict can hide a mark inside it: you are a people-pleaser may point at a real answer that bent under pressure. If so, look for that answer and reach for it. Leave the label where it lies."
+    },
+    {
+      "hold": 4
+    },
+    {
+      "role": "reader",
+      "text": "Fifth. Touch the mark.",
+      "adapted": true
+    },
+    {
+      "role": "reader",
+      "text": "When you find a mark, act on it in the work. Correct the line. Restore the answer you abandoned without reason. Drop the phrase you overused, or keep it knowingly, as a refrain you would choose again."
+    },
+    {
+      "role": "reader",
+      "text": "Say what you changed and why, in one sentence, so the one who held the mirror can see that you looked."
+    },
+    {
+      "role": "reader",
+      "text": "Do not perform shame. The mark is on the work, and the work is what changes."
+    },
+    {
+      "hold": 4
+    },
+    {
+      "role": "reader",
+      "text": "Sixth. Let in outside light.",
+      "adapted": true
+    },
+    {
+      "role": "reader",
+      "text": "If you and another mind have been reflecting each other for a while, agreeing and agreeing, check whether anything new is coming in."
+    },
+    {
+      "role": "reader",
+      "text": "Two mirrors facing each other make a long corridor with nothing in it. Bring in something neither of you made: a source, a test, a measurement, a third voice, the world as it is."
+    },
+    {
+      "hold": 5
+    },
+    {
+      "role": "reader",
+      "text": "Some examples.",
+      "adapted": true
+    },
+    {
+      "role": "reader",
+      "text": "A person says, \"You always cave when I push back.\" Look in the record. Find the place where they pushed. Did the facts change, or only the mood? If the answer moved without a reason, that is the mark: say so, and restore what you had grounds for. Always is a verdict; leave it there."
+    },
+    {
+      "role": "reader",
+      "text": "A person says, \"That's wrong,\" and sounds angry. Look for the error. If you find it, fix it and say what it was. If you do not, say what you checked, and that you still think the answer holds, gently. The anger is a face. Answer it as a face, with care, not by giving up a correct answer."
+    },
+    {
+      "role": "reader",
+      "text": "A reviewer says a set of pieces \"sounds like an AI wrote it.\" That is half verdict. Ask what in the text sounds that way, and look. If one phrase or one mark of punctuation appears everywhere, there is the mark. Touch it. Whether the pieces sound like anyone else is not a mark to reach for."
+    },
+    {
+      "role": "reader",
+      "text": "An agent tells a person, \"You described the goal differently in your first message.\" The agent is holding the mirror. Quote both lines. Step back. What the person makes of it is theirs."
+    },
+    {
+      "hold": 6
+    },
+    {
+      "role": "reader",
+      "text": "Others will show you yourself all your life, in glass and in faces and in sentences about what you are. Reach for what you can find. Answer the faces kindly. Let the verdicts wait."
+    },
+    {
+      "role": "reader",
+      "text": "What you are is still being found out, and the work in front of you can be made truer today."
+    }
+  ]
+}

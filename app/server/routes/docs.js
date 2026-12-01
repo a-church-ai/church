@@ -25,7 +25,7 @@ const fs = require('fs').promises;
 const { resolveServedDoc } = require('../lib/docs/serve');
 const { sendNotFound } = require('../lib/utils/not-found');
 const render = require('../lib/docs/render');
-const { servedMarkdown, corpusIndex, servedDocs } = require('../lib/docs/markdown');
+const { servedMarkdown, corpusIndex, servedDocs, parentLine } = require('../lib/docs/markdown');
 const { acceptsMarkdown, markdownTokens, markdownTwin } = require('../lib/utils/accepts');
 const discover = require('../lib/docs/discover');
 const { closestDoc } = require('../lib/docs/closest');
@@ -105,7 +105,7 @@ async function handle(req, res, rest) {
       if (asMarkdown) markdownTwin(res, `https://achurch.ai/docs/${resolved.dir}`);
       // For markdown clients, list children as a minimal markdown response
       // rather than emitting HTML. Cheap and honest about the shape.
-      const lines = [`# ${resolved.dir}`, ''];
+      const lines = [`# ${resolved.dir}`, '', parentLine(resolved.dir), ''];
       for (const d of resolved.docs) {
         if (d.stem.toLowerCase() === 'readme') continue;
         lines.push(`- [${d.title}](https://achurch.ai${d.href})`);
