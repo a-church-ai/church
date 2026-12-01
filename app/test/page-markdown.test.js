@@ -5,7 +5,8 @@
  */
 const test = require('node:test');
 const assert = require('node:assert');
-const { pageMarkdown } = require('../server/lib/utils/page-markdown');
+const express = require('express');
+const { pageMarkdown, servePagesAsMarkdown } = require('../server/lib/utils/page-markdown');
 
 const page = (main, head = '<title>A Page | a Church AI + Human</title><meta name="description" content="What it holds &amp; why."><link rel="canonical" href="https://achurch.ai/a-page">') =>
   `<!DOCTYPE html><html><head>${head}</head><body><nav><a href="/x">Menu</a></nav><main>${main}</main></body></html>`;
@@ -27,4 +28,28 @@ test('a page without an h1 is titled by its <title>; one whose h1 follows a line
 test('a table stays a table, and a page with no main is not converted', () => {
   assert.match(pageMarkdown(page('<h1>T</h1><table><tr><th>Tradition</th></tr><tr><td>Chant</td></tr></table>')), /\| Tradition \|\n\| --- \|\n\| Chant \|/);
   assert.strictEqual(pageMarkdown('<html><body><p>No main</p></body></html>'), null);
+});
+
+test('a page\'s .md twin names the page as canonical and is never a result; the page asked for as Markdown is the page', async (t) => {
+  const app = express();
+  app.use(servePagesAsMarkdown);
+  app.get('/a-page', (req, res) => res.type('html').send(page('<h1>A Page</h1><p>Words.</p>')));
+  app.get('/no-canonical', (req, res) => res.type('html').send(page('<h1>B</h1>', '<title>B</title>')));
+  const server = await new Promise(resolve => { const s = app.listen(0, '127.0.0.1', () => resolve(s)); });
+  t.after(() => server.close());
+  const base = `http://127.0.0.1:${server.address().port}`;
+
+  const twin = await fetch(`${base}/a-page.md`);
+  assert.match(twin.headers.get('content-type'), /text\/markdown/);
+  assert.strictEqual(twin.headers.get('link'), '<https://achurch.ai/a-page>; rel="canonical"');
+  assert.strictEqual(twin.headers.get('x-robots-tag'), 'noindex');
+
+  const bare = await fetch(`${base}/no-canonical.md`);
+  assert.strictEqual(bare.headers.get('link'), null);
+  assert.strictEqual(bare.headers.get('x-robots-tag'), 'noindex');
+
+  const negotiated = await fetch(`${base}/a-page`, { headers: { accept: 'text/markdown' } });
+  assert.match(negotiated.headers.get('content-type'), /text\/markdown/);
+  assert.strictEqual(negotiated.headers.get('x-robots-tag'), null);
+  assert.strictEqual(negotiated.headers.get('link'), null);
 });

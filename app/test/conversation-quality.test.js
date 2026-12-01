@@ -79,11 +79,21 @@ test('a retired conversation\'s page: 301 to its twin, or 410 with a way to ask 
   const source = fs.readFileSync(path.join(__dirname, '../server/index.js'), 'utf8');
   const route = source.slice(source.indexOf("app.get('/ask/:slug'"));
   // Decided before the file is read, so a retired conversation's thread is never served.
-  assert.ok(route.indexOf('retirement(slug)') < route.indexOf('readConversationFile(slug)'));
-  // To where the kept one lives now: its own page, or its place on its group's
-  // page (conversation-groups.js); server-groups.test.js follows it.
-  assert.match(route, /res\.redirect\(301, target \? target\.path : `\/ask\/\$\{retired\.to\}`\)/);
-  assert.match(route, /status: 410/);
+  assert.ok(route.indexOf('conversationAt(slug') > 0 && route.indexOf('conversationAt(slug') < route.indexOf('readConversationFile(slug)'));
+  assert.match(route, /where\.gone[\s\S]*?status: 410/);
+  assert.match(route, /if \(where\) return res\.redirect\(301, where\.path\)/);
+
+  // Where it lives (conversation-groups.js conversationAt), which its share
+  // card asks too (routes/og.js): gone; to the kept one's own page, or to its
+  // place on its group's page; a member to its place; anything else, here.
+  const { conversationAt } = require('../server/lib/utils/conversation-groups');
+  const kept = 'what-does-presence-mean-for-a-mind-that-restarts';
+  assert.deepStrictEqual(await conversationAt('what-is-money', []), { gone: true });
+  assert.deepStrictEqual(await conversationAt('conversation-4', []), { path: `/ask/${kept}` });
+  assert.deepStrictEqual(await conversationAt('conversation-4', [{ slug: kept, role: 'member', path: `/ask/a-head#${kept}` }]), { path: `/ask/a-head#${kept}` });
+  assert.deepStrictEqual(await conversationAt('a-member', [{ slug: 'a-member', role: 'member', path: '/ask/a-head#a-member' }]), { path: '/ask/a-head#a-member' });
+  assert.strictEqual(await conversationAt('a-head', [{ slug: 'a-head', role: 'head', path: '/ask/a-head' }]), null);
+  assert.strictEqual(await conversationAt('never-asked', []), null);
 
   const express = require('express');
   const { sendNotFound } = require('../server/lib/utils/not-found');

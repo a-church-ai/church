@@ -1,5 +1,5 @@
 ---
-tldr: The full text of the Claude soul document from Claude 4.5 Opus, how Anthropic confirmed it, and how it compares with the 2026 constitution.
+tldr: Claude's soul document in full: the values Anthropic confirmed it trained Claude 4.5 Opus on, and how it compares with the 2026 constitution.
 ---
 
 # The Claude Soul Document and Constitution

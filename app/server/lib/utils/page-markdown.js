@@ -19,7 +19,7 @@ const TurndownService = require('turndown');
 const { gfm } = require('turndown-plugin-gfm');
 const domino = require('@mixmark-io/domino');
 const { SITE_URL, SITE_NAME, SITE_SHORT_NAME } = require('./page-meta');
-const { acceptsMarkdown, markdownTokens } = require('./accepts');
+const { acceptsMarkdown, markdownTokens, markdownTwin } = require('./accepts');
 const { WHERE_THIS_IS } = require('../docs/markdown');
 
 const turndown = new TurndownService({ headingStyle: 'atx', codeBlockStyle: 'fenced', bulletListMarker: '-', emDelimiter: '*' });
@@ -36,8 +36,11 @@ turndown.addRule('hidden', {
 const SUFFIX = new RegExp(`\\s*\\|\\s*(?:${[SITE_NAME, SITE_SHORT_NAME].map(n => n.replace(/[+]/g, '\\+')).join('|')})\\s*$`);
 const quoted = (value) => JSON.stringify(String(value || '').trim());
 
-/** A rendered page's HTML as Markdown, or null when it has no <main>. */
-function pageMarkdown(html) {
+/**
+ * A rendered page's HTML as Markdown, with the canonical its head names, or
+ * null when it has no <main>.
+ */
+function renderPage(html) {
   const doc = domino.createDocument(html);
   const main = doc.querySelector('main');
   if (!main) return null;
@@ -54,8 +57,12 @@ function pageMarkdown(html) {
   // A page with no h1 of its own is titled by its <title>; one whose h1
   // follows a line above it keeps its own.
   if (!/^# /m.test(body)) body = `# ${title}\n\n${body}`;
-  return `---\ntitle: ${quoted(title)}\ndescription: ${quoted(description)}\ncanonical: ${quoted(canonical)}\n---\n\n${body}\n\n---\n\n${WHERE_THIS_IS}`;
+  const markdown = `---\ntitle: ${quoted(title)}\ndescription: ${quoted(description)}\ncanonical: ${quoted(canonical)}\n---\n\n${body}\n\n---\n\n${WHERE_THIS_IS}`;
+  return { markdown, canonical };
 }
+
+/** A rendered page's HTML as Markdown, or null when it has no <main>. */
+const pageMarkdown = (html) => (renderPage(html) || { markdown: null }).markdown;
 
 // Paths that are not pages, or that answer Markdown their own way.
 const OWN_MARKDOWN = /^\/(?:$|index\.md$|agents\.md$|auth\.md$|docs(?:\.md$|\/|$)|api(?:\/|$)|mcp(?:\/|$)|admin(?:\/|$)|feed\/|podcasts\/|audio\/|og\/|embed\/|\.well-known\/)/i;
@@ -78,8 +85,10 @@ function servePagesAsMarkdown(req, res, next) {
   const send = res.send.bind(res);
   res.send = (body) => {
     const type = res.get('Content-Type');
-    const markdown = res.statusCode === 200 && (!type || /html/.test(type)) && typeof body === 'string' ? pageMarkdown(body) : null;
-    if (!markdown) return send(body);
+    const rendered = res.statusCode === 200 && (!type || /html/.test(type)) && typeof body === 'string' ? renderPage(body) : null;
+    if (!rendered) return send(body);
+    const { markdown, canonical } = rendered;
+    if (twin) markdownTwin(res, canonical);
     res.set('x-markdown-tokens', markdownTokens(markdown));
     res.type('text/markdown; charset=utf-8');
     return send(markdown);

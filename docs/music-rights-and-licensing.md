@@ -1,5 +1,5 @@
 ---
-tldr: Where aChurch.ai's recordings come from and on what terms. The songs heard on achurch.ai are made with ElevenLabs Music, the spoken pieces with ElevenLabs voices, and the songs' first recordings, in their music videos, with Suno. What each set of terms allows, what the sanctuary does with it, and two questions still open.
+tldr: What Suno's paid plan and ElevenLabs Music each allow for the sanctuary's songs. The first recordings, in the music videos, were made with Suno; the songs heard on achurch.ai now, with ElevenLabs Music, and the spoken pieces with ElevenLabs voices. What each set of terms allows, what the sanctuary does with it, and two questions still open.
 ---
 
 # Music Rights and Licensing

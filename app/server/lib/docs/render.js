@@ -377,15 +377,18 @@ function placeFilter(bodyHtml, filterHtml) {
 
 // A page's <title>: its title, and the site's name when both fit (page-meta.js
 // siteTitle). The heading on the page keeps its full title; a document is not
-// edited for its tab.
-const docTitle = title => siteTitle(title);
+// edited for its tab. A playlist's says it is one, so "Hymns" the playlist
+// and "Hymns" the section are told apart in a results page (the one title
+// two pages shared, Search Console 2026-11-30); test/navigation.test.js holds
+// every served document's title unique.
+const docTitle = (title, { playlist = false } = {}) => siteTitle(title, playlist ? ' playlist' : '');
 
 // Full page shell: the top bar, the section sidebar on the left inside a
 // section, the article, and the contents rail on the right when there is one.
 // Below 1024px the sidebar hides and opens in the drawer instead.
 async function renderPageShell({ urlPath, title, description, canonicalUrl, bodyHtml, contents = [], breadcrumbs, categoryLabel, githubUrl, isIndex = false, filter = isIndex, scripts = [], headerExtra = '', recording = null, playlist = null, video = null, published = null }) {
   const currentPath = urlPath ? `/docs/${urlPath}` : '/docs';
-  const pageTitle = docTitle(title);
+  const pageTitle = docTitle(title, { playlist: Boolean(playlist) });
   // Every page that reaches this point is served, and indexable unless it is a
   // document whose publication date is still to come (discover.js
   // isPublished): unlisted until then, so noindex. Internal working categories

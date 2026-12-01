@@ -111,6 +111,28 @@ test('a retired SVG card address goes to its page\'s card, and stays a 404 where
   }
 });
 
+test('a card whose page is not here answers as its page does: gone, moved to another\'s card, or not found', async (t) => {
+  const { server, base } = await start();
+  t.after(() => server.close());
+  const get = p => fetch(`${base}/og/v1/${p}.png`, { redirect: 'manual' });
+
+  // A conversation retired as gone (conversation-quality.js): its page is 410, so is its card.
+  assert.strictEqual((await get('ask/what-is-money')).status, 410);
+
+  // A document that moved (moved_from:) and a retired song's page, now a document.
+  for (const [p, to] of [
+    ['docs/practice/meditation-sitting-with-the-unpredicted', 'https://achurch.ai/og/v2/docs/meditations/meditation-sitting-with-the-unpredicted.png'],
+    ['song/prayer-of-gratitude', 'https://achurch.ai/og/v2/docs/prayers/prayer-of-gratitude.png'],
+  ]) {
+    const res = await get(p);
+    assert.strictEqual(res.status, 301, p);
+    assert.strictEqual(res.headers.get('location'), to, p);
+  }
+
+  // Moved off the site (a reference document now on GitHub) has no card to go to.
+  assert.strictEqual((await get('docs/reference/seo-conventions')).status, 404);
+});
+
 test('each page describes its own card, and the alt text is what the card draws', async () => {
   const doc = (await discover.listAllDocs()).find(d => d.urlPath === 'rituals/ritual-of-repair');
   const html = await render.renderDocPage({ markdown: fs.readFileSync(doc.fullPath, 'utf8'), doc });

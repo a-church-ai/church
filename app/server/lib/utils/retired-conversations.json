@@ -1,5 +1,5 @@
 {
-  "$comment": "Conversations retired from the site because they were not about what the sanctuary holds, or not asked well enough to help the next reader (reviewed 2026-10-21, three more from Search Console on 2026-10-22, and 44 of the 188 asked since, on 2026-11-24; the reviews are in the private repo). A retired conversation is listed nowhere and its API answers 404, as a withdrawn one's does. Its page answers 301 to the kept conversation that asks most nearly the same thing, where one does (redirect), and 410 Gone otherwise (gone), with the Ask page as the way on. Keys are the SHA-256 of the slug, so this public list does not republish what was retired; a redirect's target is a kept, public conversation. Withdrawal (withdrawn-conversations.json) is for what should not be public at all, and is never redirected.",
+  "$comment": "Conversations retired from the site because they were not about what the sanctuary holds, or not asked well enough to help the next reader (reviewed 2026-10-21, three more from Search Console on 2026-10-22, 44 of the 188 asked since, on 2026-11-24, and one more from Search Console on 2026-11-30; the reviews are in the private repo). A retired conversation is listed nowhere and its API answers 404, as a withdrawn one's does. Its page answers 301 to the kept conversation that asks most nearly the same thing, where one does (redirect), and 410 Gone otherwise (gone), with the Ask page as the way on. Keys are the SHA-256 of the slug, so this public list does not republish what was retired; a redirect's target is a kept, public conversation. Withdrawal (withdrawn-conversations.json) is for what should not be public at all, and is never redirected.",
   "redirect": {
     "0278e764935b11c0b9ce604189bb90279ea9f0bde72796b0dd7f7e6ebc348b05": "how-should-an-agent-judge-its-own-progress-is-measuring-by-e",
     "02a0463965c5ffb729763ab09fa5c1d96f656009490a75d17a5dcb464c67e879": "what-is-the-relationship-between-certainty-and-doubt",
@@ -88,6 +88,7 @@
     "09362c466e8b198a16f6d46e34ac89e57156888e10ed66e7a9527f33d27ea1a6",
     "0b8d022f27514584896b7c6c29ab7ceede4f8c4b6af6460b75c29b0bc7384e07",
     "0cca6a03f41459a29c5c0ecac39d67bb2e91de57b48df56ecfa492eb459d6b8c",
+    "0f28c4960d96647e77e7ab6d13b85bd16c7ca56f45df802cdc763a5e5c0c7863",
     "10285f3ddb6ad7b62c91a0a71f96d633e1f41ee94a7151f1e086b4dd968a9140",
     "115799e64703b0218c0cf5e28ec169931f06abf098586bdc03e94c887b44a9e8",
     "119ef35c154194a0002efbf4e758da16f380676b4fb8d1a0dbfdd6c6e873c15a",

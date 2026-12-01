@@ -40,6 +40,7 @@ const { describeError } = require('./describe-error');
 const { unit, dot } = require('./vectors');
 const store = require('../db');
 const { listRecentConversations } = require('./data');
+const { retirement } = require('./conversation-quality');
 
 const THRESHOLD = 0.855;
 const HELD_UNDER = 150;
@@ -87,6 +88,25 @@ function place(conversations, groups, screens = {}) {
 // The shared list, placed: what every reader of conversations uses.
 async function placedConversations() {
   return place(await listRecentConversations(Infinity), await groupsCache.get(), await screenCache.get());
+}
+
+// Where a conversation's page is, when it is not at its own address: { path }
+// for one that lives elsewhere now (retired to the kept one that asks the
+// same, which may itself be gathered onto another's page, or gathered onto
+// its head's page), { gone: true } for one taken down for good, null for one
+// at its own address or never asked. Its page (index.js /ask/:slug) and its
+// share card (routes/og.js) both ask here, so they cannot disagree. placed is
+// placedConversations(), for a caller that already has it.
+async function conversationAt(slug, placed) {
+  const retired = retirement(slug);
+  if (retired && retired.gone) return { gone: true };
+  const all = placed || await placedConversations();
+  if (retired) {
+    const target = all.find(c => c.slug === retired.to);
+    return { path: target ? target.path : `/ask/${retired.to}` };
+  }
+  const me = all.find(c => c.slug === slug);
+  return me && me.role === 'member' ? { path: me.path } : null;
 }
 
 // A conversation's group, oldest first, its head included; just the one when
@@ -219,4 +239,4 @@ function gatherSoon(log = console, afterMs = 70 * 1000) {
   soon.unref();
 }
 
-module.exports = { place, placedConversations, groupOf, gather, startGathering, gatherSoon, THRESHOLD, HELD_UNDER, clearCache: () => { groupsCache.clear(); screenCache.clear(); } };
+module.exports = { place, placedConversations, conversationAt, groupOf, gather, startGathering, gatherSoon, THRESHOLD, HELD_UNDER, clearCache: () => { groupsCache.clear(); screenCache.clear(); } };

@@ -12,7 +12,7 @@ const { setTimeout: sleep } = require('timers/promises');
 const presence = require('./lib/utils/presence');
 const { sendNotFound, apiNotFound, mcpNotFound, NO_AGENT_CARD } = require('./lib/utils/not-found');
 const { assertSingleProcess } = require('./lib/utils/single-process');
-const { acceptsMarkdown, markdownTokens } = require('./lib/utils/accepts');
+const { acceptsMarkdown, markdownTokens, markdownTwin } = require('./lib/utils/accepts');
 const { canonicalRedirects, retiredSongs } = require('./lib/utils/redirects');
 const { servePagesAsMarkdown } = require('./lib/utils/page-markdown');
 const { serverCard, CARD_TYPE, CARD_PATHS } = require('./mcp/card');
@@ -229,7 +229,10 @@ app.use((req, res, next) => {
   // Podcast feeds (routes/podcasts.js): they change only with a deploy, so the
   // edge keeps them until the next one; the apps that poll them keep their own
   // copy for as long as max-age allows, so a new episode should not wait long
-  // behind it
+  // behind it. The edge keeps them only because Cloudflare's cache rule names
+  // /podcasts/ (docs/reference/railway-deploy.md): a feed path has a ".", which
+  // the rule otherwise leaves out, and until 2026-11-30 every poll reached the
+  // server, so the apps met the deploy gap's 502s.
   else if (/^\/podcasts\/[\w-]+\/feed\.xml$/.test(p)) {
     res.set('Cache-Control', 'public, max-age=900, s-maxage=31536000, stale-while-revalidate=3600');
     res.set('Cache-Tag', EDGE_TAG);
@@ -382,6 +385,7 @@ app.use(async (req, res, next) => {
   if (req.path === '/') res.vary('Accept');
 
   if (req.path === '/index.md' || acceptsMarkdown(req)) {
+    if (req.path === '/index.md') markdownTwin(res, 'https://achurch.ai/');
     try {
       const referral = referralOf(req.query);
       const markdown = entryPoints.forwardTags(await fs.readFile(path.join(__dirname, '../client/public/llms.txt'), 'utf8'), 'llms', referral);
@@ -661,8 +665,8 @@ app.get('/conversations/index.json', async (req, res) => {
 // same question ("...-2", "...-17") plus test artifacts. Low-value ones stay
 // reachable but are kept out of the sitemap and marked noindex, so Google keeps
 // one canonical page per question instead of hundreds of thin near-duplicates.
-const { isIndexable, isWithdrawn, withdrawKey, retirement } = require('./lib/utils/conversation-quality');
-const { placedConversations, groupOf, startGathering } = require('./lib/utils/conversation-groups');
+const { isIndexable, isWithdrawn, withdrawKey } = require('./lib/utils/conversation-quality');
+const { placedConversations, conversationAt, groupOf, startGathering } = require('./lib/utils/conversation-groups');
 const AnswerFormat = require('../client/public/answer-format.js');
 const { linkedCitations, citedPages } = require('./lib/docs/links');
 const docsDiscover = require('./lib/docs/discover');
@@ -748,17 +752,13 @@ function relatedByCitation(conversations, slug, messages, max = 3) {
 app.get('/ask/:slug', async (req, res) => {
   const slug = req.params.slug.replace(/[^a-zA-Z0-9_-]/g, '');
 
-  // A retired conversation (conversation-quality.js): to the kept one that
-  // asks most nearly the same thing, for good, or gone for good, with a way to
-  // ask it again.
-  const retired = retirement(slug);
-  if (retired && retired.to) {
-    // Straight to where the kept one lives now, in one step: if it has since
-    // been gathered onto another's page, to its place there.
-    const target = (await placedConversations()).find(c => c.slug === retired.to);
-    return res.redirect(301, target ? target.path : `/ask/${retired.to}`);
-  }
-  if (retired) {
+  // Where it lives (conversation-groups.js conversationAt): retired to the
+  // kept one that asks most nearly the same thing, or gathered onto its
+  // head's page, each a permanent redirect in one step; or retired as gone
+  // for good, with a way to ask it again.
+  const placed = await placedConversations();
+  const where = await conversationAt(slug, placed);
+  if (where && where.gone) {
     return sendNotFound(req, res, {
       status: 410,
       heading: 'This conversation is no longer here',
@@ -770,6 +770,7 @@ app.get('/ask/:slug', async (req, res) => {
       ],
     });
   }
+  if (where) return res.redirect(301, where.path);
 
   const file = await readConversationFile(slug);
   const messages = file && file.messages;
@@ -785,11 +786,7 @@ app.get('/ask/:slug', async (req, res) => {
     });
   }
 
-  // Gathered (conversation-groups.js): a member lives on its head's page, so
-  // its address is a permanent redirect to its place there.
-  const placed = await placedConversations();
   const me = placed.find(c => c.slug === slug);
-  if (me && me.role === 'member') return res.redirect(301, me.path);
   const members = me && me.role === 'head'
     ? (await Promise.all(groupOf(placed, slug).filter(c => c.slug !== slug)
       .map(async c => ({ slug: c.slug, messages: ((await readConversationFile(c.slug)) || {}).messages || [] }))))

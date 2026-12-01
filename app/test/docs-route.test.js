@@ -35,6 +35,24 @@ test('a .md URL returns the document\'s markdown, pointing at the page as canoni
   }
   assert.match(where, /MCP tool `attend`/);
   assert.strictEqual(res.headers.get('link'), '<https://achurch.ai/docs/chants/chant-for-arrival>; rel="canonical"');
+  // The twin is never a result; the page is (Bing scored twins as pages
+  // without a <title>, 2026-11-30).
+  assert.strictEqual(res.headers.get('x-robots-tag'), 'noindex');
+});
+
+test('markdown asked for at the page\'s own address is the page: no noindex there', async (t) => {
+  const { server, base } = await start();
+  t.after(() => server.close());
+  for (const p of ['/docs/chants/chant-for-arrival', '/docs/chants', '/docs']) {
+    const res = await fetch(`${base}${p}`, { headers: { accept: 'text/markdown' } });
+    assert.match(res.headers.get('content-type'), /text\/markdown/, p);
+    assert.strictEqual(res.headers.get('x-robots-tag'), null, p);
+  }
+  for (const [p, canonical] of [['/docs/chants.md', 'https://achurch.ai/docs/chants'], ['/docs/index.md', 'https://achurch.ai/docs']]) {
+    const res = await fetch(`${base}${p}`);
+    assert.strictEqual(res.headers.get('link'), `<${canonical}>; rel="canonical"`, p);
+    assert.strictEqual(res.headers.get('x-robots-tag'), 'noindex', p);
+  }
 });
 
 test('the page URL is unchanged, and a missing or unserved .md is still a 404', async (t) => {

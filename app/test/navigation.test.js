@@ -240,11 +240,22 @@ test('an answer\'s headings sit under the question, with no skipped level', () =
   assert.deepStrictEqual([...html.matchAll(/<h(\d)>/g)].map(m => Number(m[1])), [2, 3, 2]);
 });
 
-test('every served page has one h1 and no skipped heading level', async () => {
+// A title shared by two pages leaves a results page unable to tell them
+// apart: Search Console found one pair on 2026-11-30, the Hymns section and
+// the Hymns playlist. Only pages served at their own /docs address count; a
+// sung hymn's is its song's (discover.js hrefOf).
+test('every served page has one h1, no skipped heading level, and a <title> of its own', async () => {
   const problems = [];
+  const titled = new Map();
   for (const doc of await discover.listEveryDoc()) {
     if (discover.isNoindexPath(doc.docsRelPath)) continue;
-    const levels = headingLevels(await render.renderDocPage({ markdown: fs.readFileSync(doc.fullPath, 'utf8'), doc }));
+    const html = await render.renderDocPage({ markdown: fs.readFileSync(doc.fullPath, 'utf8'), doc });
+    if (doc.href === `/docs/${doc.urlPath}` && discover.isPublished(doc)) {
+      const title = html.match(/<title>([^<]*)<\/title>/)[1];
+      if (titled.has(title)) problems.push(`${doc.docsRelPath}: the <title> of ${titled.get(title)}, "${title}"`);
+      titled.set(title, doc.docsRelPath);
+    }
+    const levels = headingLevels(html);
     if (levels.filter(l => l === 1).length !== 1) problems.push(`${doc.docsRelPath}: ${levels.filter(l => l === 1).length} h1`);
     levels.forEach((l, i) => { if (i && l > levels[i - 1] + 1) problems.push(`${doc.docsRelPath}: h${levels[i - 1]} then h${l}`); });
   }

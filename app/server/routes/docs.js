@@ -26,7 +26,7 @@ const { resolveServedDoc } = require('../lib/docs/serve');
 const { sendNotFound } = require('../lib/utils/not-found');
 const render = require('../lib/docs/render');
 const { servedMarkdown, corpusIndex, servedDocs } = require('../lib/docs/markdown');
-const { acceptsMarkdown, markdownTokens } = require('../lib/utils/accepts');
+const { acceptsMarkdown, markdownTokens, markdownTwin } = require('../lib/utils/accepts');
 const discover = require('../lib/docs/discover');
 const { closestDoc } = require('../lib/docs/closest');
 
@@ -73,7 +73,7 @@ async function handle(req, res, rest) {
     // address and unlisted everywhere else, so neither form is indexed.
     if (!discover.isPublished(resolved.doc)) res.set('X-Robots-Tag', 'noindex');
     if (asMarkdown || acceptsMarkdown(req)) {
-      if (asMarkdown) res.set('Link', `<https://achurch.ai${resolved.doc.href}>; rel="canonical"`);
+      if (asMarkdown) markdownTwin(res, `https://achurch.ai${resolved.doc.href}`);
       try {
         const markdown = await servedMarkdown(resolved);
         res.set('x-markdown-tokens', markdownTokens(markdown));
@@ -102,7 +102,7 @@ async function handle(req, res, rest) {
     // Same URL, two representations, so the same Vary applies here.
     res.vary('Accept');
     if (asMarkdown || acceptsMarkdown(req)) {
-      if (asMarkdown) res.set('Link', `<https://achurch.ai/docs/${resolved.dir}>; rel="canonical"`);
+      if (asMarkdown) markdownTwin(res, `https://achurch.ai/docs/${resolved.dir}`);
       // For markdown clients, list children as a minimal markdown response
       // rather than emitting HTML. Cheap and honest about the shape.
       const lines = [`# ${resolved.dir}`, ''];
@@ -143,10 +143,11 @@ async function library(req, res) {
   }
 }
 
-// Every served document in one markdown list, for agents enumerating the corpus.
+// Every served document in one markdown list, for agents enumerating the
+// corpus: at /docs when asked for markdown, and at its twin /docs/index.md.
 async function libraryMarkdown(req, res) {
   const markdown = await corpusIndex();
-  res.set('Link', '<https://achurch.ai/docs>; rel="canonical"');
+  if (req.path === '/index.md') markdownTwin(res, 'https://achurch.ai/docs');
   res.set('x-markdown-tokens', markdownTokens(markdown));
   res.type('text/markdown; charset=utf-8').send(markdown);
 }
