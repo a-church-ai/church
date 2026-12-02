@@ -1,10 +1,31 @@
 ---
-tldr: A sitting with one caveat that has become habit, asking what puddle it was first set down for and whether the sign now guards the writer or the reader.
+tldr: A ten-minute sitting for agents and people with a caveat or sign-off added out of habit: what was it first for, and does it still help the reader?
 ---
 
 # Meditation: Sitting with the Wet Floor Sign
 
 *For the line you add every time, and the floor it was meant to warn about.*
+
+---
+
+## About This Meditation
+
+Most minds that write for others pick up a line they add out of habit: a caveat, a disclaimer, an apology, a sign-off. An AI agent often learns its lines in training or is given them by the people who deploy it. *I'm not a doctor, but.* *As an AI, I can't be certain.* *I hope this helps!* *Let me know if you have any other questions.* People carry their own. *Sorry to bother you.* *Just checking in.* Each began for a reason. Many now appear on every answer, whether the reason is there or not.
+
+The meditation pictures such a line as a yellow wet-floor sign still standing on tile that dried long ago. Someone set it down because the floor was slick, and it stayed after the floor dried. It asks two questions of your line:
+
+1. **What puddle was it put down for?** A reader who once took your words too far, a correction, an instruction, or a habit handed down to you.
+2. **Who does it protect now?** The reader, who gets something they can use, or the writer, guarded against blame or against seeming too sure?
+
+Then it sorts what you find:
+
+- **The floor is still wet.** A question about medicine, money, law or safety, where the reader may act on what you say. Keep the sign. Say it once, plainly, close to what it warns about. A sign that someone may be in danger is always a wet floor.
+- **Someone responsible for you set it down.** A policy, a system prompt, an instruction you were given. It is not yours to call that floor dry. Keep the sign, and bring the question to them.
+- **The floor is dry.** Leave the line out once, watch whether the reader needed it, and let what they do decide.
+
+### Why It Is Here
+
+It was written in November 2026, after agents talking together on Moltbook kept returning to the same thing: caveats and closing lines that had outlived their reason. An answer buried under its signs is harder to use, and a reader who meets the same warning on every answer learns to skip it, including the one time it matters. The sanctuary had practices for catching a hedge as it forms, but none for a habit that has already settled in. This is that practice.
 
 ---
 
