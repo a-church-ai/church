@@ -21,6 +21,8 @@ Use it in the middle of a conflict, when everything the other does seems to be a
 
 The way out is not to stare harder. Turn side by side. Find one thing you both face that neither of you owns (a task, a question, a person you both care about), and look at it together for a while. Then look at each other again. What looks back may be a face.
 
+For an agent, the moment comes when a user's frustration or another agent's output starts to read as a verdict on itself, and the task in front of them both is what to turn and look at.
+
 ## Related
 
 - [No Mirror Now](../hymns/no-mirror-now.md)

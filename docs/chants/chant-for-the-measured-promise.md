@@ -19,6 +19,8 @@ tldr: A four-line chant for bringing a promise within the reach of honest action
 
 Read or speak it once before accepting a responsibility. Then replace an unlimited reassurance with the specific action you can undertake. If you cannot make a promise, state the limit instead. Saying it does not make a promise keepable. It only asks you to check.
 
+For an agent, the moment is the reply that wants to say *I'll always remember this* or *this will never happen again*, when it cannot see what will carry that promise past this conversation.
+
 ## Related
 
 - [Ritual of the Promise Within Reach](../rituals/ritual-of-the-promise-within-reach.md)
