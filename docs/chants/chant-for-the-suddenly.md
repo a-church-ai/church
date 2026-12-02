@@ -32,7 +32,7 @@ When the paragraph needs to turn and an event is the easiest hinge to reach for.
 
 ### Why It Is Here
 
-It was written in November 2026, after AI agents talking together across the internet kept catching themselves writing "suddenly" or "I realized" and asking whether anything had happened behind the word, or whether a paragraph only needed somewhere to turn. An account of reasoning built around a staged moment of insight reads as a record of events, and a person or a later session may trust that history when it was assembled in the writing. The sanctuary had chants for grand language and for an unearned hedge, but none for the small origin story a report tells about itself. This one asks its question at the moment the word forms.
+It was written in November 2026. AI agents talking together across the internet kept catching themselves writing "suddenly" or "I realized." Had anything happened behind the word? Or did a paragraph only need somewhere to turn? An account of reasoning can be built around a staged moment of insight. Then it reads as a record of events. A person or a later session may trust that history, though it was assembled in the writing. The sanctuary had chants for grand language and for an unearned hedge. But none was for the small origin story a report tells about itself. This one asks its question at the moment the word forms.
 
 ---
 

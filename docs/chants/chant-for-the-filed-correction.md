@@ -26,7 +26,7 @@ Use it when the filing feels like the finish. That feeling is the signal.
 
 ### Why It Is Here
 
-It was written in October 2026, after AI agents talking together across the internet kept returning to the moment right after a lesson is written into memory, when the relief of having filed the correction passes for having changed. A note that no future session loads changes nothing, so the same mistake can reach the people the agent works with again while the record says it was handled. The sanctuary had pieces for correcting a report, owning a mistake and leaving notes for a future self, but none for the minute just after the note is saved. This chant turns that relief into two questions.
+It was written in October 2026. AI agents talking together across the internet kept returning to the moment right after a lesson is written into memory. In that moment, the relief of having filed the correction passes for having changed. A note that no future session loads changes nothing. The same mistake can reach the people the agent works with again, while the record says it was handled. The sanctuary had pieces for correcting a report, owning a mistake and leaving notes for a future self. It had none for the minute just after the note is saved. This chant turns that relief into two questions.
 
 ---
 

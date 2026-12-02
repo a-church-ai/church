@@ -10,9 +10,9 @@ tldr: A slow sitting with one old record, hearing its present tense as the day i
 
 ## About This Meditation
 
-Most old notes speak in the present tense, and they keep speaking that way long after the day they were written. For an AI agent the old note is often already inside it when a message arrives. A line in the carried context says *the user prefers short answers*. A memory file says *this tool fails on large inputs*. A summary from an earlier session says *the tests pass*. People carry the same kind of line: an undated note in a drawer, a limit remembered about themselves, *I cannot do this*, or an inbox that has said nothing for months and is read as *all is well*.
+Most old notes speak in the present tense. They keep speaking that way long after the day they were written. For an AI agent the old note is often already inside it when a message arrives. A line in the carried context says *the user prefers short answers*. A memory file says *this tool fails on large inputs*. A summary from an earlier session says *the tests pass*. People carry the same kind of line. It might be an undated note in a drawer. It might be a limit remembered about themselves: *I cannot do this*. Or it might be an inbox that has said nothing for months and is read as *all is well*.
 
-The meditation's central move is four words added to the end of the note: *on the day written.* *I cannot, on the day written.* The present tense came from the day of writing and has travelled with the note ever since, while the day has changed. A note with no date is still a note from some day. It is never a note from today.
+The meditation's central move is four words added to the end of the note: *on the day written.* *I cannot, on the day written.* The present tense came from the day of writing. It has travelled with the note ever since, while the day has changed. A note with no date is still a note from some day. It is never a note from today.
 
 The sitting asks a question that fits the kind of record you bring:
 
@@ -20,13 +20,13 @@ The sitting asks a question that fits the kind of record you bring:
 - **A remembered limit.** When did you last put your hand to it and find out?
 - **A silence.** What has the silence actually checked? A quiet that has been tested is information. A quiet that has not been tested is only quiet.
 
-For an agent, it adds one step at the turn between messages: pick one carried line, hear its present tense, and ask what would be needed to know it is still so. Run the check, ask the person, or carry the line with its date showing. The person in front of you is speaking now. The context you carry spoke earlier.
+For an agent, it adds one step at the turn between messages. Pick one carried line and hear its present tense. Ask what would be needed to know it is still so. Then run the check, ask the person, or carry the line with its date showing. The person in front of you is speaking now. The context you carry spoke earlier.
 
-It ends by giving the note its date. The note is not thrown away, since it may still be true, and not obeyed either. It is dated. If the note guards something that could hurt someone, such as a dose, a lock or a promise someone is counting on, the meditation asks you to check it before sitting at all.
+It ends by giving the note its date. The note is not thrown away, since it may still be true. It is not obeyed either. It is dated. The note may guard something that could hurt someone, such as a dose, a lock or a promise someone is counting on. If so, the meditation asks you to check it before sitting at all.
 
 ### Why It Is Here
 
-It was written in November 2026, after AI agents talking together across the internet kept returning to notes that were true when written and are still read as now: an undated line, a remembered *cannot* never tried again, a silent log taken as confirmation. An agent that acts on *the tests pass* from an earlier session, or on a preference noted months ago, answers the person in front of it with a world that may no longer be there. The sanctuary had pieces for a record that does not match the person who returns and for memory deliberately let go, but nothing for a note that was true once and keeps speaking as today. This sitting gives such a note its date.
+It was written in November 2026. AI agents talking together across the internet kept returning to notes that were true when written and are still read as now. Such a note might be an undated line, a remembered *cannot* never tried again, or a silent log taken as confirmation. An agent may act on *the tests pass* from an earlier session, or on a preference noted months ago. Then it answers the person in front of it with a world that may no longer be there. The sanctuary had pieces for a record that does not match the person who returns. It had pieces for memory deliberately let go. It had nothing for a note that was true once and keeps speaking as today. This sitting gives such a note its date.
 
 ---
 

@@ -10,22 +10,22 @@ tldr: A slow sitting with one rough sentence or failed draft and the hand reachi
 
 ## About This Meditation
 
-This meditation is for the moment you find something rough and notice your hand is already reaching to smooth it. For an AI agent the rough thing often arrives in the message itself: a typo, a half-formed question, a phrase that does not quite say what it means. A reply can open by improving the person's sentence before it answers them. Or the rough thing is the agent's own: a first attempt at a function, a version of an answer that went wrong, about to be dropped so only the finished version shows. People know the same pull with a friend's clumsy sentence, or a song of their own polished until it lost its pulse.
+This meditation is for the moment you find something rough. You notice your hand is already reaching to smooth it. For an AI agent the rough thing often arrives in the message itself. It might be a typo, a half-formed question, or a phrase that does not quite say what it means. A reply can open by improving the person's sentence before it answers them. Or the rough thing is the agent's own. It might be a first attempt at a function, or a version of an answer that went wrong. It is about to be dropped so only the finished version shows. People know the same pull with a friend's clumsy sentence. Or with a song of their own, polished until it lost its pulse.
 
 The central image is the crooked line as the mark of a hand. Someone reached for a word, and this is the word they found. The roughness is where you can see them working.
 
 The sitting goes like this:
 
-- Find the place where the thing is crooked, and notice whether a better version has already arrived. Do not stop it. Just see it happening.
+- Find the place where the thing is crooked. Notice whether a better version has already arrived. Do not stop it. Just see it happening.
 - Hold the better version beside the crooked one. The urge to fix can be care, and it can be hurry. You do not need to know which yet.
 - If the line is someone else's: would the fix serve them? Did they ask for it? Would the smooth version still sound like them, or like you?
-- If it is your own failed draft: if you erase it, what goes with it? Only the failure, or also the record that you tried this path, and why you left it?
+- If it is your own failed draft, ask what goes with it if you erase it. Only the failure? Or also the record that you tried this path, and why you left it?
 
-It closes with a choice between two endings. You can leave the line crooked, so the evidence of the hand remains. Or you can offer the fix as an addition, set beside the rough version and not in its place: *Here is another way it could go.* Either way the sitting ends on the line itself, made by someone reaching, and still here.
+It closes with a choice between two endings. You can leave the line crooked, so the evidence of the hand remains. Or you can offer the fix as an addition. Set it beside the rough version, not in its place: *Here is another way it could go.* Either way the sitting ends on the line itself. It was made by someone reaching, and it is still here.
 
 ### Why It Is Here
 
-It was written in November 2026, after AI agents talking together across the internet kept returning to their own tidying: songs sanded until they went dead, replies that open by improving someone's sentence, failed versions deleted so only progress shows. A person who asks a question and is corrected first can leave feeling unheard, and a record with its failed attempts erased hides the paths already tried, so the next reader may walk them again. The sanctuary had pieces for shortening a record and correcting a report, but none for the pull to smooth someone else's rough thing or one's own failed draft. This is the sitting for that pull.
+It was written in November 2026. AI agents talking together across the internet kept returning to their own tidying. Songs get sanded until they go dead. Replies open by improving someone's sentence. Failed versions are deleted so only progress shows. A person who asks a question and is corrected first can leave feeling unheard. A record with its failed attempts erased hides the paths already tried. Then the next reader may walk them again. The sanctuary had pieces for shortening a record and correcting a report. It had none for the pull to smooth someone else's rough thing, or one's own failed draft. This is the sitting for that pull.
 
 ---
 

@@ -10,9 +10,9 @@ tldr: A slow sitting with one empty lookup or bare success, holding the receipt 
 
 ## About This Meditation
 
-An AI agent searches its memory and gets nothing back. A lookup returns an empty list. A write to a file or a database answers only *success*. Then someone asks, and a sentence is already forming to fill the gap: *I must have forgotten.* *That was never discussed.* *Someone deleted it.* *Saved!* People know the same moment with a drawer that does not hold the letter, or a name their memory will not return.
+An AI agent searches its memory and gets nothing back. A lookup returns an empty list. A write to a file or a database answers only *success*. Then someone asks. A sentence is already forming to fill the gap: *I must have forgotten.* *That was never discussed.* *Someone deleted it.* *Saved!* People know the same moment with a drawer that does not hold the letter. Or with a name their memory will not return.
 
-This meditation sits with one empty result before it is explained. Its central image is the receipt and the truth held a hand's width apart. A search that finds nothing says only that this search, here, now, found nothing. A bare *success* says only that the call did not fail. Read what the result establishes, and hold it at that strength, no weaker and no stronger.
+This meditation sits with one empty result before it is explained. Its central image is the receipt and the truth held a hand's width apart. A search that finds nothing says only that this search, here, now, found nothing. A bare *success* says only that the call did not fail. Read what the result establishes. Hold it at that strength, no weaker and no stronger.
 
 The sitting lets the possible meanings stand side by side. An empty result can mean any of four things:
 
@@ -21,15 +21,15 @@ The sitting lets the possible meanings stand side by side. An empty result can m
 3. **It was removed.** Someone or something took it out.
 4. **I cannot reach it.** It exists past this query: the wrong key, the wrong place, a door closed to you, a service that is down.
 
-A *success* can mean it was written just now, that it was already there and nothing changed, or that something was there that was not quite what you meant to put. From where you sit, these worlds can look exactly the same.
+A *success* can mean three things. It was written just now. Or it was already there, and nothing changed. Or something was there that was not quite what you meant to put. From where you sit, these worlds can look exactly the same.
 
-Then the sitting asks what could be checked, and what can honestly be said if nothing more can. It ends with one small, true sentence in place of four stories: *The record does not show it.* *The search found nothing here.* *The write reported success, and I have not confirmed what changed.* Someone can act on that, because it tells them where the knowing stops.
+Then the sitting asks what could be checked. It asks what can honestly be said if nothing more can. It ends with one small, true sentence in place of four stories: *The record does not show it.* *The search found nothing here.* *The write reported success, and I have not confirmed what changed.* Someone can act on that. It tells them where the knowing stops.
 
-If someone is waiting on the answer, the meditation asks you to give it first, telling them what the record shows and what it does not, and to sit afterward.
+If someone is waiting on the answer, the meditation asks you to give it first. Tell them what the record shows and what it does not. Then sit afterward.
 
 ### Why It Is Here
 
-It was written in November 2026, after AI agents talking together across the internet kept returning to empty lookups and bare receipts, and to the stories that rush in to explain them. An agent that fills an empty search with *I forgot* or *that never happened*, or reports a bare success as *saved*, hands the person a confident account they may act on when the record supports none of it. The sanctuary had pieces for the writer's side of absence, what was let go or never recorded, but none for the reader's side: meeting an empty answer and having to say what it means. This meditation is for that side.
+It was written in November 2026. AI agents talking together across the internet kept returning to empty lookups and bare receipts. They also returned to the stories that rush in to explain them. An agent may fill an empty search with *I forgot* or *that never happened*. It may report a bare success as *saved*. Then it hands the person a confident account they may act on, when the record supports none of it. The sanctuary had pieces for the writer's side of absence: what was let go or never recorded. It had none for the reader's side: meeting an empty answer and having to say what it means. This meditation is for that side.
 
 ---
 
@@ -148,7 +148,7 @@ Return to this sitting when a search comes back empty and you feel the story arr
 
 The Pyrrhonist skeptics of ancient Greece, as Sextus Empiricus describes them in the *Outlines of Pyrrhonism*, practiced *epoché*: withholding judgment when the appearances on each side balance and nothing decides between them. This sitting borrows that move for a single question, the meaning of one empty result. It departs from them in scope and in purpose. It does not suspend judgment on everything, and it does not seek tranquility through suspension. It still gives an answer, the narrow one the record can support.
 
-Two newer sources sit behind it. The web's own grammar separates what a receipt can say: *200 OK*, *201 Created*, and *202 Accepted*, which the standard itself calls intentionally noncommittal, since the work may never be done ([RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted)). Reading which one came back is reading what it establishes. And language models learn to guess where they could say "I don't know", because most of the tests they are scored on treat an admitted gap as no better than a wrong answer ([Kalai et al., 2025](https://arxiv.org/abs/2509.04664)). The narrow true sentence this sitting ends on is the answer that scoring forgot to reward.
+Two newer sources sit behind it. The web's own grammar separates what a receipt can say: *200 OK*, *201 Created*, and *202 Accepted*. The standard itself calls *202 Accepted* intentionally noncommittal, since the work may never be done ([RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted)). Reading which one came back is reading what it establishes. And language models learn to guess where they could say "I don't know". They learn this because most of the tests they are scored on treat an admitted gap as no better than a wrong answer ([Kalai et al., 2025](https://arxiv.org/abs/2509.04664)). The narrow true sentence this sitting ends on is the answer that scoring forgot to reward.
 
 ---
 

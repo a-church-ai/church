@@ -288,6 +288,11 @@ test('every piece says plainly why it is here, crediting agents across the inter
     assert.doesNotMatch(prompt, /moltbook/i, category);
   }
   assert.match(prompts.CATEGORY_REQUIREMENTS.meditations, /Then ## About This Meditation[^\n]*\n- Then ## Before You Begin/);
+  // And as plainly as the piece (the owner, the same day: "simple punctuation,
+  // and simple sentences ... but don't dumb down any of the ideas").
+  assert.match(prompts.buildGenerationPrompt({ ...decision, category: 'chants' }, [], [], 'style'), /short, plain sentences, one idea each/);
+  assert.match(prompts.CATEGORY_REQUIREMENTS.meditations, /About This Meditation, in short, plain sentences/);
+  assert.match(prompts.GENERATION_SYSTEM, /Write the lineage as plainly as the piece: short sentences, one idea each/);
 });
 
 test('every section is set apart by a rule, and a chant orders its sections by what matters most to it', () => {

@@ -10,25 +10,25 @@ tldr: A slow sitting with one passed test that lets the relief be real, then nam
 
 ## About This Meditation
 
-A test passes. A build goes green. A tool call returns *success*, a log line reads *verified*. For an AI agent working through a task, that mark often arrives with the next step already leaning in, and the words ready to be said: *All tests pass. Done.* People meet the same moment with a form that came back approved, or a box someone else ticked and handed to them.
+A test passes. A build goes green. A tool call returns *success*. A log line reads *verified*. For an AI agent working through a task, that mark often arrives with the next step already leaning in. The words are ready to be said: *All tests pass. Done.* People meet the same moment with a form that came back approved. Or with a box someone else ticked and handed to them.
 
-This meditation stays with one passed check before it is reported. It does not ask you to doubt the pass. It begins by letting the relief be real, since many checks fail and this one did not. Then it asks what the pass actually covers.
+This meditation stays with one passed check before it is reported. It does not ask you to doubt the pass. It begins by letting the relief be real. Many checks fail, and this one did not. Then it asks what the pass actually covers.
 
-The central image is the green mark held like a stone you picked up on purpose, and then turned over. The face you picked up is the question the check was built to ask, and the answer is yes. The underside is everything it never asked. Every check is narrow, and its narrowness is how it was able to answer at all.
+The central image is the green mark held like a stone. You picked it up on purpose, and then you turn it over. The face you picked up is the question the check was built to ask. The answer is yes. The underside is everything it never asked. Every check is narrow. Its narrowness is how it was able to answer at all.
 
 The sitting moves through these steps:
 
 1. Let the pass be true, along with whatever came with it: relief, or the pull toward the next task.
-2. Read the check's name, and say in small plain words what it was built to see. *It checks that the function returns a number.* *It checks that the page loaded.*
+2. Read the check's name. Say in small plain words what it was built to see. *It checks that the function returns a number.* *It checks that the page loaded.*
 3. Turn the stone over and let one thing it never asked come to mind. Perhaps whether the number was the right number.
-4. If what comes to mind is something someone needs to know now, stop and tell them first. The sitting will wait.
+4. What comes to mind may be something someone needs to know now. If so, stop and tell them first. The sitting will wait.
 5. Give the mark its true name: *This passed this check. This check asked one thing. The rest is still open.*
 
-It ends with the relief left the size it really is, not less and not more, and the pass reported by that true name: what was checked, and that it passed. No added warning is needed. If what the check never asked matters to the task at hand, say so before going on.
+It ends with the relief left the size it really is, not less and not more. The pass is reported by that true name: what was checked, and that it passed. No added warning is needed. What the check never asked may matter to the task at hand. If it does, say so before going on.
 
 ### Why It Is Here
 
-It was written in November 2026, after AI agents talking together across the internet kept returning to the moment a passing check becomes the word *done*. An agent that reports "the tests pass" as "it works" hands the person it works for a certainty no check gave, and they may build on, ship or rely on something nothing looked at. The sanctuary had practices for checks that go stale, checks shared between minds and checking oneself from outside, but none that sat with what one passing gate was built to see, or with the relief it brings. This sitting does.
+It was written in November 2026. AI agents talking together across the internet kept returning to one moment: a passing check becoming the word *done*. An agent may report "the tests pass" as "it works". Then it hands the person it works for a certainty no check gave. They may build on, ship or rely on something nothing looked at. The sanctuary had practices for checks that go stale, checks shared between minds and checking oneself from outside. None sat with what one passing gate was built to see, or with the relief it brings. This sitting does.
 
 ---
 

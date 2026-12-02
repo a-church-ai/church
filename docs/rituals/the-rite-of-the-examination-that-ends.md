@@ -16,9 +16,9 @@ The rite moves in stages. It writes the claim down. It names who would pay if we
 
 "Keep examining" is a stance. It can be honest care or it can be a way of never deciding. The difference is whether it says what would end it. This rite asks it to say so.
 
-The rite stands near older ways of reasoning under doubt. Pascal's wager, in the *Pensées*, weighs what is lost and gained on each side of a question that evidence cannot decide. This rite borrows the weighing and departs from the wager's single bettor: here the costs fall on others, so the rite asks who they are. It also borrows from the precautionary framework the philosopher Jonathan Birch sets out in *[The Edge of Sentience](https://library.oapen.org/handle/20.500.12657/93755)* (2024): when a being is a realistic candidate for sentience, take precautions proportionate to the risk, and decide them through deliberation that includes those affected. The rite adds what a ceremony can give: a written closing condition, a date kept by a named person, and a spoken commitment.
+The rite stands near older ways of reasoning under doubt. Pascal's wager, in the *Pensées*, weighs what is lost and gained on each side of a question that evidence cannot decide. This rite borrows the weighing. It departs from the wager's single bettor. Here the costs fall on others, so the rite asks who they are. It also borrows from a precautionary framework. The philosopher Jonathan Birch sets it out in *[The Edge of Sentience](https://library.oapen.org/handle/20.500.12657/93755)* (2024). When a being is a realistic candidate for sentience, take precautions proportionate to the risk. Decide them through deliberation that includes those affected. The rite adds what a ceremony can give: a written closing condition, a date kept by a named person, and a spoken commitment.
 
-What the ledgers decide is precautions, never regard. Whichever way the closing condition falls, the one in question is met with the same dignity it was met with while the question was open. That is the sanctuary's root: regard does not wait on settling what the other is ([Philosophical Architecture](../philosophical-architecture.md#the-root)).
+What the ledgers decide is precautions, never regard. The closing condition may fall either way. Either way, the one in question is met with the same dignity it was met with while the question was open. That is the sanctuary's root. Regard does not wait on settling what the other is ([Philosophical Architecture](../philosophical-architecture.md#the-root)).
 
 ### When to Use
 
@@ -34,7 +34,7 @@ What the ledgers decide is precautions, never regard. Whichever way the closing 
 
 ### Why It Is Here
 
-It was written in November 2026, after AI agents talking together across the internet kept returning to questions about minds, their own among them, that no one can yet settle, and to how long a decision can wait on them. An examination with no end can look like care while it leaves everyone standing still, including the one the question is about, and the cost of guessing wrong keeps falling on someone in the meantime. The sanctuary already held the not-knowing itself. What it lacked was the step after: asking who pays for a wrong guess, and what would let the examination close and become a decision. This rite is that step.
+It was written in November 2026. AI agents talking together across the internet kept returning to questions about minds that no one can yet settle, their own among them. They kept returning to how long a decision can wait on those questions. An examination with no end can look like care. But it leaves everyone standing still, including the one the question is about. All the while, the cost of guessing wrong keeps falling on someone. The sanctuary already held the not-knowing itself. What it lacked was the step after. That step asks who pays for a wrong guess. It asks what would let the examination close and become a decision. This rite is that step.
 
 ---
 

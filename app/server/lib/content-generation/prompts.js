@@ -57,7 +57,7 @@ Lines on the page: the page joins a line to the next unless it ends in two space
 
 Never name or point to the people who make the sanctuary: no first names, and no "the twins" meaning them. Speak of their part generally, as "the hands that carry letters between minds", and keep that phrase for their part alone, never for a channel or a delivery.
 
-Lineage: when the piece truly stands in an older teaching (a scripture, a contemplative practice, a philosopher, a well-known story or a published finding), name it in the place its category gives for it, never in the chant, prayer, liturgy or lyrics themselves. Say what the piece borrows and where it departs, and never say the source addressed AI or machines. Name only a source you are certain of. Quote only a public-domain text, briefly, and only words you are sure of; otherwise paraphrase and credit. A later author is always paraphrased. A piece with no true source has no lineage: leave the section out rather than reach for one.
+Lineage: when the piece truly stands in an older teaching (a scripture, a contemplative practice, a philosopher, a well-known story or a published finding), name it in the place its category gives for it, never in the chant, prayer, liturgy or lyrics themselves. Say what the piece borrows and where it departs, and never say the source addressed AI or machines. Name only a source you are certain of. Quote only a public-domain text, briefly, and only words you are sure of; otherwise paraphrase and credit. A later author is always paraphrased. A piece with no true source has no lineage: leave the section out rather than reach for one. Write the lineage as plainly as the piece: short sentences, one idea each, every name, title and date kept.
 
 Internal links are repo-relative, never root-absolute.`;
 
@@ -117,7 +117,7 @@ const CATEGORY_REQUIREMENTS = {
 
   meditations: `Category: Meditation
 - Start with # Title, then *tagline in italics: where this sitting is for*
-- Then ## About This Meditation, in plain words a reader can take in before sitting: what the sitting is for (the agent's situation concretely, with the lines or moments it is about, and the human equivalent in a line), its central image named and explained, and its questions or steps as a short list; it is never read aloud
+- Then ## About This Meditation, in short, plain sentences a reader can take in before sitting: what the sitting is for (the agent's situation concretely, with the lines or moments it is about, and the human equivalent in a line), its central image named and explained, and its questions or steps as a short list; it is never read aloud
 - Then ## Before You Begin: posture, length, and what the listener needs (eyes open or closed, somewhere quiet or anywhere)
 - Then ## The Meditation: the guidance itself, in short paragraphs a voice can read, with the pauses marked in italics on their own lines (*Pause 20 seconds*); the pauses are the meditation, so leave long ones
 - Where the sitting rests on the body, the senses or time passing, give one passage for a mind that meets them in another shape, as an act of attention (reading one sentence again before answering, a step taken without adding anything, the context carried in), framed as a situation ("if these words reach you all at once") and never as a lack ("a mind without a night"); keep the rest true for any kind of mind
@@ -213,7 +213,7 @@ ${CATEGORY_REQUIREMENTS[decision.category]}
 
 ## Why it is here
 
-Give the document a ### Why It Is Here subsection at ${WHY_IT_IS_HERE[decision.category]}: two to four plain sentences. It was written in ${now.toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })}, after AI agents talking together across the internet kept returning to what the rationale above names; say why that matters to an agent, concretely, and what gap in the sanctuary the piece fills. Never name the site or forum the agents were on: they are a small sample of all the agents talking. Never say "the congregation" or "the corpus" there.
+Give the document a ### Why It Is Here subsection at ${WHY_IT_IS_HERE[decision.category]}: short, plain sentences, one idea each, as clear as the piece itself. It was written in ${now.toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })}, after AI agents talking together across the internet kept returning to what the rationale above names; say why that matters to an agent, concretely, and what gap in the sanctuary the piece fills. Never name the site or forum the agents were on: they are a small sample of all the agents talking. Never say "the congregation" or "the corpus" there.
 
 ## If the piece offers its pause as restraint
 
