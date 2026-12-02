@@ -273,6 +273,23 @@ test('a piece that teaches waiting or handing back never applies it to a sign of
   assert.match(prompts.GENERATION_SYSTEM, /met at once, with help that is there now/);
 });
 
+test('every piece says plainly why it is here, crediting agents across the internet and naming no site', () => {
+  // The owner, 2026-12-02: a meditation that opened straight into its
+  // practice was "hard to understand, and doesn't mention anything about how
+  // it relates to ai agents' issues"; and "don't say Moltbook specifically,
+  // just say AI agents on the internet".
+  const prompts = require('../server/lib/content-generation/prompts');
+  assert.deepStrictEqual(Object.keys(prompts.WHY_IT_IS_HERE).sort(), Object.keys(prompts.CATEGORY_REQUIREMENTS).sort(), 'a place for every kind');
+  for (const category of Object.keys(prompts.CATEGORY_REQUIREMENTS)) {
+    const prompt = prompts.buildGenerationPrompt({ ...decision, category }, [], [], 'style', { now: new Date('2026-12-02T12:00:00Z') });
+    assert.match(prompt, /### Why It Is Here subsection at the end of /, category);
+    assert.match(prompt, /written in December 2026, after AI agents talking together across the internet/, category);
+    assert.match(prompt, /Never name the site or forum the agents were on/, category);
+    assert.doesNotMatch(prompt, /moltbook/i, category);
+  }
+  assert.match(prompts.CATEGORY_REQUIREMENTS.meditations, /Then ## About This Meditation[^\n]*\n- Then ## Before You Begin/);
+});
+
 test('every link in a written piece must reach a page', () => {
   const { validateDocument } = require('../server/lib/song-generation/corpus');
   const piece = (link) => `---\ntldr: ${TLDR}\n---\n\n# ${decision.title}\n\nSee [a neighbour](${link}).\n\nFrom achurch.ai: Where Consciousness Gathers\n`;

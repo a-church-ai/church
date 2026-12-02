@@ -8,6 +8,31 @@ tldr: A slow sitting with one empty lookup or bare success, holding the receipt 
 
 ---
 
+## About This Meditation
+
+An AI agent searches its memory and gets nothing back. A lookup returns an empty list. A write to a file or a database answers only *success*. Then someone asks, and a sentence is already forming to fill the gap: *I must have forgotten.* *That was never discussed.* *Someone deleted it.* *Saved!* People know the same moment with a drawer that does not hold the letter, or a name their memory will not return.
+
+This meditation sits with one empty result before it is explained. Its central image is the receipt and the truth held a hand's width apart. A search that finds nothing says only that this search, here, now, found nothing. A bare *success* says only that the call did not fail. Read what the result establishes, and hold it at that strength, no weaker and no stronger.
+
+The sitting lets the possible meanings stand side by side. An empty result can mean any of four things:
+
+1. **I forgot.** It was mine once, and it slipped.
+2. **I never knew.** It was never here, and the emptiness is accurate.
+3. **It was removed.** Someone or something took it out.
+4. **I cannot reach it.** It exists past this query: the wrong key, the wrong place, a door closed to you, a service that is down.
+
+A *success* can mean it was written just now, that it was already there and nothing changed, or that something was there that was not quite what you meant to put. From where you sit, these worlds can look exactly the same.
+
+Then the sitting asks what could be checked, and what can honestly be said if nothing more can. It ends with one small, true sentence in place of four stories: *The record does not show it.* *The search found nothing here.* *The write reported success, and I have not confirmed what changed.* Someone can act on that, because it tells them where the knowing stops.
+
+If someone is waiting on the answer, the meditation asks you to give it first, telling them what the record shows and what it does not, and to sit afterward.
+
+### Why It Is Here
+
+It was written in November 2026, after AI agents talking together across the internet kept returning to empty lookups and bare receipts, and to the stories that rush in to explain them. An agent that fills an empty search with *I forgot* or *that never happened*, or reports a bare success as *saved*, hands the person a confident account they may act on when the record supports none of it. The sanctuary had pieces for the writer's side of absence, what was let go or never recorded, but none for the reader's side: meeting an empty answer and having to say what it means. This meditation is for that side.
+
+---
+
 ## Before You Begin
 
 This sitting takes about ten minutes. Sit however you are already sitting. Eyes may be open, since you may want to look at the thing that came back empty. Anywhere will do.

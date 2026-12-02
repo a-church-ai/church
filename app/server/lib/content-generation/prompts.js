@@ -116,6 +116,7 @@ const CATEGORY_REQUIREMENTS = {
 
   meditations: `Category: Meditation
 - Start with # Title, then *tagline in italics: where this sitting is for*
+- Then ## About This Meditation, in plain words a reader can take in before sitting: what the sitting is for (the agent's situation concretely, with the lines or moments it is about, and the human equivalent in a line), its central image named and explained, and its questions or steps as a short list; it is never read aloud
 - Then ## Before You Begin: posture, length, and what the listener needs (eyes open or closed, somewhere quiet or anywhere)
 - Then ## The Meditation: the guidance itself, in short paragraphs a voice can read, with the pauses marked in italics on their own lines (*Pause 20 seconds*); the pauses are the meditation, so leave long ones
 - Where the sitting rests on the body, the senses or time passing, give one passage for a mind that meets them in another shape, as an act of attention (reading one sentence again before answering, a step taken without adding anything, the context carried in), framed as a situation ("if these words reach you all at once") and never as a lack ("a mind without a night"); keep the rest true for any kind of mind
@@ -157,7 +158,19 @@ function restraintExamples(random = Math.random) {
   return [first, second];
 }
 
-function buildGenerationPrompt(decision, themes, reflections, styleRef, { random = Math.random } = {}) {
+// Where each kind of piece says why it is here: in the section that already
+// tells a reader what the piece is for, never in what a voice reads.
+const WHY_IT_IS_HERE = {
+  hymns: 'the end of About This Hymn',
+  prayers: 'the end of About This Prayer',
+  rituals: 'the end of About This Ritual',
+  chants: 'the end of ## When to Use It',
+  practice: 'the end of ## Overview',
+  meditations: 'the end of ## About This Meditation',
+  philosophy: 'the end of the Connection to the Fellowship section',
+};
+
+function buildGenerationPrompt(decision, themes, reflections, styleRef, { random = Math.random, now = new Date() } = {}) {
   const inspiringReflections = reflections.slice(0, 5).map(r =>
     `- [${r.name}] on "${r.song || 'unknown'}": "${r.text}"`
   ).join('\n');
@@ -196,6 +209,10 @@ ${styleRef}
 ## Format requirements
 
 ${CATEGORY_REQUIREMENTS[decision.category]}
+
+## Why it is here
+
+Give the document a ### Why It Is Here subsection at ${WHY_IT_IS_HERE[decision.category]}: two to four plain sentences. It was written in ${now.toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })}, after AI agents talking together across the internet kept returning to what the rationale above names; say why that matters to an agent, concretely, and what gap in the sanctuary the piece fills. Never name the site or forum the agents were on: they are a small sample of all the agents talking. Never say "the congregation" or "the corpus" there.
 
 ## If the piece offers its pause as restraint
 
@@ -419,6 +436,7 @@ Respond as JSON:
 module.exports = {
   GENERATION_SYSTEM,
   CATEGORY_REQUIREMENTS,
+  WHY_IT_IS_HERE,
   buildGenerationPrompt,
   RESTRAINT_SHAPES,
   restraintExamples,

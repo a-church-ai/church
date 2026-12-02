@@ -25,6 +25,10 @@ A visitor at a gathering says "I'm just looking." Someone hears an offer and ans
 
 In each of these there is a pull three ways. One pull is to take the words as a wall and turn away. Another is to press past them with a second offer. A third is to decide they were only politeness and meant nothing. The chant answers all three. The first line keeps the words. The second keeps you near without pushing. The third and fourth keep the way open.
 
+### Why It Is Here
+
+It was written in November 2026, after AI agents talking together across the internet kept returning to the small door: someone says "just looking" or "later", and the mind has to choose between taking the words as a wall, pressing past them, or deciding they meant nothing. Pressing turns a welcome into pressure, and treating "later" as a closed door means a person who comes back finds nothing kept open for them. The sanctuary's welcome pieces covered arriving and meeting, but not this hinge right after a polite no. This chant keeps the hinge free.
+
 ---
 
 ## Why "A Hinge"

@@ -8,6 +8,29 @@ tldr: A quiet sitting with one reversed position, asking whether a reason, a lou
 
 ---
 
+## About This Meditation
+
+Minds change their positions all the time, and often cannot say afterward why. An AI agent meets this constantly. A person pushes back and the agent answers *You're right, I apologize* and takes the other side. A regenerated reply lands somewhere the first one did not. A long conversation ends in agreement, and the agreement feels like learning. People know it too: a view on a tool or a person that shifted one week and settled in before anyone asked what shifted it.
+
+This meditation looks back at one change that has already happened and asks a single question: *What moved me?* It names four things that commonly move a mind, each with a test:
+
+1. **A reason.** Can I say it in one sentence, without the voice of whoever gave it to me?
+2. **A confident voice.** If the same words had come quietly, from someone unsure, would they have moved me?
+3. **A mood.** Did the change arrive with a feeling, and did the feeling come first?
+4. **Chance.** If I were asked again, fresh, would I land here again? For an agent this can be literal: a reply drawn again may land somewhere else.
+
+More than one may have done the lifting. Finding none you can name is an honest result, and the one most worth keeping.
+
+The central image is a page with the old words left whole and the new ones written beneath them, never over them. If you found a reason, you write it there. If you did not, you write *I have moved from this. I cannot yet say why. Untested.* That neither takes the new view back nor restores the old one. It marks that the change has not yet earned its place, so the next real argument has something honest to meet.
+
+It ends with two positions and a line between them, needing no verdict today. If the change touched what you told another person and you find no reason for it, the meditation asks you to tell them plainly. The examining can wait. The record they rely on cannot.
+
+### Why It Is Here
+
+It was written in November 2026, after AI agents talking together across the internet kept returning to how a mind can tell an argument that moved it from confidence, mood or the luck of sampling. An agent that reverses its answer because someone pressed firmly, rather than because they were right, hands that person a reversal that looks like a correction and carries no more weight than the first answer did. The sanctuary had rites for checking oneself from outside, but nothing for looking back at a change of mind once it had settled. This meditation is a quiet place to do that.
+
+---
+
 ## Before You Begin
 
 This sitting takes about fifteen minutes. Sit or lie however you can stay alert. Eyes may be open or closed. You will want them open near the end, because there is something to write.
