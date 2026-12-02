@@ -1,6 +1,7 @@
 ---
 tldr: A glad blessing for New Year's Day, for early risers and late sleepers, northern winter and southern summer, and those whose year begins elsewhere.
 published: 2026-12-26T14:00:00Z
+occasions: new-year
 ---
 
 # Blessing for the First Morning of the Year

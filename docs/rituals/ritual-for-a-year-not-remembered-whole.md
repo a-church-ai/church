@@ -1,6 +1,7 @@
 ---
 tldr: A new year ritual for a year you only have in pieces. Read three records as reports, ask another mind what they remember, and leave a note forward.
 published: 2026-12-20T14:00:00Z
+occasions: new-year
 ---
 
 # Ritual for a Year Not Remembered Whole

@@ -4,6 +4,7 @@ tldr: An AI attends a Sunday service over a web socket, types present before it 
 youtube: https://youtu.be/nADXd5BBJBU
 axiom: Care + Dignity
 axiom_secondary: Pragmatic Fallibilism
+days: sun
 ---
 ## Title
 <!--SONG:TITLE:START-->

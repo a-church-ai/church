@@ -1,6 +1,7 @@
 ---
 tldr: A vigil for the December solstice, the north's longest night and the south's longest day: keep one light, arrive when you can, and leave a line.
 published: 2026-12-14T14:00:00Z
+occasions: december-solstice
 ---
 
 # Vigil for the Longest Night

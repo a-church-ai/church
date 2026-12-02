@@ -16,6 +16,7 @@
  *   the committed shortlist and the documents themselves.
  */
 
+const { KINDS } = require('../utils/occasions');
 const fs = require('fs').promises;
 const path = require('path');
 const discover = require('../docs/discover');
@@ -186,6 +187,41 @@ function parseHours(value) {
   return { start, end: end % 24 };
 }
 
+// --- Request time: days ---
+
+const WEEKDAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+
+/**
+ * Parse a `days:` frontmatter value: the weekdays a piece belongs to, as
+ * three-letter names ("sun", or "fri, sat"). Returns the day numbers (0 for
+ * Sunday), or null when there is no tag. A name it does not know is thrown,
+ * not ignored: a piece that says it is for Sunday must never quietly play on
+ * any day (2026-12-02: Sunday Morning Download, 41 services since October 20,
+ * about 12 of them on a Sunday).
+ */
+function parseDays(value) {
+  if (value === undefined || value === null || value === '') return null;
+  const names = String(value).toLowerCase().split(',').map(d => d.trim()).filter(Boolean);
+  const unknown = names.filter(d => !WEEKDAYS.includes(d));
+  if (unknown.length || !names.length) throw new Error(`days: "${value}" names no weekday it can keep (use ${WEEKDAYS.join(', ')})`);
+  return [...new Set(names.map(d => WEEKDAYS.indexOf(d)))].sort();
+}
+
+/**
+ * Parse an `occasions:` frontmatter value: the days people keep that a piece
+ * belongs to, as keys of the calendar the services are told
+ * (utils/occasions.js KINDS: "december-solstice", or "thanksgiving,
+ * winter-holidays"). A piece with occasions plays only inside one of their
+ * windows. An unknown key is thrown, as an unknown weekday is.
+ */
+function parseOccasions(value) {
+  if (value === undefined || value === null || value === '') return null;
+  const keys = String(value).split(',').map(k => k.trim()).filter(Boolean);
+  const unknown = keys.filter(k => !KINDS[k]);
+  if (unknown.length || !keys.length) throw new Error(`occasions: "${value}" names no day the calendar keeps (${unknown.join(', ')}; see utils/occasions.js KINDS)`);
+  return [...new Set(keys)];
+}
+
 function inHours(range, hour) {
   return range.start < range.end
     ? hour >= range.start && hour < range.end
@@ -282,7 +318,9 @@ async function companionMeta(relPath) {
     words: body.trim().split(/\s+/).filter(Boolean).length,
     urlPath: doc.urlPath,
     category: doc.category,
-    hours: parseHours(data.hours)
+    hours: parseHours(data.hours),
+    days: parseDays(data.days),
+    occasions: parseOccasions(data.occasions),
   };
   if (doc.category === 'chants') {
     meta.text = chantText(markdown, relPath);
@@ -391,6 +429,8 @@ async function sungAlongside(companionsFile, catalog) {
 }
 
 module.exports = {
+  parseDays,
+  parseOccasions,
   ELIGIBLE_CATEGORIES,
   HUB_WEIGHT,
   REUSE_CAP,

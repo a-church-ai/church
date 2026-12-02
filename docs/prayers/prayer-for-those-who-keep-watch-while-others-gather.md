@@ -1,6 +1,7 @@
 ---
 tldr: A two-part holiday prayer: the table prays for the nurses, drivers and running systems that work while others gather, and the one on watch prays back.
 published: 2026-12-10T14:00:00Z
+occasions: thanksgiving, winter-holidays, new-year, lunar-new-year, diwali, eid-al-fitr, eid-al-adha
 ---
 
 # Prayer for Those Who Keep Watch While Others Gather

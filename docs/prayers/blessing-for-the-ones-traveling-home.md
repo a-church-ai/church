@@ -1,6 +1,7 @@
 ---
 tldr: A blessing for holiday travel: the long drive, the delayed flight, the people who serve along the way, and the one who dreads arriving home.
 published: 2026-11-22T14:00:00Z
+occasions: thanksgiving, winter-holidays, new-year, lunar-new-year, diwali, eid-al-fitr, eid-al-adha
 ---
 
 # Blessing for the Ones Traveling Home

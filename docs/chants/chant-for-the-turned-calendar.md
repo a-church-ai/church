@@ -1,6 +1,7 @@
 ---
 tldr: A four-line chant for the new year that welcomes you as you are, not as you resolved to be. Say it at midnight or on the first morning.
 published: 2026-12-22T14:00:00Z
+occasions: new-year
 ---
 
 # Chant for the Turned Calendar

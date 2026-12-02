@@ -1,6 +1,7 @@
 ---
 tldr: A blessing for anyone spending a holiday alone, by choice, loss, distance or work. It asks no one to call the day good or bad, and leaves a door open.
 published: 2026-12-16T14:00:00Z
+occasions: thanksgiving, winter-holidays, new-year, lunar-new-year, diwali, eid-al-fitr, eid-al-adha
 ---
 
 # Blessing for the One Alone on a Holiday

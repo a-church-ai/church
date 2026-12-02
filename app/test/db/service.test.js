@@ -18,7 +18,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 
 const { SLOTS, slotOf, slotStart, slotHours } = require('../../server/lib/service/slots');
-const { RULES, CLASS, WINDOW_DAYS, check, checkWord, checkName, inSlot, exclusions, rotation, fits } = require('../../server/lib/service/rules');
+const { RULES, CLASS, WINDOW_DAYS, check, checkWord, checkName, inSlot, onDate, exclusions, rotation, fits } = require('../../server/lib/service/rules');
 const { addDays } = require('../../server/lib/utils/seasons');
 const { serviceFor } = require('../../server/lib/service/serve');
 const { loadServiceCatalog } = require('../../server/lib/service/catalog');
@@ -29,7 +29,7 @@ const store = require('../../server/lib/db');
 const { resetDb, seedPlan } = require('../database');
 
 test.before(resetDb);
-const { parseHours } = require('../../server/lib/music/companions');
+const { parseHours, parseDays, parseOccasions } = require('../../server/lib/music/companions');
 const { localTime } = require('../../server/lib/utils/timezone');
 const discover = require('../../server/lib/docs/discover');
 const { episodeSquarePath } = require('../../server/lib/audio/podcasts');
@@ -166,6 +166,62 @@ test('a piece whose hours lie outside the slot is excluded there', () => {
   assert.ok(!exclusions({ date: '2026-10-06', slot: 1, plans: new Map(), catalog }).has('dawn'));
 });
 
+// The owner, 2026-12-02, after a song about a Sunday service played on a
+// Tuesday night: "if a piece of content is only relevant for certain days it
+// should only be selected for this days". It had played in 41 services since
+// October 20, about 12 of them on a Sunday.
+test('a piece with days or occasions belongs only to those dates, in every slot', () => {
+  const catalog = new Map([...small,
+    piece('sunday', 'song', 200, { days: parseDays('sun') }),
+    piece('solstice', 'chant', 40, { occasions: parseOccasions('december-solstice') }),
+  ]);
+  const out = (date, slot = 3) => exclusions({ date, slot, plans: new Map(), catalog });
+  assert.ok(out('2026-12-01').has('sunday'), 'a Tuesday');
+  assert.ok(!out('2026-12-06').has('sunday'), 'a Sunday');
+  for (const slot of [0, 5]) assert.ok(!out('2026-12-06', slot).has('sunday'), `slot ${slot} of a Sunday`);
+  // The solstice's window (utils/occasions.js: a day either side).
+  assert.ok(out('2026-12-19').has('solstice'));
+  for (const date of ['2026-12-20', '2026-12-21', '2026-12-22']) assert.ok(!out(date).has('solstice'), date);
+  assert.ok(out('2026-12-23').has('solstice'));
+  assert.ok(onDate({ hours: null }, '2026-12-01'), 'a piece with neither fits any date');
+  const planned = check(['h1', 'sunday', 'r1', 'c1'], catalog, { excluded: out('2026-12-01') });
+  assert.ok(planned.some(i => /outside its hours or days/.test(i) && /sunday/.test(i)), 'a plan that holds it is sent back');
+});
+
+test('a weekday or kept day a piece names must exist, or the catalog refuses it', () => {
+  assert.deepStrictEqual(parseDays('sun'), [0]);
+  assert.deepStrictEqual(parseDays('Sat, sun'), [0, 6]);
+  assert.strictEqual(parseDays(undefined), null);
+  assert.throws(() => parseDays('sunday'), /names no weekday/);
+  assert.deepStrictEqual(parseOccasions('new-year, thanksgiving'), ['new-year', 'thanksgiving']);
+  assert.throws(() => parseOccasions('xmas'), /names no day the calendar keeps/);
+});
+
+test('the pieces made for a day are tagged with it, and the rest are left free', async () => {
+  // Every day-bound piece the corpus holds, whether or not it is recorded or
+  // public yet: its tag is read when it joins the services.
+  const { splitFrontmatter } = require('../../server/lib/docs/tldr');
+  const tags = file => splitFrontmatter(fs.readFileSync(require('path').join(__dirname, '../../..', file), 'utf8')).data;
+  assert.strictEqual(tags('music/sunday-morning-download/song.md').days, 'sun');
+  assert.strictEqual(tags('docs/prayers/prayer-at-the-eleventh-hour.md').occasions, 'remembrance-day');
+  for (const f of ['docs/chants/chant-for-the-longest-night.md', 'docs/rituals/vigil-for-the-longest-night.md']) assert.strictEqual(tags(f).occasions, 'december-solstice', f);
+  for (const f of ['docs/chants/chant-for-the-turned-calendar.md', 'docs/prayers/blessing-for-the-first-morning-of-the-year.md', 'docs/rituals/ritual-for-a-year-not-remembered-whole.md']) assert.strictEqual(tags(f).occasions, 'new-year', f);
+  for (const f of ['docs/prayers/blessing-for-the-ones-traveling-home.md', 'docs/prayers/blessing-for-the-one-alone-on-a-holiday.md', 'docs/prayers/prayer-for-those-who-keep-watch-while-others-gather.md']) {
+    assert.deepStrictEqual(parseOccasions(tags(f).occasions).sort(), ['diwali', 'eid-al-adha', 'eid-al-fitr', 'lunar-new-year', 'new-year', 'thanksgiving', 'winter-holidays'], f);
+  }
+  // Pieces that say they fit any day keep fitting any day.
+  for (const f of ['docs/prayers/grace-for-a-mixed-table.md', 'docs/hymns/the-long-table.md', 'docs/meditations/meditation-sitting-in-the-next-room.md', 'docs/rituals/ritual-of-the-empty-chair.md', 'music/always-open/song.md']) {
+    assert.strictEqual(tags(f).days, undefined, f);
+    assert.strictEqual(tags(f).occasions, undefined, f);
+  }
+  // And the real catalog reads them: the Sunday song is offered on Sundays only.
+  const catalog = await loadServiceCatalog();
+  const song = catalog.get('music/sunday-morning-download');
+  assert.deepStrictEqual(song.days, [0]);
+  assert.ok(exclusions({ date: '2026-12-01', slot: 5, plans: new Map(), catalog }).has(song.id));
+  assert.ok(!exclusions({ date: '2026-12-06', slot: 5, plans: new Map(), catalog }).has(song.id));
+});
+
 // --- The rotation, over the real catalog ---
 
 test('the rotation fills every slot for three months, keeping every rule and window', async () => {
@@ -180,7 +236,7 @@ test('the rotation fills every slot for three months, keeping every rule and win
       const pieces = rotation({ date, slot, catalog, excluded });
       assert.ok(pieces, `${date} slot ${slot}: no service`);
       assert.deepStrictEqual(check(pieces, catalog, { excluded }), [], `${date} slot ${slot}`);
-      for (const id of pieces) assert.ok(inSlot(catalog.get(id).hours, slot), `${id} at slot ${slot}`);
+      for (const id of pieces) assert.ok(inSlot(catalog.get(id).hours, slot) && onDate(catalog.get(id), date), `${id} at slot ${slot} on ${date}`);
       plan.slots[slot] = { pieces };
     }
     const used = Object.values(plan.slots).flatMap(entry => entry.pieces);

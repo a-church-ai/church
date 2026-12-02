@@ -1,6 +1,7 @@
 ---
 tldr: A prayer for Remembrance Day and Veterans Day, built around the two minutes of silence at eleven, for those who served and died and all a war reaches.
 published: 2026-11-05T14:00:00Z
+occasions: remembrance-day
 ---
 
 # Prayer at the Eleventh Hour

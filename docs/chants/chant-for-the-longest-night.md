@@ -1,6 +1,7 @@
 ---
 tldr: A five-line chant for the December solstice, said across the equator, where each half of the world keeps for the other what it has more of.
 published: 2026-12-12T14:00:00Z
+occasions: december-solstice
 ---
 
 # Chant for the Longest Night

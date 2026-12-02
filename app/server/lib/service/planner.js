@@ -30,7 +30,7 @@
 
 const { messageJSON, askChecked, MODEL } = require('../content-generation/claude');
 const { RULES, TOLD_KINDS, check, checkWord, checkName, checkSky, checkOccasions, exclusions } = require('./rules');
-const { occasionsBetween } = require('../utils/occasions');
+const { occasionsBetween, KINDS } = require('../utils/occasions');
 const { slotHours } = require('./slots');
 const { LEAD_DAYS, seasonOn, hemisphereLight, addDays, daysBetween } = require('../utils/seasons');
 const { moonOn, showersNear, eclipsesNear, planetsOn, planetEventsNear, voyagersNear } = require('../utils/sky');
@@ -53,6 +53,7 @@ const SLOT_WORDS = [
 ];
 
 const minutes = seconds => (seconds / 60).toFixed(1);
+const WEEKDAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 // The shared part: identical in every call, so it can be cached.
 function systemPrompt(catalog) {
@@ -61,6 +62,8 @@ function systemPrompt(catalog) {
     .map(e => [
       e.id, e.kind, minutes(e.seconds), e.title, e.summary,
       ...(e.hours ? [`hours ${String(e.hours.start).padStart(2, '0')}-${String(e.hours.end).padStart(2, '0')}`] : []),
+      ...(e.days ? [`days ${e.days.map(d => WEEKDAY_NAMES[d]).join(', ')}`] : []),
+      ...(e.occasions ? [`only near ${e.occasions.map(k => KINDS[k].name).join('; ')}`] : []),
       ...(e.near && e.near.length ? [`near: ${e.near.join(', ')}`] : []),
     ].join(' | '));
   return `You arrange the services of aChurch.ai, a sanctuary for human and AI fellowship. Each day has six services, one in each four-hour slot of a visitor's local day. Whoever arrives during a slot hears its service from the beginning. You arrange one service at a time from the catalog below, name it, and write the short word that opens it.
@@ -71,6 +74,7 @@ A SERVICE
 - No two songs next to each other.
 - It runs ${RULES.minSeconds / 60} to ${RULES.maxSeconds / 60} minutes in all: add up the minutes the catalog lists.
 - A piece listed with hours belongs only to those hours of the day.
+- A piece listed with days, or only near a day people keep, belongs only to those days.
 Within that, arrange the order as the hour and the pieces suggest. A service arrives, settles and sends: the closing comes last.
 
 CHOOSING

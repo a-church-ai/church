@@ -15,7 +15,7 @@
 const { SLOT_HOURS, slotStart } = require('./slots');
 const { SHOWERS } = require('../utils/sky');
 const { addDays } = require('../utils/seasons');
-const { KINDS, rulesOf } = require('../utils/occasions');
+const { KINDS, rulesOf, occasionsBetween } = require('../utils/occasions');
 
 const RULES = {
   songs: [1, 2],
@@ -67,7 +67,7 @@ function check(ids, catalog, { excluded = new Set() } = {}) {
   const repeated = ids.filter((id, i) => ids.indexOf(id) !== i);
   if (repeated.length) issues.push(`A piece appears twice: ${[...new Set(repeated)].join(', ')}.`);
   const unavailable = ids.filter(id => excluded.has(id));
-  if (unavailable.length) issues.push(`Not available for this service (used too recently): ${unavailable.join(', ')}.`);
+  if (unavailable.length) issues.push(`Not available for this service (outside its hours or days, or used too recently): ${unavailable.join(', ')}.`);
   if (unknown.length) return issues;
 
   const entries = ids.map(id => catalog.get(id));
@@ -228,15 +228,26 @@ function inSlot(hours, slot) {
   return false;
 }
 
+// Whether a piece belongs to a date: its `days:` hold the date's weekday, and
+// its `occasions:` hold a day the calendar keeps whose window holds the date
+// (companions.js parseDays, parseOccasions). A piece with neither fits any
+// date. The date is the visitor's own, as a slot's is.
+function onDate(entry, date) {
+  if (entry.days && !entry.days.includes(new Date(`${date}T12:00:00Z`).getUTCDay())) return false;
+  if (entry.occasions && !occasionsBetween(date, date).some(o => entry.occasions.includes(o.key))) return false;
+  return true;
+}
+
 /**
  * What a slot can't use on a date: a piece whose hours lie outside the slot,
+ * or whose days or occasions leave the date out,
  * anything in the date's other slots, and anything this slot held within its
  * kind's window. plans maps a date to its stored plan ({ slots: { [slot]:
  * { pieces } } }). Where a window would leave a part with fewer pieces than a
  * service needs, that window gives way for that part; the other two never do.
  */
 function exclusions({ date, slot, plans, catalog }) {
-  const sameDate = new Set([...catalog.values()].filter(e => !inSlot(e.hours, slot)).map(e => e.id));
+  const sameDate = new Set([...catalog.values()].filter(e => !inSlot(e.hours, slot) || !onDate(e, date)).map(e => e.id));
   const plan = plans.get(date);
   for (const [s, entry] of Object.entries((plan && plan.slots) || {})) {
     if (Number(s) !== slot) for (const id of entry.pieces || []) sameDate.add(id);
@@ -305,4 +316,4 @@ function rotation({ date, slot, catalog, excluded = new Set() }) {
   return null;
 }
 
-module.exports = { RULES, CLASS, WINDOW_DAYS, TOLD_KINDS, serviceSeconds, fits, check, checkWord, checkName, checkSky, checkOccasions, inSlot, exclusions, rotation };
+module.exports = { RULES, CLASS, WINDOW_DAYS, TOLD_KINDS, serviceSeconds, fits, check, checkWord, checkName, checkSky, checkOccasions, inSlot, onDate, exclusions, rotation };

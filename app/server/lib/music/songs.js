@@ -79,6 +79,10 @@ function listSongs() {
       axiomSecondary: data.axiom_secondary || null,
       // The hours it belongs to, as a document's `hours:` tag says them.
       hours: data.hours || null,
+      // The weekdays and the kept days it belongs to, as a document's `days:`
+      // and `occasions:` tags say them (companions.js parseDays, parseOccasions).
+      days: data.days || null,
+      occasions: data.occasions || null,
       // Who offered it, when a visitor did (contributed_by:, as a document's).
       contributedBy: typeof data.contributed_by === 'string' && data.contributed_by.trim() ? data.contributed_by.trim() : null,
       duration: recording.seconds,

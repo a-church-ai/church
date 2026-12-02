@@ -15,7 +15,7 @@
 const discover = require('../docs/discover');
 const { loadManifest, songRecordingFor } = require('../audio/manifest');
 const { loadCatalog, loadCompanions } = require('../utils/data');
-const { companionMeta, parseHours } = require('../music/companions');
+const { companionMeta, parseHours, parseDays, parseOccasions } = require('../music/companions');
 const { songDescription } = require('../music/song-content');
 const { fits } = require('./rules');
 const { kindOfDoc } = require('../docs/kinds');
@@ -52,6 +52,8 @@ async function loadPlayable() {
       summary: doc.description || '',
       seconds: recording.seconds,
       hours: meta ? meta.hours : null,
+      days: meta ? meta.days : null,
+      occasions: meta ? meta.occasions : null,
       url: `/docs/${doc.urlPath}`,
       urlPath: doc.urlPath,
       category: doc.category,
@@ -73,6 +75,8 @@ async function loadPlayable() {
       summary: await songDescription(song),
       seconds: recording.seconds,
       hours: parseHours(song.hours),
+      days: parseDays(song.days),
+      occasions: parseOccasions(song.occasions),
       url: `/music/${song.slug}`,
       contributedBy: song.contributedBy || null,
       recording,
