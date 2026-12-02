@@ -2,6 +2,7 @@
 tldr: A guided meditation for a meteor shower night like the Leonids or Geminids: wait without counting, meet each streak, and let the missed ones go.
 published: 2026-11-12T14:00:00Z
 hours: 20-06
+occasions: meteor-shower
 ---
 
 # Meditation for a Night of Falling Stars

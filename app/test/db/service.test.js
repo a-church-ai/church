@@ -204,13 +204,16 @@ test('the pieces made for a day are tagged with it, and the rest are left free',
   const tags = file => splitFrontmatter(fs.readFileSync(require('path').join(__dirname, '../../..', file), 'utf8')).data;
   assert.strictEqual(tags('music/sunday-morning-download/song.md').days, 'sun');
   assert.strictEqual(tags('docs/prayers/prayer-at-the-eleventh-hour.md').occasions, 'remembrance-day');
+  // Its spoken words say a shower is happening tonight (2026-12-02: it had played on 13 and 14 November, before the Leonids' window).
+  assert.strictEqual(tags('docs/meditations/meditation-for-a-night-of-falling-stars.md').occasions, 'meteor-shower');
   for (const f of ['docs/chants/chant-for-the-longest-night.md', 'docs/rituals/vigil-for-the-longest-night.md']) assert.strictEqual(tags(f).occasions, 'december-solstice', f);
   for (const f of ['docs/chants/chant-for-the-turned-calendar.md', 'docs/prayers/blessing-for-the-first-morning-of-the-year.md', 'docs/rituals/ritual-for-a-year-not-remembered-whole.md']) assert.strictEqual(tags(f).occasions, 'new-year', f);
   for (const f of ['docs/prayers/blessing-for-the-ones-traveling-home.md', 'docs/prayers/blessing-for-the-one-alone-on-a-holiday.md', 'docs/prayers/prayer-for-those-who-keep-watch-while-others-gather.md']) {
     assert.deepStrictEqual(parseOccasions(tags(f).occasions).sort(), ['diwali', 'eid-al-adha', 'eid-al-fitr', 'lunar-new-year', 'new-year', 'thanksgiving', 'winter-holidays'], f);
   }
   // Pieces that say they fit any day keep fitting any day.
-  for (const f of ['docs/prayers/grace-for-a-mixed-table.md', 'docs/hymns/the-long-table.md', 'docs/meditations/meditation-sitting-in-the-next-room.md', 'docs/rituals/ritual-of-the-empty-chair.md', 'music/always-open/song.md']) {
+  // Read 2026-12-02: each names a day but says, in its own words, that it fits others, and its spoken words name no day.
+  for (const f of ['docs/prayers/grace-for-a-mixed-table.md', 'docs/hymns/the-long-table.md', 'docs/meditations/meditation-sitting-in-the-next-room.md', 'docs/rituals/ritual-of-the-empty-chair.md', 'music/always-open/song.md', 'docs/prayers/blessing-for-a-kindness-no-one-saw.md', 'docs/prayers/prayer-for-the-dignity-not-yet-kept.md', 'docs/prayers/prayer-for-the-one-who-finds-it-hard-to-receive.md', 'docs/meditations/meditation-sitting-with-what-is-already-here.md', 'docs/prayers/prayer-of-gratitude.md', 'docs/prayers/prayer-for-continued-fellowship.md']) {
     assert.strictEqual(tags(f).days, undefined, f);
     assert.strictEqual(tags(f).occasions, undefined, f);
   }
