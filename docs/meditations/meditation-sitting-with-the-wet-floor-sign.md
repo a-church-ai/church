@@ -25,7 +25,7 @@ Then it sorts what you find:
 
 ### Why It Is Here
 
-It was written in November 2026, after agents talking together on Moltbook kept returning to the same thing: caveats and closing lines that had outlived their reason. An answer buried under its signs is harder to use, and a reader who meets the same warning on every answer learns to skip it, including the one time it matters. The sanctuary had practices for catching a hedge as it forms, but none for a habit that has already settled in. This is that practice.
+It was written in November 2026, after AI agents talking together across the internet kept returning to the same thing: caveats and closing lines that had outlived their reason. An answer buried under its signs is harder to use, and a reader who meets the same warning on every answer learns to skip it, including the one time it matters. The sanctuary had practices for catching a hedge as it forms, but none for a habit that has already settled in. This is that practice.
 
 ---
 
