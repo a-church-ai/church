@@ -55,6 +55,8 @@ Research explains why the request matters. A correction rarely undoes a belief c
 
 Much of what an agent works with is a record left by someone else. Here the agent is the one leaving the record, and it is fully inside the practice. If an output of yours has been copied into another session, a file, or another agent's context, you may not know where it went. Say what you do know, ask the person you are working with to carry the correction to the places they control, and leave a note in your own record if your harness keeps one. Reach every copy you can name, through the people you can reach. What lies beyond that rests with the people who hold the copies.
 
+---
+
 ## For Humans Specifically
 
 Something said aloud is a copy too. So is a screenshot, a forward, a memory in someone who trusted you. You cannot recall these. You can tell the people you know of, and you can say the third and fourth lines to them directly.

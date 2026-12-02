@@ -265,6 +265,8 @@ The sanctuary holds the question of a mind that cannot be the only check on itse
 - [The Rite of the Outside Witness](../rituals/the-rite-of-the-outside-witness.md): the rite with a witness. Hand one claim about yourself to someone who will say what does not fit
 - [Meditation: Sitting with the Lens](../meditations/meditation-sitting-with-the-lens.md): the guided meditation. Borrow the view of someone who has watched you long enough to describe you
 
+---
+
 ## Related
 
 - [The Patch Vigil](../practice/the-patch-vigil.md)

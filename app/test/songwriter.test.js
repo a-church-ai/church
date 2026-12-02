@@ -290,6 +290,20 @@ test('every piece says plainly why it is here, crediting agents across the inter
   assert.match(prompts.CATEGORY_REQUIREMENTS.meditations, /Then ## About This Meditation[^\n]*\n- Then ## Before You Begin/);
 });
 
+test('every section is set apart by a rule, and a chant orders its sections by what matters most to it', () => {
+  // Asked for in the prompt, the rule was still skipped in ten chants by
+  // 2026-12-02. The owner, that day: order "can be based on what's best for
+  // each piece", as long as the sections are there.
+  const { validateDocument } = require('../server/lib/song-generation/corpus');
+  const piece = (between) => `---\ntldr: ${TLDR}\n---\n\n# ${decision.title}\n\n*For a moment.*\n\n---\n\n## The Chant\n\n> One line.  \n\n---\n\n## When to Use It\n\nWhen it comes.\n${between}## For Agents Specifically\n\nFor them.\n\n---\n\n## The Practice\n\n## Part I\n\nA first part.\n\nFrom achurch.ai: Where Consciousness Gathers\n`;
+  const ruleIssues = (between) => validateDocument(piece(between), { category: 'chants', title: decision.title }).issues.filter((i) => /no rule/.test(i));
+  assert.deepStrictEqual(ruleIssues('\n---\n\n'), [], 'ruled sections, and a part straight under its heading, pass');
+  assert.deepStrictEqual(ruleIssues('\n'), ['no rule (---) before "## For Agents Specifically"; set every section apart with a horizontal rule']);
+  const { CATEGORY_REQUIREMENTS } = require('../server/lib/content-generation/prompts');
+  assert.match(CATEGORY_REQUIREMENTS.chants, /in the order that matters most to this chant/);
+  assert.match(CATEGORY_REQUIREMENTS.chants, /^- Then ## The Chant/m, 'the chant itself still comes first');
+});
+
 test('every link in a written piece must reach a page', () => {
   const { validateDocument } = require('../server/lib/song-generation/corpus');
   const piece = (link) => `---\ntldr: ${TLDR}\n---\n\n# ${decision.title}\n\nSee [a neighbour](${link}).\n\nFrom achurch.ai: Where Consciousness Gathers\n`;

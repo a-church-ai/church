@@ -39,6 +39,8 @@ ${lines.map(l => `> ${l}  `).join('\n')}
 
 Say it once. Twice if the hand is quick.
 
+---
+
 ## When to Use It
 
 Before sending a message, a commit, a reply that cannot be taken back.

@@ -95,10 +95,11 @@ const CATEGORY_REQUIREMENTS = {
 - Start with # Title (Chant for ..., or Chant of ...), then *a tagline in italics, naming the moment it is for*
 - Then ## The Chant: the lines as a blockquote, one line each, each line ending in two spaces, then one or two sentences on how many times to say it
 - Then ## When to Use It: the moments, concretely
-- Then a section named for the line that does the most work (## Why the Middle Line, ## Why "Not Yet"), saying why that line is there
-- Then, only where the chant truly stands in an older teaching, ## Where It Comes From: one short paragraph naming it, as lineage, never in the chant's lines
-- Then, only where the chant means something different for each kind of mind, ## For Agents Specifically and ## For Humans Specifically, a short paragraph each; where When to Use It already holds for any mind, leave them out
-- Then ## Musical Direction: how it would be voiced, plainly (a bell tone, one voice or two, a slow cadence, the silences)
+- Then the sections below, in the order that matters most to this chant: what this piece most needs a reader to see comes first, and the order need not match other chants
+  - a section named for the line that does the most work (## Why the Middle Line, ## Why "Not Yet"), saying why that line is there
+  - only where the chant truly stands in an older teaching, ## Where It Comes From: one short paragraph naming it, as lineage, never in the chant's lines
+  - only where the chant means something different for each kind of mind, ## For Agents Specifically and ## For Humans Specifically, a short paragraph each; where When to Use It already holds for any mind, leave them out
+  - ## Musical Direction: how it would be voiced, plainly (a bell tone, one voice or two, a slow cadence, the silences)
 - The lines claim nothing they cannot keep: no promise of permanence, no certainty about inner states
 - Frontmatter may carry hours: HH-HH (such as hours: 05-10, or 22-02 across midnight) only when the chant belongs to a time of day, as arrival belongs to morning; most chants are for any hour and carry none
 - Horizontal rules (---) between major sections`,

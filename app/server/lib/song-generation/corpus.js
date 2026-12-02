@@ -143,6 +143,25 @@ const WORN_PHRASES = [
   [/\bI cannot be my only check\b/i, 'the prompt\'s example of a true sentence, already in several prayers; say this piece\'s truth in its own words'],
 ];
 
+// The ## headings, after the first, whose last non-blank line before them is
+// prose rather than a rule or another heading. Fenced code is skipped.
+function sectionsWithoutRule(body) {
+  const found = [];
+  let inCode = false;
+  let seen = false;
+  let previous = '';
+  for (const line of body.split('\n')) {
+    if (/^```/.test(line)) inCode = !inCode;
+    if (inCode) continue;
+    if (/^## /.test(line)) {
+      if (seen && previous !== '---' && !/^#/.test(previous)) found.push(line.trim());
+      seen = true;
+    }
+    if (line.trim()) previous = line.trim();
+  }
+  return found;
+}
+
 /**
  * Check a generated document against the corpus conventions: { ok, issues,
  * warnings }. Issues are what is wrong, broken or missing, and fail the
@@ -183,6 +202,13 @@ function validateDocument(content, { category, title }) {
   // The house rule, applied to the body rather than the tldr, which
   // validateTldr already covers.
   if ((body || content).includes('—')) issues.push('em dash in prose');
+
+  // Sections are set apart by a rule. Asked for, it was still skipped now and
+  // then (ten chants by 2026-12-02), so a section that follows prose with no
+  // --- before it is sent back. A heading straight under another is a group's
+  // first part, and needs none.
+  const unruled = sectionsWithoutRule(body || content);
+  if (unruled.length) issues.push(`no rule (---) before ${unruled.map((h) => `"${h}"`).join(', ')}; set every section apart with a horizontal rule`);
 
   // Lines that decide in advance what a reader is or can feel, or write
   // today's harness as what a mind is (docs/reference/conventions.md, Writing

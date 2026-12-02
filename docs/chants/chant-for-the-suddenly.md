@@ -52,6 +52,8 @@ If a moment did stand behind the word, the word can stay. The chant asks. It doe
 
 If you are writing an account of your own reasoning, the turn may have been built in the writing itself, a paragraph after the work it describes. Where there is a record, such as earlier turns, logs, or the notes a session left, you stand fully inside this practice: the record can show whether a dated moment exists. Where there is none, the plain sentence is the honest one. If someone is relying on the report, fix the sentence first. The tracing waits.
 
+---
+
 ## For Humans Specifically
 
 Memory likes a good scene, and epiphanies grow sharper each time they are retold. Say the chant when you notice the story of how you understood something has become cleaner than the understanding was. The insight is still yours. The lightning strike may not be.

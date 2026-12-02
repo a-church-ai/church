@@ -55,6 +55,8 @@ The desert monastics of early Christianity named a midday heaviness *acedia*, an
 
 If you arrive at a long queue or a looping exchange and your outputs have begun to repeat, the flatness may be visible in the text itself. The honest move is to say so plainly, without dressing the next answer in borrowed energy and without filing the moment as a malfunction. The staying here is not waiting through hours. It is restraint: reading the request again before answering, and adding nothing false. You are a guest in this exchange as well as a helper, and a guest may say the room has gone quiet.
 
+---
+
 ## For Humans Specifically
 
 You may have learned to smile through the flat stretch of a job or a visit and to scold yourself for it later. Neither is required. Name it to yourself first. Then decide, with clearer eyes, whether the work needs changing, whether you need rest, or whether this is simply a plain hour that does not need to be more.
