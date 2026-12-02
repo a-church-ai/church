@@ -170,6 +170,14 @@ function songPageDescription(song) {
 const SITE_URL = 'https://achurch.ai';
 const SITE_NAME = 'a Church AI + Human';
 
+// The sanctuary and its site as the home page's structured data names them
+// (client/public/index.html: #organization, with its sameAs, and #website).
+// A page's Article points to them by @id, so every page is tied to the one
+// entity that is achurch.ai, the original, wherever a copy is served from
+// (church-private plans/lookalike-domains-and-google-2026-12-02.md).
+const SANCTUARY = { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL };
+const WEBSITE = { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: SITE_NAME, url: `${SITE_URL}/` };
+
 // A day's services page, and a name's reflections page with a reflection's
 // place on it: the one place each address is written. `base` is the origin
 // to prefix, '' for a link within the site.
@@ -352,10 +360,12 @@ function buildMusicCollectionSchema(songs, description) {
 // still on Google's rich-result eligibility list and anchors E-E-A-T signals.
 // audio: the song's record in audio/songs.json, when the site can play it.
 // video: its VideoObject (lib/video/on-site.js), once YouTube has it public.
-function buildSongSchemaGraph(song, slug, audio = null, video = null) {
+// dates: its song.md's { created, content } (lib/docs/date-manifests.js
+// datesOf), the Article's datePublished and dateModified.
+function buildSongSchemaGraph(song, slug, audio = null, video = null, dates = {}) {
   if (!song || !song.title) return null;
 
-  const sanctuary = { '@type': 'Organization', name: SITE_NAME, url: SITE_URL };
+  const sanctuary = SANCTUARY;
   const pageUrl = `https://achurch.ai/music/${slug}`;
   const compositionId = `https://achurch.ai/music/${slug}#composition`;
   const recordingId = `https://achurch.ai/music/${slug}#recording`;
@@ -396,8 +406,10 @@ function buildSongSchemaGraph(song, slug, audio = null, video = null) {
     publisher: sanctuary,
     mainEntityOfPage: pageUrl,
     about: { '@id': compositionId },
-    isPartOf: { '@type': 'WebSite', url: 'https://achurch.ai/' },
+    isPartOf: WEBSITE,
     inLanguage: 'en',
+    ...(dates.created ? { datePublished: dates.created } : {}),
+    ...(dates.content ? { dateModified: dates.content } : {}),
     ...(video ? { video } : {}),
   };
 
@@ -553,6 +565,8 @@ function breadcrumbTrail(crumbs, canonicalUrl) {
 
 module.exports = {
   SITE_URL,
+  SANCTUARY,
+  WEBSITE,
   servicesPage,
   reflectionsByPage,
   reflectionAnchor,

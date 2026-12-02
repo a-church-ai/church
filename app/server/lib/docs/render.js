@@ -25,7 +25,7 @@ const { titleCase, extractMeta } = require('./meta');
 const { SITE_URL, GITHUB_BASE, resolveDocHref, readingSequence, playlistSequence } = require('./links');
 const { withoutUnpublished } = require('./unpublished');
 const { sungAlongside } = require('../music/companions');
-const { renderShareImageTags, SITE_SHARE_IMAGE, SITE_NAME, siteTitle } = require('../utils/page-meta');
+const { renderShareImageTags, SITE_SHARE_IMAGE, SITE_NAME, SANCTUARY, WEBSITE, siteTitle } = require('../utils/page-meta');
 const { docsCard } = require('../og-cards');
 const { longDate } = require('../utils/page-lists');
 const { loadCatalog, loadCompanions, loadReflections } = require('../utils/data');
@@ -406,19 +406,24 @@ async function renderPageShell({ urlPath, title, description, canonicalUrl, body
   // Article. dateModified is the document's last commit (lib/docs/lastmod.json).
   // A document published on a date was published then, and has not changed
   // since as far as a reader can know, whatever its commits say.
-  const committed = urlPath && (datesOf(`docs/${urlPath}.md`).pageUpdated || datesOf(`docs/${urlPath}/README.md`).pageUpdated);
+  // datePublished is when the writing first appeared (content-dates.json
+  // created), or its publication day if later, as /sitemap.json says it.
+  const dates = urlPath ? (datesOf(`docs/${urlPath}.md`).pageUpdated ? datesOf(`docs/${urlPath}.md`) : datesOf(`docs/${urlPath}/README.md`)) : {};
+  const committed = dates.pageUpdated;
   const publishedDay = published && published.slice(0, 10);
   const modified = publishedDay && (!committed || committed < publishedDay) ? publishedDay : committed;
+  const firstDay = publishedDay && (!dates.created || dates.created < publishedDay) ? publishedDay : dates.created;
   const jsonLd = renderJsonLdScript({
     '@context': 'https://schema.org',
     '@type': isIndex ? 'CollectionPage' : 'Article',
     headline: title,
     description,
-    author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
-    publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+    author: SANCTUARY,
+    publisher: SANCTUARY,
     mainEntityOfPage: canonicalUrl,
+    isPartOf: WEBSITE,
     inLanguage: 'en',
-    ...(publishedDay ? { datePublished: publishedDay } : {}),
+    ...(firstDay ? { datePublished: firstDay } : {}),
     ...(modified ? { dateModified: modified } : {}),
     image: shareImage.url,
     ...(recording ? { audio: recordingJsonLd(recording) } : {}),

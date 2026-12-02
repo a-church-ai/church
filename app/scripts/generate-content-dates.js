@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Generate the per-document created and content-changed dates.
+ * Generate the per-document created and content-changed dates, for every
+ * document and every song's song.md.
  *
  * Why this exists beside the <lastmod> manifest. `lastmod.json` answers "when
  * did this page last change", which is the right question for a crawler: a new
@@ -46,6 +47,15 @@ const REPO_ROOT = path.join(__dirname, '../..');
 // Prefixes each commit's date line so date lines and the --raw lines that
 // follow are unambiguous in one stream, as generate-docs-lastmod.js does.
 const MARKER = '@@CONTENT@@';
+
+// What is dated: every document, and every song's song.md, whose created and
+// content dates its page's structured data carries (page-meta.js
+// buildSongSchemaGraph) as it does a document's (docs/render.js). Since
+// 2026-12-02, when lookalike copies of the site, frozen at 2026-11-06, were
+// found ranking above some song pages: a page that says when it was made and
+// last changed keeps moving, and a copy's does not.
+const DATED = ['docs', 'music'];
+const isDated = file => file.startsWith('docs/') || /^music\/[^/]+\/song\.md$/.test(file);
 const EMPTY_BLOB = /^0+$/;
 
 function git(root, args, opts = {}) {
@@ -75,9 +85,10 @@ function refuseShallow(root) {
 }
 
 function touchesByCommit(root) {
-  const raw = git(root, ['log', '--raw', '-M', '--no-abbrev', `--format=${MARKER}%cs`, '--', 'docs']);
+  const raw = git(root, ['log', '--raw', '-M', '--no-abbrev', `--format=${MARKER}%cs`, '--', ...DATED]);
   // The staged documents first: the next commit is newer than any in the log.
-  const commits = [stagedCommit(root)];
+  const staged = stagedCommit(root, undefined, DATED);
+  const commits = [{ ...staged, touches: staged.touches.filter(t => isDated(t.path)) }];
   let current = null;
 
   for (const line of raw.split('\n')) {
@@ -88,7 +99,7 @@ function touchesByCommit(root) {
     }
     if (!current || !line.startsWith(':')) continue;
     const touch = parseRawLine(line);
-    if (touch) current.touches.push(touch);
+    if (touch && isDated(touch.path)) current.touches.push(touch);
   }
   return commits;
 }

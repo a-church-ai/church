@@ -56,6 +56,7 @@ const { sanctuaryCors } = require('./lib/utils/cors');
 const cookieParser = require('cookie-parser');
 const { readConversationFile, askerOf, getRecentReflections, loadCatalog, loadCompanions, RUNTIME_DIR } = require('./lib/utils/data');
 const { ask: apiAsk, reflections: apiReflections, services: apiServices, directory: apiDirectory, shared: apiShared } = require('./lib/api');
+const { datesOf } = require('./lib/docs/date-manifests');
 const { buildConversationMeta, buildReflectionMeta, buildQAPageSchema, withGatheredQuestions, buildSongSchemaGraph, buildMusicCollectionSchema, renderJsonLdScript, renderShareImageTags, renderRelatedConversations, renderRelatedSongs, renderSongCompanions, renderSongListenLinks, escapeAttr, breadcrumbTrail, truncateAtWord } = require('./lib/utils/page-meta');
 const { loadSongContent, songDescription } = require('./lib/music/song-content');
 const { sitePages } = require('./lib/utils/site-index');
@@ -976,7 +977,7 @@ app.get('/music/:slug', async (req, res) => {
       // Its video, once YouTube has it public (lib/video/on-site.js).
       const published = publishedVideo(slug);
       const video = published && { ...published, title: song.title, description: published.description || meta.description, seconds: listed && listed.seconds };
-      const songSchema = renderJsonLdScript(buildSongSchemaGraph(song, slug, songAudio, video && videoJsonLd(video)));
+      const songSchema = renderJsonLdScript(buildSongSchemaGraph(song, slug, songAudio, video && videoJsonLd(video), datesOf(`music/${slug}/song.md`)));
       // Lyrics + theological context. Until 2026-08-13 this page showed reflections
       // about a song without ever showing the song, and every music link on the site
       // pointed off to Suno, YouTube or GitHub.

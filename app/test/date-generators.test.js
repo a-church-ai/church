@@ -78,6 +78,24 @@ test('a staged document is dated as its commit will be, and an unstaged one is n
   fs.rmSync(root, { recursive: true, force: true });
 });
 
+test('a song is dated by its song.md, and nothing else in music/ is', () => {
+  const { root, git, write, commitOn } = repo();
+  write('music/a-song/song.md', doc('A Song', 'The first verse.'));
+  write('music/a-song/notes.md', doc('Notes', 'Not a page.'));
+  write('music/readme.md', '# Songs\n');
+  git('add', 'music');
+  commitOn(OLD);
+  write('music/a-song/song.md', doc('A Song', 'The second verse.'));
+  git('add', 'music/a-song/song.md');
+
+  const content = datesForDocs(root);
+  assert.deepStrictEqual(content['music/a-song/song.md'], { created: OLD, content: TODAY }, 'staged, as a document is');
+  assert.ok(!('music/a-song/notes.md' in content));
+  assert.ok(!('music/readme.md' in content));
+  assert.ok(!('music/a-song/song.md' in gitDatesForDocs(root)), 'the lastmod manifest stays the documents\'');
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
 test('what is generated before the commit is what history gives after it', () => {
   const { root, git, write, commitOn } = repo();
   write('docs/a.md', doc('A', 'One.'));

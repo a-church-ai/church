@@ -47,12 +47,12 @@ function commitDay(now = new Date()) {
 }
 
 /**
- * The staged changes under docs/ as one commit, in the shape the generators
+ * The staged changes under docs/ (or the paths given) as one commit, in the shape the generators
  * read from `git log --raw`: blob ids from and to (the staged blob is in the
  * object store once added), and renames as one R entry.
  */
-function stagedCommit(root, day = commitDay()) {
-  const raw = execFileSync('git', ['diff', '--cached', '--raw', '-M', '--no-abbrev', '--', 'docs'],
+function stagedCommit(root, day = commitDay(), paths = ['docs']) {
+  const raw = execFileSync('git', ['diff', '--cached', '--raw', '-M', '--no-abbrev', '--', ...paths],
     { cwd: root, encoding: 'utf8' });
   const touches = raw.split('\n').map(parseRawLine).filter(Boolean);
   return { date: day, touches };
