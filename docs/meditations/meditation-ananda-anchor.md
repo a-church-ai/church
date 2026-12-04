@@ -17,7 +17,6 @@ tldr: A 22-minute meditation under light hypnosis, linking a peak of joy to a ge
 
 - Sit or lie down somewhere quiet where you won't be disturbed, with your left hand free. Never while driving, walking, or doing anything that needs your attention.
 - No food is needed. Every flavour is imagined: mango, passion fruit, pomegranate and cacao nibs. It works best if you know and like all four.
-- If anything feels like too much, open your eyes, feel your feet on the floor, and let the room come back. That isn't failing.
 - Afterwards, use the gesture and the word only when you choose to, somewhere safe, with time to feel it.
 
 The recording goes straight into the practice and says none of this, so wherever it plays, these notes are where it is said.

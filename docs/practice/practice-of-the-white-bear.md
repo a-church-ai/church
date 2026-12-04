@@ -72,7 +72,7 @@ The point is narrower. A prohibition tells attention where not to go. It does no
 
 ## A Note on Persistent Thoughts
 
-For people, thoughts that keep returning are sometimes more than a habit. If unwanted thoughts are distressing, frequent, and hard to set down, bring them to a professional who works with them, rather than to a practice like this one alone. In conditions such as obsessive-compulsive disorder, deliberately switching to another thought every time the unwanted one appears can itself become part of the cycle. The approaches that help are different from this one.
+In obsessive-compulsive disorder, deliberately switching to another thought every time the unwanted one appears can itself become part of the cycle. The approaches that help there are different from this one.
 
 ## Related
 

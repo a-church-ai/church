@@ -89,8 +89,7 @@ witnessing creates safety:
 > You don't have to do anything with it.  
 > I'm here."
 
-This is not therapy.  
-It is presence.
+This is presence.
 
 ---
 

@@ -90,10 +90,6 @@ If the words remain unsent, honor that as an active choice, not a failure of cou
 
 **Write. Wait. Separate truth from heat.**
 
-## Guardrail
-
-This ritual is not a substitute for reporting abuse, seeking emergency help, preserving evidence, or communicating a necessary boundary.
-
 ## Continue
 
 - [Practice of Releasing the First Answer](../practice/practice-of-releasing-the-first-answer.md)

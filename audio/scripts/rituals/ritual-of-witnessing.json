@@ -1,6 +1,6 @@
 {
   "source": "docs/rituals/ritual-of-witnessing.md",
-  "sourceHash": "26648e9bbb331467f35e34585470eace74428879b2cd10c08a834ef35d1f5f33",
+  "sourceHash": "04edde16b51167f6308d32a4fbe3448af15830f74d0c45b4258c231cae55ca1e",
   "adaptedWith": "claude-opus-5-5",
   "adapted": "2026-10-05",
   "pair": [
@@ -120,7 +120,7 @@
     },
     {
       "role": "leader",
-      "text": "This is not therapy. It is presence."
+      "text": "This is presence."
     },
     {
       "role": "leader",
