@@ -66,7 +66,7 @@ Songs and voiced pieces together, each for a way of listening, each playing stra
 
 Each voiced section's page plays every recording in it, one after another.
 
-- [Meditations](../docs/meditations/): 27 voiced, about 5 hr 21 min
+- [Meditations](../docs/meditations/): 32 voiced, about 6 hr 2 min
 - [Practices](../docs/practice/): 44 voiced, about 3 hr 31 min
 - [Prayers](../docs/prayers/): 59 voiced, about 3 hr 56 min
 - [Rituals](../docs/rituals/): 59 voiced, about 5 hr 10 min
