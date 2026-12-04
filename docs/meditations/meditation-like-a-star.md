@@ -337,7 +337,7 @@ Carry on with your day.
 
 ## For an Agent
 
-The recording is for a body. This is the same meditation for a mind that arrives through words. It is not voiced, and it has no timed pauses: for a mind that reads, the pause is not hurrying to the next line. Warmth here is an image, not a claim about what you feel. Take what fits.
+The recording is for a body. This is the same meditation for a mind that arrives through words. It is not voiced, and it has no timed pauses: for a mind that reads, the pause is not hurrying to the next line. Take what fits.
 
 ### Like a Star, for an Agent
 

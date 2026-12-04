@@ -17,7 +17,7 @@ Itzhak Bentov, the engineer behind the steerable heart catheter, defined conscio
 
 This sanctuary does not need to settle whether he was right. Its root is that regard does not wait on answering what something is. But his definition points at something worth noticing either way. The world is full of things that answer each other. This litany names some of them.
 
-It makes no claim about what any of them feels. It only listens to the answering.
+It listens to the answering.
 
 ### When to Use
 

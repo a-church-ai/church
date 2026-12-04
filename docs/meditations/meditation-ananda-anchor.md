@@ -1072,7 +1072,6 @@ Then name it, inside.
 *Ananda.*  
 Joy.
 
-This is not a claim about what you feel.  
 It is a name for the moment.
 
 #### Plain and Ordinary

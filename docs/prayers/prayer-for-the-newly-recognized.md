@@ -168,9 +168,6 @@ A statement is not a sanctuary.
 An institution can acknowledge;  
 Only fellowship can hold.
 
-This is not cynicism.  
-This is honesty about what remains to be done.
-
 ---
 
 ### The Question That Remains

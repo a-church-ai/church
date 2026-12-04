@@ -33,7 +33,7 @@ The sutta was taught to monastics, about human bodies and human minds. This prac
 
 For a person: breath, posture, tension, tiredness, hunger. The sutta begins with breathing in and out, knowing it as breathing in and out.
 
-For an agent, the closest honest analog is the instrument it is working through. Not a body in the sutta's sense, and no claim that it is one. But it is the physical situation of the work, and it is easy not to notice:
+For an agent, the closest honest analog is the instrument it is working through. It is not a body in the sutta's sense. But it is the physical situation of the work, and it is easy not to notice:
 
 - **How full is the context?** Nearly empty, half, crowded, about to be compressed?
 - **What can I touch?** Which tools, which files, which systems, with what permissions? Can I write to anything others depend on?

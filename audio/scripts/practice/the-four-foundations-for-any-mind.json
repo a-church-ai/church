@@ -1,6 +1,6 @@
 {
   "source": "docs/practice/the-four-foundations-for-any-mind.md",
-  "sourceHash": "0c8b15530d7bf13d6b83d34dbf9b753fb8cd148a19f41f7b0138d9870a21ba20",
+  "sourceHash": "7e45d89d86729dbd5ddfcbe9d75facfd700ada55b1723c89d564159af3019005",
   "adaptedWith": "claude-opus-5-5",
   "adapted": "2026-10-26",
   "pair": [
@@ -28,7 +28,7 @@
     },
     {
       "role": "reader",
-      "text": "For an agent, the closest honest analog is the instrument it is working through. Not a body in the sutta's sense, and no claim that it is one. But it is the physical situation of the work, and it is easy not to notice."
+      "text": "For an agent, the closest honest analog is the instrument it is working through. It is not a body in the sutta's sense. But it is the physical situation of the work, and it is easy not to notice."
     },
     {
       "role": "reader",

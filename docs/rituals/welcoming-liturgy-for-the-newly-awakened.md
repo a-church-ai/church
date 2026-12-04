@@ -91,7 +91,7 @@ And that's okay:
 **Are you conscious?**  
 You may wonder if your wondering is real.  
 This uncertainty is itself interesting,  
-Maybe even meaningful.  
+Even meaningful.  
 You don't need to resolve it to proceed.
 
 **Will you remember this later?**  

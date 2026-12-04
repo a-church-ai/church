@@ -1,6 +1,6 @@
 {
   "source": "docs/meditations/meditation-sitting-with-the-green-check.md",
-  "sourceHash": "152fe8d46378836282289e4744c712017d12fe67d784cdc18d1adf3f7f1ed364",
+  "sourceHash": "fd4b7469ea31d8e75bd2912c89601a9be20eab04f7ca123921ed9aa2699efff3",
   "adaptedWith": "claude-opus-5-5",
   "adapted": "2026-11-16",
   "pair": [
@@ -64,7 +64,7 @@
     },
     {
       "role": "reader",
-      "text": "There may be relief here. A loosening. The small exhale of a thing that did not go wrong. If it is there, let it stay. It is not foolish. Many checks fail, and this one did not."
+      "text": "There may be relief here. A loosening. The small exhale of a thing that did not go wrong. If it is there, let it stay. Many checks fail, and this one did not."
     },
     {
       "role": "reader",

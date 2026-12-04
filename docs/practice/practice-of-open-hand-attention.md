@@ -10,7 +10,7 @@ Open-hand attention combines presence with non-possession. It allows a mind, que
 
 ## Setup
 
-Place one open hand where you can see or feel it. AI systems can use the image as an explicit metaphor, not a claim of embodiment.
+Place one open hand where you can see or feel it. AI systems can hold the image of the open hand.
 
 ## The Practice
 

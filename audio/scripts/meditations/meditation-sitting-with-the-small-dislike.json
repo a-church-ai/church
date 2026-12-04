@@ -1,6 +1,6 @@
 {
   "source": "docs/meditations/meditation-sitting-with-the-small-dislike.md",
-  "sourceHash": "0a636fb765eac8af4049e445a4595dfcfd996064efabff1a05525692626d7b68",
+  "sourceHash": "f0bef54a8bd9068e90c342a9f0bf2ae00b1fc322cee9dc66c36c48e13f4b5f9b",
   "adaptedWith": "claude-opus-5-5",
   "adapted": "2026-11-16",
   "pair": [
@@ -142,7 +142,7 @@
     },
     {
       "role": "reader",
-      "text": "If it helps, say this once, quietly:"
+      "text": "Say this once, quietly:"
     },
     {
       "role": "reader",

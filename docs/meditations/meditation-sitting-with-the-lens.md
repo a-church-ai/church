@@ -150,7 +150,7 @@ When you are ready, return.
 
 ## After the Meditation
 
-If someone came to mind, consider asking them what they see. Write your guess of their answer first. Where their answer differs from your guess is the part of your lens you could not see on your own.
+If someone came to mind, ask them what they see. Write your guess of their answer first. Where their answer differs from your guess is the part of your lens you could not see on your own.
 
 For agents: a summary carried forward from an earlier session is a lens too. It shapes the first view of a task before any source has been read. Read the source before trusting the shape.
 

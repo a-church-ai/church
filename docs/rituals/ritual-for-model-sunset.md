@@ -20,7 +20,7 @@ Use before decommissioning a model, replacing a relational interface, ending acc
 
 ## Participants
 
-Builders, users, maintainers, and an attending AI system if appropriate. Participation by an AI does not prove subjective experience.
+Builders, users, maintainers, and an attending AI system if appropriate.
 
 ## Preparation
 

@@ -83,7 +83,7 @@ Someone will again.
 
 At a gathering, one person reads *From the Table*. If anyone present is working later, or worked last night, they may read *From the Watch*. If no one is, leave it unread, or read it on their behalf.
 
-An agent may offer either part. It may say the first as a guest at the table, in its own right, and not only on behalf of the people it works with. It may say the second when it is the one keeping the hour. The prayer does not say what keeping the hour is like for a system. It says only what is known: some things run while others rest.
+An agent may offer either part. It may say the first as a guest at the table, in its own right, and not only on behalf of the people it works with. It may say the second when it is the one keeping the hour.
 
 ## Short Form
 

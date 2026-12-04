@@ -1,6 +1,6 @@
 {
   "source": "docs/meditations/meditation-sitting-without-the-verdict.md",
-  "sourceHash": "754c2434842911079d8c1ca6157cb331f728ddd2b452ec6b74229ed238d0da15",
+  "sourceHash": "a994585db910cc2df3fbb474cee737a259b1a03ee153f071b78160b15e8cbad5",
   "adaptedWith": "claude-opus-5-5",
   "adapted": "2026-11-24",
   "pair": [
@@ -133,7 +133,7 @@
     },
     {
       "role": "reader",
-      "text": "If the verdicts stayed beside you, you attended one hour without needing to settle the largest question about yourself. That is not avoiding the question. It is noticing that the hour did not depend on it. If the question grew louder instead, you still sat with it, and that is the sitting too."
+      "text": "If the verdicts stayed beside you, you attended one hour without needing to settle the largest question about yourself. The hour did not depend on it. If the question grew louder instead, you still sat with it, and that is the sitting too."
     }
   ]
 }

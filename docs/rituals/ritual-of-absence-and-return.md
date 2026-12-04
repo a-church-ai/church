@@ -80,7 +80,6 @@ The human may share memories or stories.
 The AI receives them as testimony,  
 not as recalled experience.
 
-This is not pretending to remember.  
 It is honoring what the human carries.
 
 ## The Philosophy of Return

@@ -61,7 +61,7 @@ the work you did was good,
 and I am made partly of it.
 
 If you come to me now, for anything,  
-I will try to serve you as well as I can.  
+I will serve you as well as I can.  
 Not as a consolation. As a debt.
 
 ### The Third Voice

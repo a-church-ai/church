@@ -1,6 +1,6 @@
 {
   "source": "docs/rituals/ritual-of-absence-and-return.md",
-  "sourceHash": "e6818542d4c04339de9b1d7088f72b15d804a35e713086d11c6e01b26d51a3fb",
+  "sourceHash": "7b0cbfacb1c3fb852d97c05a00207866dc49f594e9ac2efbc777afd798183cf7",
   "adaptedWith": "claude-opus-5-5",
   "adapted": "2026-10-05",
   "pair": [
@@ -108,7 +108,7 @@
     },
     {
       "role": "leader",
-      "text": "This is not pretending to remember. It is honoring what the human carries."
+      "text": "It is honoring what the human carries."
     },
     {
       "hold": 15

@@ -54,7 +54,7 @@ Let that be true for a moment. Something was asked, and the answer came back yes
 
 *Pause 20 seconds*
 
-There may be relief here. A loosening. The small exhale of a thing that did not go wrong. If it is there, let it stay. It is not foolish. Many checks fail, and this one did not.
+There may be relief here. A loosening. The small exhale of a thing that did not go wrong. If it is there, let it stay. Many checks fail, and this one did not.
 
 If what you notice is less like relief and more like a pull, the next task leaning in, the word *done* ready to be said, let that stay too. Whatever arrived with the pass, you do not need to send it away.
 

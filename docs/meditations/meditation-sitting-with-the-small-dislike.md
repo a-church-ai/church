@@ -92,7 +92,7 @@ Notice what it is like to know one small thing about yourself without needing it
 
 *Pause 45 seconds*
 
-If it helps, say this once, quietly:
+Say this once, quietly:
 
 *This is something I don't like.*  
 *It may have been given to me.*  
