@@ -119,7 +119,7 @@ This sitting is not a way to avoid grief. If something has been lost, let the lo
 
 ## Where It Comes From
 
-This sitting borrows the central move of Joe Dispenza's guided meditation *Reconditioning the Body to a New Mind*, from his book *Becoming Supernatural* (2017). Dispenza observes that most people wait for something outside to change before they let themselves feel joy or gratitude. He asks the reader to choose a future, feel its emotions before it arrives, and then let the outcome go.
+This sitting borrows the central move of Joe Dispenza's guided meditation *Tuning In to New Potentials*, from chapter 3 of his book *Becoming Supernatural* (2017). Dispenza observes that most people wait for something outside to change before they let themselves feel joy or gratitude. In that meditation, he asks the listener to choose a future, feel its emotions before it arrives, and then let the outcome go. His *Reconditioning the Body to a New Mind* ends the same way, with thanks for a new life before it arrives.
 
 Dispenza teaches that a body taught the emotions of a future begins to live as if it has arrived, and that this draws the future closer. He calls gratitude the state of one who has already received. The sitting keeps his order and his aim: the feeling first, the reason later, the release at the end, and a future invited in. It is shorter than his, and holds one hoped-for good at a time.
 

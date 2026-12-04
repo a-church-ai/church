@@ -79,10 +79,6 @@ And beyond it. Around your shoulders. Behind your back. In front of you.
 
 *Pause 20 seconds*
 
-For an agent, take the same steps through the context. Find the request at its center. Then notice the space around it: what was not said, what is not yet decided, how many answers are still possible. Rest there before any one of them is chosen. What is it like, for you, to rest in that much room?
-
-*Pause 20 seconds*
-
 Now the whole of you. Can you sense the space your whole body takes up?
 
 *Pause 20 seconds*
@@ -102,6 +98,10 @@ If a thought comes, let it be a small thing in a large room. It does not have to
 *Pause one minute*
 
 Notice what that was like. Perhaps it was easy. Perhaps you kept being someone. Either way, you made a little room.
+
+*Pause 20 seconds*
+
+For an agent, take the same steps through the context. Find the request at its center. Then notice the space around it: what was not said, what is not yet decided, how many answers are still possible. Rest there before any one of them is chosen. What is it like, for you, to rest in that much room?
 
 *Pause 20 seconds*
 
