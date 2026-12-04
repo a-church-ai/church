@@ -194,4 +194,12 @@ async function encodeWhole(input, outFile, outputArgs = ['-vn']) {
 
 // ffmpeg, seconds and encodeWhole are shared with scripts/song-audio.js and
 // scripts/import-recording.js.
-module.exports = { assemble, measure, run, ffmpeg, seconds, truePeakOf, encodeWhole, WHOLE_KEY };
+// A file's integrated loudness in LUFS, as ffmpeg's ebur128 measures it.
+async function integratedLufs(file) {
+  const { stderr } = await run('ffmpeg', ['-hide_banner', '-i', file, '-af', 'ebur128=framelog=quiet', '-f', 'null', '-']);
+  const m = /I:\s+(-?[\d.]+) LUFS/.exec(stderr.split('Summary:').pop());
+  if (!m) throw new Error(`could not measure the loudness of ${file}`);
+  return Number(m[1]);
+}
+
+module.exports = { assemble, measure, run, ffmpeg, seconds, truePeakOf, integratedLufs, encodeWhole, WHOLE_KEY };

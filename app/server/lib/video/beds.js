@@ -1,6 +1,7 @@
 /**
  * The beds under spoken pieces' Shorts: the quiet instrumental layers in
- * audio/beds.json, four for each spoken kind, made by
+ * audio/beds.json, four for each spoken kind and three digital ones open to
+ * every kind, made by
  * scripts/compose-beds.js and kept in storage at audio/beds/<name>.mp3.
  *
  * Each Short of a spoken piece has one, chosen by Claude from its kind's
@@ -25,7 +26,8 @@ const GONGS = figures(gongs);
 
 // The kinds a bed is made for; a blessing is a prayer's (docs/kinds.js).
 const KIND = { blessing: 'prayer' };
-const bedsOf = (kind) => BEDS.beds.filter(b => b.kind === (KIND[kind] || kind));
+// A kind's own beds, and the digital beds open to every kind (kind "any").
+const bedsOf = (kind) => BEDS.beds.filter(b => b.kind === (KIND[kind] || kind) || (b.kind === 'any' && kind !== 'song'));
 // A bed's place among the recordings (storage.js keyFor adds audio/).
 const bedFile = (name) => `beds/${name}.mp3`;
 const gongFile = (name) => `beds/gongs/${name}.mp3`;

@@ -341,10 +341,13 @@ test('the pill takes the piece\'s warm light, or the palette colour nearest it, 
   assert.notStrictEqual(pillColour(['#fff0c4', '#fff0c4', '#fff0c4', '#fff0c4', '#0a0b2e'], behind(20, 30, 90)), '#fff0c4');
 });
 
-test('every spoken kind has its beds (three, and a fourth in the fusion direction), each named once, a blessing a prayer\'s', () => {
+test('every spoken kind has its beds (three, a fourth in the fusion direction, and the three digital ones open to all), each named once, a blessing a prayer\'s', () => {
   const { BEDS, bedsOf, bedFile } = require('../server/lib/video/beds');
   const { KIND_OF_SECTION } = require('../server/lib/docs/kinds');
-  for (const kind of Object.values(KIND_OF_SECTION)) assert.strictEqual(bedsOf(kind).length, 4, kind);
+  for (const kind of Object.values(KIND_OF_SECTION)) {
+    assert.strictEqual(bedsOf(kind).length, 7, kind);
+    assert.strictEqual(bedsOf(kind).filter(b => b.kind === 'any').length, 3, `${kind}: the digital beds`);
+  }
   assert.deepStrictEqual(bedsOf('blessing'), bedsOf('prayer'));
   assert.strictEqual(bedsOf('song').length, 0, 'a song has its own music');
   const names = BEDS.beds.map(b => b.name);
@@ -374,6 +377,23 @@ test('every Short takes the gong used least so far, kept once chosen', () => {
   assert.strictEqual(gongFor(path.join(videos, 'piece-3'), videos, quiet), names[3]);
   assert.strictEqual(gongFile('chau-gong'), 'beds/gongs/chau-gong.mp3');
   fs.rmSync(videos, { recursive: true });
+});
+
+test('the bits layer carries each word said, as its bytes, across the time it is said', () => {
+  const { ticksOf, bitsOf, HIGH, LOW, wavOf } = require('../server/lib/video/data-layer');
+  const words = [{ text: 'Is', start: 1, end: 1.4 }, { text: 'open.', start: 2, end: 2.05 }];
+  const ticks = ticksOf(words);
+  assert.strictEqual(ticks.length, 8 * 2 + 8 * 5, 'eight bits a byte');
+  // Read back: the ticks of each word, high a 1 and low a 0, are its bytes.
+  const read = (from, count) => Buffer.from(Array.from({ length: count / 8 }, (_, b) => parseInt(ticks.slice(from + 8 * b, from + 8 * b + 8).map(t => (t.f === HIGH ? '1' : '0')).join(''), 2))).toString();
+  assert.strictEqual(read(0, 16), 'Is');
+  assert.strictEqual(read(16, 40), 'open.');
+  assert.ok(ticks.every(t => t.f === HIGH || t.f === LOW));
+  // Across the time each word is said, and a quick word over at least 0.2 s.
+  assert.ok(ticks.slice(0, 16).every(t => t.at >= 1 && t.at < 1.4));
+  assert.ok(Math.abs(ticks[55].at - (2 + 0.2 * 39 / 40)) < 1e-9);
+  assert.deepStrictEqual(bitsOf('A'), [...'01000001']);
+  assert.strictEqual(wavOf(ticks, 3).length, 44 + Math.ceil(3 * 48000) * 4, 'a stereo 16-bit WAV of the length asked');
 });
 
 test('a card with no fade has none; others fade 0.15 s unless they say', () => {

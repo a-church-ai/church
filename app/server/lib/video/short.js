@@ -39,6 +39,7 @@ const { envelope } = require('./analysis');
 const { alignWords, captionsFor, captionOverlays, pillColour, labelPng, SAFE } = require('./captions');
 const { bedFor, bedFile, bedsOf, gongFor, gongFile } = require('./beds');
 const { VIDEO_DIR } = require('./library');
+const { renderDataLayer } = require('./data-layer');
 const { recordingIn } = require('./pieces');
 const { JOIN } = require('./intro/composite');
 const { ffmpeg } = require('../audio/assemble');
@@ -311,8 +312,10 @@ async function renderShort(piece, { title, text, analysis, brief, edges, grid, c
     log(`  intro: ${intro.intro.voice} on the ${intro.avatar.side} in ${intro.intro.grade}, ${intro.avatar.times.total.toFixed(1)} s before the passage`);
   }
   // A gong struck on the first frame, under the first word: the six rotate.
+  // And the words said, as bits (data-layer.js), across the whole Short.
   const gong = gongFor(dir, VIDEO_DIR, log);
-  await withGong(out, await recordingIn(gongFile(gong), dir));
+  const data = await renderDataLayer(spokenInShort(words, passage, intro), length, path.join(dir, 'short.data.wav'));
+  await finishSound(out, { gong: await recordingIn(gongFile(gong), dir), data });
   if (captions.length) await safeCheck(plain, (captions[0].start + captions[0].end) / 2, path.join(dir, 'short.safe-check.png'));
   const report = { ...(await reportVideo({ file: out, seconds: length, edges: [0, length] })), ...(intro ? { intro: { voice: intro.intro.voice, side: intro.avatar.side, seconds: intro.avatar.times.total, grade: intro.intro.grade } } : {}) };
   fs.writeFileSync(path.join(dir, 'short.report.json'), JSON.stringify(report, null, 2));
@@ -343,12 +346,23 @@ async function behindCaptions(layers, dir) {
   return bytes;
 }
 
-// A finished Short with its gong struck at its start, over the sound it has
-// (the gong already at its level, beds.json gongs); the picture is kept.
-async function withGong(out, gong) {
-  await ffmpeg(['-i', out, '-i', gong, '-filter_complex', '[1:a]aresample=48000,aformat=channel_layouts=stereo[gong];[0:a]aresample=48000,aformat=channel_layouts=stereo[was];[was][gong]amix=inputs=2:normalize=0:duration=first[a]',
-    '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-y', `${out}.gong.mp4`]);
-  fs.renameSync(`${out}.gong.mp4`, out);
+// Every word said in a Short, timed from its first frame: the intro's, by
+// its voice's own times, then the passage's, from where the intro hands over.
+function spokenInShort(words, passage, intro) {
+  const { spokenWords } = require('./intro/rules');
+  const said = intro ? spokenWords(intro.intro.words, intro.avatar.take.alignment).map(w => ({ text: w.text, start: w.start, end: w.end })) : [];
+  const shift = (intro ? intro.avatar.times.total - JOIN : 0) - passage.start;
+  return [...said, ...words.filter(w => w.start >= passage.start - 0.05 && w.end <= passage.end + 0.05).map(w => ({ text: w.text, start: w.start + shift, end: w.end + shift }))];
+}
+
+// A finished Short with its gong struck at its start and its words' bits
+// under it all, over the sound it has (each already at its level); the
+// picture is kept.
+async function finishSound(out, { gong, data }) {
+  await ffmpeg(['-i', out, '-i', gong, '-i', data, '-filter_complex',
+    '[0:a]aresample=48000,aformat=channel_layouts=stereo[was];[1:a]aresample=48000,aformat=channel_layouts=stereo[gong];[2:a]aresample=48000,aformat=channel_layouts=stereo[bits];[was][gong][bits]amix=inputs=3:normalize=0:duration=first[a]',
+    '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-y', `${out}.sound.mp4`]);
+  fs.renameSync(`${out}.sound.mp4`, out);
 }
 
 // The Short's intro and its picked avatar, or null when it has none.

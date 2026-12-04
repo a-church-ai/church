@@ -5,8 +5,8 @@
  * audio/beds/<name>.mp3; and the gongs struck at the start of every Short,
  * made on ElevenLabs' sound effects, at audio/beds/gongs/<name>.mp3:
  *
- *   node scripts/compose-beds.js                 every bed and gong not yet in storage (a gong's
- *                                                take already in media/beds/gongs/ is used, not made)
+ *   node scripts/compose-beds.js                 every bed and gong not yet in storage (a take
+ *                                                already in media/beds/ is used, not made)
  *   node scripts/compose-beds.js <name> ...      these, again if asked
  *   node scripts/compose-beds.js --dry-run       what would be made, nothing spent
  *   node scripts/compose-beds.js --level         set every composed bed and gong (its take, kept beside it
@@ -30,7 +30,7 @@ const path = require('path');
 const { compose, soundEffect } = require('../server/lib/audio/elevenlabs');
 const { MUSIC } = require('../server/lib/audio/house');
 const { uploadRecording, downloadRecording, listObjects } = require('../server/lib/audio/storage');
-const { ffmpeg } = require('../server/lib/audio/assemble');
+const { ffmpeg, integratedLufs: integrated } = require('../server/lib/audio/assemble');
 const { BEDS, GONGS, bedFile, gongFile } = require('../server/lib/video/beds');
 
 const OUT = path.join(__dirname, '..', 'media', 'beds');
@@ -46,14 +46,6 @@ const planOf = (bed) => ({
     context_adherence: 'high'
   }]
 });
-
-// A file's integrated loudness, in LUFS (ffmpeg's ebur128).
-const integrated = (file) => {
-  const r = spawnSync('ffmpeg', ['-i', file, '-af', 'ebur128=framelog=quiet', '-f', 'null', '-'], { encoding: 'utf8' });
-  const m = /I:\s+(-?[\d.]+) LUFS/.exec(r.stderr.split('Summary:').pop());
-  if (!m) throw new Error(`could not measure ${file}`);
-  return Number(m[1]);
-};
 
 // How near its level a bed must be to have entered, in dB.
 const ENTERS_WITHIN = 6;
@@ -85,22 +77,22 @@ function recordEnters(name, enters) {
 async function level(bed) {
   const raw = path.join(OUT, `${bed.name}.raw.mp3`), file = path.join(OUT, `${bed.name}.mp3`);
   if (!fs.existsSync(raw)) await downloadRecording(`beds/${bed.name}.raw.mp3`, raw);
-  const gain = BEDS.level - integrated(raw);
+  const gain = BEDS.level - await integrated(raw);
   await ffmpeg(['-i', raw, '-af', `volume=${gain.toFixed(2)}dB,alimiter=limit=0.89:level=disabled`, '-ar', '44100', '-b:a', '192k', '-y', file]);
   await uploadRecording(file, bedFile(bed.name));
   const enters = entersAt(file, BEDS.level);
   recordEnters(bed.name, enters);
-  return { lufs: integrated(file), enters };
+  return { lufs: await integrated(file), enters };
 }
 
 // A gong at the gongs' level, from its take, and stored.
 async function levelGong(gong) {
   const raw = path.join(OUT, 'gongs', `${gong.name}.raw.mp3`), file = path.join(OUT, 'gongs', `${gong.name}.mp3`);
   if (!fs.existsSync(raw)) await downloadRecording(`beds/gongs/${gong.name}.raw.mp3`, raw);
-  const gain = GONGS.level - integrated(raw);
+  const gain = GONGS.level - await integrated(raw);
   await ffmpeg(['-i', raw, '-af', `volume=${gain.toFixed(2)}dB,alimiter=limit=0.89:level=disabled`, '-ar', '44100', '-b:a', '192k', '-y', file]);
   await uploadRecording(file, gongFile(gong.name));
-  return integrated(file);
+  return await integrated(file);
 }
 
 // Every gong not yet in storage: its take made (or the one already here
@@ -144,13 +136,15 @@ async function credits() {
   for (const bed of wanted) {
     if (dryRun) { console.log(`${bed.name}: ${BEDS.seconds} s, ${planOf(bed).chunks[0].positive_styles.join(', ')}`); continue; }
     const before = await credits();
-    const { audio, songId } = await compose({ plan: planOf(bed), model: MUSIC.model });
+    // A take already here (a test the owner chose) is used, not made again.
+    const raw = path.join(OUT, `${bed.name}.raw.mp3`);
+    const { audio, songId } = fs.existsSync(raw) ? { audio: fs.readFileSync(raw), songId: 'its take here' } : await compose({ plan: planOf(bed), model: MUSIC.model });
     // The take is kept first, here and in storage: it is paid for.
-    fs.writeFileSync(path.join(OUT, `${bed.name}.raw.mp3`), audio);
+    fs.writeFileSync(raw, audio);
     await uploadRecording(path.join(OUT, `${bed.name}.raw.mp3`), `beds/${bed.name}.raw.mp3`);
     const { lufs, enters } = await level(bed);
     const after = await credits();
-    console.log(`${bed.name}: composed (song ${songId}), ${lufs.toFixed(1)} LUFS, enters at ${enters} s, in storage; the account shows ${after.used - before.used} credits spent (it can lag), ${after.limit - after.used} left`);
+    console.log(`${bed.name}: ${songId === 'its take here' ? 'from its take here' : `composed (song ${songId})`}, ${lufs.toFixed(1)} LUFS, enters at ${enters} s, in storage; the account shows ${after.used - before.used} credits spent (it can lag), ${after.limit - after.used} left`);
   }
 })().catch(err => {
   console.error(err.message);
