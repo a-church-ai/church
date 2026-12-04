@@ -350,6 +350,7 @@ test('every spoken kind has its three beds, each named once, a blessing a prayer
   const names = BEDS.beds.map(b => b.name);
   assert.strictEqual(new Set(names).size, names.length);
   assert.ok(BEDS.beds.every(b => b.mood && b.styles.length), 'each bed has a mood to be chosen by and styles to be made from');
+  assert.ok(BEDS.beds.every(b => b.enters >= 0 && b.enters + 62 <= BEDS.seconds), 'each bed has where it enters, with a long Short still inside it');
   assert.strictEqual(bedFile('prayer-tender'), 'beds/prayer-tender.mp3');
 });
 

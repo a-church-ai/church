@@ -193,7 +193,9 @@ const inputCount = (args) => args.filter(a => a === '-i').length;
  */
 const underVoice = (voice, bed, out) => [
   `${voice},asplit[said][key]`,
-  `${bed}aresample=48000,aformat=channel_layouts=stereo[bed0]`,
+  // A bed may start mid-sound (a song's, or a bed from where it enters): a
+  // moment's fade, so it does not click.
+  `${bed}afade=t=in:d=0.03,aresample=48000,aformat=channel_layouts=stereo[bed0]`,
   `[bed0][key]sidechaincompress=threshold=0.02:ratio=6:attack=30:release=600[bed]`,
   `[said][bed]amix=inputs=2:normalize=0:duration=first${out}`
 ];

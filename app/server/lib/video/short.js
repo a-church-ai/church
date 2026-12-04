@@ -37,7 +37,7 @@ const { compose, baseFootage, FPS, PORTRAIT } = require('./compose');
 const { reportVideo } = require('./checks');
 const { envelope } = require('./analysis');
 const { alignWords, captionsFor, captionOverlays, pillColour, labelPng, SAFE } = require('./captions');
-const { bedFor, bedFile } = require('./beds');
+const { bedFor, bedFile, bedsOf } = require('./beds');
 const { recordingIn } = require('./pieces');
 const { JOIN } = require('./intro/composite');
 const { ffmpeg } = require('../audio/assemble');
@@ -280,11 +280,13 @@ async function renderShort(piece, { title, text, analysis, brief, edges, grid, c
   const { milkdropFile, mandalaFile } = await renderLayers({ analysis, brief, edges, fps: FPS, dir, log, size: LAYERS, from, to, prefix: 'short.' });
   const out = path.join(dir, `${piece.slug}.short.mp4`);
   const plain = intro ? path.join(dir, `${piece.slug}.short.plain.mp4`) : out;
-  // A spoken piece's bed (beds.js) under the whole Short: from its start
-  // under the intro, and on under the passage from where the intro hands over.
+  // A spoken piece's bed (beds.js) under the whole Short: from where it
+  // enters (past any quiet it opens on) under the intro, and on under the
+  // passage from where the intro hands over.
   const bedName = await bedFor(piece, { title, text, brief, dir, log });
   const bedAudio = bedName ? await recordingIn(bedFile(bedName), dir) : null;
-  const handOver = intro ? intro.avatar.times.total - JOIN : 0;
+  const enters = bedName ? bedsOf(piece.kind).find(b => b.name === bedName).enters : 0;
+  const handOver = enters + (intro ? intro.avatar.times.total - JOIN : 0);
   let captions, colour;
   await encode(async () => {
     const base = path.join(dir, 'base.mp4');
@@ -304,7 +306,7 @@ async function renderShort(piece, { title, text, analysis, brief, edges, grid, c
   });
   let length = seconds;
   if (intro) {
-    length = await withIntro(piece, { intro, plain, out, passage, brief, colour, audio, bedAudio, dir, log, encode });
+    length = await withIntro(piece, { intro, plain, out, passage, brief, colour, audio, bedAudio, enters, dir, log, encode });
     log(`  intro: ${intro.intro.voice} on the ${intro.avatar.side} in ${intro.intro.grade}, ${intro.avatar.times.total.toFixed(1)} s before the passage`);
   }
   if (captions.length) await safeCheck(plain, (captions[0].start + captions[0].end) / 2, path.join(dir, 'short.safe-check.png'));
@@ -355,7 +357,7 @@ function introFor(slug) {
  * speaker cut out, composited into the footage before the passage, the
  * house's light over them, joined to the Short. Returns the whole length.
  */
-async function withIntro(piece, { intro: { intro, avatar }, plain, out, passage, brief, colour, audio, bedAudio, dir, log, encode }) {
+async function withIntro(piece, { intro: { intro, avatar }, plain, out, passage, brief, colour, audio, bedAudio, enters, dir, log, encode }) {
   const { matte } = require('./intro/matte');
   const { renderPerson, renderIntro, joinToShort } = require('./intro/composite');
   const { spokenWords } = require('./intro/rules');
@@ -371,9 +373,9 @@ async function withIntro(piece, { intro: { intro, avatar }, plain, out, passage,
   // the same moment of the piece.
   const from = Math.max(0, passage.start - times.total + JOIN);
   // A song's own music under the voice, from the seconds before its passage;
-  // a spoken piece's bed from its start (the sound before its passage is
-  // another voice).
-  const bed = piece.song ? { file: audio, from } : bedAudio ? { file: bedAudio, from: 0 } : null;
+  // a spoken piece's bed from where it enters (the sound before its passage
+  // is another voice).
+  const bed = piece.song ? { file: audio, from } : bedAudio ? { file: bedAudio, from: enters } : null;
   await encode(async () => {
     const { person, mask } = await renderPerson({ base: path.join(dir, 'base.mp4'), from, fg, alpha, times, intro, side: avatar.side, palette: brief.palette, dir: work });
     const { file } = await renderIntro({ person, mask, grade: intro.grade, voice, bed, words: spokenWords(intro.words, avatar.take.alignment), times, brief, colour, dir: work, log });
