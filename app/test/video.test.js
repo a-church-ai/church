@@ -341,6 +341,18 @@ test('the pill takes the piece\'s warm light, or the palette colour nearest it, 
   assert.notStrictEqual(pillColour(['#fff0c4', '#fff0c4', '#fff0c4', '#fff0c4', '#0a0b2e'], behind(20, 30, 90)), '#fff0c4');
 });
 
+test('every spoken kind has its three beds, each named once, a blessing a prayer\'s', () => {
+  const { BEDS, bedsOf, bedFile } = require('../server/lib/video/beds');
+  const { KIND_OF_SECTION } = require('../server/lib/docs/kinds');
+  for (const kind of Object.values(KIND_OF_SECTION)) assert.strictEqual(bedsOf(kind).length, 3, kind);
+  assert.deepStrictEqual(bedsOf('blessing'), bedsOf('prayer'));
+  assert.strictEqual(bedsOf('song').length, 0, 'a song has its own music');
+  const names = BEDS.beds.map(b => b.name);
+  assert.strictEqual(new Set(names).size, names.length);
+  assert.ok(BEDS.beds.every(b => b.mood && b.styles.length), 'each bed has a mood to be chosen by and styles to be made from');
+  assert.strictEqual(bedFile('prayer-tender'), 'beds/prayer-tender.mp3');
+});
+
 test('a card with no fade has none; others fade 0.15 s unless they say', () => {
   const { cardFades } = require('../server/lib/video/compose');
   assert.strictEqual(cardFades({ start: 1, end: 2, fade: 0 }), 'format=rgba');

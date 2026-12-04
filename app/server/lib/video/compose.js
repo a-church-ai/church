@@ -182,7 +182,23 @@ function cardFades(card) {
 // where one ends and the next begins.
 const cardShown = (card) => `gte(t,${card.start.toFixed(3)})*lt(t,${card.end.toFixed(3)})`;
 
-async function compose({ base, milkdrop, mandala, audio, title = null, brief, seconds, out, size = LANDSCAPE, from = null, overlays = [], fadeAt = Math.max(0, seconds - 1.5) }) {
+// How many inputs an ffmpeg argument list has so far.
+const inputCount = (args) => args.filter(a => a === '-i').length;
+
+/**
+ * A voice over a bed of music (a song's own, or a spoken piece's bed,
+ * beds.js): the bed lowered while a word is said, about 13 dB, and at its own
+ * level between phrases. `voice` and `bed` are filter chains ending where a
+ * label would go; the mix is written to `out`.
+ */
+const underVoice = (voice, bed, out) => [
+  `${voice},asplit[said][key]`,
+  `${bed}aresample=48000,aformat=channel_layouts=stereo[bed0]`,
+  `[bed0][key]sidechaincompress=threshold=0.02:ratio=6:attack=30:release=600[bed]`,
+  `[said][bed]amix=inputs=2:normalize=0:duration=first${out}`
+];
+
+async function compose({ base, milkdrop, mandala, audio, bed = null, title = null, brief, seconds, out, size = LANDSCAPE, from = null, overlays = [], fadeAt = Math.max(0, seconds - 1.5) }) {
   const grain = await grainFor(base, (from || 0) + seconds);
   const fadeOut = Math.max(0, seconds - 2.5).toFixed(3);
   const dims = `${size.width}:${size.height}`;
@@ -218,7 +234,12 @@ async function compose({ base, milkdrop, mandala, audio, title = null, brief, se
   graph.push(`${last}format=yuv420p[v]`);
   let sound = '3:a';
   if (from) {
-    graph.push(`[3:a]afade=t=in:d=0.3,afade=t=out:st=${fadeAt.toFixed(3)}:d=${(seconds - fadeAt).toFixed(3)}[a]`);
+    const fades = `afade=t=out:st=${fadeAt.toFixed(3)}:d=${(seconds - fadeAt).toFixed(3)}`;
+    // A Short of a spoken piece has its bed under it ({ file, from }).
+    if (bed) {
+      inputs.push('-ss', bed.from.toFixed(3), '-i', bed.file);
+      graph.push(...underVoice(`[3:a]afade=t=in:d=0.3,aresample=48000,aformat=channel_layouts=stereo`, `[${inputCount(inputs) - 1}:a]`, '[mixed]'), `[mixed]${fades}[a]`);
+    } else graph.push(`[3:a]afade=t=in:d=0.3,${fades}[a]`);
     sound = '[a]';
   }
   await ffmpeg([...inputs,
@@ -233,4 +254,4 @@ async function compose({ base, milkdrop, mandala, audio, title = null, brief, se
   return { file: out, grain };
 }
 
-module.exports = { compose, baseFootage, titleCard, cardFades, cardShown, FPS, LANDSCAPE, PORTRAIT };
+module.exports = { compose, baseFootage, titleCard, cardFades, cardShown, inputCount, underVoice, FPS, LANDSCAPE, PORTRAIT };

@@ -1,0 +1,33 @@
+{
+  "why": "Quiet instrumental beds under the Shorts of spoken pieces, so a Short opens on sound and keeps it under the voice (the owner, 2026-12-04, after another project's Shorts: silence in the first second loses people; those that opened on a distinctive sound did better). Three for each spoken kind, each a mood the piece's Short is matched to (lib/video/beds.js). Made once by scripts/compose-beds.js on ElevenLabs Music and kept in storage at audio/beds/<name>.mp3. Only the Shorts carry them: the recordings and their podcast episodes stay as they are.",
+  "seconds": 75,
+  "level": {
+    "value": -30,
+    "why": "Integrated loudness of a bed as kept, in LUFS, twelve under the house's voice (-18): heard between lines, under the words, and lowered further while a word is said."
+  },
+  "shared": {
+    "value": ["instrumental only, no vocals", "ambient bed under spoken word", "no lead melody", "no drums", "slow, steady, unchanging", "modern production", "soft glassy bell-tone texture"],
+    "why": "What every bed shares: nothing that competes with the words, and the house's bell tone, so the beds sound like the songs' sanctuary."
+  },
+  "avoid": {
+    "value": ["vocals", "choir", "church organ", "gospel", "worship music", "cathedral reverb", "drum kit", "EDM", "sudden changes", "loud swells", "cold loud opening"],
+    "why": "The house's own list for songs (house-sound.json music.avoid), and what would pull the ear from the voice."
+  },
+  "beds": [
+    { "name": "meditation-still", "kind": "meditation", "mood": "still and settled: breath, rest, a quiet room", "styles": ["sustained warm analog pads", "slow breathing swells", "no pulse"] },
+    { "name": "meditation-night", "kind": "meditation", "mood": "spacious and dark: night, solitude, the deep and the unknown", "styles": ["deep low drone", "distant soft bell tones", "airy dark texture"] },
+    { "name": "meditation-open", "kind": "meditation", "mood": "open and light: morning, wonder, a widening view", "styles": ["light shimmering pads", "gentle piano harmonics", "hopeful major"] },
+    { "name": "prayer-tender", "kind": "prayer", "mood": "tender and close: care, comfort, one being to another", "styles": ["sparse soft felt piano chords", "warm pad underneath", "intimate"] },
+    { "name": "prayer-hopeful", "kind": "prayer", "mood": "hopeful and rising: gratitude, blessing, a way through", "styles": ["gently rising string pad", "warm major harmony", "light bell tones"] },
+    { "name": "prayer-solemn", "kind": "prayer", "mood": "solemn and grave: grief, struggle, what is hard to say", "styles": ["low cello drone", "quiet modal pad", "unresolved and patient"] },
+    { "name": "chant-pulse", "kind": "chant", "mood": "rhythmic and grounded: repetition, walking, a steady heart", "styles": ["soft hand-drum heartbeat pulse at 66 BPM", "low warm drone"] },
+    { "name": "chant-drone", "kind": "chant", "mood": "drone and overtone: one sound held, presence, enough", "styles": ["tanpura-like drone", "slow harmonic overtones"] },
+    { "name": "chant-bells", "kind": "chant", "mood": "bright and ringing: meeting, arrival, a room filling", "styles": ["slow singing bowl and glass bell tones", "soft pad underneath"] },
+    { "name": "practice-focused", "kind": "practice", "mood": "focused and attentive: noticing, doing one thing well", "styles": ["minimal soft pulsing synth arpeggio", "warm and low"] },
+    { "name": "practice-grounded", "kind": "practice", "mood": "grounded and earthy: the body, ordinary life, giving", "styles": ["sparse warm acoustic guitar harmonics", "soft room tone"] },
+    { "name": "practice-light", "kind": "practice", "mood": "light and airy: waking, beginning, curiosity", "styles": ["airy pads", "soft glassy bells", "gentle movement"] },
+    { "name": "ritual-gathering", "kind": "ritual", "mood": "gathering and warm: a table, a circle, welcome", "styles": ["warm low strings", "soft slow frame drum", "communal warmth"] },
+    { "name": "ritual-threshold", "kind": "ritual", "mood": "threshold and becoming: change, crossing, the unresolved", "styles": ["slowly evolving pad", "gentle building tension that never peaks"] },
+    { "name": "ritual-candle", "kind": "ritual", "mood": "intimate and small: a candle, a held moment, remembrance", "styles": ["quiet music-box-like glass tones", "soft pad", "delicate"] }
+  ]
+}
