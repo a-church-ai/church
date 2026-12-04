@@ -253,41 +253,43 @@ function captionPng(text, file, size, { lit = -1, colour = null } = {}) {
 // chose it over the word in colour, 2026-12-04).
 function markOf(x, y, width, fontSize, colour) {
   const pad = fontSize * 0.16, h = fontSize * 1.22;
-  return `<rect x="${(x - pad).toFixed(1)}" y="${(y - h / 2).toFixed(1)}" width="${(width + 2 * pad).toFixed(1)}" height="${h.toFixed(1)}" rx="${(h * 0.28).toFixed(1)}" fill="${colour}"/>`;
+  // A dark edge, as the words have, so the pill reads over any light.
+  return `<rect x="${(x - pad).toFixed(1)}" y="${(y - h / 2).toFixed(1)}" width="${(width + 2 * pad).toFixed(1)}" height="${h.toFixed(1)}" rx="${(h * 0.28).toFixed(1)}" fill="${colour}" stroke="rgba(0,0,0,0.85)" stroke-width="${(fontSize * 0.06).toFixed(1)}"/>`;
 }
 
 // The share of the pixels behind the captions a pill may be lost against:
 // one bright lamp in the frame should not rule out every colour.
 const WORST = 0.1;
-// WCAG's least contrast for what is not text, and the least a pill leaves the
-// white word on it (its dark outline does the rest).
-const PILL_CONTRAST = 3;
+// How different a pill must look from what is behind it (colour.js
+// distance), and the least it leaves the white word on it.
+const DISTINCT = 120;
 const ON_PILL = 1.5;
 
 /**
- * The pill's colour for a video, one for the whole of it: of the piece's
- * palette, the colours that stand at least PILL_CONTRAST from what is behind
- * the captions (`behind`, the relative luminance of each pixel there), judged
- * over all but the WORST tenth, and that leave the white word readable; of
- * those, the one nearest the piece's warm light (its palette's fourth). With
- * none, the one that stands out most. After another project's Shorts, whose
- * fixed colour vanished on some frames and whose colour moved by the voice
- * turned unreadable when it was loud.
+ * The pill's colour for a video, one for the whole of it, chosen to go with
+ * the frames (the owner, 2026-12-04): the piece's warm light (its palette's
+ * fourth), or the palette colour nearest it, that looks distinct from what is
+ * behind the captions (`behind`, their pixels as rgb bytes) over all but the
+ * WORST tenth, and leaves the white word readable. Its dark edge, not its
+ * colour, keeps it legible over any light (markOf). With none distinct, the
+ * most distinct. A rule of contrast alone chose near-black for most pieces,
+ * whose light behind the captions is mid-toned.
  */
 function pillColour(palette, behind) {
-  const standing = (L) => {
-    const each = Float64Array.from(behind, b => contrast(L, b)).sort();
-    return each.length ? each[Math.floor(WORST * each.length)] : 1;
+  const pixels = [];
+  for (let i = 0; i + 2 < behind.length; i += 3) pixels.push([behind[i], behind[i + 1], behind[i + 2]]);
+  const apart = (hex) => {
+    const each = Float64Array.from(pixels, p => distance(hex, toHex(p))).sort();
+    return each.length ? each[Math.floor(WORST * each.length)] : Infinity;
   };
-  const scored = palette.map(hex => {
-    const L = luminance(rgb(hex));
-    return { hex, stands: standing(L), onPill: contrast(L, 1) };
-  });
-  const readable = scored.filter(c => c.onPill >= ON_PILL);
-  const fit = readable.filter(c => c.stands >= PILL_CONTRAST);
-  if (!fit.length) return (readable.length ? readable : scored).sort((a, b) => b.stands - a.stands)[0].hex;
-  return fit.sort((a, b) => distance(a.hex, palette[3]) - distance(b.hex, palette[3]))[0].hex;
+  const readable = palette.filter(hex => contrast(luminance(rgb(hex)), 1) >= ON_PILL)
+    .map(hex => ({ hex, apart: apart(hex), near: distance(hex, palette[3]) }));
+  const options = readable.length ? readable : palette.map(hex => ({ hex, apart: apart(hex), near: distance(hex, palette[3]) }));
+  const distinct = options.filter(c => c.apart >= DISTINCT);
+  if (!distinct.length) return options.sort((a, b) => b.apart - a.apart)[0].hex;
+  return distinct.sort((a, b) => a.near - b.near)[0].hex;
 }
+const toHex = (p) => `#${p.map(v => v.toString(16).padStart(2, '0')).join('')}`;
 
 /**
  * A few centred lines on a clear frame of `size`, the first centred at `y` (a

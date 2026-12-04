@@ -327,16 +327,18 @@ test('captions step word by word with no fade, the first from the first frame, t
   fs.rmSync(dir, { recursive: true });
 });
 
-test('the pill takes the palette colour nearest the warm light that stands out from what is behind the captions', () => {
+test('the pill takes the piece\'s warm light, or the palette colour nearest it, that looks distinct from what is behind the captions', () => {
   const { pillColour } = require('../server/lib/video/captions');
   const palette = ['#0a0b2e', '#32207a', '#b8368a', '#ff9a52', '#fff0c4'];
-  const dark = new Array(1000).fill(0.02), mid = new Array(1000).fill(0.5);
-  assert.strictEqual(pillColour(palette, dark), '#ff9a52', 'over dark light, the warm light itself');
-  assert.strictEqual(pillColour(palette, mid), '#32207a', 'over mid light, a dark one');
-  // One bright lamp in a tenth of the frame does not rule out the warm light.
-  assert.strictEqual(pillColour(palette, [...new Array(950).fill(0.02), ...new Array(50).fill(0.9)]), '#ff9a52');
+  const behind = (r, g, b, n = 1000) => Uint8Array.from({ length: 3 * n }, (_, i) => [r, g, b][i % 3]);
+  assert.strictEqual(pillColour(palette, behind(20, 30, 90)), '#ff9a52', 'over deep blue light, the warm light itself');
+  assert.strictEqual(pillColour(palette, behind(200, 170, 230)), '#ff9a52', 'over mid lavender too: a colour that goes with the frames, not the darkest');
+  assert.strictEqual(pillColour(palette, behind(250, 150, 85)), '#b8368a', 'over light the colour of the warm light, the nearest that stands apart');
+  // A lamp in a tenth of the frame does not rule out the warm light.
+  const lamp = Uint8Array.from([...behind(20, 30, 90, 950), ...behind(255, 154, 82, 50)]);
+  assert.strictEqual(pillColour(palette, lamp), '#ff9a52');
   // Never a colour the white word would vanish on.
-  assert.notStrictEqual(pillColour(palette, new Array(1000).fill(0)), '#fff0c4');
+  assert.notStrictEqual(pillColour(['#fff0c4', '#fff0c4', '#fff0c4', '#fff0c4', '#0a0b2e'], behind(20, 30, 90)), '#fff0c4');
 });
 
 test('a card with no fade has none; others fade 0.15 s unless they say', () => {
@@ -344,6 +346,9 @@ test('a card with no fade has none; others fade 0.15 s unless they say', () => {
   assert.strictEqual(cardFades({ start: 1, end: 2, fade: 0 }), 'format=rgba');
   assert.match(cardFades({ start: 1, end: 2 }), /fade=in:st=1.000:d=0.15:alpha=1,fade=out:st=1.850:d=0.15/);
   assert.match(cardFades({ start: 0.3, end: 5, fade: 0.6, fadeOut: 0.01 }), /d=0.6.*d=0.01/);
+  // A card is shown until, not through, its end: the next caption begins there.
+  const { cardShown } = require('../server/lib/video/compose');
+  assert.strictEqual(cardShown({ start: 4.5, end: 5 }), 'gte(t,4.500)*lt(t,5.000)');
 });
 
 test('a preset that frames the picture is offered to no kind', () => {

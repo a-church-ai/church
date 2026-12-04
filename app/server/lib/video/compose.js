@@ -177,6 +177,11 @@ function cardFades(card) {
   return `format=rgba,fade=in:st=${card.start.toFixed(3)}:d=${fade}:alpha=1,fade=out:st=${Math.max(card.start, card.end - fadeOut).toFixed(3)}:d=${fadeOut}:alpha=1`;
 }
 
+// When a card is on screen: from its start until, not through, its end, so
+// a caption stepping word by word never shows two words' pills on the frame
+// where one ends and the next begins.
+const cardShown = (card) => `gte(t,${card.start.toFixed(3)})*lt(t,${card.end.toFixed(3)})`;
+
 async function compose({ base, milkdrop, mandala, audio, title = null, brief, seconds, out, size = LANDSCAPE, from = null, overlays = [], fadeAt = Math.max(0, seconds - 1.5) }) {
   const grain = await grainFor(base, (from || 0) + seconds);
   const fadeOut = Math.max(0, seconds - 2.5).toFixed(3);
@@ -207,7 +212,7 @@ async function compose({ base, milkdrop, mandala, audio, title = null, brief, se
   cards.forEach((card, k) => {
     inputs.push('-loop', '1', '-t', seconds.toFixed(3), '-i', card.file);
     graph.push(`[${4 + k}:v]${cardFades(card)}[c${k}]`,
-      `${last}[c${k}]overlay=0:0:enable='between(t,${card.start.toFixed(3)},${card.end.toFixed(3)})'[o${k}]`);
+      `${last}[c${k}]overlay=0:0:enable='${cardShown(card)}'[o${k}]`);
     last = `[o${k}]`;
   });
   graph.push(`${last}format=yuv420p[v]`);
@@ -228,4 +233,4 @@ async function compose({ base, milkdrop, mandala, audio, title = null, brief, se
   return { file: out, grain };
 }
 
-module.exports = { compose, baseFootage, titleCard, cardFades, FPS, LANDSCAPE, PORTRAIT };
+module.exports = { compose, baseFootage, titleCard, cardFades, cardShown, FPS, LANDSCAPE, PORTRAIT };

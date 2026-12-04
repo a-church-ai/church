@@ -37,7 +37,6 @@ const { compose, baseFootage, FPS, PORTRAIT } = require('./compose');
 const { reportVideo } = require('./checks');
 const { envelope } = require('./analysis');
 const { alignWords, captionsFor, captionOverlays, pillColour, labelPng, SAFE } = require('./captions');
-const { luminance } = require('./colour');
 const { ffmpeg } = require('../audio/assemble');
 const { SITE_NAME } = require('../utils/page-meta');
 const { curiosityProblems } = require('./publish/copy');
@@ -284,8 +283,8 @@ async function renderShort(piece, { title, text, analysis, brief, edges, grid, c
     if (!fs.existsSync(base)) await baseFootage(clips, { edges, grid, envelope: envelope(analysis, grid), dir });
     const layers = { base, milkdrop: milkdropFile, mandala: mandalaFile, audio, brief, seconds, from: passage.start };
     // The pill marking the word being said, in the colour of the piece's
-    // palette that stands out from what is behind the captions as the Short
-    // will look; one colour for the whole Short, its intro too.
+    // palette that goes with what is behind the captions as the Short will
+    // look; one colour for the whole Short, its intro too.
     colour = pillColour(brief.palette, await behindCaptions(layers, dir));
     captions = captionOverlays(words, { from: passage.start, to: passage.end, size: PORTRAIT, dir, colour });
     log(`  captions: the pill in ${colour}, of ${brief.palette.join(' ')}`);
@@ -317,8 +316,7 @@ const BEHIND = { width: 216, height: 384 };
 /**
  * What is behind a Short's captions: the Short drawn small without them
  * (compose's own picture, so the light and the finish are as they will be),
- * read twice a second across the caption band, each pixel's relative
- * luminance.
+ * read twice a second across the caption band, as rgb bytes.
  */
 async function behindCaptions(layers, dir) {
   const small = path.join(dir, 'short.behind.mp4'), raw = path.join(dir, 'short.behind.rgb');
@@ -328,9 +326,7 @@ async function behindCaptions(layers, dir) {
   await ffmpeg(['-i', small, '-vf', `fps=2,crop=${w}:${h}:${x}:${y}`, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-y', raw]);
   const bytes = fs.readFileSync(raw);
   fs.rmSync(raw);
-  const out = new Float64Array(bytes.length / 3);
-  for (let i = 0; i < out.length; i++) out[i] = luminance([bytes[3 * i], bytes[3 * i + 1], bytes[3 * i + 2]]);
-  return out;
+  return bytes;
 }
 
 // The Short's intro and its picked avatar, or null when it has none.

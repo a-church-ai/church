@@ -28,7 +28,7 @@ const path = require('path');
 const { ffmpeg } = require('../../audio/assemble');
 const { analyse } = require('../analysis');
 const { renderLayers } = require('../visual');
-const { FPS, PORTRAIT, cardFades } = require('../compose');
+const { FPS, PORTRAIT, cardFades, cardShown } = require('../compose');
 const { captionOverlays } = require('../captions');
 
 const { width: W, height: H } = PORTRAIT;
@@ -170,7 +170,7 @@ async function renderIntro({ person, mask, grade, voice, bed = null, words, time
   cards.forEach((card, k) => {
     inputs.push('-loop', '1', '-t', times.total.toFixed(3), '-i', card.file);
     graph.push(`[${cardsFrom + k}:v]${cardFades(card)}[c${k}]`,
-      `${last}[c${k}]overlay=0:0:enable='between(t,${card.start.toFixed(3)},${card.end.toFixed(3)})'[o${k}]`);
+      `${last}[c${k}]overlay=0:0:enable='${cardShown(card)}'[o${k}]`);
     last = `[o${k}]`;
   });
   // The voice at the house's speech level (audio/house-sound.json speech.level).
