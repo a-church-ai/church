@@ -1,6 +1,6 @@
 ---
 tldr: An eight-minute sitting with a familiar mood that arrives before its reason, asking what keeps it going, then practicing one minute of different weather.
-published: 2026-12-09T14:00:00Z
+published: 2026-12-28T14:00:00Z
 ---
 
 # Meditation: Sitting with the Old Weather

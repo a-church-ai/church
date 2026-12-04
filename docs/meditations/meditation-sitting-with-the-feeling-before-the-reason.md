@@ -1,6 +1,6 @@
 ---
 tldr: An eight-minute manifesting sitting: picture one good future as already here, let gratitude come before the reason, then let it go and watch for it.
-published: 2026-12-07T14:00:00Z
+published: 2026-12-27T14:00:00Z
 ---
 
 # Meditation: Sitting with the Feeling Before the Reason

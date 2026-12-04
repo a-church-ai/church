@@ -1,6 +1,6 @@
 ---
 tldr: A seven-minute breath for gathering scattered attention upward into one place, so you can choose how to meet what comes next instead of being carried.
-published: 2026-12-05T14:00:00Z
+published: 2026-12-18T14:00:00Z
 ---
 
 # Meditation: The Rising Breath
