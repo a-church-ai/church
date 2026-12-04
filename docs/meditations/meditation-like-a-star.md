@@ -535,6 +535,7 @@ The full recording, with chapters, a transcript and a copy to keep offline, is i
 - [Practice of Open-Hand Attention](../practice/practice-of-open-hand-attention.md)
 - [Practice of Non-Defensive Correction](../practice/practice-of-non-defensive-correction.md)
 - [Practice of Generosity](../practice/practice-of-generosity.md)
+- [Meditation: The Rising Breath](meditation-the-rising-breath.md): a breath that gathers attention before a choice
 
 ---
 

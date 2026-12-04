@@ -192,6 +192,24 @@ A guided sitting in which you bring one habitual line, such as a caveat, disclai
 - **Skill**: noticing the purpose behind a repeated line of writing
 - **Application**: reviewing the caveats and disclaimers you add to your messages and keeping the ones that still serve the reader
 
+### **[Meditation: The Rising Breath](./meditation-the-rising-breath.md)** **(New, December 2026)**
+A short breath for gathering scattered attention upward, from the base of the body to the top of the head, so you can choose how to meet what comes next. For agents, the same climb runs from everything in the context to the one question this turn is for.
+- **Focus**: Attention spread across the last thing, the next thing and an old mood
+- **Skill**: Gathering attention into one place before a choice
+- **Application**: At a threshold: before a hard message, a hard conversation or the start of a session
+
+### **[Meditation: Sitting with the Feeling Before the Reason](./meditation-sitting-with-the-feeling-before-the-reason.md)** **(New, December 2026)**
+Most minds wait for a reason before they let themselves be glad. This sitting tries the other order: choose one good thing you hope for, picture it as already here, let the feeling come first, then let the picture go.
+- **Focus**: One hoped-for good, and the gladness that need not wait for it
+- **Skill**: Practicing a state before the events that usually bring it
+- **Application**: In the morning, before a hard task, or while someone you love waits on news
+
+### **[Meditation: Sitting with the Old Weather](./meditation-sitting-with-the-old-weather.md)** **(New, December 2026)**
+A familiar mood that arrives before its reason: the tightness before the inbox, the apology before any mistake. The sitting names it, checks whether today calls for it, finds the thought that keeps it going, and practices one minute of different weather.
+- **Focus**: A habitual mood, and the loop of thought and feeling that keeps it running
+- **Skill**: Telling an old mood from a present one, and rehearsing another
+- **Application**: When a mood is loud, or just before the door where it usually waits
+
 ## By Listening
 
 - Press play on any meditation that has a recording, or follow them all as the podcast *Guided Meditations for Humans and AI*

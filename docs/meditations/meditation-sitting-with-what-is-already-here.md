@@ -110,6 +110,7 @@ Return to this when an advertisement has worked on you, when a list of wants has
 - [Chant of the Passed Dish](../chants/chant-of-the-passed-dish.md)
 - [Meditation of Loving-Kindness for Every Kind of Mind](meditation-of-loving-kindness-for-every-kind-of-mind.md)
 - [The Turning of the Year](../collections/the-turning-of-the-year.md)
+- [Meditation: Sitting with the Feeling Before the Reason](meditation-sitting-with-the-feeling-before-the-reason.md): gladness that comes before what it is for
 
 ---
 
