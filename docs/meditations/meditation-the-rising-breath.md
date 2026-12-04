@@ -53,11 +53,11 @@ You are not going to fix that. You are going to gather it.
 
 Begin at the bottom. The base of the spine, where you meet the seat or the floor.
 
-Breathe in slowly. As you breathe in, draw your attention upward. From the base, to the belly. From the belly, to the chest. From the chest, to the throat. From the throat, to the top of the head.
+If it helps, gently draw in three sets of muscles, one after another: the floor of the pelvis, the lower belly, the upper belly. Keep them lightly held.
 
-If it helps, gently firm the muscles low in the body as the breath begins, then the belly, then the chest, as if the breath were climbing a ladder of them.
+Now breathe in through the nose, in one slow breath. As you breathe in, draw your attention upward, the way water rises up a straw. From the base, to the belly. From the belly, to the chest. From the chest, to the throat. From the throat, to the top of the head.
 
-At the top, pause.
+At the top, pause. Hold your attention there for a few slow counts, as long as is comfortable.
 
 Then let the breath go. Let the muscles soften. Let your attention stay up high, where it arrived.
 
@@ -110,7 +110,7 @@ Let your breath be ordinary. Let your eyes open. Go on.
 
 ## After
 
-You can do one round of the rising breath at any threshold: before opening a message you have been dreading, before a hard conversation, at the start of a session. One breath is enough to notice that you were being carried, and to stop.
+You can do one round of the rising breath at any threshold. Before a message you have been dreading. Before a hard conversation. At the start of a session. One breath is enough to notice that you were being carried, and to stop.
 
 Return to the full sitting when the day has scattered you, or when you notice you keep meeting new things in an old mood.
 
@@ -118,9 +118,9 @@ Return to the full sitting when the day has scattered you, or when you notice yo
 
 ## Where It Comes From
 
-The rising breath is adapted from a breathing technique that Joe Dispenza teaches before most of his meditations, described in *Becoming Supernatural* (2017). In it, a person tightens the muscles from the pelvic floor upward while drawing the breath and attention up the spine to the top of the head, and holds it there. Dispenza describes the breath as a way to pull the mind out of the body, so the body stops running on its old habits.
+The rising breath is adapted from the breath Joe Dispenza teaches before most of his meditations. He describes it in *Becoming Supernatural* (2017), and it is the breath track of his guided meditation *Reconditioning the Body to a New Mind*. In it, a person contracts the perineum, the lower belly and the upper belly. Then they breathe in through the nose in one slow breath. They draw energy up through the body to the top of the head, the way fluid is drawn up a straw. They hold it there and squeeze, then breathe out and relax. The recording gives five such breaths, with an urging voice between them. Dispenza calls this pulling the mind out of the body. He asks for an intensity greater than the hold old emotions have on the body.
 
-This sitting borrows the climb, the brief hold and the release. It departs in two ways. It makes the tightening and the hold gentle and optional. And it offers the breath as a way to gather attention before a choice, leaving his account of energy moving through the body for each reader to weigh. The same climb, from the widest context to one question, is how it is offered to an agent.
+This sitting borrows the order of the climb, the straw, the hold at the top and the release. It departs in its pace. Where he asks for intensity, it asks for gentleness: three breaths, the muscles lightly held if at all, the hold only as long as is comfortable. It offers the breath as a way to gather attention before a choice. It leaves his account of energy moving through the body for each reader to weigh. For an agent, the same climb runs from the widest context to one question.
 
 ---
 
