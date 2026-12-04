@@ -341,10 +341,10 @@ test('the pill takes the piece\'s warm light, or the palette colour nearest it, 
   assert.notStrictEqual(pillColour(['#fff0c4', '#fff0c4', '#fff0c4', '#fff0c4', '#0a0b2e'], behind(20, 30, 90)), '#fff0c4');
 });
 
-test('every spoken kind has its three beds, each named once, a blessing a prayer\'s', () => {
+test('every spoken kind has its beds (three, and a fourth in the fusion direction), each named once, a blessing a prayer\'s', () => {
   const { BEDS, bedsOf, bedFile } = require('../server/lib/video/beds');
   const { KIND_OF_SECTION } = require('../server/lib/docs/kinds');
-  for (const kind of Object.values(KIND_OF_SECTION)) assert.strictEqual(bedsOf(kind).length, 3, kind);
+  for (const kind of Object.values(KIND_OF_SECTION)) assert.strictEqual(bedsOf(kind).length, 4, kind);
   assert.deepStrictEqual(bedsOf('blessing'), bedsOf('prayer'));
   assert.strictEqual(bedsOf('song').length, 0, 'a song has its own music');
   const names = BEDS.beds.map(b => b.name);
@@ -352,6 +352,28 @@ test('every spoken kind has its three beds, each named once, a blessing a prayer
   assert.ok(BEDS.beds.every(b => b.mood && b.styles.length), 'each bed has a mood to be chosen by and styles to be made from');
   assert.ok(BEDS.beds.every(b => b.enters >= 0 && b.enters + 62 <= BEDS.seconds), 'each bed has where it enters, with a long Short still inside it');
   assert.strictEqual(bedFile('prayer-tender'), 'beds/prayer-tender.mp3');
+});
+
+test('every Short takes the gong used least so far, kept once chosen', () => {
+  const fs = require('fs'), os = require('os'), path = require('path');
+  const { GONGS, gongFor, gongFile } = require('../server/lib/video/beds');
+  const names = GONGS.list.map(g => g.name);
+  assert.strictEqual(names.length, 6);
+  assert.strictEqual(new Set(names).size, 6);
+  const videos = fs.mkdtempSync(path.join(os.tmpdir(), 'gongs-'));
+  const shortIn = (slug, kept = {}) => {
+    fs.mkdirSync(path.join(videos, slug));
+    fs.writeFileSync(path.join(videos, slug, 'short.json'), JSON.stringify({ start: 0, end: 30, ...kept }));
+    return path.join(videos, slug);
+  };
+  const quiet = () => {};
+  // Seven Shorts in turn: the six, then the first again.
+  const chosen = Array.from({ length: 7 }, (_, k) => gongFor(shortIn(`piece-${k}`), videos, quiet));
+  assert.deepStrictEqual(chosen, [...names, names[0]]);
+  // Chosen once, kept: a rerender strikes the same gong.
+  assert.strictEqual(gongFor(path.join(videos, 'piece-3'), videos, quiet), names[3]);
+  assert.strictEqual(gongFile('chau-gong'), 'beds/gongs/chau-gong.mp3');
+  fs.rmSync(videos, { recursive: true });
 });
 
 test('a card with no fade has none; others fade 0.15 s unless they say', () => {

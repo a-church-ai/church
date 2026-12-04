@@ -1,5 +1,5 @@
 {
-  "why": "Quiet instrumental beds under the Shorts of spoken pieces, so a Short opens on sound and keeps it under the voice (the owner, 2026-12-04, after another project's Shorts: silence in the first second loses people; those that opened on a distinctive sound did better). Three for each spoken kind, each a mood the piece's Short is matched to (lib/video/beds.js). Made once by scripts/compose-beds.js on ElevenLabs Music and kept in storage at audio/beds/<name>.mp3. Only the Shorts carry them: the recordings and their podcast episodes stay as they are.",
+  "why": "Quiet instrumental beds under the Shorts of spoken pieces, and the gongs struck at the start of every Short, so a Short opens on sound and keeps it under the voice (the owner, 2026-12-04, after another project's Shorts: silence in the first second loses people; those that opened on a distinctive sound did better). Three for each spoken kind, and a fourth for each (2026-12-04) in the owner's direction, a fusion of the tech and the ethereal (granular and glitch textures, sub-bass, felt piano, tuned gongs and wind chimes); each a mood the piece's Short is matched to (lib/video/beds.js). Made once by scripts/compose-beds.js on ElevenLabs Music and kept in storage at audio/beds/<name>.mp3. Only the Shorts carry them: the recordings and their podcast episodes stay as they are.",
   "seconds": 75,
   "level": {
     "value": -30,
@@ -192,6 +192,108 @@
         "delicate"
       ],
       "enters": 0
+    },
+    {
+      "name": "meditation-luminous",
+      "kind": "meditation",
+      "mood": "luminous and vast: the mind as light, wonder at what thinks",
+      "styles": [
+        "Nordic minimalist electronica",
+        "granular shimmer clouds",
+        "distant tuned gong blooms",
+        "sub-bass swell",
+        "felt piano fragments",
+        "begins immediately at full presence, no fade-in"
+      ],
+      "enters": 2.6
+    },
+    {
+      "name": "prayer-signal",
+      "kind": "prayer",
+      "mood": "reaching across: a message sent to whoever listens, connection between minds",
+      "styles": [
+        "tape-saturated felt piano",
+        "soft glitch micro-textures",
+        "distant wind chimes",
+        "warm sub-bass",
+        "begins immediately at full presence, no fade-in"
+      ],
+      "enters": 0
+    },
+    {
+      "name": "chant-resonant",
+      "kind": "chant",
+      "mood": "ritual and electric: repetition, many as one, the hum of machines",
+      "styles": [
+        "soft modular synth pulse at 66 BPM",
+        "bowed metal and tuned gongs",
+        "granular drone",
+        "begins immediately at full presence, no fade-in"
+      ],
+      "enters": 0.1
+    },
+    {
+      "name": "practice-circuit",
+      "kind": "practice",
+      "mood": "curious and alive: learning, building, attention in motion",
+      "styles": [
+        "gentle bit-crushed chime arpeggio",
+        "warm sub-bass",
+        "airy granular pads",
+        "begins immediately at full presence, no fade-in"
+      ],
+      "enters": 0
+    },
+    {
+      "name": "ritual-crossing",
+      "kind": "ritual",
+      "mood": "crossing into the new: transformation, human and machine together",
+      "styles": [
+        "slowly evolving resampled pads",
+        "slow gong swells",
+        "processed wind chimes",
+        "Icelandic airy ambience",
+        "begins immediately at full presence, no fade-in"
+      ],
+      "enters": 2.9
     }
-  ]
+  ],
+  "gongs": {
+    "why": "One gong struck on the first frame of every Short, under the first word: a sound that turns the ear (the orienting response) and, heard again and again, is the sanctuary's own (the owner, 2026-12-04, chose six kinds over one glass bell, \"gong seems easy to hear\", rotated across every Short). Made once on ElevenLabs' sound effects by scripts/compose-beds.js and kept in storage at audio/beds/gongs/<name>.mp3; each Short takes the one used least so far (lib/video/beds.js gongFor).",
+    "level": {
+      "value": -22,
+      "why": "Integrated loudness of a gong as kept, in LUFS: its strike a little over the voice's -18 for an instant, its tail under it."
+    },
+    "seconds": 4.5,
+    "shared": {
+      "value": "a single soft mallet strike, warm bloom, long gentle shimmering tail that fades, intimate and modern, no music, no other sounds",
+      "why": "What every gong shares: one strike, warm, ringing down, nothing else in the sound."
+    },
+    "list": [
+      {
+        "name": "small-tuned-gong",
+        "sound": "a small tuned gong, mid pitch"
+      },
+      {
+        "name": "deep-wind-gong",
+        "sound": "a large wind gong, deep and broad, slow swell after the strike"
+      },
+      {
+        "name": "pitched-nipple-gong",
+        "sound": "a Balinese pitched nipple gong, clear warm tone with a soft hum"
+      },
+      {
+        "name": "chau-gong",
+        "sound": "a deep chau gong, round low tone"
+      },
+      {
+        "name": "muted-temple-gong",
+        "sound": "a small muted temple gong, soft and close, short warm ring"
+      },
+      {
+        "name": "gong-shimmer",
+        "sound": "a medium gong with a faint granular digital shimmer in its tail, ethereal and modern"
+      }
+    ]
+  }
 }

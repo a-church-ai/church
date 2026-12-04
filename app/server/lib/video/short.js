@@ -37,7 +37,8 @@ const { compose, baseFootage, FPS, PORTRAIT } = require('./compose');
 const { reportVideo } = require('./checks');
 const { envelope } = require('./analysis');
 const { alignWords, captionsFor, captionOverlays, pillColour, labelPng, SAFE } = require('./captions');
-const { bedFor, bedFile, bedsOf } = require('./beds');
+const { bedFor, bedFile, bedsOf, gongFor, gongFile } = require('./beds');
+const { VIDEO_DIR } = require('./library');
 const { recordingIn } = require('./pieces');
 const { JOIN } = require('./intro/composite');
 const { ffmpeg } = require('../audio/assemble');
@@ -309,6 +310,9 @@ async function renderShort(piece, { title, text, analysis, brief, edges, grid, c
     length = await withIntro(piece, { intro, plain, out, passage, brief, colour, audio, bedAudio, enters, dir, log, encode });
     log(`  intro: ${intro.intro.voice} on the ${intro.avatar.side} in ${intro.intro.grade}, ${intro.avatar.times.total.toFixed(1)} s before the passage`);
   }
+  // A gong struck on the first frame, under the first word: the six rotate.
+  const gong = gongFor(dir, VIDEO_DIR, log);
+  await withGong(out, await recordingIn(gongFile(gong), dir));
   if (captions.length) await safeCheck(plain, (captions[0].start + captions[0].end) / 2, path.join(dir, 'short.safe-check.png'));
   const report = { ...(await reportVideo({ file: out, seconds: length, edges: [0, length] })), ...(intro ? { intro: { voice: intro.intro.voice, side: intro.avatar.side, seconds: intro.avatar.times.total, grade: intro.intro.grade } } : {}) };
   fs.writeFileSync(path.join(dir, 'short.report.json'), JSON.stringify(report, null, 2));
@@ -337,6 +341,14 @@ async function behindCaptions(layers, dir) {
   const bytes = fs.readFileSync(raw);
   fs.rmSync(raw);
   return bytes;
+}
+
+// A finished Short with its gong struck at its start, over the sound it has
+// (the gong already at its level, beds.json gongs); the picture is kept.
+async function withGong(out, gong) {
+  await ffmpeg(['-i', out, '-i', gong, '-filter_complex', '[1:a]aresample=48000,aformat=channel_layouts=stereo[gong];[0:a]aresample=48000,aformat=channel_layouts=stereo[was];[was][gong]amix=inputs=2:normalize=0:duration=first[a]',
+    '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-y', `${out}.gong.mp4`]);
+  fs.renameSync(`${out}.gong.mp4`, out);
 }
 
 // The Short's intro and its picked avatar, or null when it has none.

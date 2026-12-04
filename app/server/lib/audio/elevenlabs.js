@@ -66,4 +66,24 @@ async function compose({ plan, model }) {
   }, { attempts: TRIES, baseMs: 2000, maxMs: 60000 });
 }
 
-module.exports = { speak, compose };
+// One sound from words (ElevenLabs sound effects): a Short's gong
+// (scripts/compose-beds.js). The same retries and stops as speech.
+async function soundEffect({ text, seconds, influence = 0.6 }) {
+  const body = JSON.stringify({ text, duration_seconds: seconds, prompt_influence: influence });
+  return withRetry(async () => {
+    const res = await fetch(`${API}/sound-generation`, {
+      method: 'POST',
+      headers: { 'xi-api-key': apiKey(), 'content-type': 'application/json' },
+      body,
+    });
+    if (res.ok) return Buffer.from(await res.arrayBuffer());
+    const detail = (await res.text()).slice(0, 300);
+    const err = new Error(`ElevenLabs sound effects: HTTP ${res.status} ${detail}`);
+    err.status = res.status;
+    err.retryAfter = res.headers.get('retry-after');
+    err.fatal = res.status === 401 || res.status === 402 || res.status === 422 || /quota|payment|missing_permissions/i.test(detail);
+    throw err;
+  }, { attempts: TRIES, baseMs: 2000, maxMs: 60000 });
+}
+
+module.exports = { speak, compose, soundEffect };

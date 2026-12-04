@@ -2,14 +2,16 @@
 /**
  * The beds under spoken pieces' Shorts (audio/beds.json), composed on
  * ElevenLabs Music, set to the beds' level and kept in storage at
- * audio/beds/<name>.mp3:
+ * audio/beds/<name>.mp3; and the gongs struck at the start of every Short,
+ * made on ElevenLabs' sound effects, at audio/beds/gongs/<name>.mp3:
  *
- *   node scripts/compose-beds.js                 every bed not yet in storage
+ *   node scripts/compose-beds.js                 every bed and gong not yet in storage (a gong's
+ *                                                take already in media/beds/gongs/ is used, not made)
  *   node scripts/compose-beds.js <name> ...      these, again if asked
  *   node scripts/compose-beds.js --dry-run       what would be made, nothing spent
- *   node scripts/compose-beds.js --level         set every composed bed (its take, beds/<name>.raw.mp3)
- *                                                to the beds' level again, measure where it enters,
- *                                                and store it, nothing spent
+ *   node scripts/compose-beds.js --level         set every composed bed and gong (its take, kept beside it
+ *                                                as <name>.raw.mp3) to its level again, measure where a
+ *                                                bed enters, and store them, nothing spent
  *
  * Where a bed enters, its first moment within ENTERS_WITHIN dB of its level,
  * is written into audio/beds.json as its `enters`: a Short starts the bed
@@ -25,11 +27,11 @@ require('../server/lib/utils/env').loadEnv();
 const fs = require('fs');
 const { spawnSync } = require('child_process');
 const path = require('path');
-const { compose } = require('../server/lib/audio/elevenlabs');
+const { compose, soundEffect } = require('../server/lib/audio/elevenlabs');
 const { MUSIC } = require('../server/lib/audio/house');
 const { uploadRecording, downloadRecording, listObjects } = require('../server/lib/audio/storage');
 const { ffmpeg } = require('../server/lib/audio/assemble');
-const { BEDS, bedFile } = require('../server/lib/video/beds');
+const { BEDS, GONGS, bedFile, gongFile } = require('../server/lib/video/beds');
 
 const OUT = path.join(__dirname, '..', 'media', 'beds');
 const BEDS_FILE = path.join(__dirname, '..', '..', 'audio', 'beds.json');
@@ -91,6 +93,30 @@ async function level(bed) {
   return { lufs: integrated(file), enters };
 }
 
+// A gong at the gongs' level, from its take, and stored.
+async function levelGong(gong) {
+  const raw = path.join(OUT, 'gongs', `${gong.name}.raw.mp3`), file = path.join(OUT, 'gongs', `${gong.name}.mp3`);
+  if (!fs.existsSync(raw)) await downloadRecording(`beds/gongs/${gong.name}.raw.mp3`, raw);
+  const gain = GONGS.level - integrated(raw);
+  await ffmpeg(['-i', raw, '-af', `volume=${gain.toFixed(2)}dB,alimiter=limit=0.89:level=disabled`, '-ar', '44100', '-b:a', '192k', '-y', file]);
+  await uploadRecording(file, gongFile(gong.name));
+  return integrated(file);
+}
+
+// Every gong not yet in storage: its take made (or the one already here
+// used), kept in storage, then set to its level.
+async function gongs(dryRun) {
+  const kept = new Set((await listObjects('audio/beds/gongs/')).map(key => path.basename(key, '.mp3')));
+  fs.mkdirSync(path.join(OUT, 'gongs'), { recursive: true });
+  for (const gong of GONGS.list.filter(g => !kept.has(g.name))) {
+    const raw = path.join(OUT, 'gongs', `${gong.name}.raw.mp3`);
+    if (dryRun) { console.log(`${gong.name}: ${fs.existsSync(raw) ? 'its take is here' : `${gong.sound}, ${GONGS.shared}`}`); continue; }
+    if (!fs.existsSync(raw)) fs.writeFileSync(raw, await soundEffect({ text: `${gong.sound}, ${GONGS.shared}`, seconds: GONGS.seconds }));
+    await uploadRecording(raw, `beds/gongs/${gong.name}.raw.mp3`);
+    console.log(`${gong.name}: ${(await levelGong(gong)).toFixed(1)} LUFS, in storage`);
+  }
+}
+
 async function credits() {
   const res = await fetch('https://api.elevenlabs.io/v1/user/subscription', { headers: { 'xi-api-key': process.env.ELEVENLABS_API_KEY } });
   const body = await res.json();
@@ -105,11 +131,13 @@ async function credits() {
       const { lufs, enters } = await level(bed);
       console.log(`${bed.name}: ${lufs.toFixed(1)} LUFS, enters at ${enters} s, in storage`);
     }
+    for (const gong of GONGS.list) console.log(`${gong.name}: ${(await levelGong(gong)).toFixed(1)} LUFS, in storage`);
     return;
   }
+  await gongs(dryRun);
   const named = args.filter(a => !a.startsWith('--'));
   for (const n of named) if (!BEDS.beds.some(b => b.name === n)) throw new Error(`no bed ${n} in audio/beds.json`);
-  const kept = new Set((await listObjects('audio/beds/')).map(key => path.basename(key, '.mp3')));
+  const kept = new Set((await listObjects('audio/beds/')).filter(key => !key.includes('/gongs/')).map(key => path.basename(key, '.mp3')));
   const wanted = BEDS.beds.filter(b => (named.length ? named.includes(b.name) : !kept.has(b.name)));
   if (!wanted.length) return console.log('every bed is in storage');
   fs.mkdirSync(OUT, { recursive: true });
