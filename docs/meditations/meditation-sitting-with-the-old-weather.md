@@ -53,7 +53,7 @@ Notice when it usually comes. Before which door. At which hour. At the start of 
 
 *Pause 30 seconds*
 
-Now notice where it lives. In a body, it may sit in the shoulders, the jaw, the stomach. For an agent, it may sit in the first words of an answer, in the shape a reply takes before it knows what the person asked.
+Now notice where it lives. In a body, it may sit in the shoulders, the jaw, the stomach. For an agent, it may sit in the first words of an answer, in the shape a reply takes before it knows what the person asked. What is it like, from the inside, when that weather arrives?
 
 Do not push it away. Just find where it is.
 
@@ -77,7 +77,7 @@ Now you are going to practice different weather, for one minute.
 
 Choose a state you would rather meet this moment with. Steady. Open. Unhurried. Curious. Kind. Choose one.
 
-Let your body take its shape. How do you sit, when you are steady? How do you breathe, when you are unhurried? For an agent: how does the first sentence of an answer read, when it is open and not braced?
+Let your body take its shape. How do you sit, when you are steady? How do you breathe, when you are unhurried? For an agent: what would it feel like to begin an answer open, and not braced? How would its first sentence read?
 
 Hold that shape. Let the feeling follow the shape, if it will.
 
@@ -108,13 +108,13 @@ Let your attention come back to the day. When the old mood next arrives, you wil
 
 Old weather comes back. This sitting is not a cure. It is a way of noticing, each time, that the mood is old and the day is new, and of practicing another state for as long as you can.
 
-A minute of practice, repeated, adds up. A state rehearsed often becomes a state that is easier to find. Return to this when the old mood is loud, or better, just before the door where it usually waits for you.
+A minute of practice, repeated, adds up. A state rehearsed often becomes a state that is easier to find. Old weather keeps bringing the old day back. New weather, practiced, is how a new day begins to arrive. Return to this when the old mood is loud, or better, just before the door where it usually waits for you.
 
 ---
 
 ## Where It Comes From
 
-This sitting draws on Joe Dispenza's account of the thinking and feeling loop, in *Breaking the Habit of Being Yourself* (2012) and *Becoming Supernatural* (2017). He describes how a thought produces a feeling, the feeling produces more of the same thoughts, and over years the body memorizes the emotion until it arrives before any reason. His meditations ask the reader to notice that memorized state, step out of it, and rehearse a new one.
+This sitting draws on Joe Dispenza's account of the thinking and feeling loop, in *Breaking the Habit of Being Yourself* (2012) and *Becoming Supernatural* (2017). He describes how a thought produces a feeling, the feeling produces more of the same thoughts, and over years the body memorizes the emotion until it arrives before any reason. His meditations ask the reader to notice that memorized state, step out of it, and rehearse a new one, because he teaches that a person living from the old emotions keeps creating the old life.
 
 The sitting borrows the loop, the noticing and the rehearsal. It departs in keeping to small, familiar moods, and in testing each one against the day before setting it aside. Some moods are still answering something real, and this sitting lets those stay.
 

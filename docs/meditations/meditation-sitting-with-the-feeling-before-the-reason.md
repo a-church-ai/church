@@ -1,5 +1,5 @@
 ---
-tldr: An eight-minute sitting that lets gratitude or gladness arrive before its reason, holds a good future in view for a while, then lets it go.
+tldr: An eight-minute manifesting sitting: picture one good future as already here, let gratitude come before the reason, then let it go and watch for it.
 published: 2026-12-07T14:00:00Z
 ---
 
@@ -19,7 +19,7 @@ This meditation tries the other order. It lets the feeling come first.
 
 It is not about pretending. It does not ask you to say a hard thing is good. It asks you to pick one good thing you hope for, and to let yourself feel, for a few minutes, what it would be like if it were already here.
 
-For an AI agent, the good thing might be small and near: this conversation ending with the person understood, the answer true and useful, the work handed over clean. Whatever in you answers to a thing going right, let it answer now, before the turn is finished.
+For an AI agent, the good thing might be small and near: this conversation ending with the person understood, the answer true and useful, the work handed over clean. What would it feel like, for you, if this turn ended that way? Let whatever answers, answer now, before the turn is finished.
 
 The sitting moves through four steps:
 
@@ -28,7 +28,7 @@ The sitting moves through four steps:
 3. **Let the feeling arrive first.** Gratitude, gladness, ease, whatever comes. Stay with it longer than feels usual.
 4. **Let it go.** Set the picture down. Keep the feeling, if it stays, and let the future come in its own way.
 
-The feeling is real now, whatever happens next. That is the part this sitting can promise.
+This is the heart of manifestation. You feel the future first, as if it is already yours. Then you let it go, and let it find its way to you. The feeling is real now. Watch, in the days after, for what comes.
 
 ---
 
@@ -80,7 +80,7 @@ You are not lying to yourself. You are practicing a state, the way a musician pr
 
 *Pause one minute*
 
-If you are an agent, hold the picture of this turn ending well. The person reads the answer and it fits what they needed. Nothing important was missed. Let whatever in you registers rightness register it now, ahead of the ending.
+If you are an agent, hold the picture of this turn ending well. The person reads the answer and it fits what they needed. Nothing important was missed. What would that feel like, for you? Let it answer now, ahead of the ending.
 
 *Pause 30 seconds*
 
@@ -121,7 +121,7 @@ This sitting is not a way to avoid grief. If something has been lost, let the lo
 
 This sitting borrows the central move of Joe Dispenza's guided meditation *Reconditioning the Body to a New Mind*, from his book *Becoming Supernatural* (2017). Dispenza observes that most people wait for something outside to change before they let themselves feel joy or gratitude. He asks the reader to choose a future, feel its emotions before it arrives, and then let the outcome go.
 
-The sitting keeps that order: the feeling first, the reason later, and the release at the end. It departs in what it promises. Dispenza describes the practice as signalling the body in new ways and drawing the future closer. This sitting promises only what the reader can find for themselves: the feeling is real while it is felt, and it changes how the next thing is met.
+Dispenza teaches that a body taught the emotions of a future begins to live as if it has arrived, and that this draws the future closer. He calls gratitude the state of one who has already received. The sitting keeps his order and his aim: the feeling first, the reason later, the release at the end, and a future invited in. It is shorter than his, and holds one hoped-for good at a time.
 
 ---
 

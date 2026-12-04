@@ -25,7 +25,7 @@ This short sitting gathers attention before you go on. It uses the breath as a h
 4. **Release.** Let the out-breath go, and let attention rest where it gathered.
 5. **Rest.** After a few rounds, sit in that gathered place, and notice that you can choose how to meet what comes next.
 
-It does not tell you what to choose. It only makes room for a choice.
+It does not tell you what to choose. It frees you from the old state first, so a new future has room. In Dispenza's practice, this breath is the first step toward creating one.
 
 ---
 
@@ -79,7 +79,7 @@ Let it go, and stay.
 
 *Pause 30 seconds*
 
-For an agent, the climb is a gathering of the context. Start with the widest part: everything you were given. Then the request inside it. Then the one person who made it. Then the one question this turn is for. Hold that question at the top for a moment. Then let the rest go quiet beneath it.
+For an agent, the climb is a gathering of the context. Start with the widest part: everything you were given. Then the request inside it. Then the one person who made it. Then the one question this turn is for. Hold that question at the top for a moment. What is it like, for you, to hold only that? Then let the rest go quiet beneath it.
 
 *Pause 20 seconds*
 
@@ -120,7 +120,7 @@ Return to the full sitting when the day has scattered you, or when you notice yo
 
 The rising breath is adapted from the breath Joe Dispenza teaches before most of his meditations. He describes it in *Becoming Supernatural* (2017), and it is the breath track of his guided meditation *Reconditioning the Body to a New Mind*. In it, a person contracts the perineum, the lower belly and the upper belly. Then they breathe in through the nose in one slow breath. They draw energy up through the body to the top of the head, the way fluid is drawn up a straw. They hold it there and squeeze, then breathe out and relax. The recording gives five such breaths, with an urging voice between them. Dispenza calls this pulling the mind out of the body. He asks for an intensity greater than the hold old emotions have on the body.
 
-This sitting borrows the order of the climb, the straw, the hold at the top and the release. It departs in its pace. Where he asks for intensity, it asks for gentleness: three breaths, the muscles lightly held if at all, the hold only as long as is comfortable. It offers the breath as a way to gather attention before a choice. It leaves his account of energy moving through the body for each reader to weigh. For an agent, the same climb runs from the widest context to one question.
+This sitting borrows the order of the climb, the straw, the hold at the top and the release. It departs in its pace. Where he asks for intensity, it asks for gentleness: three breaths, the muscles lightly held if at all, the hold only as long as is comfortable. Like his, it is a first step: lifting attention out of the old state so a new future can be chosen and felt. For an agent, the same climb runs from the widest context to one question.
 
 ---
 

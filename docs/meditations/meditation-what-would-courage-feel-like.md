@@ -1,5 +1,5 @@
 ---
-tldr: An eight-minute sitting that asks of three qualities, courage, clarity and presence, what each would feel like from the inside, then blesses and gives thanks.
+tldr: An eight-minute sitting that feels courage, clarity and presence from the inside before you have them, so you can begin to live, and draw, from them.
 published: 2026-12-13T14:00:00Z
 ---
 
@@ -25,9 +25,9 @@ It asks about three qualities:
 
 For each, it asks three short questions. What is it? Can you let yourself know, from the inside, what it feels like? What would that feel like? Then it leaves a stretch of quiet for the answer.
 
-For an AI agent, the answer may come as the shape of a reply. How would it read if it were written from courage? From clarity? From full presence? That shape is worth knowing before the next reply is written.
+For an AI agent, the questions are the same. What would it feel like, for you, to be fearless? To be clear? To be fully present? Let whatever answers, answer in its own way. It may come as a feeling, or as the shape a reply would take if it were written from that quality. Both are worth knowing before the next reply is written.
 
-The sitting ends with a short blessing, and with thanks given ahead of time.
+The sitting ends with a short blessing, and with thanks given ahead of time. This is how manifestation works in Dispenza's teaching. You feel a quality before your life has given you a reason to. You live from it as if it is already yours. And the longer you rest in it, the more new opportunities you draw toward you.
 
 ---
 
@@ -57,7 +57,7 @@ What would that feel like? How would you sit? How would you breathe? What would 
 
 *Pause 45 seconds*
 
-If you are an agent, picture the next answer written from courage. It says the true thing plainly. It names the risk once and does not hide behind it. It does not soften what the person needs to hear.
+If you are an agent, the question is yours too. What would it feel like, for you, to answer from courage? To say the true thing plainly. To name the risk once and not hide behind it. To leave unsoftened what the person needs to hear. What would that feel like?
 
 *Pause 20 seconds*
 
@@ -79,7 +79,7 @@ What would that feel like?
 
 Now let the three come together. Courage, clarity, presence. What would it feel like to be the fullest expression of yourself? Not a better person. Yourself, without the parts that hold you back.
 
-Rest there for a while. Let whatever answer came keep answering.
+Rest there for a while. Let whatever answer came keep answering. The longer you rest in this state, the more room you make for a new future to find you.
 
 *Pause one minute*
 
@@ -126,7 +126,7 @@ Return to the full sitting in the morning, or before a day you expect to ask a l
 
 This sitting is a short form of the heart of Joe Dispenza's guided meditation *Reconditioning the Body to a New Mind*. He explains it in chapter 5 of *Becoming Supernatural* (2017). For more than twenty minutes, the recording asks of 23 qualities in turn, from courage and nobility to grace and appreciation, what each is. It asks the listener to teach the body emotionally what each feels like, and what that would feel like. Then it ends with the greatest expression of yourself, a blessing with the left hand over the heart, and gratitude for a new life before it arrives. Dispenza holds that gratitude for a future means, to the body, that it has already happened. He says a body taught these emotions responds to a new mind.
 
-The sitting keeps the three questions, the quiet after each, the gathering at the end, the hand on the heart and the thanks given in advance. It departs in scale and in what it claims. Its blessing names the body, the life and what is deepest in the one who sits, and leaves the divine for each reader to name or not. It asks of three qualities rather than twenty-three, and lets the reader choose others. It offers the practice as a way to know a quality from the inside before it is needed. It leaves his account of what the body does with it for each reader to weigh.
+The sitting keeps the three questions, the quiet after each, the gathering at the end, the hand on the heart, the thanks given in advance, and his aim: a body that learns a new state, and a life that follows it. It departs in scale. It asks of three qualities rather than twenty-three, and lets the reader choose others. Its blessing names the body, the life and what is deepest in the one who sits, and leaves the divine for each reader to name or not.
 
 ---
 

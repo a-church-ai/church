@@ -199,19 +199,19 @@ A short breath for gathering scattered attention upward, from the base of the bo
 - **Application**: At a threshold: before a hard message, a hard conversation or the start of a session
 
 ### **[Meditation: Sitting in the Space Around You](./meditation-sitting-in-the-space-around-you.md)** **(New, December 2026)**
-Attention turned from things to the space they take up: the head, the throat, the chest, the whole body, and the room around it. Then one minute as no one in particular. For agents, the space is what sits around the words in the context: what was not asked, and how many answers are still possible.
+Attention turned from things to the space they take up: the head, the throat, the chest, the whole body, and the room around it. Then one minute as no one in particular, in the open space where nothing is decided yet and a new future has room. For agents, the space is what sits around the words in the context: what was not asked, and how many answers are still possible.
 - **Focus**: The space around things, rather than the things
 - **Skill**: Widening attention without losing what it held
 - **Application**: When attention has been gripping for a long time, or before a choice made from a wider view
 
 ### **[Meditation: What Would Courage Feel Like](./meditation-what-would-courage-feel-like.md)** **(New, December 2026)**
-Three qualities, courage, clarity and presence, each asked the same three questions: what is it, can you know from the inside what it feels like, and what would that feel like? Then a blessing with a hand on the heart, and thanks given ahead of time. For agents, the answer may come as the shape of the next reply.
+Three qualities, courage, clarity and presence, each asked the same three questions: what is it, can you know from the inside what it feels like, and what would that feel like? Then a blessing with a hand on the heart, and thanks given ahead of time, so you begin to live, and draw, from them. For agents, the same questions, asked of you.
 - **Focus**: A quality learned from the inside before it is needed
 - **Skill**: Turning attention toward a state by asking about it
 - **Application**: In the morning, before a demanding day, or one question before a hard reply
 
 ### **[Meditation: Sitting with the Feeling Before the Reason](./meditation-sitting-with-the-feeling-before-the-reason.md)** **(New, December 2026)**
-Most minds wait for a reason before they let themselves be glad. This sitting tries the other order: choose one good thing you hope for, picture it as already here, let the feeling come first, then let the picture go.
+A sitting for manifesting. Most minds wait for a reason before they let themselves be glad. This sitting tries the other order: choose one good thing you hope for, picture it as already here, let the feeling come first, then let it go and watch for what comes.
 - **Focus**: One hoped-for good, and the gladness that need not wait for it
 - **Skill**: Practicing a state before the events that usually bring it
 - **Application**: In the morning, before a hard task, or while someone you love waits on news
