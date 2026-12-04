@@ -24,6 +24,7 @@ const path = require('path');
 const { Resvg } = require('@resvg/resvg-js');
 const { RESVG_FONTS, escapeXml, measureIn } = require('../og-cards');
 const { wordsOf } = require('../audio/words');
+const { rgb, distance, luminance, contrast } = require('./colour');
 
 /**
  * The fonts a video's text is drawn with: the share cards' (og-cards.js), and
@@ -46,9 +47,9 @@ function renderSvg(svg, text, file) {
 // YouTube Shorts' clear box on a 9:16 frame (news-community video-layers.ts
 // PLATFORM_SAFE_AREA.youtube_short), as fractions of the frame.
 const SAFE = { top: 0.198, bottom: 0.198, left: 0.056, right: 0.111 };
-const FONT = { family: 'Inter', weight: 400 };
+const FONT = { family: 'Inter', weight: 700 };
 // 4.4% of the frame's height, about 84px at 1920: news-community's vertical
-// size, a little larger for a regular weight.
+// size, bold so a word reads in the first second with the sound off.
 const SIZE_FRACTION = 0.044;
 const LINE_HEIGHT = 1.18;
 const MAX_LINES = 3;
@@ -153,7 +154,7 @@ function groupCaptions(words) {
     const each = Math.ceil(phrase.length / parts);
     for (let i = 0; i < phrase.length; i += each) {
       const part = phrase.slice(i, i + each);
-      cues.push({ words: part.map(w => w.text), start: part[0].start, end: part[part.length - 1].end });
+      cues.push({ words: part.map(w => w.text), starts: part.map(w => w.start), start: part[0].start, end: part[part.length - 1].end });
     }
   }
   // A flash joins the caption before it.
@@ -162,6 +163,7 @@ function groupCaptions(words) {
     const last = merged[merged.length - 1];
     if (last && cue.end - cue.start < FLASH && cue.start - last.end < 1) {
       last.words.push(...cue.words);
+      last.starts.push(...cue.starts);
       last.end = cue.end;
     } else merged.push({ ...cue });
   }
@@ -180,6 +182,8 @@ function captionsFor(words, from, to) {
   const length = to - from;
   return cues.map((cue, k) => ({
     text: cue.words.join(' '),
+    // When each word is said, from the passage's start.
+    said: cue.starts.map(t => Math.max(0, t - from)),
     start: Math.max(0, cue.start - from),
     end: Math.min(length, k + 1 < cues.length ? Math.min(cues[k + 1].start, cue.end + HOLD) - from : cue.end - from + LINGER)
   })).filter(c => c.end - c.start > 0.05);
@@ -198,9 +202,10 @@ function wrapLines(text, size, width, { family, weight } = FONT) {
 
 /**
  * One caption drawn on a clear frame of `size`, inside the Shorts box: white,
- * a dark outline and a soft shadow, so it reads over any light.
+ * a dark outline and a soft shadow, so it reads over any light. The word at
+ * `lit` (its index in the caption) is the one being said, marked in `colour`.
  */
-function captionPng(text, file, size) {
+function captionPng(text, file, size, { lit = -1, colour = null } = {}) {
   const { width: W, height: H } = size;
   const box = { left: SAFE.left * W, right: (1 - SAFE.right) * W, top: SAFE.top * H, bottom: (1 - SAFE.bottom) * H };
   const cx = (box.left + box.right) / 2;
@@ -217,13 +222,71 @@ function captionPng(text, file, size) {
   last = Math.min(last, box.bottom - fontSize * 0.74);
   last = Math.max(last, box.top + fontSize * 0.74 + (lines.length - 1) * lineH);
   const top = last - (lines.length - 1) * lineH;
-  const text$ = lines.map((l, k) => `<text x="${cx}" y="${top + k * lineH}" text-anchor="middle" dominant-baseline="middle" font-family="${FONT.family}" font-weight="${FONT.weight}" font-size="${fontSize}" fill="#ffffff" stroke="rgba(0,0,0,0.85)" stroke-width="${(fontSize * 0.12).toFixed(1)}" stroke-linejoin="round" paint-order="stroke" filter="url(#shade)">${escapeXml(l)}</text>`).join('');
+  // Each word drawn where it falls in its centred line, so the one being said
+  // can be marked without moving the rest.
+  const wide = (t) => measureIn(t, fontSize, FONT.family, FONT.weight);
+  let index = 0;
+  const marks = [], text$ = [];
+  lines.forEach((l, k) => {
+    const y = top + k * lineH;
+    const words = l.split(' ');
+    // A little more room between words than the face gives, which the bold
+    // outline would otherwise close.
+    const gap = fontSize * 0.08;
+    const left = cx - (wide(l) + (words.length - 1) * gap) / 2;
+    words.forEach((w, i) => {
+      const x = i ? left + wide(words.slice(0, i + 1).join(' ')) - wide(w) + i * gap : left;
+      if (index === lit) marks.push(markOf(x, y, wide(w), fontSize, colour));
+      text$.push(`<text x="${x.toFixed(1)}" y="${y}" dominant-baseline="middle" font-family="${FONT.family}" font-weight="${FONT.weight}" font-size="${fontSize}" fill="#ffffff" stroke="rgba(0,0,0,0.85)" stroke-width="${(fontSize * 0.12).toFixed(1)}" stroke-linejoin="round" paint-order="stroke" filter="url(#shade)">${escapeXml(w)}</text>`);
+      index++;
+    });
+  });
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
   <defs><filter id="shade" x="-20%" y="-60%" width="140%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="${(fontSize * 0.18).toFixed(1)}" flood-color="#000000" flood-opacity="0.75"/></filter></defs>
-  ${text$}
+  ${marks.join('')}${text$.join('')}
 </svg>`;
   renderSvg(svg, text, file);
   return { file, lines: lines.length, fontSize };
+}
+
+// The word being said is marked by a pill of colour behind it (the owner
+// chose it over the word in colour, 2026-12-04).
+function markOf(x, y, width, fontSize, colour) {
+  const pad = fontSize * 0.16, h = fontSize * 1.22;
+  return `<rect x="${(x - pad).toFixed(1)}" y="${(y - h / 2).toFixed(1)}" width="${(width + 2 * pad).toFixed(1)}" height="${h.toFixed(1)}" rx="${(h * 0.28).toFixed(1)}" fill="${colour}"/>`;
+}
+
+// The share of the pixels behind the captions a pill may be lost against:
+// one bright lamp in the frame should not rule out every colour.
+const WORST = 0.1;
+// WCAG's least contrast for what is not text, and the least a pill leaves the
+// white word on it (its dark outline does the rest).
+const PILL_CONTRAST = 3;
+const ON_PILL = 1.5;
+
+/**
+ * The pill's colour for a video, one for the whole of it: of the piece's
+ * palette, the colours that stand at least PILL_CONTRAST from what is behind
+ * the captions (`behind`, the relative luminance of each pixel there), judged
+ * over all but the WORST tenth, and that leave the white word readable; of
+ * those, the one nearest the piece's warm light (its palette's fourth). With
+ * none, the one that stands out most. After another project's Shorts, whose
+ * fixed colour vanished on some frames and whose colour moved by the voice
+ * turned unreadable when it was loud.
+ */
+function pillColour(palette, behind) {
+  const standing = (L) => {
+    const each = Float64Array.from(behind, b => contrast(L, b)).sort();
+    return each.length ? each[Math.floor(WORST * each.length)] : 1;
+  };
+  const scored = palette.map(hex => {
+    const L = luminance(rgb(hex));
+    return { hex, stands: standing(L), onPill: contrast(L, 1) };
+  });
+  const readable = scored.filter(c => c.onPill >= ON_PILL);
+  const fit = readable.filter(c => c.stands >= PILL_CONTRAST);
+  if (!fit.length) return (readable.length ? readable : scored).sort((a, b) => b.stands - a.stands)[0].hex;
+  return fit.sort((a, b) => distance(a.hex, palette[3]) - distance(b.hex, palette[3]))[0].hex;
 }
 
 /**
@@ -260,16 +323,19 @@ function labelPng(lines, { y, size, file }) {
 }
 
 /**
- * The passage's captions as overlays for compose.js, each drawn to its own
- * file in `dir`: [{ file, start, end }].
+ * The passage's captions as overlays for compose.js, word by word: each
+ * caption drawn once for each of its words, that word marked in `colour`,
+ * shown from when it is said until the next is, with no fade, the first from
+ * the first frame, so the mark steps from word to word:
+ * [{ file, start, end, text, fade: 0 }].
  */
-function captionOverlays(words, { from, to, size, dir }) {
-  return captionsFor(words, from, to).map((c, k) => ({
-    ...captionPng(c.text, path.join(dir, `short.caption-${String(k).padStart(2, '0')}.png`), size),
-    start: c.start,
-    end: c.end,
-    text: c.text
-  }));
+function captionOverlays(words, { from, to, size, dir, colour }) {
+  return captionsFor(words, from, to).flatMap((c, k) => c.said.map((at, i) => {
+    // The first caption from the first frame: moving words give a reason to stop.
+    const start = i ? Math.max(c.start, at) : k ? c.start : 0;
+    const end = i + 1 < c.said.length ? Math.max(start, c.said[i + 1]) : c.end;
+    return { ...captionPng(c.text, path.join(dir, `short.caption-${String(k).padStart(2, '0')}-${String(i).padStart(2, '0')}.png`), size, { lit: i, colour }), start, end, text: c.text, fade: 0 };
+  }).filter(o => o.end - o.start > 0.01));
 }
 
-module.exports = { alignWords, groupCaptions, captionsFor, captionPng, captionOverlays, labelPng, renderSvg, SAFE };
+module.exports = { alignWords, groupCaptions, captionsFor, captionPng, captionOverlays, pillColour, labelPng, renderSvg, SAFE };

@@ -28,7 +28,7 @@ const { docWords, songWords, drawableTitle } = require('./share-words');
 const { VOICED_SECTIONS } = require('./docs/kinds');
 
 const FONT_DIR = path.join(__dirname, '../assets/fonts');
-const FONT_FILES = ['InterDisplay-Light.ttf', 'Inter-Regular.ttf'].map(f => path.join(FONT_DIR, f));
+const FONT_FILES = ['InterDisplay-Light.ttf', 'Inter-Regular.ttf', 'Inter-Bold.ttf'].map(f => path.join(FONT_DIR, f));
 
 const WIDTH = 1200;
 const HEIGHT = 630;

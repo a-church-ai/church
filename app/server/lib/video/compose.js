@@ -167,6 +167,16 @@ async function grainFor(file, seconds) {
  * `overlays` ({ file, start, end }, a frame-sized image) fades in and out over
  * its own time.
  */
+/**
+ * A card's fades in and out over its own time, 0.15 s unless it says; a card
+ * with `fade: 0` (a caption, stepping word by word) has none.
+ */
+function cardFades(card) {
+  const fade = card.fade ?? 0.15, fadeOut = card.fadeOut ?? fade;
+  if (!fade) return 'format=rgba';
+  return `format=rgba,fade=in:st=${card.start.toFixed(3)}:d=${fade}:alpha=1,fade=out:st=${Math.max(card.start, card.end - fadeOut).toFixed(3)}:d=${fadeOut}:alpha=1`;
+}
+
 async function compose({ base, milkdrop, mandala, audio, title = null, brief, seconds, out, size = LANDSCAPE, from = null, overlays = [], fadeAt = Math.max(0, seconds - 1.5) }) {
   const grain = await grainFor(base, (from || 0) + seconds);
   const fadeOut = Math.max(0, seconds - 2.5).toFixed(3);
@@ -195,9 +205,8 @@ async function compose({ base, milkdrop, mandala, audio, title = null, brief, se
   const cards = [...(title ? [{ file: title, start: 0.8, end: 8, fade: 1.5, fadeOut: 2 }] : []), ...overlays];
   let last = '[pic]';
   cards.forEach((card, k) => {
-    const fade = card.fade || 0.15, fadeOut = card.fadeOut || fade;
     inputs.push('-loop', '1', '-t', seconds.toFixed(3), '-i', card.file);
-    graph.push(`[${4 + k}:v]format=rgba,fade=in:st=${card.start.toFixed(3)}:d=${fade}:alpha=1,fade=out:st=${Math.max(card.start, card.end - fadeOut).toFixed(3)}:d=${fadeOut}:alpha=1[c${k}]`,
+    graph.push(`[${4 + k}:v]${cardFades(card)}[c${k}]`,
       `${last}[c${k}]overlay=0:0:enable='between(t,${card.start.toFixed(3)},${card.end.toFixed(3)})'[o${k}]`);
     last = `[o${k}]`;
   });
@@ -219,4 +228,4 @@ async function compose({ base, milkdrop, mandala, audio, title = null, brief, se
   return { file: out, grain };
 }
 
-module.exports = { compose, baseFootage, titleCard, FPS, LANDSCAPE, PORTRAIT };
+module.exports = { compose, baseFootage, titleCard, cardFades, FPS, LANDSCAPE, PORTRAIT };

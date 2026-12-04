@@ -310,6 +310,42 @@ test('a caption is shown from its first word until the next begins, timed from t
   assert.ok(Math.abs(sparse[0].end - 3) < 1e-9, `held until ${sparse[0].end}`);
 });
 
+test('captions step word by word with no fade, the first from the first frame, the word said marked in a pill', () => {
+  const fs = require('fs'), os = require('os'), path = require('path');
+  const { captionOverlays } = require('../server/lib/video/captions');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'captions-'));
+  const words = [
+    { text: 'The', start: 10.3, end: 10.5 }, { text: 'door.', start: 10.5, end: 10.9 },
+    { text: 'Is', start: 11.4, end: 11.6 }, { text: 'open.', start: 11.6, end: 12 }
+  ];
+  const overlays = captionOverlays(words, { from: 10, to: 14, size: { width: 1080, height: 1920 }, dir, colour: '#32207a' });
+  assert.deepStrictEqual(overlays.map(o => [o.text, +o.start.toFixed(2), +o.end.toFixed(2)]), [
+    ['The door.', 0, 0.5], ['The door.', 0.5, 1.4], ['Is open.', 1.4, 1.6], ['Is open.', 1.6, 2.6]
+  ], 'one frame a word, each until the next is said, the first from 0');
+  assert.ok(overlays.every(o => o.fade === 0), 'no fade: the mark steps');
+  assert.ok(overlays.every(o => fs.existsSync(o.file)));
+  fs.rmSync(dir, { recursive: true });
+});
+
+test('the pill takes the palette colour nearest the warm light that stands out from what is behind the captions', () => {
+  const { pillColour } = require('../server/lib/video/captions');
+  const palette = ['#0a0b2e', '#32207a', '#b8368a', '#ff9a52', '#fff0c4'];
+  const dark = new Array(1000).fill(0.02), mid = new Array(1000).fill(0.5);
+  assert.strictEqual(pillColour(palette, dark), '#ff9a52', 'over dark light, the warm light itself');
+  assert.strictEqual(pillColour(palette, mid), '#32207a', 'over mid light, a dark one');
+  // One bright lamp in a tenth of the frame does not rule out the warm light.
+  assert.strictEqual(pillColour(palette, [...new Array(950).fill(0.02), ...new Array(50).fill(0.9)]), '#ff9a52');
+  // Never a colour the white word would vanish on.
+  assert.notStrictEqual(pillColour(palette, new Array(1000).fill(0)), '#fff0c4');
+});
+
+test('a card with no fade has none; others fade 0.15 s unless they say', () => {
+  const { cardFades } = require('../server/lib/video/compose');
+  assert.strictEqual(cardFades({ start: 1, end: 2, fade: 0 }), 'format=rgba');
+  assert.match(cardFades({ start: 1, end: 2 }), /fade=in:st=1.000:d=0.15:alpha=1,fade=out:st=1.850:d=0.15/);
+  assert.match(cardFades({ start: 0.3, end: 5, fade: 0.6, fadeOut: 0.01 }), /d=0.6.*d=0.01/);
+});
+
 test('a preset that frames the picture is offered to no kind', () => {
   const { presetsFor, NEVER, LOOKS } = require('../server/lib/video/looks');
   const raw = require('../server/lib/video/presets.json');

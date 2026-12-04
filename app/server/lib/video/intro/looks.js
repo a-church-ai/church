@@ -35,6 +35,8 @@
  *   candidate is as good, and costs nothing).
  */
 
+const { distance } = require('../colour');
+
 const PLAIN = 'with no logo, print, pattern or text anywhere';
 const MALA = { Lucas: 'his long beaded mala necklace in its blue tones', Lee: 'his long beaded mala necklace in its green or red tones' };
 
@@ -84,13 +86,6 @@ const HAIRS = {
 // How long a garment in one colour rests before the same speaker wears it again.
 const REST_DAYS = 14;
 
-const rgb = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-// A colour distance weighted as eyes weigh it (the "redmean" approximation).
-function distance(a, b) {
-  const [r1, g1, b1] = rgb(a), [r2, g2, b2] = rgb(b);
-  const r = (r1 + r2) / 2;
-  return Math.sqrt((2 + r / 256) * (r1 - r2) ** 2 + 4 * (g1 - g2) ** 2 + (2 + (255 - r) / 256) * (b1 - b2) ** 2);
-}
 
 /**
  * The colour a speaker wears for a piece: of his accents near the piece's
@@ -167,4 +162,4 @@ function lightPrompt({ facing }) {
   return `The first image is a photograph of a man; the other images show his face from other angles for likeness. Make the same photograph again, identical in every way: the same man, face, hair exactly as it falls in the first image, facial hair, age, lean and fit build with a flat stomach, clothes and anything he wears, the same body pose turned toward the ${facing} side of the picture, the same framing, the same mid-grey backdrop and the same light with its warm amber rim from the ${facing}. Change only where he looks: his head is turned further toward the ${facing} side of the picture and his eyes look off past the ${facing} edge of the picture, away from the camera, as if gazing at a soft light beside him, with a calm, open, gentle expression and his mouth softly closed. Photorealistic, natural skin texture, sharp focus, vertical 9:16.`;
 }
 
-module.exports = { GARMENTS, ACCENTS, NEUTRALS, HAIRS, REST_DAYS, colourFor, chooseGarment, chooseHair, outfitWords, outfitName, outfitProblems, facingOf, lensPrompt, lightPrompt, distance };
+module.exports = { GARMENTS, ACCENTS, NEUTRALS, HAIRS, REST_DAYS, colourFor, chooseGarment, chooseHair, outfitWords, outfitName, outfitProblems, facingOf, lensPrompt, lightPrompt };

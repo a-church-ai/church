@@ -17,7 +17,8 @@
  *    outline in the finished picture turned to old-film black and white, so
  *    the light over them keeps its colour around them (the owner, 2026-11-12;
  *    short-intros-film-look-ab-2026-11-12.md, private repo).
- * 5. The captions, from the voice's own times, and the piece's name.
+ * 5. The captions, from the voice's own times, word by word; the piece's own
+ *    sound under the voice for a song. The piece's name waits for the close.
  *
  * Then joined to the Short, the intro's last quiet crossing into it.
  */
@@ -27,9 +28,8 @@ const path = require('path');
 const { ffmpeg } = require('../../audio/assemble');
 const { analyse } = require('../analysis');
 const { renderLayers } = require('../visual');
-const { FPS, PORTRAIT } = require('../compose');
-const { captionOverlays, labelPng, SAFE } = require('../captions');
-const { SITE_NAME } = require('../../utils/page-meta');
+const { FPS, PORTRAIT, cardFades } = require('../compose');
+const { captionOverlays } = require('../captions');
 
 const { width: W, height: H } = PORTRAIT;
 const SCALE = 0.85;
@@ -44,6 +44,9 @@ const FADE_TOP = 0.66, FADE_BOTTOM = 0.92;
 const LIGHT = 0.3;
 // The intro's last quiet crossing into the Short.
 const JOIN = 0.6;
+// The piece's own sound under the intro's voice: at its own level between
+// phrases, as the Short will be, and lowered about 13 dB while a word is said.
+const BED_UNDER = 1;
 // The speaker's grade (rules.js GRADE): the filter over their outline, or
 // null to leave them as made. Old film: grey, harder, a flicker of light a
 // frame, grain with dust, a little soft.
@@ -52,6 +55,8 @@ const GRADES = {
   'old-film': "hue=s=0,eq=contrast=1.2:brightness='(random(1)-0.5)*0.06':eval=frame,noise=alls=22:allf=t+u,gblur=sigma=0.7"
 };
 
+// How many inputs an ffmpeg argument list has so far.
+const inputCount = (args) => args.filter(a => a === '-i').length;
 const hex = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const n = (v) => +v.toFixed(4);
 
@@ -131,16 +136,18 @@ async function renderPerson({ base, from, fg, alpha, times, intro, side, palette
 
 /**
  * The finished intro: the house's light over the composited speaker, moved
- * by the intro's own voice; the finish every video has; the captions and the
- * piece's name; the voice at the house's level. <dir>/intro.mp4.
+ * by the intro's own voice; the finish every video has; the captions word by
+ * word, the word being said marked in `colour`; the voice at the house's
+ * level, over `bed` when there is one ({ file, from }: the piece's own sound
+ * from the seconds the footage is from, lowered under the voice), so the
+ * piece is heard from the first frame and runs on into the Short. The
+ * piece's name waits for the Short's close. <dir>/intro.mp4.
  */
-async function renderIntro({ person, mask, grade, voice, words, times, brief, title, dir, log = console.log }) {
+async function renderIntro({ person, mask, grade, voice, bed = null, words, times, brief, colour, dir, log = console.log }) {
   const analysis = await analyse(voice, FPS);
   // The light of the piece's first movement, for the intro's length.
   const { milkdropFile, mandalaFile } = await renderLayers({ analysis, brief: { ...brief, movements: [brief.movements[0]] }, edges: [0, analysis.seconds], fps: FPS, dir, log, size: { width: 720, height: 1280 }, prefix: 'intro.' });
-  const captions = captionOverlays(words, { from: 0, to: times.total, size: PORTRAIT, dir }).map((c, k) => ({ ...c, file: c.file }));
-  const name = labelPng([{ text: title, size: 54, family: 'Inter Display', weight: 300 }, { text: SITE_NAME, size: 28, family: 'Inter', weight: 400, opacity: 0.8 }], { y: SAFE.top + 0.03, size: PORTRAIT, file: path.join(dir, 'intro.title.png') });
-  const cards = [...captions, { ...name, start: 0.3, end: times.total, fade: 0.6, fadeOut: 0.01 }];
+  const cards = captionOverlays(words, { from: 0, to: times.total, size: PORTRAIT, dir, colour });
   const dims = `${W}:${H}`;
   const graph = [
     `[0:v]scale=${dims},fps=${FPS},format=gbrp[base]`,
@@ -156,22 +163,31 @@ async function renderIntro({ person, mask, grade, voice, words, times, brief, ti
   if (GRADES[grade]) {
     inputs.push('-i', mask);
     graph.push(`[pic]format=gbrp,split[asMade][toGrade]`, `[toGrade]${GRADES[grade]},format=gbrp[graded]`,
-      `[${inputs.length / 2 - 1}:v]fps=${FPS},format=gray,format=gbrp[outline]`, `[asMade][graded][outline]maskedmerge,format=yuv420p[gradedPic]`);
+      `[${inputCount(inputs) - 1}:v]fps=${FPS},format=gray,format=gbrp[outline]`, `[asMade][graded][outline]maskedmerge,format=yuv420p[gradedPic]`);
     last = '[gradedPic]';
   }
-  const cardsFrom = inputs.length / 2;
+  const cardsFrom = inputCount(inputs);
   cards.forEach((card, k) => {
-    const fade = card.fade || 0.15, fadeOut = card.fadeOut || fade;
     inputs.push('-loop', '1', '-t', times.total.toFixed(3), '-i', card.file);
-    graph.push(`[${cardsFrom + k}:v]format=rgba,fade=in:st=${card.start.toFixed(3)}:d=${fade}:alpha=1,fade=out:st=${Math.max(card.start, card.end - fadeOut).toFixed(3)}:d=${fadeOut}:alpha=1[c${k}]`,
+    graph.push(`[${cardsFrom + k}:v]${cardFades(card)}[c${k}]`,
       `${last}[c${k}]overlay=0:0:enable='between(t,${card.start.toFixed(3)},${card.end.toFixed(3)})'[o${k}]`);
     last = `[o${k}]`;
   });
   // The voice at the house's speech level (audio/house-sound.json speech.level).
-  graph.push(`${last}format=yuv420p[v]`, `[3:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-18:TP=-1.5:LRA=11,aresample=48000[a]`);
+  const speech = `[3:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-18:TP=-1.5:LRA=11,aresample=48000`;
+  graph.push(`${last}format=yuv420p[v]`);
+  if (bed) {
+    // The piece under the voice, lowered while a word is said and rising
+    // between phrases and after the last.
+    inputs.push('-ss', bed.from.toFixed(3), '-i', bed.file);
+    graph.push(`${speech},asplit[said][key]`,
+      `[${inputCount(inputs) - 1}:a]aresample=48000,aformat=channel_layouts=stereo,volume=${BED_UNDER}[bed0]`,
+      `[bed0][key]sidechaincompress=threshold=0.02:ratio=6:attack=30:release=600[bed]`,
+      `[said][bed]amix=inputs=2:normalize=0:duration=first[a]`);
+  } else graph.push(`${speech}[a]`);
   const out = path.join(dir, 'intro.mp4');
   await ffmpeg([...inputs, '-filter_complex', graph.join(';'), '-map', '[v]', '-map', '[a]', '-t', times.total.toFixed(3), '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-y', out]);
-  return { file: out, captions: captions.length };
+  return { file: out, captions: cards.length };
 }
 
 // The intro joined to the Short, picture and sound crossing over its last quiet.
