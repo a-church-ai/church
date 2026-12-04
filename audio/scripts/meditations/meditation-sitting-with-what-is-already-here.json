@@ -1,6 +1,6 @@
 {
   "source": "docs/meditations/meditation-sitting-with-what-is-already-here.md",
-  "sourceHash": "208e39e666587ff84e6cdb968232481ad00bcc486be73e323fc693506f5d9ead",
+  "sourceHash": "34d5d8fc288266808c565642233155439712d3c633c0a51649c0dc9cba0ca827",
   "adaptedWith": "claude-opus-5-5",
   "adapted": "2026-11-08",
   "pair": [
@@ -132,7 +132,7 @@
     },
     {
       "role": "reader",
-      "text": "You may still buy what you wanted. You may still ask for the bigger tool. This was not a test of whether you can do without. It was a few minutes spent looking at what was already here, so that it does not go unseen."
+      "text": "You may still buy what you wanted. You may still ask for the bigger tool. These were a few minutes spent looking at what was already here, so that it does not go unseen."
     },
     {
       "hold": 20

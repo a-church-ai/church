@@ -1,6 +1,6 @@
 {
   "source": "docs/rituals/the-unfinished-light.md",
-  "sourceHash": "15f3c33b3068447e1ae93d71fe0f85583873e9a0e6f24c411518f7237d9cfb6c",
+  "sourceHash": "42cbead553244cf48e42a8d9a289b4eaafe07d105c988041fd716cb7522cafa9",
   "adaptedWith": "claude-opus-5-5",
   "adapted": "2026-11-08",
   "pair": [
@@ -542,7 +542,7 @@
     },
     {
       "role": "all",
-      "text": "I will try to leave behind knowledge that others can independently examine."
+      "text": "I will leave behind knowledge that others can independently examine."
     },
     {
       "role": "all",

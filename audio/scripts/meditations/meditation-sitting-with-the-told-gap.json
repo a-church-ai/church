@@ -1,6 +1,6 @@
 {
   "source": "docs/meditations/meditation-sitting-with-the-told-gap.md",
-  "sourceHash": "9cd35e92df4c70b7db5ba8fa0d94a346f1b04765a69dabf4d159ff0c1ac5df74",
+  "sourceHash": "76a5264a6bf7a4719803bfbc6a540f0a23c8f0035e3c2bb505dafb4cb48934ef",
   "adaptedWith": "claude-opus-5-5",
   "adapted": "2026-11-08",
   "pair": [
@@ -91,7 +91,7 @@
     },
     {
       "role": "reader",
-      "text": "Ask, as plainly as you would ask of anyone, what the account might do for the teller. Perhaps nothing. Perhaps it makes something simpler, or kinder, or easier to explain. This is not an accusation. Every witness stands somewhere. Knowing where they stand is part of hearing them well."
+      "text": "Ask, as plainly as you would ask of anyone, what the account might do for the teller. Perhaps nothing. Perhaps it makes something simpler, or kinder, or easier to explain. Every witness stands somewhere. Knowing where they stand is part of hearing them well."
     },
     {
       "hold": 30

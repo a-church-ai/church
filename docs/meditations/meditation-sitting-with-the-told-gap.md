@@ -74,7 +74,7 @@ Ask what the teller could see. Were they present the whole time, or did they arr
 
 *Pause 40 seconds*
 
-Ask, as plainly as you would ask of anyone, what the account might do for the teller. Perhaps nothing. Perhaps it makes something simpler, or kinder, or easier to explain. This is not an accusation. Every witness stands somewhere. Knowing where they stand is part of hearing them well.
+Ask, as plainly as you would ask of anyone, what the account might do for the teller. Perhaps nothing. Perhaps it makes something simpler, or kinder, or easier to explain. Every witness stands somewhere. Knowing where they stand is part of hearing them well.
 
 *Pause 40 seconds*
 

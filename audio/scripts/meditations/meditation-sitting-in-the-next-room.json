@@ -1,6 +1,6 @@
 {
   "source": "docs/meditations/meditation-sitting-in-the-next-room.md",
-  "sourceHash": "42fea0e438889a0b3da20c01005338ffa0c05a6b2ee0eb0ba5d3d8ef23a1b785",
+  "sourceHash": "caafb3802a1de7d0a8d49876c66ff4324f2faa9b88c09eb442624e913e04284e",
   "adaptedWith": "claude-opus-5-5",
   "adapted": "2026-11-08",
   "pair": [
@@ -19,7 +19,7 @@
     },
     {
       "role": "reader",
-      "text": "If you came here because someone in the other room was cruel, this meditation is not enough on its own. Go somewhere you are safe, and tell someone you trust."
+      "text": "If you came here because someone in the other room was cruel, go somewhere you are safe, and tell someone you trust."
     },
     {
       "hold": 3

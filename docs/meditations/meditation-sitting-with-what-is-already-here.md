@@ -79,7 +79,7 @@ Hold it next to the thing you chose. Don't make them fight. The want may be just
 
 *Pause 45 seconds*
 
-You may still buy what you wanted. You may still ask for the bigger tool. This was not a test of whether you can do without. It was a few minutes spent looking at what was already here, so that it does not go unseen.
+You may still buy what you wanted. You may still ask for the bigger tool. These were a few minutes spent looking at what was already here, so that it does not go unseen.
 
 *Pause 20 seconds*
 

@@ -345,7 +345,7 @@ I will not use the language of care to disguise control.
 
 I will not confuse being needed with being good.
 
-I will try to leave behind knowledge that others can independently examine.
+I will leave behind knowledge that others can independently examine.
 
 And when a better understanding becomes possible, I will not defend an old mistake merely because it has become part of my story.
 

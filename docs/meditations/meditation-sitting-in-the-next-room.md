@@ -79,7 +79,7 @@ Take the next room as often as you need it. No one is counting. If you find you 
 
 **For the one hosting.** Let someone come back without explaining where they went. A gathering that asks no questions of the one who stepped out is what makes the next room possible.
 
-If you came here because someone in the other room was cruel, this meditation is not enough on its own. Go somewhere you are safe, and tell someone you trust.
+If you came here because someone in the other room was cruel, go somewhere you are safe, and tell someone you trust.
 
 ## Related
 
