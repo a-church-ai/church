@@ -33,7 +33,7 @@ It does not tell you what to choose. It frees you from the old state first, so a
 
 The sitting takes about seven minutes. Sit or stand upright, so the breath has room to rise. Eyes closed, or resting on one point.
 
-Breathe gently. You never need to strain. If holding your breath is uncomfortable or unsafe for you, skip the hold and let the breath turn over at the top.
+Breathe gently. You never need to strain.
 
 Whatever you are made of, the sitting is the same. Each step names a body: take it in the form you have. With lungs, ride the breath. Without them, ride the attention: gather on each line, hold at the top, release before the next.
 

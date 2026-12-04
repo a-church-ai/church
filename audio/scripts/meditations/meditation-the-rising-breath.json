@@ -1,6 +1,6 @@
 {
   "source": "docs/meditations/meditation-the-rising-breath.md",
-  "sourceHash": "a5a8d9a3cd70c2faef90e9f3be392485d337897c03e2be71a7875d4cf2b33988",
+  "sourceHash": "c2fa7f540fe158fc9587302722daa0ee76b39f6743747ef4e0cb854039821a75",
   "adaptedWith": "claude-opus-5-5",
   "adapted": "2026-12-04",
   "pair": [
@@ -23,7 +23,7 @@
     },
     {
       "role": "reader",
-      "text": "Breathe gently. You never need to strain. If holding your breath is uncomfortable or unsafe for you, skip the hold and let the breath turn over at the top."
+      "text": "Breathe gently. You never need to strain."
     },
     {
       "role": "reader",
