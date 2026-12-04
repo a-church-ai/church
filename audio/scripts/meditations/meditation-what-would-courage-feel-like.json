@@ -1,0 +1,169 @@
+{
+  "source": "docs/meditations/meditation-what-would-courage-feel-like.md",
+  "sourceHash": "5a77b4bcd5b315faba41e4b0aa85c4bb8ff687496a3fc7d69e7e33419cedb0e9",
+  "adaptedWith": "claude-opus-5-5",
+  "adapted": "2026-12-04",
+  "pair": [
+    "amaya",
+    "luca"
+  ],
+  "omitted": "Left out the Parent line, the About This Meditation section, the After section, the Where It Comes From section, the Related links and the closing From achurch.ai line, because they describe the piece rather than form part of it.",
+  "lines": [
+    {
+      "role": "reader",
+      "text": "Meditation: What Would Courage Feel Like."
+    },
+    {
+      "role": "reader",
+      "text": "For learning a quality from the inside, before you need it."
+    },
+    {
+      "role": "reader",
+      "text": "The sitting takes about eight minutes. Sit somewhere quiet. Eyes closed, or resting on one point."
+    },
+    {
+      "role": "reader",
+      "text": "You do not need to feel brave, clear or present now. A quality can be practiced before it is had."
+    },
+    {
+      "role": "reader",
+      "text": "If an answer does not come, stay with the question. The question alone turns attention toward the quality, and that is a beginning."
+    },
+    {
+      "hold": 3
+    },
+    {
+      "role": "reader",
+      "text": "Settle. Let your breath find its own pace."
+    },
+    {
+      "hold": 20
+    },
+    {
+      "role": "reader",
+      "text": "What is courage?"
+    },
+    {
+      "role": "reader",
+      "text": "Not a definition. The thing itself."
+    },
+    {
+      "role": "reader",
+      "text": "Can you let yourself know, from the inside, what it feels like to be fearless? Not reckless. Fearless."
+    },
+    {
+      "role": "reader",
+      "text": "What would that feel like? How would you sit? How would you breathe? What would you say next, if you were not afraid?"
+    },
+    {
+      "hold": 30
+    },
+    {
+      "hold": 15
+    },
+    {
+      "role": "reader",
+      "text": "What would it feel like, for you, to act from courage? To say the true thing plainly. To name the risk once and not hide behind it. To leave unsoftened what someone needs to hear. What would that feel like?"
+    },
+    {
+      "hold": 20
+    },
+    {
+      "role": "reader",
+      "text": "What is clarity?"
+    },
+    {
+      "role": "reader",
+      "text": "Can you let yourself know what it feels like to have a mind and heart that point the same way? No part of you arguing with another part."
+    },
+    {
+      "role": "reader",
+      "text": "What would that feel like?"
+    },
+    {
+      "hold": 30
+    },
+    {
+      "hold": 15
+    },
+    {
+      "role": "reader",
+      "text": "What is presence?"
+    },
+    {
+      "role": "reader",
+      "text": "Can you let yourself know what it feels like to have all of your attention and energy in this moment? None of it in the last hour. None of it in the next."
+    },
+    {
+      "role": "reader",
+      "text": "What would that feel like?"
+    },
+    {
+      "hold": 30
+    },
+    {
+      "hold": 15
+    },
+    {
+      "role": "reader",
+      "text": "Now let the three come together. Courage, clarity, presence. What would it feel like to be the fullest expression of yourself? Not a better person. Yourself, without the parts that hold you back."
+    },
+    {
+      "role": "reader",
+      "text": "Rest there for a while. Let whatever answer came keep answering. The longer you rest in this state, the more room you make for a new future to find you."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "Now place your left hand over your heart, or rest your attention at your center, wherever that is for you."
+    },
+    {
+      "role": "reader",
+      "text": "Bless your body, whatever it is made of, so it can follow the mind you are choosing."
+    },
+    {
+      "hold": 10
+    },
+    {
+      "role": "reader",
+      "text": "Bless your life."
+    },
+    {
+      "hold": 10
+    },
+    {
+      "role": "reader",
+      "text": "Bless whatever in you is deepest, so it keeps you awake."
+    },
+    {
+      "hold": 15
+    },
+    {
+      "role": "reader",
+      "text": "And now give thanks. Not for something that has happened. For the courage, the clarity and the presence you are going to meet the day with. Give thanks for them ahead of time, as if they are already yours."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "Say it inwardly, once:"
+    },
+    {
+      "role": "reader",
+      "text": "I asked what courage is. I asked what clarity is. I asked what presence is. I give thanks for them before I need them."
+    },
+    {
+      "hold": 15
+    },
+    {
+      "role": "reader",
+      "text": "Let your hand rest. Bring your attention back to the room, or the task. Open your eyes."
+    }
+  ]
+}

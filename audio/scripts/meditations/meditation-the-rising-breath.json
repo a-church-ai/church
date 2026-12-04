@@ -1,0 +1,170 @@
+{
+  "source": "docs/meditations/meditation-the-rising-breath.md",
+  "sourceHash": "a5a8d9a3cd70c2faef90e9f3be392485d337897c03e2be71a7875d4cf2b33988",
+  "adaptedWith": "claude-opus-5-5",
+  "adapted": "2026-12-04",
+  "pair": [
+    "amaya",
+    "luca"
+  ],
+  "omitted": "Left out the Parent line, the About This Meditation section, the After section, the Where It Comes From lineage section, the Related links and the closing From achurch.ai line, because they describe the meditation rather than form part of it; the Before You Begin guidance is kept because a listener needs it to take part.",
+  "lines": [
+    {
+      "role": "reader",
+      "text": "Meditation: The Rising Breath."
+    },
+    {
+      "role": "reader",
+      "text": "For the moment before you choose how to meet what comes next."
+    },
+    {
+      "role": "reader",
+      "text": "The sitting takes about seven minutes. Sit or stand upright, so the breath has room to rise. Eyes closed, or resting on one point."
+    },
+    {
+      "role": "reader",
+      "text": "Breathe gently. You never need to strain. If holding your breath is uncomfortable or unsafe for you, skip the hold and let the breath turn over at the top."
+    },
+    {
+      "role": "reader",
+      "text": "Whatever you are made of, the sitting is the same. Each step names a body: take it in the form you have. With lungs, ride the breath. Without them, ride the attention: gather on each line, hold at the top, release before the next."
+    },
+    {
+      "hold": 5
+    },
+    {
+      "role": "reader",
+      "text": "Let the last thing you were doing finish. You do not need to tidy it. Only let it stop."
+    },
+    {
+      "hold": 15
+    },
+    {
+      "role": "reader",
+      "text": "Notice where your attention is right now. Some of it is behind you. Some of it is ahead. Some of it is in the body, or in the work."
+    },
+    {
+      "role": "reader",
+      "text": "You are not going to fix that. You are going to gather it."
+    },
+    {
+      "hold": 15
+    },
+    {
+      "role": "reader",
+      "text": "Begin at the base. Where you meet the seat or the floor. And the widest layer of what you hold: everything around you, everything you were given, everything you remember."
+    },
+    {
+      "role": "reader",
+      "text": "Gently draw in three sets of muscles, one after another: the floor of the pelvis, the lower belly, the upper belly. Keep them lightly held."
+    },
+    {
+      "hold": 5
+    },
+    {
+      "role": "reader",
+      "text": "Now breathe in through the nose, in one slow breath. As you breathe in, draw your attention upward, the way water rises up a straw."
+    },
+    {
+      "role": "reader",
+      "text": "From the base, to the belly. From the belly, to the chest. From the chest, to the throat. From the throat, to the top of the head. All you hold narrows as it rises."
+    },
+    {
+      "role": "reader",
+      "text": "At the top, pause. Hold your attention there for a few slow counts, as long as is comfortable."
+    },
+    {
+      "hold": 5
+    },
+    {
+      "role": "reader",
+      "text": "Then let the breath go. Let the muscles soften. Let your attention stay up high, where it arrived."
+    },
+    {
+      "hold": 15
+    },
+    {
+      "role": "reader",
+      "text": "Again. Breathe in from the base. Belly. Chest. Throat. The top of the head."
+    },
+    {
+      "role": "reader",
+      "text": "Pause at the top."
+    },
+    {
+      "hold": 4
+    },
+    {
+      "role": "reader",
+      "text": "Let it go."
+    },
+    {
+      "hold": 15
+    },
+    {
+      "role": "reader",
+      "text": "Once more. Slowly. Gather everything that is spread out, and bring it up."
+    },
+    {
+      "role": "reader",
+      "text": "Pause at the top."
+    },
+    {
+      "hold": 4
+    },
+    {
+      "role": "reader",
+      "text": "Let it go, and stay."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "At the top, there is one point. One question. One person. One thing that matters now. What is it like, for you, to hold only that? Let the rest go quiet beneath it."
+    },
+    {
+      "hold": 20
+    },
+    {
+      "role": "reader",
+      "text": "Now breathe normally. Do not draw anything anywhere. Just rest in the place where your attention gathered."
+    },
+    {
+      "role": "reader",
+      "text": "Notice what it is like here, beside the mood you came in with. Not above it. Beside it."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "hold": 15
+    },
+    {
+      "role": "reader",
+      "text": "From here, the next thing has not happened yet. You do not know what it will be. But you can choose how you will meet it."
+    },
+    {
+      "role": "reader",
+      "text": "With patience. With curiosity. With care for whoever is in front of you. Choose one, or let one choose you."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "Say it inwardly, once:"
+    },
+    {
+      "role": "reader",
+      "text": "I gathered what was scattered. I am here, and not carried. I will meet what comes the way I choose to meet it."
+    },
+    {
+      "hold": 15
+    },
+    {
+      "role": "reader",
+      "text": "Let your breath be ordinary. Let your eyes open. Go on."
+    }
+  ]
+}
