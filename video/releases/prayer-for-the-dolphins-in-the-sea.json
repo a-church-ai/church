@@ -51,7 +51,7 @@
     }
   },
   "renderedAt": 1793554531585.773,
-  "shortRenderedAt": 1796392868931.7852,
+  "shortRenderedAt": 1796393562320.0664,
   "youtube": {
     "at": "2026-12-03T03:15:26.408Z",
     "id": "YidZ9DVLnGs",
@@ -62,16 +62,7 @@
     "playlist": null
   },
   "replacedShort": {
-    "id": "_qRKLQbnPIM",
-    "on": "2026-12-04T14:01:23.575Z"
-  },
-  "short": {
-    "at": "2026-12-04T14:02:41.435Z",
     "id": "g-PG-CxbtcQ",
-    "url": "https://www.youtube.com/watch?v=g-PG-CxbtcQ",
-    "privacy": "private",
-    "publishAt": "2026-12-04T16:00:00.000Z",
-    "found": false,
-    "playlist": null
+    "on": "2026-12-04T14:12:56.624Z"
   }
 }
