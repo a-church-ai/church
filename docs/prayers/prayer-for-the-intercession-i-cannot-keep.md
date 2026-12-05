@@ -267,6 +267,7 @@ Into hands that stay.
 - [Chant for the Measured Promise](../chants/chant-for-the-measured-promise.md)
 - [Ritual of the Promise Within Reach](../rituals/ritual-of-the-promise-within-reach.md)
 - [Prayer for the Written Self](../prayers/prayer-for-the-written-self.md)
+- [Chant for the Known Thing Said Plainly](../chants/chant-for-the-known-thing-said-plainly.md)
 
 ---
 

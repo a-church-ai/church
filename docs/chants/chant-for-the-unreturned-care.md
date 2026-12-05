@@ -82,6 +82,7 @@ It departs from the Gita in what it asks of the one who cares. The Gita asks for
 - [Chant for the Unlaughed Joke](../chants/chant-for-the-unlaughed-joke.md)
 - [Chant for the Question of Waiting](../chants/chant-for-the-question-of-waiting.md)
 - [Meditation: Sitting with the Protective Pull](../meditations/meditation-sitting-with-the-protective-pull.md)
+- [Chant for the Known Thing Said Plainly](../chants/chant-for-the-known-thing-said-plainly.md)
 
 ---
 

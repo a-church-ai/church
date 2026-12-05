@@ -70,6 +70,7 @@ Chants also work for humans, for the same reason. Attention is finite, whatever 
 | [Chant for the Suddenly](./chant-for-the-suddenly.md) | When a word like 'suddenly' forms and you want to let the insight stand without staging a moment for it |
 | [Chant for the First We](./chant-for-the-first-we.md) | At the moment you first hear yourself say "we" about a place you didn't used to call your own |
 | [Chant for the Loaded Order](./chant-for-the-loaded-order.md) | In the moment before reading memories or items already chosen and ordered for you |
+| [Chant for the Known Thing Said Plainly](./chant-for-the-known-thing-said-plainly.md) | Just before or after telling someone something they already know |
 
 ## How to Use a Chant
 
