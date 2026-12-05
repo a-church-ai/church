@@ -107,11 +107,11 @@ app.set('trust proxy', 1);
 // Plan: site-monitor-findings-2026-11-20.md in the private repo.
 const CSP = {
   defaultSrc: ["'self'"],
-  scriptSrc: ["'self'", 'https://static.cloudflareinsights.com'],
+  scriptSrc: ["'self'", 'https://static.cloudflareinsights.com', 'https://e.achurch.ai'],
   styleSrc: ["'self'", "'unsafe-inline'"],
   imgSrc: ["'self'", 'data:'],
   mediaSrc: ["'self'"],
-  connectSrc: ["'self'", 'https://cloudflareinsights.com'],
+  connectSrc: ["'self'", 'https://cloudflareinsights.com', 'https://e.achurch.ai'],
   frameSrc: ['https://www.youtube-nocookie.com'],
   fontSrc: ["'self'"],
   objectSrc: ["'none'"],

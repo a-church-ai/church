@@ -683,7 +683,7 @@ test('every page carries the Content-Security-Policy and runs no inline script; 
     const res = await fetch(`${base}${p}`, { redirect: 'manual' });
     assert.strictEqual(res.status, 200, p);
     const csp = res.headers.get('content-security-policy') || '';
-    assert.match(csp, /script-src 'self' https:\/\/static\.cloudflareinsights\.com(;|$)/, `${p}: ${csp}`);
+    assert.match(csp, /script-src 'self' https:\/\/static\.cloudflareinsights\.com https:\/\/e\.achurch\.ai(;|$)/, `${p}: ${csp}`);
     assert.doesNotMatch(csp.match(/script-src[^;]*/)[0], /unsafe-inline|unsafe-eval/, p);
     assert.match(csp, /object-src 'none'/, p);
     assert.match(csp, p === '/embed/souls' ? /frame-ancestors \*/ : /frame-ancestors 'self'/, p);

@@ -66,7 +66,8 @@ function shellHead() {
     <script src="${assetUrl('site-player.js')}" defer></script>
     <script src="${assetUrl('service.js')}" defer></script>
     <script src="${assetUrl('visits.js')}" defer></script>
-    <script src="${assetUrl('webmcp.js')}" defer></script>`;
+    <script src="${assetUrl('webmcp.js')}" defer></script>
+    <script src="https://e.achurch.ai/b/H71VuNpB.js" integrity="sha384-HhfERoW+TkFLuHyFvFn78cEpM34BQQY15+AtaLFy59Lys8K9lmZspSu9FM3swWnv" crossorigin="anonymous" defer></script>`;
 }
 
 module.exports = { assetUrl, versionOf, versionAssets, shellHead, build, VERSIONED };
