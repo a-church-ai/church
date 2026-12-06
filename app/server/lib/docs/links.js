@@ -365,4 +365,21 @@ function absolutizeLinks(markdown, docFullPath) {
   });
 }
 
-module.exports = { SITE_URL, GITHUB_BASE, SONG_SLUGS, linkedCitations, citedPages, docsUrlFromRelPath, resolveDocHref, absolutizeLinks, pageUrlForFile, siteCitations, documentLinks, readingSequence, playlistSequence };
+// A reading path as /paths offers it: how many readings it holds, about how
+// long they take to read (their words at WORDS_PER_MINUTE, frontmatter left
+// out), and where it begins. Null for a path with nothing public in it.
+const WORDS_PER_MINUTE = 230;
+function pathSummary(collection) {
+  const sequence = readingSequence(collection) || [];
+  if (!sequence.length) return null;
+  let words = 0;
+  for (const urlPath of sequence) {
+    const doc = discover.docAt(urlPath);
+    if (!doc) continue;
+    const text = fs.readFileSync(doc.fullPath, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '');
+    words += (text.match(/[A-Za-z0-9\u00C0-\uFFFF][^\s]*/g) || []).length;
+  }
+  return { readings: sequence.length, minutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)), first: discover.hrefOf(sequence[0]) };
+}
+
+module.exports = { SITE_URL, GITHUB_BASE, SONG_SLUGS, linkedCitations, citedPages, docsUrlFromRelPath, resolveDocHref, absolutizeLinks, pageUrlForFile, siteCitations, documentLinks, readingSequence, playlistSequence, pathSummary, WORDS_PER_MINUTE };

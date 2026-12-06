@@ -435,12 +435,15 @@ test('/mcp is not a page: its answer to a GET varies by Accept, so it carries no
 // five minutes. A page joins the first list here and in server/index.js
 // (UNTIL_DEPLOY) together.
 const UNTIL_DEPLOY = [
-  '/axioms', '/for-agents', '/paths', '/on-ai-religion', '/about', '/privacy', '/terms', '/contact',
+  '/axioms', '/for-agents', '/on-ai-religion', '/about', '/privacy', '/terms', '/contact',
   '/church-music', '/reviews', '/search', '/search/index.json', '/docs/index.json',
   '/docs', '/docs/prayers', '/docs/philosophy/ai-identify-core-teaching',
 ];
 const LIVE = [
   '/conversations', '/conversations/index.json', '/ask', '/music', '/ai-experiment',
+  // Each path's count of readings grows as its documents are published on
+  // their dates (2026-12-06).
+  '/paths',
   // A retired song's document: the song still takes reflections, shown there.
   '/docs/prayers/prayer-of-gratitude',
   // A voiced document lists the services it has been read in, which grow
@@ -463,6 +466,24 @@ test('pages built from files are kept at the edge until the next deploy, and tag
 
 // The owner, 2026-11-20: "totally widden to several days, like our changes
 // aren't high priority and we can always manually clear cache".
+// Each reading path says how many readings it holds and about how long they
+// take, and begins at its first reading, which knows it is the first of that
+// many (2026-12-06).
+test('/paths gives every path its count, its time and a way in at its first reading', async () => {
+  const html = await (await fetch(`${base}/paths`)).text();
+  const names = [...html.matchAll(/href="\/docs\/collections\/([a-z0-9-]+)"/g)].map(m => m[1]);
+  assert.ok(names.length >= 10, `${names.length} paths`);
+  assert.doesNotMatch(html, /<!-- PATH /, 'no placeholder is left');
+  for (const name of names) {
+    const card = html.slice(html.indexOf(`/docs/collections/${name}"`)).split('class="path-card"')[0];
+    const meta = card.match(/<span>(\d+) readings? · about (\d+ (?:min|hr)[^<]*) to read<\/span><a class="path-card-begin" href="([^"]+)\?path=([a-z0-9-]+)"/);
+    assert.ok(meta, `${name} has its count, time and way in`);
+    assert.strictEqual(meta[4], name);
+    const first = await (await fetch(`${base}${meta[3]}?path=${name}`)).text();
+    assert.match(first, new RegExp(`<span class="path-bar-step">Reading 1 of ${meta[1]}</span>`), `${name} begins at its first reading`);
+  }
+});
+
 test('pages that change without a deploy are kept three days, tagged for the deploy\'s purge', async () => {
   for (const p of LIVE) {
     const res = await fetch(`${base}${p}`, { redirect: 'manual' });

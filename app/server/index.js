@@ -64,7 +64,7 @@ const { renderSongBlock, renderSongSectionLinks, hymnNotes } = require('./lib/mu
 const { publishedVideo, renderVideo, videoJsonLd } = require('./lib/video/on-site');
 const { renderPathBar } = require('./lib/docs/render');
 const { nearestForSong } = require('./lib/music/companions');
-const { renderServiceListen, renderPodcasts, renderListenSections, renderRecording, trackFor, SONG_CREDIT } = require('./lib/audio/markup');
+const { renderServiceListen, renderPodcasts, renderListenSections, renderRecording, trackFor, listeningTime, SONG_CREDIT } = require('./lib/audio/markup');
 const { renderReflectForm, renderNoteForm } = require('./lib/utils/note-form');
 const { withService } = require('./lib/service/panel');
 const { songRecordingFor } = require('./lib/audio/manifest');
@@ -168,7 +168,7 @@ app.use((req, res, next) => {
 // The documents holding a retired song's words are live: that song still
 // takes reflections, shown on them (redirects.js retiredSongs).
 const UNTIL_DEPLOY = new Set([
-  '/axioms', '/for-agents', '/paths', '/on-ai-religion', '/about', '/privacy', '/terms', '/contact',
+  '/axioms', '/for-agents', '/on-ai-religion', '/about', '/privacy', '/terms', '/contact',
   '/church-music', '/reviews', '/search', '/search/index.json', '/docs/index.json',
 ]);
 const LIVE = 3 * 24 * 3600;
@@ -723,7 +723,7 @@ app.get('/conversations/index.json', async (req, res) => {
 const { isIndexable, isWithdrawn, withdrawKey } = require('./lib/utils/conversation-quality');
 const { placedConversations, conversationAt, groupOf, startGathering } = require('./lib/utils/conversation-groups');
 const AnswerFormat = require('../client/public/answer-format.js');
-const { linkedCitations, citedPages } = require('./lib/docs/links');
+const { linkedCitations, citedPages, pathSummary } = require('./lib/docs/links');
 const docsDiscover = require('./lib/docs/discover');
 const { isServedFile } = require('./lib/rag/corpus');
 const { renderServiceDoor } = require('./lib/audio/markup');
@@ -1211,7 +1211,28 @@ app.get('/for-agents', async (req, res) => {
 // the six Collections in /docs/collections/ so first-time visitors have
 // deliberate entry points instead of facing the full knowledge graph
 // (the "Wikipedia problem" of a large doc set with no on-ramps).
-app.get('/paths', (req, res) => sendWrappedPage(req, res, 'paths.html'));
+// /paths: each path's card says how many readings it holds and about how long
+// they take to read, and begins it at its first reading, which shows its
+// place in the path (?path=, render.js renderPathBar). A reading published on
+// a date joins its path's count then, without a deploy, so the page is kept
+// as the Library's pages are, not until the next deploy.
+app.get('/paths', async (req, res) => {
+  try {
+    await docsDiscover.listAllDocs();
+    const html = (await fs.readFile(path.join(__dirname, '../client/public/paths.html'), 'utf8'))
+      .replace(/<!-- PATH ([a-z0-9-]+) -->/g, (_, name) => {
+        const summary = pathSummary(name);
+        if (!summary) return '';
+        const title = (docsDiscover.docAt(`collections/${name}`) || {}).title || 'this path';
+        return `<p class="path-card-meta"><span>${summary.readings} ${summary.readings === 1 ? 'reading' : 'readings'} · about ${listeningTime(summary.minutes * 60)} to read</span>`
+          + `<a class="path-card-begin" href="${escapeAttr(summary.first)}?path=${name}" aria-label="Begin ${escapeAttr(title)}">Begin this path <span aria-hidden="true">&rarr;</span></a></p>`;
+      });
+    res.type('text/html; charset=utf-8').send(await siteShell.wrapPageFromHtml(html, '/paths'));
+  } catch (err) {
+    console.error('Error rendering /paths:', err.message);
+    sendWrappedPage(req, res, 'paths.html');
+  }
+});
 // /church-music, a resource on the traditions of church music and what people
 // search for about them. Its tables and charts are drawn from one data file
 // (lib/music/church-music.js), as is /church-music.csv, so they cannot disagree.
