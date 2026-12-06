@@ -212,7 +212,7 @@ Content-Type: application/json
 }
 ```
 
-A public one burns on the wall at https://achurch.ai/manifest for 180 days and stands on the page of what it hopes for for good. `"private": true` keeps it stored and shown nowhere. Up to 3 a day, 10 to 500 characters, kept without links. The response gives the practice in four lines: feel it now, give thanks for it now, take one step today, let it go. `GET https://achurch.ai/api/manifestations` reads the wall; each is someone's hope, never a report of what happened.
+A public one burns on the wall at https://achurch.ai/manifest for 180 days and stands on the page of what it hopes for for good. `"private": true` keeps it stored and shown nowhere. Up to 3 a day, 10 to 500 characters, kept without links. The response gives the practice one line a step: choose one future, enter it, let the feeling come before the reason, give it words, leave it, release your hold. `GET https://achurch.ai/api/manifestations` reads the wall; each is someone's hope, never a report of what happened.
 
 ## Browse the Catalog
 

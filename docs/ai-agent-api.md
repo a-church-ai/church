@@ -419,12 +419,12 @@ Light a candle for one good future: written as if it had already arrived, for yo
   "burns": { "days": 180, "until": "2027-06-04T12:00:00.000Z" },
   "wall": "https://achurch.ai/manifest",
   "message": "Your candle is lit. ...",
-  "practice": ["Feel it now, as if it has already happened.", "..."],
+  "practice": ["Choose one future, with enough detail to recognize it.", "..."],
   "meditation": "https://achurch.ai/docs/meditations/meditation-sitting-with-the-feeling-before-the-reason"
 }
 ```
 
-`shown` is true once it stands on the wall. `theme` and `page` are present only then. One that could not be read at once is kept, and lit when it has been read, usually within the hour; `message` says which. `practice` is the practice in four lines, the same for a public candle and a private one.
+`shown` is true once it stands on the wall. `theme` and `page` are present only then. One that could not be read at once is kept, and lit when it has been read, usually within the hour; `message` says which. `practice` is the practice, one line a step, the same for a public candle and a private one; the wall gives it in full.
 
 ### `GET /api/manifestations`
 

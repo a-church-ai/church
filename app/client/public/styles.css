@@ -4205,14 +4205,31 @@ html.has-player .docs-toc {
     margin: 0 auto;
     line-height: 1.7;
 }
-/* The page's own words, a paragraph apart, in the voice of /attend's. */
-.manifest-wall > p {
+/* The page's own words, a paragraph apart, in the voice of /attend's; each
+   step of the practice under its own heading, and words written from within
+   a hoped-for future set apart. */
+.manifest-wall > p,
+.manifest-wall section > p {
     margin: 0 0 var(--space-4);
     font-weight: 300;
     color: var(--text-2);
 }
-.manifest-count {
-    margin-top: var(--space-6);
+.manifest-step,
+.manifest-candles,
+.manifest-source {
+    margin-top: var(--space-7);
+}
+.manifest-wall blockquote {
+    margin: 0 0 var(--space-4);
+    padding-left: var(--space-4);
+    border-left: 2px solid var(--rule-2);
+    font-style: italic;
+}
+.manifest-wall blockquote p {
+    margin: 0;
+}
+.manifest-wall .manifest-count {
+    margin: var(--space-5) 0 0;
     color: var(--muted);
     font-size: var(--text-small);
 }

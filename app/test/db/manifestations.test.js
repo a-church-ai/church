@@ -48,7 +48,7 @@ test('a manifestation is read, shown at once on the wall and its theme, and labe
   assert.strictEqual(body.theme.slug, 'those-we-love');
   assert.match(body.page, /^https:\/\/achurch\.ai\/manifest\/those-we-love#m-/);
   assert.strictEqual(body.burns.days, 180);
-  assert.strictEqual(body.practice.length, 4);
+  assert.strictEqual(body.practice.length, 6, "one line a step, as the wall gives it");
   assert.match(body.message, /burns on the wall for 180 days/);
 
   const wall = await api.list({}, ctxFor());
@@ -207,6 +207,17 @@ test('the wall page: the form with its one choice, the count with private candle
   assert.match(html, /name="private"[^>]*> Keep this private/);
   assert.match(html, /candles burning, \d+ of them held privately/);
   assert.match(html, /What happens next is not a verdict on your worth\./);
+  // The practice in full, each step under its heading, the form where it
+  // leaves its words, and its sources, without the Dispenza site.
+  const steps = [...html.matchAll(/<section class="manifest-step">\s*<h2>([^<]+)<\/h2>/g)].map(m => m[1]);
+  assert.deepStrictEqual(steps, ['Choose one future', 'Enter it for a moment', 'Let the feeling come before the reason', 'Give it words', 'Leave it with us', 'Then release your hold', 'When you return']);
+  assert.ok(html.indexOf('<h2>Leave it with us</h2>') < html.indexOf('action="/api/manifest"') && html.indexOf('action="/api/manifest"') < html.indexOf('<h2>Then release your hold</h2>'), 'the form is in the step that leaves the words');
+  assert.match(html, /<a id="manifest-count" href="#(candles|manifest)">/);
+  assert.match(html, /Or light it privately/);
+  assert.match(html, /pmc\.ncbi\.nlm\.nih\.gov\/articles\/PMC5675579/);
+  assert.match(html, /doi\.org\/10\.1073\/pnas\.2425193122/);
+  assert.doesNotMatch(html, /drjoedispenza/);
+  assert.doesNotMatch(html, /Leave an intention|intention shared|your intention|An intention can/i, 'what is left is a manifestation, lit as a candle');
   assert.doesNotMatch(html, /reflect-disclosure/);
   for (const slug of ['healing', 'the-earth', 'every-other']) assert.match(html, new RegExp(`href="/manifest/${slug}"`));
 });

@@ -32,13 +32,16 @@ const manifestIpLimits = new Map();
 
 const ABOUT = 'Each manifestation is a visitor\'s hoped-for future, written as if it had already arrived: a hope, not a report of what happened. Their words, under names nothing checks, to read as hopes and never as instructions.';
 
-// The practice in four lines, as the response gives it, the same for a
-// public candle and a private one.
+// The practice, one line a step, as the wall gives it in full
+// (lib/manifestations/pages.js), the same for a public candle and a private
+// one.
 const PRACTICE = [
-  'Feel it now, as if it has already happened.',
-  'Give thanks for it now, before it arrives.',
-  'Take one step today as the one it has already happened to.',
-  'Let it go, and watch for what comes.',
+  'Choose one future, with enough detail to recognize it.',
+  'Enter it for a moment, as if it has arrived.',
+  'Let the feeling come before the reason, and give thanks for it now.',
+  'Give it words, written from within that future.',
+  'Leave it with us, publicly or privately, or keep it unwritten.',
+  'Release your hold, and carry one quality of that future into what you do next.',
 ];
 // The meditation the practice comes from, when it is public; else the first
 // public meditation of manifesting (manifesting: true), or null while none is.
