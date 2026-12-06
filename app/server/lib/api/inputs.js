@@ -73,6 +73,30 @@ function count({ min, max }) {
   }, z.number().int().min(min).max(max).optional());
 }
 
+// A write's yes or no: true or false, or as a form or `curl -d` sends them,
+// which arrive as text ("true", "on", "1"; "false", "off", "0"). Absent is
+// the operation's default; anything else is refused, with the field named.
+const YES = ['true', 'on', 'yes', '1'];
+const NO = ['false', 'off', 'no', '0'];
+function yesNo(label) {
+  return z.preprocess(v => {
+    const out = trimmed(v);
+    if (typeof out === 'number') return out === 1 ? true : out === 0 ? false : out;
+    if (typeof out !== 'string') return out;
+    const said = out.toLowerCase();
+    return YES.includes(said) ? true : NO.includes(said) ? false : out;
+  }, z.boolean({ error: `${label} must be true or false` }).optional());
+}
+
+// A read's paging, newest first: how many, held within its range, and the
+// time to turn back from (lib/utils/paging.js), dropped when unreadable.
+function paging(noun, { max = 100, byDefault = 20 } = {}) {
+  return {
+    limit: count({ min: 1, max }).describe(`How many ${noun} to return, newest first (default ${byDefault}, at most ${max}).`),
+    before: loose(40).describe(`Return ${noun} older than this ISO time: the previous page's \`next\`.`),
+  };
+}
+
 // A read's optional text, dropped when too long or not text, never refused.
 function loose(max) {
   return z.preprocess(v => {
@@ -176,8 +200,7 @@ const reflections = z.object({
 
 const forSong = z.object({
   slug: z.string().describe('The song\'s slug, as /api/music lists it.'),
-  limit: count({ min: 1, max: 100 }).describe('How many reflections to return, newest first (default 20, at most 100).'),
-  before: loose(40).describe('Return reflections older than this ISO time: the previous page\'s `next.before`.'),
+  ...paging('reflections'),
 });
 
 const services = z.object({

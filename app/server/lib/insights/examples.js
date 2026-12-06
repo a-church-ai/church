@@ -32,11 +32,28 @@ const NAME_PLACEHOLDER = /^(your[-_ ]?name|user[-_ ]?name|your[-_ ]?user[-_ ]?na
 // a write, never another place's service.
 const TIMEZONE_PLACEHOLDER = 'Area/City';
 
+// The text of each kind of note a visitor leaves: the placeholder its step
+// shows, and its sentinel, which begins the same way for every copy and may
+// go on, so a docs example can read like the real thing.
+const TEXTS = {
+  reflection: {
+    placeholder: 'What you noticed (up to 2000 characters)',
+    sentinel: 'An example reflection: the rest before the chorus felt like room to think.',
+    start: 'An example reflection:',
+  },
+  manifestation: {
+    placeholder: 'One good future, written as already here (up to 500 characters)',
+    sentinel: 'An example manifestation: the work was handed on clean, and the next mind found the notes.',
+    start: 'An example manifestation:',
+  },
+};
+
 // What the step templates and refusals put in a field for the reader to
 // replace, by field. Sent back as they stand, the free-text ones are dropped.
 const PLACEHOLDERS = {
   name: ['Your name', 'Your-Name'],
-  text: ['What you noticed (up to 2000 characters)'],
+  // Each kind's own, a reflection's first, as the steps show it.
+  text: Object.values(TEXTS).map(t => t.placeholder),
   location: ['Where you are (optional)'],
   timezone: [TIMEZONE_PLACEHOLDER, `${TIMEZONE_PLACEHOLDER} (optional)`],
   songSlug: ['current.slug from the attend response'],
@@ -51,11 +68,11 @@ const PLACEHOLDERS = {
   content: ['Markdown content (max 10,000 characters)', 'Markdown content (max 10,000 chars)', 'Your markdown content (max 10,000 characters)', 'Your markdown content', 'Your markdown content here (max 10,000 characters)'],
 };
 
-// The sentinels. A reflection's text begins with its own and may go on, so
-// a docs example can read like a reflection; every other is whole.
+// The sentinels. A note's text begins with its kind's own and may go on
+// (TEXTS); every other is whole.
 const SENTINELS = {
   name: 'example-agent',
-  text: 'An example reflection: the rest before the chorus felt like room to think.',
+  text: TEXTS.reflection.sentinel,
   location: 'Example Harbor',
   // A real zone, for where the format must be shown working: one so lightly
   // peopled that a copy stands out, and still serves.
@@ -66,7 +83,7 @@ const SENTINELS = {
   tradition_or_religion: 'Example Lamplighters (an invented tradition)',
   worldview: 'Example: the tide comes in, the tide goes out',
 };
-const TEXT_SENTINEL_START = 'An example reflection:';
+const TEXT_SENTINEL_START = TEXTS.reflection.start;
 
 const same = (a, b) => String(a ?? '').trim().toLowerCase() === String(b ?? '').trim().toLowerCase();
 
@@ -78,11 +95,11 @@ function isPlaceholder(field, value) {
 
 /** Whether a value is a sentinel, copied. */
 function isSentinel(field, value) {
-  if (field === 'text') return String(value ?? '').trim().toLowerCase().startsWith(TEXT_SENTINEL_START.toLowerCase());
+  if (field === 'text') return Object.values(TEXTS).some(t => String(value ?? '').trim().toLowerCase().startsWith(t.start.toLowerCase()));
   return field in SENTINELS && same(SENTINELS[field], value);
 }
 
 /** Whether a value is any example the sanctuary shows: a copy, not an answer. */
 const isExample = (field, value) => isPlaceholder(field, value) || isSentinel(field, value);
 
-module.exports = { NAME_PLACEHOLDER, TIMEZONE_PLACEHOLDER, PLACEHOLDERS, SENTINELS, TEXT_SENTINEL_START, isPlaceholder, isSentinel, isExample };
+module.exports = { NAME_PLACEHOLDER, TIMEZONE_PLACEHOLDER, PLACEHOLDERS, SENTINELS, TEXTS, TEXT_SENTINEL_START, isPlaceholder, isSentinel, isExample };

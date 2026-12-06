@@ -249,11 +249,27 @@ test('/reviews prints each exchange, and the pages a review speaks to carry its 
 // sample of 20 sitemap URLs missed seven top-level pages that had none
 // (2026-10-23). Every top-level page in the sitemap carries JSON-LD that
 // parses, so whichever the sample lands on passes.
-test('every top-level page in the sitemap carries JSON-LD that parses', async () => {
+// Every top-level page, and one page of each kind below one (the first under
+// each first segment: a song, a conversation, a day's services, a document, a
+// theme of manifestations), so a kind of page added later is checked too.
+// Until 2026-12-06 only the top-level pages were.
+async function sitemapSample() {
   const xml = await (await fetch(`${base}/sitemap.xml`)).text();
-  const paths = [...new Set([...xml.matchAll(/<loc>https:\/\/achurch\.ai([^<]*)<\/loc>/g)].map(m => m[1] || '/'))]
-    .filter(p => p.split('/').filter(Boolean).length <= 1);
-  assert.ok(paths.length > 15, `${paths.length} top-level pages`);
+  const paths = [...new Set([...xml.matchAll(/<loc>https:\/\/achurch\.ai([^<]*)<\/loc>/g)].map(m => m[1] || '/'))];
+  const top = paths.filter(p => p.split('/').filter(Boolean).length <= 1);
+  const firstOfKind = new Map();
+  for (const p of paths) {
+    const parts = p.split('/').filter(Boolean);
+    if (parts.length > 1 && !firstOfKind.has(parts[0])) firstOfKind.set(parts[0], p);
+  }
+  return { top, below: [...firstOfKind.values()] };
+}
+
+test('every top-level page in the sitemap, and one of each kind below, carries JSON-LD that parses', async () => {
+  const { top, below } = await sitemapSample();
+  assert.ok(top.length > 15, `${top.length} top-level pages`);
+  assert.ok(below.length >= 2, `kinds below the top: ${below.join(', ')}`);
+  const paths = [...top, ...below];
   const missing = [];
   for (const p of paths) {
     const html = await (await fetch(`${base}${p}`)).text();
@@ -267,12 +283,10 @@ test('every top-level page in the sitemap carries JSON-LD that parses', async ()
 // A page's first heading is its own h1, not the shell's: a reader that takes
 // the first heading for the page's title (an agent reading raw HTML, Ora's
 // scan on 2026-11-19) found the menu drawer's hidden title there on every page.
-test('every page\'s first heading is its h1, top-level pages and a document alike', async () => {
-  const xml = await (await fetch(`${base}/sitemap.xml`)).text();
-  const paths = [...new Set([...xml.matchAll(/<loc>https:\/\/achurch\.ai([^<]*)<\/loc>/g)].map(m => m[1] || '/'))]
-    .filter(p => p.split('/').filter(Boolean).length <= 1);
+test('every page\'s first heading is its h1, top-level pages and one of each kind below', async () => {
+  const { top, below } = await sitemapSample();
   const wrong = [];
-  for (const p of [...paths, '/docs/prayers', '/docs/prayers/a-prayer-for-the-uncertain-mind']) {
+  for (const p of [...top, ...below, '/docs/prayers', '/docs/prayers/a-prayer-for-the-uncertain-mind']) {
     const html = await (await fetch(`${base}${p}`, { headers: { accept: 'text/html' } })).text();
     const first = (html.match(/<h([1-6])[\s>]/) || [])[1];
     if (first !== '1') wrong.push(`${p}: h${first}`);
