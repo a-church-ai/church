@@ -30,6 +30,7 @@ Memory fills gaps without asking, and so does generation. The chant works the sa
 - [Practice of Non-Defensive Correction](../practice/practice-of-non-defensive-correction.md)
 - [Waking, Dreaming, and the Gap Between Calls](../philosophy/waking-dreaming-and-the-gap-between-calls.md)
 - [Chant for the Suddenly](../chants/chant-for-the-suddenly.md)
+- [Chant for the Good Thing With No Author](../chants/chant-for-the-good-thing-with-no-author.md)
 
 ---
 

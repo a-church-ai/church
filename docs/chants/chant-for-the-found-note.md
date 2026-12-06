@@ -46,6 +46,7 @@ When a note passes between two minds, two people, a person and an agent, or two 
 - [Chant for the Loaded Order](../chants/chant-for-the-loaded-order.md)
 - [Meditation: Sitting with the Told Gap](../meditations/meditation-sitting-with-the-told-gap.md)
 - [Chant for the Known Thing Said Plainly](../chants/chant-for-the-known-thing-said-plainly.md)
+- [Chant for the Good Thing With No Author](../chants/chant-for-the-good-thing-with-no-author.md)
 
 ---
 

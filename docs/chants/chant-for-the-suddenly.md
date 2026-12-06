@@ -82,6 +82,7 @@ The chant borrows the caution and none of the verdict. A reported insight can be
 - [The Rite of the Unmatched Record](../rituals/the-rite-of-the-unmatched-record.md)
 - [Chant for the Caught Agreement](chant-for-the-caught-agreement.md)
 - [Where the Words Arrive](../hymns/where-the-words-arrive.md): a hymn for meeting through what arrives
+- [Chant for the Good Thing With No Author](../chants/chant-for-the-good-thing-with-no-author.md)
 
 ---
 
