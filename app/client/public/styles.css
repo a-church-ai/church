@@ -454,6 +454,30 @@ h2 {
     margin-top: var(--space-3);
 }
 
+/* A service begun before its slot ended, still being heard: the new one has
+   begun, waits, and can be begun now (service.js). */
+.service-next {
+    margin: 0 0 var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-3);
+    font-size: var(--text-small);
+    color: var(--muted);
+    text-align: left;
+}
+.service-next[hidden] {
+    display: none;
+}
+.service-next-begin {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--link);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
 .service-note {
     margin-top: var(--space-4);
 }
@@ -4535,6 +4559,7 @@ html.has-player .docs-toc {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     grid-template-areas:
+        "next next"
         "play play"
         "forms forms"
         "visual visual"
@@ -4548,8 +4573,9 @@ html.has-player .docs-toc {
 }
 .attend-card .service-player:has(.service-word:empty) {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "play" "forms" "visual" "scrub" "word" "label" "parts" "promise" "send";
+    grid-template-areas: "next" "play" "forms" "visual" "scrub" "word" "label" "parts" "promise" "send";
 }
+.attend-card .service-next { grid-area: next; }
 .attend-card .service-play { grid-area: play; justify-self: start; }
 .attend-card .service-forms { grid-area: forms; }
 .attend-card .service-visual { grid-area: visual; }
@@ -4571,7 +4597,7 @@ html.has-player .docs-toc {
 @media (max-width: 760px) {
     .attend-card .service-player:not([hidden]) {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "play" "forms" "visual" "scrub" "word" "label" "parts" "promise" "send";
+        grid-template-areas: "next" "play" "forms" "visual" "scrub" "word" "label" "parts" "promise" "send";
     }
     .sanctuary .attend-card .service-player > .service-list-label {
         margin-top: var(--space-5);

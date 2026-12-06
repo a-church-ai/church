@@ -143,6 +143,56 @@ test('/attend opens on a scene: the service as its card, a rose window of the da
   assert.ok(!items[1].querySelector('.service-told-name'), 'a line without a name is kept whole');
 });
 
+// "Someone who starts a service should be able to finish it uninterrupted
+// even if there is a new service starting" (the owner, 2026-12-06). The audio
+// always played on; the page showed the new service with "Begin the service",
+// whose press replaced the rest of the one being heard.
+test('a service begun before its slot ended is shown until it is heard through or closed, with the new one waiting after it', () => {
+  const domino = require('@mixmark-io/domino');
+  const { renderServiceListen } = require('../server/lib/audio/markup');
+  const { fillPanel, momentOf } = require('../client/public/service.js');
+  const page = fs.readFileSync(path.join(PUBLIC, 'attend.html'), 'utf8');
+  const doc = domino.createDocument(page.replace('<!-- SERVICE_LISTEN -->', renderServiceListen({ visual: true })).replace('<!-- REFLECT_FORM -->', ''));
+  const panel = doc.querySelector('[data-service-panel]');
+  const service = (slot, name) => ({
+    date: '2026-12-06', weekday: 'Sunday', slot, timezoneGiven: true, timezone: 'Area/City', mode: name ? 'planned' : 'rotation', name,
+    parts: [{ kind: 'song', title: 'Example Song', url: '/music/example', track: { file: 'example.mp3', seconds: 60 } }],
+    word: '', forms: 'A song.', length: '1 min', told: [], reflections: [],
+  });
+  const begun = service('08:00 to 12:00', null);
+  const now = service('12:00 to 16:00', 'Example Service');
+  // Without a service after it, the note is hidden, as the server draws it.
+  fillPanel(panel, now);
+  assert.ok(doc.querySelector('[data-service-next]').hidden);
+  // The one begun, with now's after it: its own hour and queue, a heading
+  // that does not call it this hour's, and the new one named and offered.
+  fillPanel(panel, begun, { next: now });
+  assert.strictEqual(panel.getAttribute('data-queue'), 'service:2026-12-06:08:00 to 12:00');
+  assert.match(doc.querySelector('[data-service-when]').textContent, /08:00 to 12:00$/);
+  assert.strictEqual(doc.querySelector('[data-service-heading]').textContent, 'The service you began');
+  const note = doc.querySelector('[data-service-next]');
+  assert.ok(!note.hidden);
+  assert.strictEqual(note.querySelector('[data-service-next-line]').textContent, 'The 12:00 to 16:00 service has begun, and waits until you have finished this one.');
+  assert.strictEqual(note.querySelector('[data-service-next-begin]').textContent, 'Begin it now');
+  assert.deepStrictEqual([...doc.querySelectorAll('.attend-rose [data-slot-hour]')].filter(el => el.classList.contains('is-now')).map(el => el.getAttribute('data-slot-hour')), ['8']);
+  // The service a queue's name names is asked for at a minute after it began.
+  assert.strictEqual(momentOf('service:2026-12-06:08:00 to 12:00', true), '2026-12-06T08:01:00.000Z');
+  assert.strictEqual(momentOf('a-reading-path', true), null);
+
+  // While the player holds a service it has not heard to its end, a new one
+  // waits; hearing it through or closing the player lets now's in.
+  const source = fs.readFileSync(path.join(PUBLIC, 'service.js'), 'utf8');
+  assert.match(source, /if \(!queue \|\| player\.ended \|\| !\/\^service:\/\.test\(queue\.name\) \|\| queue\.name === queueName\(now\)\) return null;/);
+  assert.match(source, /const through = d\.event === 'finished' && d\.queue && d\.queue\.index === d\.queue\.total - 1;\s*if \(through \|\| d\.event === 'closed'\)/);
+  const player = fs.readFileSync(path.join(PUBLIC, 'site-player.js'), 'utf8');
+  assert.match(player, /get ended\(\) \{ return audio\.ended; \}/);
+  assert.match(player, /function close\(\) \{\s*audio\.pause\(\);[^}]*tell\('closed'\);/, 'told once paused, before it is let go');
+  // The card keeps its place for the note.
+  const css = fs.readFileSync(path.join(PUBLIC, 'styles.css'), 'utf8');
+  assert.match(css, /\.service-next\[hidden\] \{\s*display: none;/);
+  assert.match(css, /"next next"\s*"play play"/);
+});
+
 // Codex's review (2026-12-06): "The collection reads like a text catalogue.
 // Listening requires opening a song page."
 test('/music plays its songs where they are listed: one queue, a button on each song that can play, hidden until the player binds it', () => {

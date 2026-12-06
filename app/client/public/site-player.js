@@ -246,9 +246,9 @@
   const position = () => (loaded && audio.readyState > 0 ? audio.currentTime : pendingAt);
   const isCurrent = t => !!(track && t && track.file === t.file);
 
-  // What the player tells the page around it: a track begun and a track heard
-  // to its end, as achurch:listen on the window (visits.js counts them). The
-  // player itself keeps nothing of it.
+  // What the player tells the page around it: a track begun, a track heard
+  // to its end, and the player closed, as achurch:listen on the window
+  // (visits.js counts the first two). The player itself keeps nothing of it.
   let announced = null;
   function tell(event) {
     if (!track) return;
@@ -329,6 +329,9 @@
 
   function close() {
     audio.pause();
+    // Said once paused and before it is let go, so a page showing what it
+    // held can move on (service.js).
+    tell('closed');
     audio.removeAttribute('src');
     audio.load();
     track = null;
@@ -1113,6 +1116,8 @@
     get queue() { return queue; },
     get position() { return position(); },
     get paused() { return audio.paused; },
+    // Heard to the end: the last of its queue, or its one track, finished.
+    get ended() { return audio.ended; },
   };
 
   restore();

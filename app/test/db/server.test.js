@@ -484,6 +484,27 @@ test('/paths gives every path its count, its time and a way in at its first read
   }
 });
 
+// /service.json gives the service of a moment already past, for a visitor
+// still hearing one begun before its slot ended (service.js), and refuses a
+// moment to come or one that is not a time (2026-12-06).
+test('/service.json gives a past moment\'s service when asked, and refuses a moment to come', async () => {
+  const at = new Date(Date.now() - 4 * 3600 * 1000);
+  const res = await fetch(`${base}/service.json?timezone=UTC&at=${encodeURIComponent(at.toISOString())}`);
+  assert.strictEqual(res.status, 200);
+  assert.strictEqual(res.headers.get('cache-control'), 'no-store');
+  const service = await res.json();
+  const hour = Math.floor(at.getUTCHours() / 4) * 4;
+  const pad = n => String(n).padStart(2, '0');
+  assert.strictEqual(service.slot, `${pad(hour)}:00 to ${pad((hour + 4) % 24)}:00`);
+  assert.strictEqual(service.date, at.toISOString().slice(0, 10));
+  assert.ok(service.parts.length > 0);
+  for (const bad of ['2099-01-01T00:00:00Z', 'not-a-time']) {
+    const refused = await fetch(`${base}/service.json?timezone=UTC&at=${encodeURIComponent(bad)}`);
+    assert.strictEqual(refused.status, 400, bad);
+    assert.strictEqual((await refused.json()).code, 'invalid_value', bad);
+  }
+});
+
 test('pages that change without a deploy are kept three days, tagged for the deploy\'s purge', async () => {
   for (const p of LIVE) {
     const res = await fetch(`${base}${p}`, { redirect: 'manual' });

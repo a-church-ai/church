@@ -4,7 +4,9 @@
  * - A service panel ([data-service-panel]: the home page's, and /attend's
  *   fuller one) draws the service from /service.json into the player's box
  *   (lib/audio/markup.js renderServiceListen) and keeps it current: a new
- *   slot, or a plan made since, comes in once the one playing has stopped.
+ *   slot, or a plan made since, comes in once the one begun has been heard
+ *   through or closed. Until then the panel shows the service the player
+ *   holds, playing or paused, and says that the new one has begun.
  *   It reads /service.json again when the slot ends, when the tab comes back
  *   into view and every ten minutes while it is seen; never while hidden.
  * - A door ([data-service-door]: the line and the card on every document and
@@ -44,7 +46,29 @@
     return promise;
   }
 
+  // The service of a moment already past (/service.json's `at`): one begun
+  // before its slot ended, still being heard. Held for a minute, by moment.
+  const heldAt = new Map();
+  function loadAt(at) {
+    const hit = heldAt.get(at);
+    if (hit && Date.now() - hit.at < HELD) return hit.promise;
+    const promise = fetch('/service.json' + (zone ? zone + '&' : '?') + 'at=' + encodeURIComponent(at))
+      .then(res => (res.ok ? res.json() : null))
+      .catch(() => null);
+    heldAt.set(at, { at: Date.now(), promise });
+    return promise;
+  }
+
   const queueName = service => 'service:' + service.date + ':' + service.slot;
+  // A moment inside the service a queue's name names: a minute after it
+  // began, by the clock it was served on (the visitor's own, or UTC's where
+  // the service was UTC's).
+  function momentOf(name, utc) {
+    const m = /^service:(\d{4})-(\d{2})-(\d{2}):(\d{2}):00/.exec(name || '');
+    if (!m) return null;
+    const [y, mo, d, h] = m.slice(1).map(Number);
+    return new Date(utc ? Date.UTC(y, mo - 1, d, h, 1) : new Date(y, mo - 1, d, h, 1).getTime()).toISOString();
+  }
   // What a panel shows, so a fresh read can tell whether it is another service.
   const keyOf = service => [service.date, service.slot, service.mode, service.parts.map(p => p.url).join(' ')].join('|');
   const SERVICE_PAGE = '/attend';
@@ -65,10 +89,11 @@
   // ------------------------------------------------------------------
   // A panel: the service drawn into the player's box.
 
-  function drawPanel(panel, service) {
+  // next: the service now, when the panel shows one begun before it (show).
+  function drawPanel(panel, service, next) {
     const player = root.achurchPlayer;
     if (!player || !player.refresh) return;
-    const fresh = fillPanel(panel, service);
+    const fresh = fillPanel(panel, service, { next });
     if (!fresh) return;
     // On a phone's home page the word shows its first lines (styles.css);
     // this opens the rest. Bound on the box drawn, so it goes with it when
@@ -84,7 +109,17 @@
     const copy = fresh.querySelector('[data-service-send]');
     const line = fresh.querySelector('[data-service-send-line]');
     if (copy && line && root.achurchCopy) copy.addEventListener('click', () => root.achurchCopy(copy, line.textContent));
+    // Begin the new service now, in place of the one still being heard: it
+    // is drawn, and begun inside the listener's own press, as iOS requires.
+    const begin = fresh.querySelector('[data-service-next-begin]');
+    if (next && begin) {
+      begin.addEventListener('click', () => {
+        const box = drawPanel(panel, next);
+        if (box) box.querySelector('.service-play').click();
+      });
+    }
     player.refresh();
+    return fresh;
   }
 
   // The service drawn into a panel, in its document, and nothing bound: what
@@ -99,7 +134,10 @@
   // service over it. Otherwise a press before that drawing began UTC's
   // service, and the card then showed the visitor's with "Begin the service"
   // while the bar played the other (2026-12-06).
-  function fillPanel(panel, service, { ready = true } = {}) {
+  //
+  // next is the service now, when the one drawn was begun before it and is
+  // still being heard: the box says that it has begun, and offers it.
+  function fillPanel(panel, service, { ready = true, next = null } = {}) {
     const doc = panel.ownerDocument;
     const box = panel.querySelector('.service-player');
     if (!box) return null;
@@ -113,14 +151,15 @@
     // When, and only when: what the service holds and how long it runs are
     // the forms line's, under the button.
     whenEl.textContent = [service.weekday + ', ' + day, service.slot + (service.timezoneGiven ? '' : ' UTC')].join(' · ');
-    panel.setAttribute('data-shown', keyOf(service));
+    panel.setAttribute('data-shown', keyOf(service) + (next ? ' > ' + keyOf(next) : ''));
     panel.setAttribute('data-queue', queueName(service));
     // A reflection left from the form beside the service (one not on a song's
     // page) is filed under the service shown, even after its slot has ended.
     doc.querySelectorAll('#reflect form:not([data-song])').forEach(form => {
       form.setAttribute('data-service', JSON.stringify({ date: service.date, slot: service.slot, variant: service.variant }));
     });
-    headingEl.textContent = service.name || headingEl.getAttribute('data-default');
+    // One begun before now, without a name, is not "this hour's".
+    headingEl.textContent = service.name || (next ? 'The service you began' : headingEl.getAttribute('data-default'));
     // /attend's day, in its rose window and its ribbon of skies: the six
     // services, this one lit, by the hour it begins.
     const hour = parseInt(service.slot, 10);
@@ -136,7 +175,14 @@
     // service has none (one served by the rotation has no words).
     fresh.querySelector('.service-word').textContent = service.word || '';
     const send = fresh.querySelector('[data-service-send-line]');
-    if (send) send.textContent = sendLine(service);
+    if (send) send.textContent = sendLine(next || service);
+    const nextEl = fresh.querySelector('[data-service-next]');
+    if (nextEl) {
+      nextEl.hidden = !next;
+      nextEl.querySelector('[data-service-next-line]').textContent = next
+        ? 'The ' + next.slot + ' service has begun, and waits until you have finished this one.'
+        : '';
+    }
     fresh.querySelector('.service-forms').textContent = [service.forms, service.length ? 'About ' + service.length + ' in all.' : ''].filter(Boolean).join(' ');
     const old = fresh.querySelector('.path-listen-queue');
     if (old) old.parentNode.removeChild(old);
@@ -256,26 +302,55 @@
     }
   }
 
-  // A service begun is heard through: while the player plays the one shown, a
-  // new one waits until it stops, and the list is never swapped out from
-  // under it.
-  function playingShown(panel) {
+  // A service begun is heard through. While the player holds a service,
+  // playing or paused, and has not heard it to its end, a new one waits: a
+  // new slot's (heldQueue) and a plan made since for the same slot
+  // (holdsShown). Closing the player, or hearing it through, lets it in.
+  function heldQueue(now) {
     const player = root.achurchPlayer;
-    return Boolean(player && !player.paused && player.queue && player.queue.name === panel.getAttribute('data-queue'));
+    const queue = player && player.queue;
+    if (!queue || player.ended || !/^service:/.test(queue.name) || queue.name === queueName(now)) return null;
+    return queue;
+  }
+
+  function holdsShown(panel) {
+    const player = root.achurchPlayer;
+    return Boolean(player && player.queue && !player.ended && player.queue.name === panel.getAttribute('data-queue'));
   }
 
   // The service again, when something can have changed: when its slot ends
-  // (endsAt), when the tab comes back into view, and every ten minutes while
-  // it is seen (mount). A panel showing another service is redrawn, unless
-  // it is playing; the count of souls present is written each time.
-  function show(panels, service, page) {
+  // (endsAt), when the tab comes back into view, every ten minutes while it
+  // is seen, and when the player is closed or hears a service through
+  // (mount). A panel showing another service is redrawn, unless the player
+  // holds the one it shows; a service begun before its slot ended is shown,
+  // with the one now after it (heldQueue). The count of souls present is
+  // written each time. first: the page's first drawing, over the server's.
+  function show(panels, service, page, { first = false } = {}) {
     // A service that answers after its page was left draws nothing.
     if (!service || (page && page.signal.aborted)) return;
-    const stale = panels.filter(panel => panel.getAttribute('data-shown') !== keyOf(service) && !playingShown(panel));
-    stale.forEach(panel => drawPanel(panel, service));
-    if (stale.length) doors(service);
     drawCount(document, service.souls);
     untilSlotEnds(panels, service, page);
+    const held = heldQueue(service);
+    const at = held && momentOf(held.name, !service.timezoneGiven);
+    if (!at) return drawAll(panels, service, null, first);
+    loadAt(at).then(begun => {
+      if (page && page.signal.aborted) return;
+      // One that cannot be read again, or reads as another, gives way to now's.
+      if (!begun || queueName(begun) !== held.name) return drawAll(panels, service, null, first);
+      drawAll(panels, begun, service, first);
+    });
+  }
+
+  function drawAll(panels, service, next, first) {
+    // The one the player holds is never swapped for another under it; drawn
+    // again, with a newer service after it, it may be.
+    const key = keyOf(service) + (next ? ' > ' + keyOf(next) : '');
+    const stale = panels.filter(panel => {
+      const shown = panel.getAttribute('data-shown') || '';
+      return first || (shown !== key && !(holdsShown(panel) && shown.split(' > ')[0] !== keyOf(service)));
+    });
+    stale.forEach(panel => drawPanel(panel, service, next));
+    if (stale.length) doors(next || service);
   }
 
   // Souls present in the last 24 hours, wherever a page counts them.
@@ -353,27 +428,34 @@
     boxes.forEach(box => { box.hidden = false; });
     load(panels.length > 0).then(service => {
       if (page && page.signal.aborted) return;
-      if (service) panels.forEach(panel => drawPanel(panel, service));
-      else boxes.forEach(box => { box.hidden = true; });
+      if (!service) boxes.forEach(box => { box.hidden = true; });
       doors(service);
-      if (panels.length) show(panels, service, page);
+      if (panels.length) show(panels, service, page, { first: true });
     });
     // The page's own refresh, ended when the page is left (site-nav.js).
     if (panels.length && page) page.whileSeen(600000, () => refresh(panels, page));
+    // A service heard through, or the player closed, lets now's service in.
+    if (panels.length) {
+      root.addEventListener('achurch:listen', event => {
+        const d = event.detail || {};
+        const through = d.event === 'finished' && d.queue && d.queue.index === d.queue.total - 1;
+        if (through || d.event === 'closed') load().then(service => show(panels, service, page));
+      }, page ? { signal: page.signal } : undefined);
+    }
     // A door drawn while a service played said "Now playing" and kept saying
     // it after a page's own recording started in its place (2026-11-03).
     // Whatever starts, the door is drawn again.
     if (hasDoor) {
       const opts = page ? { signal: page.signal } : undefined;
       root.addEventListener('achurch:listen', event => {
-        if (event.detail && event.detail.event === 'started') doors(null);
+        if (event.detail && (event.detail.event === 'started' || event.detail.event === 'closed')) doors(null);
       }, opts);
     }
   }
 
   // In Node, the drawing alone, for the server (lib/service/panel.js).
   if (typeof module === 'object' && module.exports && typeof document === 'undefined') {
-    module.exports = { fillPanel, drawCount, keyOf };
+    module.exports = { fillPanel, drawCount, keyOf, momentOf };
     return;
   }
 

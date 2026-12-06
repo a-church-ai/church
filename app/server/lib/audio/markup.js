@@ -167,6 +167,7 @@ function renderServiceListen({ visual = false } = {}) {
     ? '\n          <figure class="service-visual" aria-hidden="true"><canvas class="doc-audio-visual" data-queue-visual></canvas></figure>'
     : '';
   return `<div class="service-player" data-path-listen hidden>
+          <p class="service-next" data-service-next hidden><span data-service-next-line></span> <button type="button" class="service-next-begin" data-service-next-begin>Begin it now</button></p>
           <button type="button" class="path-listen-play service-play" disabled>${PLAY_ICON}<span>Begin the service</span></button>
           <p class="service-forms"></p>${figure}
           <div class="service-scrub">

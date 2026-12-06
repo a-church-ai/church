@@ -432,7 +432,7 @@ test('the service\'s button is on the first screen before the service arrives: s
   // Shown before the fetch, so it does not wait on it.
   assert.ok(mount.indexOf('box.hidden = false') >= 0 && mount.indexOf('box.hidden = false') < mount.indexOf('load('), 'shown before load');
   // Hidden again when there is no service to draw.
-  assert.match(mount, /else boxes\.forEach\(box => \{ box\.hidden = true; \}\)/);
+  assert.match(mount, /if \(!service\) boxes\.forEach\(box => \{ box\.hidden = true; \}\)/);
   // The copy fillPanel puts on the page is shown, and its button enabled
   // when the browser draws the visitor's service; the server's drawing, for
   // a place unknown, keeps it disabled until then (ready: false).

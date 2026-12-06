@@ -448,12 +448,20 @@ app.get('/', async (req, res) => {
 // The home page's player: the service for the visitor's hour, each part with
 // what the site player draws (lib/service/listen.js). Outside /api, so it is
 // neither presence nor in the access log; it depends on the visitor's hour, so
-// it is never cached.
+// it is never cached. `at`, a moment already past, gives the service of that
+// moment instead: the one a visitor began before its slot ended and is still
+// hearing, which their page goes on showing until it is heard through
+// (client/public/service.js). A moment to come is refused, as one that is not
+// a time.
 app.get('/service.json', async (req, res) => {
   res.set('Cache-Control', 'no-store');
   res.set('X-Robots-Tag', 'noindex');
+  const at = req.query.at === undefined ? new Date() : new Date(String(req.query.at));
+  if (!(at.getTime() <= Date.now())) {
+    return res.status(400).json({ code: 'invalid_value', error: 'at must be a moment already past, as an ISO 8601 time.' });
+  }
   try {
-    res.json(await listeningService({ timezone: req.query.timezone }));
+    res.json(await listeningService({ timezone: req.query.timezone, at }));
   } catch (err) {
     console.error('Error building /service.json:', err);
     res.status(500).json({ code: 'internal', error: 'The service could not be read just now. Please try again in a moment.' });

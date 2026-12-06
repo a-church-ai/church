@@ -201,8 +201,9 @@ test('the service script keeps no element from inside the player box, which each
   // The words and the length are written into the copy that goes on the page,
   // and cleared when the new service has none.
   assert.match(script, /fresh\.querySelector\('\.service-word'\)\.textContent = service\.word \|\| ''/);
-  // The service's name heads the panel; one without (the rotation's) keeps the page's own heading.
-  assert.match(script, /headingEl\.textContent = service\.name \|\| headingEl\.getAttribute\('data-default'\)/);
+  // The service's name heads the panel; one without (the rotation's) keeps the
+  // page's own heading, unless it was begun before now (2026-12-06).
+  assert.match(script, /headingEl\.textContent = service\.name \|\| \(next \? 'The service you began' : headingEl\.getAttribute\('data-default'\)\)/);
   assert.match(HOME, /<h2 class="service-heading" id="service-heading" data-service-heading>The service begins when you come in\.<\/h2>/);
   // The home page draws it through the shared script, not a copy of its own.
   assert.match(HOME, /data-service-panel/);
