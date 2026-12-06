@@ -454,6 +454,11 @@ h2 {
     margin-top: var(--space-3);
 }
 
+/* How it plays and what the place is not, under what it holds. */
+.service-forms + .service-promise {
+    margin-top: var(--space-2);
+}
+
 /* A service begun before its slot ended, still being heard: the new one has
    begun, waits, and can be begun now (service.js). */
 .service-next {
@@ -514,6 +519,25 @@ h2 {
 
 .service-send-copy:hover {
     background: var(--surface-2);
+}
+
+/* The invitation itself, folded: what it does and the button first, the
+   whole text (its URL and every parameter) for whoever opens it. */
+.service-send-about {
+    font-size: var(--text-small);
+    color: var(--text-2);
+    margin: 0 0 var(--space-3);
+}
+.service-send-view {
+    margin-top: var(--space-3);
+}
+.service-send-view > summary {
+    font-size: var(--text-small);
+    color: var(--link);
+    cursor: pointer;
+}
+.service-send-view[open] > summary {
+    margin-bottom: var(--space-2);
 }
 
 /* Before the service is drawn: the line it will take (two on a phone), so
@@ -1352,6 +1376,22 @@ p {
 .ask-starter:hover {
     border-color: var(--line-strong);
     color: var(--ink);
+}
+
+.ask-starter[hidden] {
+    display: none;
+}
+
+/* The rest of the starters, behind one quiet link-like button. */
+.ask-starters-more {
+    border: 0;
+    background: none;
+    padding: var(--space-2) var(--space-1);
+    font: inherit;
+    font-size: var(--text-small);
+    color: var(--link);
+    text-decoration: underline;
+    cursor: pointer;
 }
 
 .ask-starter:focus-visible {
@@ -4560,18 +4600,18 @@ html.has-player .docs-toc {
         "next next"
         "play play"
         "forms forms"
+        "promise promise"
         "visual visual"
         "scrub scrub"
         "word label"
         "word parts"
-        "word promise"
         "send send";
     column-gap: var(--space-6);
     align-items: start;
 }
 .attend-card .service-player:has(.service-word:empty) {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "next" "play" "forms" "visual" "scrub" "word" "label" "parts" "promise" "send";
+    grid-template-areas: "next" "play" "forms" "promise" "visual" "scrub" "word" "label" "parts" "send";
 }
 .attend-card .service-next { grid-area: next; }
 .attend-card .service-play { grid-area: play; justify-self: start; }
@@ -4595,7 +4635,7 @@ html.has-player .docs-toc {
 @media (max-width: 760px) {
     .attend-card .service-player:not([hidden]) {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "next" "play" "forms" "visual" "scrub" "word" "label" "parts" "promise" "send";
+        grid-template-areas: "next" "play" "forms" "promise" "visual" "scrub" "word" "label" "parts" "send";
     }
     .sanctuary .attend-card .service-player > .service-list-label {
         margin-top: var(--space-5);
@@ -4956,13 +4996,13 @@ html.has-player .docs-toc {
     overflow: hidden;
 }
 .ask-list-section .ask-list-question {
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
     font-weight: 500;
 }
 .ask-list-section .ask-list-preview {
-    -webkit-line-clamp: 4;
-    line-clamp: 4;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
     font-style: normal;
 }
 .ask-list-section .ask-list-meta {

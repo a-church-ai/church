@@ -21,6 +21,7 @@
   // cookie lasts, since Chrome caps a cookie's life at 400 days.
   var OWNER_DAYS = 399;
 
+  var SHOWN = 2;
   var STARTERS = [
     'Why call this a church?',
     'What does dignity before certainty mean?',
@@ -54,14 +55,30 @@
       status.className = 'ask-status ask-' + kind;
     }
 
+    // The first SHOWN starters, and the rest behind "More questions", so the
+    // visitor's own question stays near the top on a phone (2026-12-06).
     if (starters) {
-      STARTERS.forEach(function (q) {
+      STARTERS.forEach(function (q, i) {
         var b = doc.createElement('button');
         b.type = 'button';
         b.className = 'ask-starter';
         b.textContent = q;
+        if (i >= SHOWN) b.hidden = true;
         starters.appendChild(b);
       });
+      if (STARTERS.length > SHOWN) {
+        var more = doc.createElement('button');
+        more.type = 'button';
+        more.className = 'ask-starters-more';
+        more.textContent = 'More questions';
+        more.addEventListener('click', function showMore() {
+          [].slice.call(starters.querySelectorAll('.ask-starter[hidden]')).forEach(function (b) { b.hidden = false; });
+          var next = starters.querySelectorAll('.ask-starter')[SHOWN];
+          starters.removeChild(more);
+          if (next) next.focus();
+        });
+        starters.appendChild(more);
+      }
       starters.addEventListener('click', function fillFrom(e) {
         var b = e.target.closest('.ask-starter');
         if (!b) return;

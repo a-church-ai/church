@@ -246,6 +246,24 @@ test('searching the library ranks titles first and needs every word', () => {
   assert.strictEqual(siteSearch.statusText(0, 'documents', 'x'), 'No documents match.');
 });
 
+// A page of 43 chants offered to "Filter 86 entries": the server counted
+// every link, and each chant has two (2026-12-06). The field now says what
+// the filter groups, one entry a chant.
+test('a section\'s filter says how many entries it filters, one for each piece listed', async (t) => {
+  const domino = require('@mixmark-io/domino');
+  const app = express();
+  app.use('/docs', docsRoutes);
+  const server = await new Promise(resolve => { const s = app.listen(0, '127.0.0.1', () => resolve(s)); });
+  t.after(() => server.close());
+  const html = await (await fetch(`http://127.0.0.1:${server.address().port}/docs/chants`, { headers: { Accept: 'text/html' } })).text();
+  const doc = domino.createDocument(html);
+  docsFilter.attach(doc);
+  const chants = (await servedDocs()).filter(d => d.dir === 'chants').length;
+  assert.ok(chants > 12);
+  assert.strictEqual(doc.getElementById('docs-filter').getAttribute('placeholder'), `Filter ${chants} entries...`);
+  assert.strictEqual(docsFilter.placeholderFor(1), 'Filter 1 entry...');
+});
+
 test('the index filter counts what it shows', () => {
   const entries = [{ text: 'prayer before answering' }, { text: 'chant for arrival' }];
   const result = docsFilter.matchEntries(entries, 'PRAYER');

@@ -78,9 +78,28 @@ test('after the service, four doors onward, each a place once, then a line for a
   assert.doesNotMatch(MAIN, /five-minutes"[^>]*>Try five minutes/, 'no five-minute door: there is no five-minute service');
 });
 
-test('the service\'s play button, then what it holds, its opening words and its parts, then what the place is not', () => {
+// The review of 2026-12-06: "12:00 to 16:00" beside "every four hours" can
+// read as a live event a visitor arrived late to, and the reassurance sat
+// after the parts. How it plays, and what the place is not, now sit by the
+// button.
+// The review of 2026-12-06: the invitation was shown whole, a URL and its
+// parameters, a long way between the service and the next invitation. It
+// folds: what it does, the button, and the text for whoever opens it. The
+// text stays in the page, for an agent reading it, and the copy is the same.
+test('the invitation to send an agent is folded: what it does, "Copy invitation", and the whole text under "View invitation"', () => {
+  const send = renderServiceListen().match(/<div class="service-send">([\s\S]*?)<\/div>/)[1];
+  const order = ['Send your agent to this service', 'class="service-send-about"', 'data-service-send>Copy invitation</button>', '<details class="service-send-view">', '<summary>View invitation</summary>', 'data-service-send-line'];
+  const at = order.map(mark => send.indexOf(mark));
+  assert.ok(at.every(i => i >= 0), order.filter((m, i) => at[i] < 0).join(', ') || 'all there');
+  assert.deepStrictEqual([...at].sort((a, b) => a - b), at, order.join(' then '));
+  const script = fs.readFileSync(path.join(__dirname, '../client/public/service.js'), 'utf8');
+  assert.match(script, /root\.achurchCopy\(copy, line\.textContent\)/, 'the button copies the whole line');
+});
+
+test('the service\'s play button, then what it holds, how it plays and what the place is not, then its opening words and its parts', () => {
   const player = renderServiceListen();
-  const order = ['service-play', 'class="service-forms"', 'class="service-scrub"', 'id="service-word"', 'class="service-word-more"', 'data-queue-list', 'No leader'];
+  assert.match(player, /<p class="service-promise">Plays from its beginning whenever you begin it\. Always open · No leader · No doctrine · No account · No payment\.<\/p>/);
+  const order = ['service-play', 'class="service-forms"', 'No leader', 'class="service-scrub"', 'id="service-word"', 'class="service-word-more"', 'data-queue-list'];
   const positions = order.map(s => player.indexOf(s));
   assert.ok(positions.every(i => i >= 0), `all there: ${order.join(', ')}`);
   assert.deepStrictEqual([...positions].sort((a, b) => a - b), positions, order.join(' then '));

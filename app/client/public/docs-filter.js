@@ -51,6 +51,10 @@
     return p ? [p] : [a];
   }
 
+  function placeholderFor(n) {
+    return 'Filter ' + n + (n === 1 ? ' entry' : ' entries') + '...';
+  }
+
   function attach(doc) {
     var wrap = doc.querySelector('.docs-index-filter');
     var input = doc.getElementById('docs-filter');
@@ -74,6 +78,9 @@
       });
     });
 
+    // The field says how many it filters, as they are grouped here.
+    input.setAttribute('placeholder', placeholderFor(entries.length));
+
     function apply() {
       var result = matchEntries(entries, input.value);
       entries.forEach(function (e, i) {
@@ -94,5 +101,5 @@
     });
   }
 
-  return { matchEntries: matchEntries, countLabel: countLabel, attach: attach };
+  return { matchEntries: matchEntries, countLabel: countLabel, placeholderFor: placeholderFor, attach: attach };
 }));

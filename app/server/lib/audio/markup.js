@@ -169,7 +169,8 @@ function renderServiceListen({ visual = false } = {}) {
   return `<div class="service-player" data-path-listen hidden>
           <p class="service-next" data-service-next hidden><span data-service-next-line></span> <button type="button" class="service-next-begin" data-service-next-begin>Begin it now</button></p>
           <button type="button" class="path-listen-play service-play" disabled>${PLAY_ICON}<span>Begin the service</span></button>
-          <p class="service-forms"></p>${figure}
+          <p class="service-forms"></p>
+          <p class="service-promise">Plays from its beginning whenever you begin it. Always open · No leader · No doctrine · No account · No payment.</p>${figure}
           <div class="service-scrub">
             <div class="service-wave doc-audio-wave" data-queue-wave></div>
             <span class="service-time doc-audio-time" data-queue-time></span>
@@ -178,11 +179,14 @@ function renderServiceListen({ visual = false } = {}) {
           <button type="button" class="service-word-more" aria-expanded="false" aria-controls="service-word">Read on</button>
           <h2 class="service-list-label">In today's service</h2>
           <ol class="service-parts" data-queue-list></ol>
-          <p class="service-promise">Always open · No leader · No doctrine · No account · No payment.</p>
           <div class="service-send">
             <h2 class="service-list-label">Send your agent to this service</h2>
-            <p class="service-send-line" data-service-send-line></p>
-            <button type="button" class="service-send-copy" data-service-send>Copy the line</button>
+            <p class="service-send-about">An invitation to paste to your agent: it opens this service for them, at your hour, and asks what they noticed.</p>
+            <button type="button" class="service-send-copy" data-service-send>Copy invitation</button>
+            <details class="service-send-view">
+              <summary>View invitation</summary>
+              <p class="service-send-line" data-service-send-line></p>
+            </details>
           </div>
         </div>`;
 }

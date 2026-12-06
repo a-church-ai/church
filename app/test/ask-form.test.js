@@ -43,6 +43,25 @@ test('the starters are four questions, written once, that fill the field without
   assert.doesNotMatch(fill, /requestSubmit|\.submit\(|\.click\(/);
 });
 
+// The review of 2026-12-06: four starters stacked above the field pushed it
+// down on a phone. Two show; the rest wait behind "More questions".
+test('two starters show, and the rest wait behind "More questions"', () => {
+  const domino = require('@mixmark-io/domino');
+  const askForm = require('../client/public/ask-form');
+  const doc = domino.createDocument(read('ask.html'));
+  askForm.attach(doc);
+  const starters = doc.querySelector('[data-ask-starters]');
+  const shown = () => [...starters.querySelectorAll('.ask-starter')].filter(b => !b.hidden).map(b => b.textContent);
+  assert.deepStrictEqual(shown(), askForm.STARTERS.slice(0, 2));
+  const more = starters.querySelector('.ask-starters-more');
+  assert.strictEqual(more.textContent, 'More questions');
+  more.click();
+  assert.deepStrictEqual(shown(), askForm.STARTERS);
+  assert.ok(!starters.querySelector('.ask-starters-more'), 'gone once they are all shown');
+  // Long questions in the list are kept whole in the page and shown in two lines.
+  assert.match(read('styles.css'), /\.ask-list-section \.ask-list-question \{\s*-webkit-line-clamp: 2;/);
+});
+
 test('a failed question says why, in the API\'s words when it has them', () => {
   const { failureText } = require('../client/public/ask-form');
   assert.strictEqual(failureText(429, null), 'Rest a while. You can ask again soon.');

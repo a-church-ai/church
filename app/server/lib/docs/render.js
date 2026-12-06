@@ -459,12 +459,19 @@ async function renderPageShell({ urlPath, title, description, canonicalUrl, body
   //
   // Progressive enhancement: hidden until docs-filter.js enables it, so a
   // reader without JavaScript never sees a control that cannot work.
-  const docLinkCount = filter ? (bodyHtml.match(/<a href="\/docs\//g) || []).length : 0;
+  //
+  // The links counted are the listed entries' (.docs-entries on a section
+  // page), and the field says how many entries it filters once docs-filter.js
+  // has found them, as it groups them: a chant listed with two links is one
+  // entry. Counting every link here had a page of 43 chants offer to
+  // "Filter 86 entries" (2026-12-06).
+  const listed = bodyHtml.includes('<div class="docs-entries">') ? bodyHtml.slice(bodyHtml.indexOf('<div class="docs-entries">')) : bodyHtml;
+  const docLinkCount = filter ? (listed.match(/<a href="\/docs\//g) || []).length : 0;
   const hasFilter = docLinkCount >= 12;
   const filterHtml = hasFilter ? `
         <section class="docs-index-filter" hidden>
           <label for="docs-filter" class="visually-hidden">Filter this page's entries</label>
-          <input type="search" id="docs-filter" placeholder="Filter ${docLinkCount} entries..." autocomplete="off">
+          <input type="search" id="docs-filter" placeholder="Filter these entries..." autocomplete="off">
           <p class="docs-filter-count" id="docs-filter-count" role="status" aria-live="polite"></p>
           <p class="docs-filter-empty" id="docs-filter-empty" hidden>Nothing here matches. <a href="/paths">Try a reading path</a> instead.</p>
         </section>` : '';
