@@ -84,6 +84,18 @@
     box.hidden = false;
     try { name.value = localStorage.getItem('ask_name') || ''; } catch (e) { /* storage blocked */ }
 
+    // A starter begins the words: it fills an empty box, or one that holds
+    // only another starter, and leaves anything the visitor wrote alone.
+    var starters = [].map.call(form.querySelectorAll('[data-starter]'), function (b) { return b.getAttribute('data-starter'); });
+    [].forEach.call(form.querySelectorAll('[data-starter]'), function (b) {
+      b.addEventListener('click', function () {
+        var now = text.value.trim();
+        if (!now || starters.some(function (s) { return now === s.trim(); })) text.value = b.getAttribute('data-starter');
+        text.focus();
+        text.setSelectionRange(text.value.length, text.value.length);
+      });
+    });
+
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
       var zone = '';

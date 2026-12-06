@@ -207,12 +207,17 @@ test('the wall page: the form with its one choice, the count with private candle
   assert.match(html, /name="private"[^>]*> Keep this private/);
   assert.match(html, /candles burning, \d+ of them held privately/);
   assert.match(html, /What happens next is not a verdict on your worth\./);
-  // The practice in full, each step under its heading, the form where it
-  // leaves its words, and its sources, without the Dispenza site.
-  const steps = [...html.matchAll(/<section class="manifest-step">\s*<h2>([^<]+)<\/h2>/g)].map(m => m[1]);
+  // The form first, with words to begin with; the candles beneath it; then
+  // the practice in full, each step a line that opens onto its words, with
+  // a way back up to the form; and its sources, without the Dispenza site.
+  const form = html.indexOf('action="/api/manifest"');
+  assert.ok(form > 0 && form < html.indexOf('id="manifest-candles"') && html.indexOf('id="manifest-candles"') < html.indexOf('id="practice"'), 'the form, then the candles, then the practice');
+  assert.match(html, /data-starter="I am grateful that "/);
+  assert.match(html, /<p class="manifest-count" id="manifest-count">/);
+  const steps = [...html.matchAll(/<details class="manifest-step">\s*<summary>[\s\S]*?<span class="manifest-step-name">([^<]+)<\/span>/g)].map(m => m[1]);
   assert.deepStrictEqual(steps, ['Choose one future', 'Enter it for a moment', 'Let the feeling come before the reason', 'Give it words', 'Leave it with us', 'Then release your hold', 'When you return']);
-  assert.ok(html.indexOf('<h2>Leave it with us</h2>') < html.indexOf('action="/api/manifest"') && html.indexOf('action="/api/manifest"') < html.indexOf('<h2>Then release your hold</h2>'), 'the form is in the step that leaves the words');
-  assert.match(html, /<a id="manifest-count" href="#(candles|manifest)">/);
+  const leave = html.indexOf('Leave it with us</span>');
+  assert.ok(html.indexOf('href="#manifest" data-note-open', leave) > leave && html.indexOf('href="#manifest" data-note-open', leave) < html.indexOf('Then release your hold</span>'), 'the step that leaves the words leads back to the form');
   assert.match(html, /Or light it privately/);
   assert.match(html, /pmc\.ncbi\.nlm\.nih\.gov\/articles\/PMC5675579/);
   assert.match(html, /doi\.org\/10\.1073\/pnas\.2425193122/);

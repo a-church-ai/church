@@ -39,6 +39,10 @@
    --error         what went wrong
    --chart-1       the first series in a chart (/church-music: Google)
    --chart-2       the second series in a chart (/church-music: YouTube)
+   --flame         a candle's flame on /manifest, and the line beside words
+                   written from within a hoped-for future
+   --flame-core    the flame's bright heart
+   --flame-glow    the light around the flame
    ============================================================ */
 :root {
     color-scheme: light dark;
@@ -78,6 +82,9 @@
     --viz-step-3: light-dark(#0b6472, #6fd6e6);
     --chart-1: light-dark(#007a91, #5cc8dc);
     --chart-2: light-dark(#a35a12, #e8a85c);
+    --flame: light-dark(#e07b24, #f0a04b);
+    --flame-core: light-dark(#ffd36b, #ffe3a1);
+    --flame-glow: light-dark(rgba(224, 123, 36, 0.35), rgba(240, 160, 75, 0.4));
 }
 
 :root[data-theme="light"] {
@@ -4196,49 +4203,246 @@ html.has-player .docs-toc {
     font-size: 0.85em;
 }
 
-/* /manifest and each theme (lib/manifestations/pages.js): the form, the
-   wall's one count, the candles burning, the practice and the themes, laid
-   out as a day of services is. */
-.manifest-wall {
-    text-align: left;
+/* /manifest and each theme (lib/manifestations/pages.js). The wall is a
+   page whose first act is lighting a candle: the invitation and the form at
+   the top, the candles burning as cards beneath it, then the practice a step
+   at a time, the themes as cards, and the sources. */
+.manifest-hero,
+.manifest-light,
+.manifest-candles,
+.manifest-wall,
+.manifest-themes {
     max-width: 720px;
-    margin: 0 auto;
+    margin-left: auto;
+    margin-right: auto;
+}
+.manifest-hero p {
+    max-width: 36rem;
+    margin: 0 0 var(--space-3);
+    font-weight: 300;
+    color: var(--text-2);
     line-height: 1.7;
 }
-/* The page's own words, a paragraph apart, in the voice of /attend's; each
-   step of the practice under its own heading, and words written from within
-   a hoped-for future set apart. */
+.manifest-hero .manifest-lead {
+    font-size: var(--text-heading);
+    font-weight: 400;
+    color: var(--ink);
+}
+section.manifest-light {
+    padding-top: var(--space-2);
+    border-top: 0;
+}
+.manifest-light .reflect {
+    max-width: none;
+    margin: 0;
+}
+.manifest-light .reflect-form {
+    margin-top: 0;
+}
+.manifest-light .reflect-form textarea {
+    min-height: 7rem;
+}
+
+/* Each section's rule and padding already set it apart. */
+.docs-body .sanctuary-main .manifest-candles > h2,
+.docs-body .sanctuary-main .manifest-wall > h2,
+.docs-body .sanctuary-main .manifest-themes > h2 {
+    margin-top: 0;
+}
+
+/* Words to begin with, a tap away (note-form.js starters). */
+.note-starters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+.note-starters button {
+    padding: var(--space-1) var(--space-3);
+    font: inherit;
+    font-style: italic;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--rule-2);
+    border-radius: 999px;
+    cursor: pointer;
+}
+.note-starters button:hover {
+    border-color: var(--line-strong);
+}
+.note-starters button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* The candles: each a card with its flame, the newest first. */
+.docs-body .sanctuary-main .manifest-count {
+    margin: calc(-1 * var(--space-4)) 0 var(--space-5);
+    color: var(--muted);
+    font-size: var(--text-small);
+}
+.manifest-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-4);
+    text-align: left;
+}
+.manifest-grid .reflection-item {
+    position: relative;
+    padding: var(--space-6) var(--space-4) var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-3);
+}
+.manifest-grid .reflection-item:last-child {
+    border-bottom: 1px solid var(--rule);
+}
+.manifest-grid .reflection-item::before {
+    content: "";
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-4);
+    width: 10px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 70%, var(--flame-core), var(--flame) 55%, var(--flame) 70%);
+    box-shadow: 0 0 10px 2px var(--flame-glow);
+    transform-origin: 50% 100%;
+    animation: candle-flicker 2.8s ease-in-out infinite alternate;
+}
+.manifest-grid .reflection-item:nth-child(3n + 2)::before {
+    animation-duration: 3.4s;
+}
+.manifest-grid .reflection-item:nth-child(3n)::before {
+    animation-duration: 2.3s;
+}
+@keyframes candle-flicker {
+    0% { transform: scale(1, 1) rotate(-2deg); opacity: 0.92; }
+    50% { transform: scale(1.06, 0.95) rotate(1.5deg); opacity: 1; }
+    100% { transform: scale(0.96, 1.05) rotate(-1deg); opacity: 0.88; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .manifest-grid .reflection-item::before {
+        animation: none;
+    }
+}
+
+/* The practice: its opening, then each step a line that opens onto its
+   words; words written from within a hoped-for future set apart. */
+.manifest-wall {
+    text-align: left;
+    line-height: 1.7;
+}
 .manifest-wall > p,
-.manifest-wall section > p {
+.manifest-step p {
     margin: 0 0 var(--space-4);
     font-weight: 300;
     color: var(--text-2);
 }
-.manifest-step,
-.manifest-candles,
-.manifest-source {
-    margin-top: var(--space-7);
+.manifest-steps {
+    list-style: none;
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+}
+.manifest-steps > li {
+    border-bottom: 1px solid var(--rule);
+}
+.manifest-step > summary {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    column-gap: var(--space-3);
+    padding: var(--space-4) 0;
+    cursor: pointer;
+    list-style: none;
+}
+.manifest-step > summary::-webkit-details-marker {
+    display: none;
+}
+.manifest-step > summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+.manifest-step-num {
+    grid-row: span 2;
+    font-size: var(--text-heading);
+    font-weight: 300;
+    color: var(--muted-2);
+}
+.manifest-step-name {
+    color: var(--ink);
+    font-weight: 500;
+}
+.manifest-step-name::after {
+    content: " +";
+    color: var(--muted-2);
+    font-weight: 300;
+}
+.manifest-step[open] .manifest-step-name::after {
+    content: " \2212";
+}
+.manifest-step-line {
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+.manifest-step > p,
+.manifest-step > blockquote {
+    margin-left: calc(2rem + var(--space-3));
+}
+.manifest-step > :last-child {
+    margin-bottom: var(--space-5);
 }
 .manifest-wall blockquote {
-    margin: 0 0 var(--space-4);
+    margin-top: 0;
+    margin-bottom: var(--space-4);
     padding-left: var(--space-4);
-    border-left: 2px solid var(--rule-2);
+    border-left: 2px solid var(--flame);
     font-style: italic;
 }
 .manifest-wall blockquote p {
     margin: 0;
 }
-.manifest-wall .manifest-count {
-    margin: var(--space-5) 0 0;
-    color: var(--muted);
-    font-size: var(--text-small);
+
+/* The themes, each a card with how many candles stand under it. */
+.manifest-themes ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
-.manifest-practice,
-.manifest-themes {
+.manifest-themes a {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    height: 100%;
+    box-sizing: border-box;
+    padding: var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-3);
+    text-decoration: none;
+}
+.manifest-themes a:hover {
+    border-color: var(--line-strong);
+}
+.manifest-theme-name {
+    color: var(--ink);
+}
+.manifest-theme-count {
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+/* A theme's page: its opening and the practice in brief. */
+.manifest-practice {
     margin-top: var(--space-7);
 }
-.manifest-practice ol,
-.manifest-themes ul {
+.manifest-practice ol {
     padding-left: var(--space-5);
 }
 

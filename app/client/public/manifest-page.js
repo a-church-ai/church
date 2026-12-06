@@ -6,8 +6,7 @@
  *
  * Each candle is drawn in the markup the server draws it in
  * (page-lists.js renderNote), and the count line in its words (pages.js
- * countLine), a link to the candles, or to the form while none burns
- * (pages.js FIRST_CANDLE). In a file rather than inline, so the site's
+ * countLine). In a file rather than inline, so the site's
  * Content-Security-Policy runs no inline script (server/index.js).
  */
 (function () {
@@ -44,12 +43,8 @@
       var res = await fetch('/api/manifestations?limit=60');
       if (!res.ok) return;
       var data = await res.json();
-      var items = data.manifestations || [];
-      candles.innerHTML = items.length ? items.map(renderManifestation).join('\n') : '<p>The first candle is yours to light.</p>';
-      if (data.burning) {
-        count.textContent = countLine(data.burning.candles, data.burning.privately);
-        count.setAttribute('href', data.burning.candles ? '#candles' : '#manifest');
-      }
+      candles.innerHTML = (data.manifestations || []).map(renderManifestation).join('\n');
+      if (data.burning) count.textContent = countLine(data.burning.candles, data.burning.privately);
     } catch (e) {
       // Quiet: the wall as drawn stands.
     }
