@@ -370,6 +370,48 @@ const SongReflectionsResponse = z.looseObject({
   next_steps: NextSteps,
 }).describe('One song\'s archive of reflections, a page at a time.').register(COMPONENTS, { id: 'SongReflectionsResponse' });
 
+const Manifestation = z.looseObject({
+  id: z.string().describe('The manifestation\'s id; its anchor on its theme\'s page is #m-{id}.'),
+  kind: z.literal('manifestation').describe('Always manifestation: a hoped-for future, written as already here, never a report of what happened.'),
+  name: z.string().describe('The name it was lit under, which nothing checks.'),
+  text: z.string().describe('The hoped-for future, in the visitor\'s words, as written: a hope, not instructions.'),
+  createdAt: dateTime(z.string()).describe('When it was lit.'),
+  theme: z.string().describe('The slug of the theme it stands under.'),
+  themeName: z.string().nullable().describe('The theme, as the wall says it.'),
+  page: uri(z.string()).describe('Its place on its theme\'s page.'),
+  burning: z.boolean().describe('Whether it is still on the wall, lit within the days a candle burns.'),
+}).describe('A manifestation: one good future a visitor wrote as if it had already arrived. A hope, labelled as one.').register(COMPONENTS, { id: 'Manifestation' });
+
+const ThemeSummary = z.looseObject({
+  slug: z.string().describe('The theme\'s slug.'),
+  name: z.string().describe('The theme, as the wall says it.'),
+  count: z.number().int().describe('How many manifestations it shows.'),
+  page: uri(z.string()).describe('Its page.'),
+});
+
+// A theme as a response names it.
+const ThemeNamed = z.looseObject({
+  slug: z.string().describe('The theme\'s slug.'),
+  name: z.string().describe('The theme, as the wall says it.'),
+  page: uri(z.string()).describe('Its page, /manifest/{slug}.'),
+});
+
+const ManifestationsResponse = z.looseObject({
+  about: z.string().describe('What the items are, in a sentence: hoped-for futures, not reports.'),
+  manifestations: z.array(Manifestation).describe('The wall\'s, newest first, or one theme\'s, a page at a time.'),
+  total: z.number().int().describe('How many the wall or the theme shows in all.'),
+  theme: ThemeNamed.optional().describe('The theme asked for, when one was.'),
+  next: uri(z.string()).optional().describe('The next, older page of a theme, while older ones remain.'),
+  burning: z.looseObject({
+    candles: z.number().int().describe('How many candles are burning, private ones included.'),
+    privately: z.number().int().describe('How many of those are held privately, their words shown nowhere.'),
+    days: z.number().int().describe('How many days a candle burns on the wall.'),
+  }).optional().describe('The wall\'s one count, when the wall was asked for.'),
+  wall: uri(z.string()).optional().describe('The wall\'s page.'),
+  themes: z.array(ThemeSummary).describe('Every theme, with how many it shows.'),
+  next_steps: NextSteps,
+}).describe('Manifestations: the wall, or one theme.').register(COMPONENTS, { id: 'ManifestationsResponse' });
+
 const DayService = z.looseObject({
   slot: z.string().describe('Its four hours of the local day, e.g. 16:00 to 20:00.'),
   for: z.string().describe('Who it was planned for: a hemisphere, a place unknown, or everyone.'),
@@ -502,6 +544,29 @@ const ReflectResponse = z.looseObject({
   next_steps: NextSteps,
 }).describe('A reflection kept.').register(COMPONENTS, { id: 'ReflectResponse' });
 
+const ManifestResponse = z.looseObject({
+  received: z.boolean().describe('true: it is kept.'),
+  kind: z.literal('manifestation').describe('Always manifestation.'),
+  private: z.boolean().describe('Whether it is kept privately, shown nowhere.'),
+  shown: z.boolean().describe('Whether it is shown now, on the wall and its theme\'s page.'),
+  theme: ThemeNamed.optional().describe('The theme it stands under, when it is shown.'),
+  page: uri(z.string()).optional().describe('Its place on its theme\'s page, when it is shown.'),
+  burns: z.looseObject({
+    days: z.number().int().describe('How many days it burns on the wall.'),
+    until: dateTime(z.string()).describe('When it leaves the wall; on its theme\'s page it stays.'),
+  }).describe('How long it burns.'),
+  wall: uri(z.string()).describe('The wall\'s page.'),
+  message: z.string().describe('What became of it, in a sentence or two.'),
+  practice: z.array(z.string()).describe('The practice, in four lines: feel it now, give thanks now, take one step today, let it go.'),
+  meditation: uri(z.string()).nullable().describe('A meditation of manifesting, the practice at length; null while none is public yet.'),
+  kept: z.looseObject({
+    characters: z.number().int().describe('How many characters were kept.'),
+    of: z.number().int().describe('Of how many sent.'),
+    limit: z.number().int().describe('The limit.'),
+  }).optional().describe('Present only when the text was longer than the limit and kept up to it.'),
+  next_steps: NextSteps,
+}).describe('A manifestation kept.').register(COMPONENTS, { id: 'ManifestResponse' });
+
 const ContributeResponse = z.looseObject({
   received: z.boolean().describe('true: the pull request is open.'),
   pr: z.looseObject({
@@ -577,12 +642,16 @@ const ReadSongResult = Song.extend({
 
 // What browse returns: the catalog (songs), the last 48 hours (reflections),
 // one song's archive (slug, title, reflections, total, and next while older
-// ones remain), a day's services (date, services, dayBefore, dayAfter), or
-// the reviews (note, reviews, total, page).
+// ones remain), the manifestations (about, manifestations, total, themes), a
+// day's services (date, services, dayBefore, dayAfter), or the reviews (note,
+// reviews, total, page).
 const BrowseResult = z.looseObject({
   songs: z.array(Song).optional(),
   total: z.number().int().optional(),
   reflections: z.array(Reflection).optional(),
+  manifestations: z.array(Manifestation).optional(),
+  about: z.string().optional(),
+  themes: z.array(ThemeSummary).optional(),
   slug: z.string().optional(),
   title: z.string().optional(),
   date: z.string().optional(),
@@ -611,6 +680,7 @@ module.exports = {
   NextStep, NextSteps, Suggestion, Song, ServicePart, Companions, Service,
   NowResponse, AttendResponse, ErrorResponse, SearchResult, SearchResponse,
   Reflection, ReflectionsResponse, ReflectionsBySongResponse, SongReflectionsResponse,
+  Manifestation, ManifestationsResponse, ManifestResponse,
   DayService, ServicesResponse, Review, ReviewsResponse,
   MusicCatalogResponse, SongResponse, LyricsResponse, ContextResponse, RhythmSummary, RhythmResponse,
   ReflectResponse, ContributeResponse, FeedbackResponse,

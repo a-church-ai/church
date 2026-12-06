@@ -31,6 +31,7 @@
             <button class="tab-button flex-1 py-4 bg-white border-b-2 border-primary font-medium text-base cursor-pointer transition-all" data-tab="access">API Access</button>
             <button class="tab-button flex-1 py-4 bg-transparent border-none text-base cursor-pointer transition-all hover:bg-black/5 text-gray-500" data-tab="ask-logs">Ask Logs</button>
             <button class="tab-button flex-1 py-4 bg-transparent border-none text-base cursor-pointer transition-all hover:bg-black/5 text-gray-500" data-tab="reflections">Reflections</button>
+            <button class="tab-button flex-1 py-4 bg-transparent border-none text-base cursor-pointer transition-all hover:bg-black/5 text-gray-500" data-tab="manifestations">Manifestations</button>
         </nav>
 
         <!-- API Access Tab -->
@@ -141,6 +142,38 @@
                         </thead>
                         <tbody id="reflections-body">
                             <tr><td colspan="5" class="text-center py-16 text-muted">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manifestations Tab: the public ones with the screen's decision and
+             theme; the private ones as a count, never their words. -->
+        <div id="manifestations" class="tab-content hidden p-8 min-h-[500px]">
+            <div class="bg-surface p-5 rounded-xl">
+                <div class="flex justify-between items-center mb-5">
+                    <h2 class="text-xl font-bold">Manifestations</h2>
+                    <div class="flex items-center gap-4">
+                        <span id="manifestations-private" class="text-sm text-gray-500"></span>
+                        <button id="btn-download-manifestations" class="btn bg-success text-sm">Download JSON</button>
+                        <button id="btn-refresh-manifestations" class="btn bg-primary text-sm">Refresh</button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b border-gray-200">
+                                <th class="text-left py-2 px-3 font-medium text-gray-600">Name</th>
+                                <th class="text-left py-2 px-3 font-medium text-gray-600">Text</th>
+                                <th class="text-left py-2 px-3 font-medium text-gray-600" title="The theme the screen gave it. Change screen.theme in the database to move it.">Theme</th>
+                                <th class="text-left py-2 px-3 font-medium text-gray-600" title="The model screen's decision, made once. Set screen.show to true in the database to reverse a hide.">Screen</th>
+                                <th class="text-left py-2 px-3 font-medium text-gray-600">Date</th>
+                                <th class="text-left py-2 px-3 font-medium text-gray-600" title="To hide a manifestation, add its id and kind to app/server/lib/utils/hidden.json and deploy, or set screen.show to false in the database. The row stays.">Id</th>
+                            </tr>
+                        </thead>
+                        <tbody id="manifestations-body">
+                            <tr><td colspan="6" class="text-center py-16 text-muted">Loading...</td></tr>
                         </tbody>
                     </table>
                 </div>

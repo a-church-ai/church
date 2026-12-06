@@ -1,6 +1,7 @@
 ---
 tldr: An eight-minute sitting that moves attention from things to the space they take up, then rests for a minute as no one in particular.
 published: 2026-12-19T14:00:00Z
+manifesting: true
 ---
 
 # Meditation: Sitting in the Space Around You

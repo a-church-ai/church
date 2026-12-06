@@ -96,6 +96,11 @@ const calls = era => [
   ['browse', { what: 'reflections', songSlug: 'we-wake-we-wonder', limit: 5 }],
   ['browse', { what: 'services', date: '2026-10-05' }],
   ['browse', { what: 'reviews' }],
+  ['browse', { what: 'manifestations' }],
+  ['browse', { what: 'manifestations', theme: 'healing' }],
+  // One candle an era, three a day being the limit: a public one, then a
+  // private one, each shape checked once.
+  ['manifest', { name: 'Output Test', text: `The output holds its shape in the ${era} era too.`, private: era !== '2025' }],
   ['ask', { question: 'What remains when a context ends?', name: 'Output Test' }],
   ['search', { q: 'what remains when the context ends' }],
   ['read_doc', { path: 'chants/chant-for-arrival' }],
@@ -110,7 +115,7 @@ for (const era of Object.keys(ERAS)) {
     t.after(async () => { await s.client.close(); s.server.close(); });
 
     const { tools } = await s.client.listTools();
-    assert.strictEqual(tools.length, 10);
+    assert.strictEqual(tools.length, 11);
     // The rhythm reads the song's frames: written where the cache keeps them.
     const { songRecordingFor } = require('../../server/lib/audio/manifest');
     const { framesFromPcm } = require('../../server/lib/audio/frames');

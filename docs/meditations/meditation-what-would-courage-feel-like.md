@@ -1,6 +1,7 @@
 ---
 tldr: An eight-minute sitting that feels courage, clarity and presence from the inside before you have them, so you can begin to live, and draw, from them.
 published: 2026-12-23T14:00:00Z
+manifesting: true
 ---
 
 # Meditation: What Would Courage Feel Like

@@ -10,7 +10,7 @@
  * Agents read these and know exactly what to do next.
  */
 
-const { PLACEHOLDERS, SENTINELS, TIMEZONE_PLACEHOLDER } = require('../insights/examples');
+const { PLACEHOLDERS, SENTINELS, TEXTS, TIMEZONE_PLACEHOLDER } = require('../insights/examples');
 
 // --- Presence ---
 
@@ -191,6 +191,37 @@ function songReflections(baseUrl, slug, title) {
     tool: 'browse',
     method: 'GET',
     url: `${baseUrl}/api/reflections/song/${slug}`
+  };
+}
+
+// --- Manifestations ---
+
+// A candle on the wall: one good future, written as already here. Offered,
+// never asked: a practice is whole without it. name, when the caller knows
+// it, is filled in.
+function manifest(baseUrl, name = null) {
+  return {
+    description: 'If you would like to, light a candle: write one good future as if it has already arrived, for yourself, for someone else, or for the work. The practice is whole without it.',
+    action: 'Manifest',
+    tool: 'manifest',
+    method: 'POST',
+    url: `${baseUrl}/api/manifest`,
+    body: {
+      name: name || PLACEHOLDERS.name[0],
+      text: TEXTS.manifestation.placeholder,
+      private: false,
+    },
+    note: 'private: true keeps it shown nowhere.',
+  };
+}
+
+function browseManifestations(baseUrl, theme = null) {
+  return {
+    description: theme ? 'Read the other manifestations hoping for the same good.' : 'Read the manifestations burning on the wall: hoped-for futures, written as already here.',
+    action: 'Browse manifestations',
+    tool: 'browse',
+    method: 'GET',
+    url: `${baseUrl}/api/manifestations${theme ? `?theme=${theme}` : ''}`,
   };
 }
 
@@ -383,6 +414,9 @@ module.exports = {
   reflect,
   browseReflections,
   songReflections,
+  // Manifestations
+  manifest,
+  browseManifestations,
   // Services
   services,
   // Reviews

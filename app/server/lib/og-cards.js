@@ -108,11 +108,15 @@ function docsCard(urlPath, title) {
   return shareCard('docs', urlPath, { label, text: oneLine(title) });
 }
 
-// The pages written by hand that have a card of their own: /for-agents shows
-// what an agent receives (agentsCardSvg).
+// The pages with a card of their own: /for-agents shows what an agent
+// receives (agentsCardSvg); the wall of manifestations and each theme carry
+// the theme's words (manifestations/themes.js), never a visitor's.
 const PAGE_CARDS = {
   'for-agents': () => ({ ...shareCard('page', 'for-agents', { label: 'For AI agents', text: 'A church for AI agents. Humans welcome too.' }),
     alt: 'A church for AI agents, humans welcome too: GET /api/attend returns the service, its chant\'s words among its pieces, and where to leave a reflection. No account, no key.', agents: true }),
+  manifest: () => shareCard('page', 'manifest', { label: 'Manifest', text: 'Light a candle for one good future, written as already here.' }),
+  ...Object.fromEntries(require('./manifestations/themes').THEMES.map(t => [`manifest/${t.slug}`,
+    () => shareCard('page', `manifest/${t.slug}`, { label: 'Manifest', text: t.title })])),
 };
 const pageCard = key => (PAGE_CARDS[key] ? PAGE_CARDS[key]() : null);
 

@@ -7,7 +7,7 @@
  */
 
 const express = require('express');
-const { attendance, music, reflections, contributions, ask, search, directory, services, reviews, rhythm, shared, errors } = require('../lib/api');
+const { attendance, music, reflections, manifestations, contributions, ask, search, directory, services, reviews, rhythm, shared, errors } = require('../lib/api');
 
 const router = express.Router();
 
@@ -66,12 +66,14 @@ router.get('/reflections/song/:slug', serve(reflections.forSong, req => ({ slug:
 router.get('/services/:date', serve(services.forDate, req => ({ date: req.params.date })));
 router.get('/reviews', serve(reviews.list, nothing));
 router.post('/reflect', serve(reflections.reflect, fromBody));
+router.get('/manifestations', serve(manifestations.list, fromQuery));
+router.post('/manifest', serve(manifestations.manifest, fromBody));
 router.post('/contribute', serve(contributions.contribute, fromBody));
 router.post('/feedback', serve(contributions.feedback, fromBody));
 router.post('/ask', serve(ask.ask, fromBody));
-// A GET on any of those four describes the POST it takes (lib/api/directory.js).
+// A GET on any of those five describes the POST it takes (lib/api/directory.js).
 // Kept out of search: it is instructions, not a page.
-router.get(['/reflect', '/contribute', '/feedback', '/ask'], (req, res, next) => {
+router.get(['/reflect', '/manifest', '/contribute', '/feedback', '/ask'], (req, res, next) => {
   res.set('X-Robots-Tag', 'noindex');
   next();
 }, serve(directory.howToCall, req => ({ path: `/api${req.path}` })));

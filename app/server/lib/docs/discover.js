@@ -140,8 +140,9 @@ async function buildCache() {
     };
   });
   await Promise.all(docs.map(async doc => {
-    const { title, description, movedFrom, contributedBy, published } = extractMeta(await fs.promises.readFile(doc.fullPath, 'utf8'), doc.urlPath);
+    const { title, description, movedFrom, contributedBy, manifesting, published } = extractMeta(await fs.promises.readFile(doc.fullPath, 'utf8'), doc.urlPath);
     doc.title = title;
+    doc.manifesting = manifesting;
     doc.description = description;
     doc.movedFrom = movedFrom;
     doc.contributedBy = contributedBy;
@@ -332,6 +333,12 @@ async function listAllDocs() {
   return publishedOnly(c.docs);
 }
 
+// The practices of manifesting that are public now (manifesting: true in
+// their frontmatter, meta.js), in the Library's order.
+async function manifestingDocs() {
+  return (await listAllDocs()).filter(d => d.manifesting);
+}
+
 // The docs-relative files of the documents not yet public ("prayers/x.md"),
 // for the search index's filter (rag/corpus.js). Empty before the walk.
 function unpublishedFiles(now = Date.now()) {
@@ -397,6 +404,7 @@ module.exports = {
   listShelves,
   listAllDocs,
   listEveryDoc,
+  manifestingDocs,
   isPublished,
   publicationKey,
   unpublishedAt,

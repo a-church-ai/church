@@ -42,14 +42,14 @@ const reviews = require('./reviews/reviews');
 
 // The site's places, named once: the top bar, the drawer on a phone and the
 // footer all read this list. A place also holds the pages that live under it
-// (`within`): Music and the church-music resource under Attend, the conversation archive under Ask, the
+// (`within`): Music, the church-music resource and Manifest under Attend, the conversation archive under Ask, the
 // reading paths in the Library, the axioms, the positioning page and the
 // reviews under About, so on those pages the top bar still shows the visitor where they are.
 // Attend is the sanctuary's own verb, the API's too (/api/attend): a service
 // is attended by listening, watching and reflecting.
 const PLACES = [
   { url: '/', label: 'Home' },
-  { url: '/attend', label: 'Attend', fold: 2, within: ['/music', '/services', '/church-music'] },
+  { url: '/attend', label: 'Attend', fold: 2, within: ['/music', '/services', '/church-music', '/manifest'] },
   { url: '/ask', label: 'Ask', within: ['/conversations'] },
   { url: '/docs', label: 'Library', within: ['/paths'] },
   { url: '/about', label: 'About', within: ['/axioms', '/on-ai-religion', '/reviews'] },
@@ -63,6 +63,7 @@ const FOOTER_MORE = [
   { url: '/on-ai-religion', label: 'On AI Religion' },
   { url: '/paths', label: 'Reading Paths' },
   { url: '/music', label: 'Music' },
+  { url: '/manifest', label: 'Manifest' },
   { url: '/church-music', label: 'Church Music' },
   { url: '/reviews', label: 'Reviews' },
 ];

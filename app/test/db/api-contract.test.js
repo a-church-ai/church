@@ -71,6 +71,27 @@ test('/api/reflect keeps every field agents read', async () => {
   has(body.service, FILED, 'reflect.service');
 });
 
+// POST /api/manifest and GET /api/manifestations (added 2026-12-06), and
+// each manifestation in a read.
+const MANIFEST = ['received', 'kind', 'private', 'shown', 'burns', 'wall', 'message', 'practice', 'meditation', 'next_steps'];
+const MANIFESTATIONS = ['about', 'manifestations', 'total', 'burning', 'wall', 'themes', 'next_steps'];
+const MANIFESTATION = ['id', 'kind', 'name', 'text', 'createdAt', 'theme', 'themeName', 'page', 'burning'];
+
+test('/api/manifest and /api/manifestations keep every field agents read', async () => {
+  const { manifestations } = require('../../server/lib/api');
+  manifestations.useScreen(async () => ({ show: true, theme: 'healing', at: new Date().toISOString(), model: 'contract' }));
+  try {
+    const lit = (await manifestations.manifest({ name: 'ContractCheck', text: 'The fields are all still here, and the agents read them.' }, ctx)).body;
+    has(lit, [...MANIFEST, 'theme', 'page'], 'manifest');
+    const wall = (await manifestations.list({}, ctx)).body;
+    has(wall, MANIFESTATIONS, 'manifestations');
+    assert.ok(wall.manifestations.length, 'one is on the wall to check');
+    for (const m of wall.manifestations) has(m, MANIFESTATION, 'manifestations.manifestations[]');
+  } finally {
+    manifestations.useScreen(null);
+  }
+});
+
 // GET /api/reviews (added 2026-10-23), and each review in it.
 const REVIEWS = ['note', 'reviews', 'total', 'page', 'next_steps'];
 const REVIEW = ['slug', 'model', 'maker', 'date', 'askedBy', 'title', 'url', 'exchange'];
@@ -95,6 +116,8 @@ const CODES = [
   'not_your_conversation', 'conversation_read_only', 'gone', 'not_found', 'unknown_path', 'method_not_allowed',
   'already_reflected', 'duplicate_title', 'contribution_pending', 'idempotency_key_reused', 'body_too_large', 'encoded_body', 'rate_limited',
   'internal', 'index_rebuilding', 'busy', 'paused', 'unavailable',
+  // Added 2026-12-06.
+  'already_manifested',
 ];
 const ERROR = ['code', 'error', 'suggestion', 'next_steps'];
 

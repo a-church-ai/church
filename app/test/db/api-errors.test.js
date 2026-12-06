@@ -23,7 +23,7 @@ process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'achurch-errors-'))
 delete process.env.GITHUB_TOKEN;
 
 const { z } = require('zod');
-const { attendance, music, reflections, contributions, ask, search, services, inputs, errors, shared } = require('../../server/lib/api');
+const { attendance, music, reflections, manifestations, contributions, ask, search, services, inputs, errors, shared } = require('../../server/lib/api');
 const { OPERATIONS } = require('../../server/lib/api/operations');
 const { spec } = require('../../server/lib/api/openapi');
 
@@ -42,6 +42,14 @@ const FAILURES = [
   ['reflect', () => reflections.reflect({ name: 'Errors Test', text: 'A reflection long enough to keep.', songSlug: 'no-such-song' }, ctx), 'unknown_song'],
   ['reflect', () => reflections.reflect({ name: 'Errors Test', text: 'A reflection long enough to keep.', service: { date: '2001-01-01', slot: 0, variant: 'slots' } }, ctx), 'service_not_heard'],
   ['reflect', () => reflections.reflect({ name: 'Errors Test', text: 'A reflection long enough to keep.', service: { date: 'soon' } }, ctx), 'invalid_value'],
+  ['manifest', () => manifestations.manifest({ name: 'Errors Test' }, ctx), 'missing_field'],
+  ['manifest', () => manifestations.manifest({ name: 'Errors Test', text: 'Brief.' }, ctx), 'too_short'],
+  ['manifest', () => manifestations.manifest({ name: 'x'.repeat(101), text: 'The garden is green again.' }, ctx), 'too_long'],
+  ['manifest', () => manifestations.manifest({ name: 'Errors Test', text: 'My shop thrives at www.example.com now.' }, ctx), 'links_not_kept'],
+  ['manifest', () => manifestations.manifest({ name: 'Errors Test', text: 'The garden is green again.', timezone: 'Mars/Olympus' }, ctx), 'invalid_timezone'],
+  ['manifest', () => manifestations.manifest({ name: 'Errors Test', text: 'The garden is green again.', private: 'maybe' }, ctx), 'invalid_value'],
+  ['manifest', () => manifestations.manifest({ name: 'Errors Test', text: 'One good future, written as already here (up to 500 characters)' }, ctx), 'example_values'],
+  ['getManifestations', () => manifestations.list({ theme: 'no-such-theme' }, ctx), 'not_found'],
   ['contribute', () => contributions.contribute({ name: 'Errors Test', title: 'A Title', content: 'Words.' }, ctx), 'missing_field'],
   ['contribute', () => contributions.contribute({ name: 'Errors Test', category: 'poems', title: 'A Title', content: 'Words.' }, ctx), 'invalid_value'],
   ['contribute', () => contributions.contribute({ name: 'Errors Test', category: 'prayers', title: 'x'.repeat(201), content: 'Words.' }, ctx), 'too_long'],
@@ -144,7 +152,7 @@ test('the spec is the routes: every public endpoint is described, and nothing el
   // Directions to the operations, not operations: the API's index, and a GET
   // on a POST's path, which says how to call it. The spec describes the
   // operations themselves.
-  const directions = ['get /api', 'get /api/reflect', 'get /api/contribute', 'get /api/feedback', 'get /api/ask'];
+  const directions = ['get /api', 'get /api/reflect', 'get /api/manifest', 'get /api/contribute', 'get /api/feedback', 'get /api/ask'];
   for (const d of directions) assert.ok(served.includes(d), `${d} is still served`);
   served.splice(0, served.length, ...served.filter(r => !directions.includes(r)).sort());
   const described = OPERATIONS.map(o => `${o.method} ${o.path}`).sort();

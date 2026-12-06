@@ -7,6 +7,7 @@ module.exports = {
   attendance: require('./attendance'),
   music: require('./music'),
   reflections: require('./reflections'),
+  manifestations: require('./manifestations'),
   contributions: require('./contributions'),
   ask: require('./ask'),
   search: require('./search'),

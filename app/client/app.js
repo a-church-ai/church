@@ -90,6 +90,8 @@ document.querySelectorAll('.tab-button').forEach(button => {
             loadAskLogs();
         } else if (tabName === 'reflections') {
             loadReflections();
+        } else if (tabName === 'manifestations') {
+            loadManifestations();
         }
     });
 });
@@ -108,6 +110,10 @@ document.getElementById('btn-download-ask-logs').addEventListener('click', downl
 // Reflections Controls
 document.getElementById('btn-refresh-reflections').addEventListener('click', loadReflections);
 document.getElementById('btn-download-reflections').addEventListener('click', downloadReflections);
+
+// Manifestations Controls
+document.getElementById('btn-refresh-manifestations').addEventListener('click', loadManifestations);
+document.getElementById('btn-download-manifestations').addEventListener('click', () => downloadJson('/admin/api/manifestations?download=json', 'manifestations.json', 'Manifestations'));
 
 // A model screen's decision ({ show, at, model }), or a dash where none was
 // made: shown, or hidden, with the model that decided.
@@ -581,6 +587,65 @@ async function downloadReflections() {
     } catch (error) {
         console.error('Error downloading reflections:', error);
         showMessage('Failed to download reflections', 'error');
+    }
+}
+
+// Manifestations Functions: the public ones, each with the screen's decision
+// and its theme; the private ones only counted.
+async function loadManifestations() {
+    try {
+        const response = await fetch('/admin/api/manifestations', { credentials: 'include' });
+        const data = await response.json();
+        document.getElementById('manifestations-private').textContent = `${data.private || 0} kept privately`;
+        renderManifestations(data.manifestations || []);
+    } catch (error) {
+        console.error('Error loading manifestations:', error);
+        document.getElementById('manifestations-body').innerHTML =
+            '<tr><td colspan="6" class="text-center py-16 text-danger">Failed to load manifestations</td></tr>';
+    }
+}
+
+function renderManifestations(items) {
+    const tbody = document.getElementById('manifestations-body');
+    if (!items.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center py-16 text-muted">No manifestations yet</td></tr>';
+        return;
+    }
+    tbody.innerHTML = items.map(m => {
+        const date = new Date(m.createdAt);
+        const dateStr = `${date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} ${date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}`;
+        const screen = m.state === 'waiting' ? '<span class="text-gray-400">waiting</span>'
+            : m.state === 'hidden' ? '<span class="text-gray-500 italic">hidden</span>'
+            : screenBadge(m.screen);
+        return `
+            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                <td class="py-2 px-3"><span class="text-primary font-medium">${escapeHtml(m.name)}</span></td>
+                <td class="py-2 px-3 text-sm text-gray-600 max-w-md">${escapeHtml(m.text)}</td>
+                <td class="py-2 px-3 text-sm text-gray-500">${escapeHtml(m.theme || '-')}</td>
+                <td class="py-2 px-3 text-xs">${screen}</td>
+                <td class="py-2 px-3 text-sm text-gray-500 whitespace-nowrap">${dateStr}</td>
+                <td class="py-2 px-3 text-xs text-gray-400 font-mono select-all">${escapeHtml(m.id)}</td>
+            </tr>
+        `;
+    }).join('');
+}
+
+async function downloadJson(url, fallbackName, label) {
+    try {
+        const response = await fetch(url, { credentials: 'include' });
+        const blob = await response.blob();
+        const href = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = href;
+        a.download = response.headers.get('Content-Disposition')?.match(/filename="(.+)"/)?.[1] || fallbackName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(href);
+        showMessage(`${label} downloaded`, 'success');
+    } catch (error) {
+        console.error(`Error downloading ${label}:`, error);
+        showMessage(`Failed to download ${label.toLowerCase()}`, 'error');
     }
 }
 

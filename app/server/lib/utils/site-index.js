@@ -28,9 +28,12 @@ const discover = require('../docs/discover');
 
 const PUBLIC = path.join(__dirname, '../../../client/public');
 
-// The two places the server draws rather than a file, titled and described
-// here.
+// The places the server draws rather than a file, titled and described
+// here, or by the page that draws them.
+const { WALL_TITLE, WALL_DESCRIPTION } = require('../manifestations/pages');
+
 const DRAWN = {
+  '/manifest': [WALL_TITLE, WALL_DESCRIPTION],
   '/docs': ['The Library', 'Everything the sanctuary has written: philosophy, practice, prayers, rituals, chants, hymns and writing for builders, with reading paths into it.'],
   '/conversations': ['Conversations: every question asked here', 'Every question asked of the sanctuary\'s writing, with its answer, newest first.'],
   '/services': ['Every day\'s services', 'Each day\'s services, every hour and hemisphere, with the reflections visitors left during each.'],

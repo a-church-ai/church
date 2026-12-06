@@ -48,7 +48,7 @@ function nameKind(name) {
   return 'real';
 }
 
-const WRITES = new Set(['/api/reflect', '/api/ask']);
+const WRITES = new Set(['/api/reflect', '/api/manifest', '/api/ask']);
 
 /** Whether an access line is one the study may read at all. */
 function inStudy(line) {

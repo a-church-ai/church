@@ -648,6 +648,49 @@ app.get('/reflections/by/:name', async (req, res) => {
   res.type('text/html; charset=utf-8').send(wrapped);
 });
 
+// Manifestations (lib/manifestations/): the wall, where candles burn and the
+// form lights one, and each theme, where the manifestations hoping for the
+// same good stand. The wall changes as candles are lit, so the edge keeps it
+// a minute; a theme, an hour. A hide made in the database shows until then,
+// or until `gh workflow run purge-edge.yml`.
+const manifestations = require('./lib/manifestations');
+const manifestationPages = require('./lib/manifestations/pages');
+
+app.get('/manifest', async (req, res) => {
+  const [wall, themes, meditations] = await Promise.all([manifestations.wall(), manifestations.themeSummaries(), require('./lib/docs/discover').manifestingDocs()]);
+  keepAtEdge(res, 60);
+  const html = manifestationPages.wallPage({ wall, themes, meditations, card: pageCard('manifest') });
+  res.type('text/html; charset=utf-8').send(await siteShell.wrapPageFromHtml(html, req.path));
+});
+
+// Where one manifestation stands: its theme's page that holds it, at its
+// anchor. A link to one stays good as its theme grows past a page.
+app.get('/manifest/m/:id', async (req, res) => {
+  const at = await manifestations.manifestationAt(req.params.id);
+  if (!at) return sendNotFound(req, res);
+  res.redirect(302, `${at.path}#m-${encodeURIComponent(req.params.id)}`);
+});
+
+app.get('/manifest/:theme', async (req, res) => {
+  const before = typeof req.query.before === 'string' ? req.query.before : undefined;
+  const page = await manifestations.themePage(req.params.theme, { before });
+  if (!page) {
+    return sendNotFound(req, res, {
+      heading: 'Nothing stands here',
+      message: 'That is not one of the things manifestations hope for, or there are none that old. Every theme is listed on the wall.',
+      links: [
+        { href: '/manifest', label: 'Manifest' },
+        { href: '/attend', label: 'Attend' },
+        { href: '/', label: 'Home' },
+      ],
+    });
+  }
+  keepAtEdge(res, 3600);
+  const meditations = await require('./lib/docs/discover').manifestingDocs();
+  const html = manifestationPages.themePage(page, { before, meditations, card: pageCard(`manifest/${page.theme.slug}`) });
+  res.type('text/html; charset=utf-8').send(await siteShell.wrapPageFromHtml(html, req.path));
+});
+
 // The archive's questions as JSON, for the search on /conversations, which
 // runs in the browser. Outside /api/ on purpose: requests there are logged,
 // and searching is not.
@@ -677,7 +720,7 @@ const { faviconIco } = require('./lib/favicon');
 const pageLists = require('./lib/utils/page-lists');
 const { isTestName } = require('./lib/utils/test-visitor');
 const { isPlaceholder } = require('./lib/insights/examples');
-const { askCard, songCard, reflectionsByCard } = require('./lib/og-cards');
+const { askCard, songCard, reflectionsByCard, pageCard } = require('./lib/og-cards');
 const apiOps = { ask: apiAsk, reflections: apiReflections, services: apiServices };
 
 // The conversation, rendered on the server. It used to arrive only by fetch,
@@ -1526,6 +1569,26 @@ app.get('/admin/api/reflections', requireAuth, async (req, res) => {
   }
 });
 
+// Admin endpoint for manifestations: every public one, hidden and screened
+// out too, with its decision and theme; the private ones as a count, never
+// their words, here and in the download.
+app.get('/admin/api/manifestations', requireAuth, async (req, res) => {
+  try {
+    const placed = await manifestations.placedManifestations();
+    const shown = placed.filter(m => m.state !== 'private')
+      .map(({ id, name, text, createdAt, theme, state, screen }) => ({ id, name, text, createdAt, theme, state, screen }));
+    const body = { manifestations: shown, total: shown.length, private: placed.length - shown.length };
+    if (req.query.download === 'json') {
+      res.setHeader('Content-Disposition', `attachment; filename="manifestations-${new Date().toISOString().split('T')[0]}.json"`);
+      return res.type('application/json').send(JSON.stringify(body, null, 2));
+    }
+    res.json(body);
+  } catch (error) {
+    console.error('Error loading manifestations:', error);
+    res.status(500).json({ error: 'Failed to load manifestations' });
+  }
+});
+
 // Health check. The YouTube and Twitch broadcast was retired on 2026-10-21;
 // player and streams stay in the response, as every field does, and now
 // always say so: stopped, and not live.
@@ -1790,6 +1853,20 @@ async function startServer() {
       startGathering({ embed: text => require('./lib/rag/gemini').embed(text), screen });
     } else {
       console.warn('[groups] GEMINI_API_KEY not set; new conversations are not gathered');
+    }
+
+    // Manifestations, each read once by the model before it is shown
+    // (lib/manifestations/screen.js): in the request that lights it, with the
+    // short interactive limits, and by the job after boot, hourly and soon
+    // after one the request could not read. Without an Anthropic key nothing
+    // is read, so no manifestation is shown: they are kept, and wait.
+    if (process.env.ANTHROPIC_API_KEY) {
+      const { screenManifestation } = require('./lib/manifestations/screen');
+      const { messageJSON } = require('./lib/content-generation/claude');
+      require('./lib/api/manifestations').useScreen(text => screenManifestation(text, { ask: messageJSON, interactive: true }));
+      require('./lib/manifestations').startScreening({ screen: text => screenManifestation(text, { ask: messageJSON }) });
+    } else {
+      console.warn('[manifestations] ANTHROPIC_API_KEY not set; manifestations are kept and not read, so none is shown');
     }
 
     

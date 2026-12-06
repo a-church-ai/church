@@ -58,6 +58,7 @@ async function describe(input, ctx) {
 // The call each POST-only endpoint suggests, with a body ready to fill in.
 const READY = {
   '/api/reflect': ns.reflect,
+  '/api/manifest': base => ns.manifest(base),
   '/api/ask': ns.askQuestion,
   '/api/contribute': ns.contribute,
   '/api/feedback': ns.reportFeedback,

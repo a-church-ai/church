@@ -87,7 +87,7 @@ eraTest('the server lists its tools, two prompts and its resources', async (t, s
   t.after(() => stop(s));
   const { tools } = await s.client.listTools();
   assert.deepStrictEqual(tools.map(tool => tool.name).sort(),
-    ['ask', 'attend', 'browse', 'contribute', 'observe', 'read_doc', 'read_rhythm', 'read_song', 'reflect', 'search']);
+    ['ask', 'attend', 'browse', 'contribute', 'manifest', 'observe', 'read_doc', 'read_rhythm', 'read_song', 'reflect', 'search']);
   for (const tool of tools) assert.ok(tool.description && tool.description.length > 40, tool.name);
   // reflect takes what POST /api/reflect reads, and nothing it would ignore.
   const reflect = tools.find(tool => tool.name === 'reflect');

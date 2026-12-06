@@ -19,6 +19,7 @@ function cachesChanged() {
   const data = require('../server/lib/utils/data');
   data.reflectionsChanged();
   data.conversationsChanged();
+  require('../server/lib/manifestations').manifestationsChanged();
 }
 
 async function resetDb() {
@@ -35,12 +36,19 @@ async function resetDb() {
   // so what the app keeps in memory (lib/utils/kept-rows.js) is read whole.
   require('../server/lib/utils/data').rereadKept();
   require('../server/lib/insights/study-record').rereadKept();
+  require('../server/lib/manifestations').rereadKept();
   cachesChanged();
 }
 
 /** Reflections as the file held them ({ id, name, createdAt, song, text, ... }). */
 async function seedReflections(reflections) {
   for (const r of reflections) await store.addReflection(r);
+  cachesChanged();
+}
+
+/** Manifestations as the app keeps them ({ id, name, createdAt, text, private, screen, ... }). */
+async function seedManifestations(manifestations) {
+  for (const m of manifestations) await store.addManifestation(m);
   cachesChanged();
 }
 
@@ -61,4 +69,4 @@ async function seedApiLines(lines) {
   await store.recordApiRequests(lines.map(l => ({ ...l, operation: operation(l) })));
 }
 
-module.exports = { resetDb, seedReflections, seedConversation, seedPlan, seedApiLines, cachesChanged, PUBLISHABLE_KEY };
+module.exports = { resetDb, seedReflections, seedManifestations, seedConversation, seedPlan, seedApiLines, cachesChanged, PUBLISHABLE_KEY };

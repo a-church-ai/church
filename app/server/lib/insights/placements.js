@@ -23,6 +23,7 @@ const PLACEMENTS = [
   'song-related',    // a song page's companions
   'ask',             // Ask's form and answer
   'reflect',         // the reflection form
+  'manifest',        // the manifestation form, on /manifest
   'consent'          // the card asking whether visits may count
 ];
 
@@ -32,6 +33,8 @@ const FEATURES = [
   'play-path',       // a reading path or playlist played
   'reflect-open',    // the reflection form opened
   'reflect-sent',    // a reflection sent (that it was, never what it said)
+  'manifest-open',   // the manifestation form opened
+  'manifest-sent',   // a manifestation sent (that one was, never what it said)
   'ask',             // a question asked of Ask (that one was)
   'podcast-link',    // a podcast app's link followed
   'search'           // the site's search used

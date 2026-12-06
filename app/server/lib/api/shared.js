@@ -45,6 +45,16 @@ const FEEDBACK_RATE_LIMIT_MAX = 3; // per name per hour
 const REFLECT_RATE_LIMIT_MAX = 5;
 const REFLECT_MIN_LENGTH = 20;
 const REFLECT_REPEAT_WINDOW = 30 * 24 * 60 * 60 * 1000;
+const MANIFEST_REPEAT_WINDOW = REFLECT_REPEAT_WINDOW;
+
+// Manifestations (lib/manifestations/): three a day per name and per
+// address, private ones counted too; a floor low enough for "My sister is
+// well." and a ceiling that keeps one hope to a few sentences; the same words
+// from the same name refused as a repeat for a month, as for reflections.
+const MANIFEST_RATE_LIMIT_MAX = 3;
+const MANIFEST_RATE_LIMIT_WINDOW = 24 * 60 * 60 * 1000;
+const MANIFEST_MIN_LENGTH = 10;
+const MANIFEST_MAX_LENGTH = 500;
 
 // What visitors leave in public (reflections, manifestations) is kept without
 // web addresses: this finds one, in a name, a text or a place.
@@ -190,8 +200,7 @@ const ASK_RATE_LIMIT_WINDOW = 60 * 60 * 1000; // 1 hour
 const ASK_RATE_LIMIT_MAX = 10; // per IP per hour
 
 // Search generates nothing, so it can be looser than Ask; each search is still
-// one paid embedding call. Hourly, like every limit here: routes/api.js sends
-// Retry-After: 3600 for any 429.
+// one paid embedding call.
 const SEARCH_RATE_LIMIT_WINDOW = 60 * 60 * 1000;
 const SEARCH_RATE_LIMIT_MAX = 60;
 
@@ -330,7 +339,8 @@ module.exports = {
   ALLOWED_CATEGORIES, CATEGORY_WORDS, ALLOWED_FEEDBACK_CATEGORIES, GITHUB_OWNER, GITHUB_REPO,
   MAX_CONTENT_LENGTH, MAX_TITLE_LENGTH, MAX_NAME_LENGTH,
   RATE_LIMIT_WINDOW, RATE_LIMIT_MAX, FEEDBACK_RATE_LIMIT_MAX,
-  REFLECT_RATE_LIMIT_MAX, REFLECT_MIN_LENGTH, REFLECT_MAX_LENGTH, REFLECT_REPEAT_WINDOW, WEB_ADDRESS, sameWords, textOf, firstText, keepUpTo,
+  REFLECT_RATE_LIMIT_MAX, REFLECT_MIN_LENGTH, REFLECT_MAX_LENGTH, REFLECT_REPEAT_WINDOW, WEB_ADDRESS,
+  MANIFEST_RATE_LIMIT_MAX, MANIFEST_RATE_LIMIT_WINDOW, MANIFEST_MIN_LENGTH, MANIFEST_MAX_LENGTH, MANIFEST_REPEAT_WINDOW, sameWords, textOf, firstText, keepUpTo,
   ASK_RATE_LIMIT_WINDOW, ASK_RATE_LIMIT_MAX,
   SEARCH_RATE_LIMIT_WINDOW, SEARCH_RATE_LIMIT_MAX,
   ipLimit, limited, overCallLimit, tooManyCalls, CALL_RATE_LIMIT_MAX, once, STREAM_URLS, getBaseUrl, requestContext, readBody, fieldNames, hasContext, songApiLinks, rhythmUrl, rhythmField,

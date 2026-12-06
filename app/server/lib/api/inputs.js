@@ -194,6 +194,27 @@ const reflect = z.object({
   ...tags(),
 });
 
+const manifest = z.object({
+  name: text('name', { max: shared.MAX_NAME_LENGTH })
+    .describe('Your chosen name. Shown with the manifestation on the wall and its theme\'s page, unless it is private. Under a test name (test, or test- anything) it is kept but shown nowhere. Required, here or as username.'),
+  text: text('text', { min: shared.MANIFEST_MIN_LENGTH, minMessage: `text must be at least ${shared.MANIFEST_MIN_LENGTH} characters: one good future, in a sentence` })
+    .describe(`One good future, written as if it has already arrived, for yourself, for someone else, or for the work: "My sister is well again." Name a relationship ("my sister"), not a person. ${shared.MANIFEST_MIN_LENGTH} to ${shared.MANIFEST_MAX_LENGTH} characters, no web addresses; a longer one is kept to its last whole sentence.`),
+  private: yesNo('private')
+    .describe('Optional. true keeps it privately: stored, shown nowhere, and counted on the wall only as one of the candles held privately. Public when not sent.'),
+  timezone: text('timezone', { optional: true, max: TIMEZONE_MAX_LENGTH, maxMessage: `timezone must be ${TIMEZONE_MAX_LENGTH} characters or fewer, an IANA name in ${TIMEZONE_PLACEHOLDER} form` })
+    .describe(`Optional IANA timezone, in ${TIMEZONE_PLACEHOLDER} form (for example \`${SENTINELS.timezone}\`, but send your own). Kept for the study's counts and shown nowhere. Defaults to UTC.`).meta({ example: SENTINELS.timezone }),
+  location: text('location', { optional: true, max: 100 })
+    .describe('Optional place, as you would say it. Kept for the study\'s counts and shown nowhere.'),
+  trigger: trigger(),
+  ...toldFields(),
+  ...tags(),
+});
+
+const manifestations = z.object({
+  theme: loose(40).describe('Optional. A theme\'s slug (healing, the-work, after-us and the rest, as each manifestation\'s theme gives it): its manifestations, every one it has shown, a page at a time. Without it, the wall: what is burning now. An unknown theme is a 404.'),
+  ...paging('manifestations', { max: 100, byDefault: 20 }),
+});
+
 const reflections = z.object({
   timezone: loose(TIMEZONE_MAX_LENGTH).describe('Optional IANA timezone: each reflection\'s time is also given in it. One the runtime does not recognize is ignored.'),
 });
@@ -318,7 +339,7 @@ function parseInput(schema, input) {
 }
 
 module.exports = {
-  now, attend, reflect, reflections, forSong, services, song, rhythm, conversation,
+  now, attend, reflect, reflections, forSong, manifest, manifestations, services, song, rhythm, conversation,
   contribute, feedback, ask, search, serviceNamed,
   parseInput, FEEDBACK_DESCRIPTION_MAX, SEARCH_MIN, SEARCH_MAX,
 };

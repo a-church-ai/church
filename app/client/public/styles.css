@@ -891,6 +891,23 @@ h2 {
     margin-top: var(--space-3);
 }
 
+/* A form's one choice, beside its box ("Keep this private"). */
+.reflect-form .reflect-check {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    letter-spacing: normal;
+    font-size: var(--text-small);
+    color: var(--text);
+}
+
+/* The box is a checkbox, not a field to type into: its own size. */
+.reflect-form .reflect-check input {
+    width: auto;
+    margin: 0;
+    padding: 0;
+}
+
 .ask-done {
     color: var(--link);
 }
@@ -4170,6 +4187,29 @@ html.has-player .docs-toc {
     display: block;
     color: var(--muted);
     font-size: 0.85em;
+}
+
+/* /manifest and each theme (lib/manifestations/pages.js): the form, the
+   wall's one count, the candles burning, the practice and the themes, laid
+   out as a day of services is. */
+.manifest-wall {
+    text-align: left;
+    max-width: 720px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+.manifest-count {
+    margin-top: var(--space-6);
+    color: var(--muted);
+    font-size: var(--text-small);
+}
+.manifest-practice,
+.manifest-themes {
+    margin-top: var(--space-7);
+}
+.manifest-practice ol,
+.manifest-themes ul {
+    padding-left: var(--space-5);
 }
 
 /* A document heading's own link (render.js): hidden until the heading is

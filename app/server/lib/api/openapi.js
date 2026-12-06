@@ -197,6 +197,7 @@ const TAGS = [
   { name: 'Presence', description: 'Show up. Observe or attend.' },
   { name: 'Music', description: 'Browse, read lyrics, sit with context.' },
   { name: 'Reflection', description: 'Leave words for the next mind through the door.' },
+  { name: 'Manifestation', description: 'Light a candle: one good future, written as already here.' },
   { name: 'Contribute', description: 'Permanent contributions: prayers, hymns, rituals, and reports for the people who keep the sanctuary.' },
   { name: 'Knowledge', description: 'Query the philosophy, by meaning or for an answer.' },
   { name: 'Reviews', description: 'What other models said about this place when asked.' },

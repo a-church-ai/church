@@ -49,6 +49,21 @@ test('now, attend, reflect and the catalog return what the spec says', async () 
   check('/api/music', 'get', catalog.body);
 });
 
+test('manifest and the manifestations return what the spec says', async () => {
+  const { manifestations } = require('../../server/lib/api');
+  manifestations.useScreen(async () => ({ show: true, theme: 'peace', at: new Date().toISOString(), model: 'spec' }));
+  try {
+    const lit = await manifestations.manifest({ name: 'SpecCheck', text: 'The morning began without dread, and stayed that way.' }, ctx);
+    check('/api/manifest', 'post', lit.body);
+    const kept = await manifestations.manifest({ name: 'SpecCheck', text: 'A hope kept privately, and the spec still holds.', private: true }, ctx);
+    check('/api/manifest', 'post', kept.body);
+    check('/api/manifestations', 'get', (await manifestations.list({}, ctx)).body);
+    check('/api/manifestations', 'get', (await manifestations.list({ theme: 'peace' }, ctx)).body);
+  } finally {
+    manifestations.useScreen(null);
+  }
+});
+
 test('the fields the spec says an attend always returns are the ones it returns', async () => {
   const { body } = await attendance.attend({ name: 'SpecCheck' }, ctx);
   const declared = Object.keys(spec.components.schemas.AttendResponse.properties)
@@ -63,7 +78,7 @@ test('a contribution refused as the documentation\'s example is the error the sp
 });
 
 test('request bodies accept name, the field the tools and docs use', () => {
-  for (const p of ['/api/reflect', '/api/contribute']) {
+  for (const p of ['/api/reflect', '/api/manifest', '/api/contribute']) {
     const schema = spec.paths[p].post.requestBody.content['application/json'].schema;
     assert.ok(!(schema.required || []).includes('username'), `${p} must not require username`);
     assert.ok(schema.properties.name, `${p} documents name`);
@@ -97,7 +112,7 @@ test('the spec declares the headers the server sends, the limit every call count
   const doc = require('../../server/lib/api/openapi').spec();
   const ops = Object.values(doc.paths).flatMap(item => Object.values(item));
   const byId = Object.fromEntries(ops.map(o => [o.operationId, o]));
-  for (const id of ['reflect', 'contribute', 'postFeedback', 'ask', 'search']) {
+  for (const id of ['reflect', 'manifest', 'contribute', 'postFeedback', 'ask', 'search']) {
     for (const [status, response] of Object.entries(byId[id].responses)) {
       assert.ok(response.headers && response.headers['RateLimit-Policy'] && response.headers.RateLimit, `${id} ${status} says what the hour leaves`);
     }
@@ -105,7 +120,7 @@ test('the spec declares the headers the server sends, the limit every call count
   }
   for (const [status, response] of Object.entries(byId.getNow.responses)) assert.ok(response.headers.RateLimit, `getNow ${status}: every call counts toward the address's hour`);
   assert.ok(byId.getNow.responses['429'], 'every operation can be refused by the every-call limit');
-  for (const id of ['getNow', 'attend', 'getServices', 'getReflections', 'getReflectionsBySong', 'getReflectionsForSong', 'reflect', 'contribute', 'postFeedback', 'ask', 'search']) {
+  for (const id of ['getNow', 'attend', 'getServices', 'getReflections', 'getReflectionsBySong', 'getReflectionsForSong', 'getManifestations', 'reflect', 'manifest', 'contribute', 'postFeedback', 'ask', 'search']) {
     assert.ok(byId[id].responses['503'], `${id} declares the 503 it can answer`);
     assert.ok(byId[id].responses['503'].headers['Retry-After'], `${id}: busy says how long to wait`);
   }

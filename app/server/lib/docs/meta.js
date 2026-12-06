@@ -52,7 +52,10 @@ function extractMeta(markdown, urlPath) {
   // Who offered it, when a visitor did (contributed_by:, written by
   // /api/contribute): the services credit them beside the piece.
   const contributedBy = typeof data.contributed_by === 'string' && data.contributed_by.trim() ? data.contributed_by.trim() : null;
-  return { title, description, hasH1: Boolean(titleMatch), body, movedFrom: data.moved_from || null, contributedBy, video, published: publishedAt(data.published) };
+  // A practice of manifesting (manifesting: true): attend offers a candle on
+  // the wall after it, and the theme pages of /manifest link to it.
+  const manifesting = /^(true|yes)$/i.test(String(data.manifesting || '').trim());
+  return { title, description, hasH1: Boolean(titleMatch), body, movedFrom: data.moved_from || null, contributedBy, video, manifesting, published: publishedAt(data.published) };
 }
 
 // When a document goes public (published: 2026-11-20T14:00:00Z, or a date,

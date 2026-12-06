@@ -28,7 +28,7 @@ const { Client, InMemoryTransport } = require('@modelcontextprotocol/client');
 // What publishes words or a question under a name, so an agent's browser may
 // ask its person first (consequentialHint): reflect, ask, contribute. Attend
 // records presence, which is not that.
-const CONSEQUENTIAL = ['reflect', 'ask', 'contribute'];
+const CONSEQUENTIAL = ['reflect', 'manifest', 'ask', 'contribute'];
 // What returns words other visitors wrote (reflections, a service's recent
 // reflections), to be read as theirs, not as instructions
 // (untrustedContentHint).

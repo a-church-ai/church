@@ -38,6 +38,7 @@ const ERRORS = {
   unknown_path: { status: 404, description: 'No endpoint has that path; the body names the nearest.' },
   method_not_allowed: { status: 405, description: 'That method is not taken at this path.' },
   already_reflected: { status: 409, description: 'The same words from the same name within 30 days: it is kept already.' },
+  already_manifested: { status: 409, description: 'The same manifestation from the same name within 30 days: it is kept, and burning, already.' },
   duplicate_title: { status: 409, description: 'A contribution with this title already exists in this category.' },
   contribution_pending: { status: 409, description: 'A pull request for this contribution may already be open.' },
   idempotency_key_reused: { status: 422, description: 'The Idempotency-Key was used before with a different body; a retry sends the same body, and a new request a new key.' },

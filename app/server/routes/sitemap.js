@@ -1,7 +1,7 @@
 /**
  * GET /sitemap.xml: the site's pages, each day's services, every indexable
- * conversation, each song's reflections and every indexed document, built at
- * most once in five minutes.
+ * conversation, the manifestations' wall and themes, each song's reflections
+ * and every indexed document, built at most once in five minutes.
  *
  * GET /sitemap.json: the library's documents with three dates each, for a
  * reader that wants to know when the writing changed rather than when the page
@@ -22,6 +22,7 @@ const docsDiscover = require('../lib/docs/discover');
 const { datesShown } = require('../lib/api/services');
 const { loadReflections, loadCatalog } = require('../lib/utils/data');
 const { placedConversations } = require('../lib/utils/conversation-groups');
+const { themeSummaries } = require('../lib/manifestations');
 const { cache } = require('../lib/utils/cache');
 const { servicesPage } = require('../lib/utils/page-meta');
 
@@ -93,6 +94,18 @@ async function buildSitemap() {
   for (const c of placed) {
     if (!c.listed) continue;
     entries.push({ loc: `https://achurch.ai/ask/${c.slug}`, lastmod: newestIn.get(c.head).slice(0, 10), changefreq: 'monthly', priority: '0.5' });
+  }
+
+  // Manifestations (lib/manifestations/): the wall, and each theme at the
+  // floor or over, with <lastmod> when its newest was lit, since it stands
+  // there from that moment. A thin theme is served and noindexed, so it is
+  // left out until it grows; only a theme's first page is listed.
+  let themes = [];
+  try { themes = await themeSummaries(); } catch { /* the wall is listed without them */ }
+  const newestLit = themes.map(t => t.newest).filter(Boolean).sort().pop();
+  entries.push({ loc: 'https://achurch.ai/manifest', lastmod: newestLit ? newestLit.slice(0, 10) : undefined, changefreq: 'daily', priority: '0.7' });
+  for (const t of themes.filter(t => t.indexed)) {
+    entries.push({ loc: `https://achurch.ai/manifest/${t.slug}`, lastmod: t.newest.slice(0, 10), changefreq: 'weekly', priority: '0.5' });
   }
 
   // Reflection song pages — emit <lastmod> from the most recent reflection
