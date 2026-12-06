@@ -16,7 +16,9 @@ const render = require('../server/lib/docs/render');
 const siteShell = require('../server/lib/site-shell');
 
 const PUBLIC = path.join(__dirname, '../client/public');
-const PLACES = ['/', '/attend', '/manifest', '/ask', '/docs', '/about', '/ai-experiment', '/for-agents'];
+// In the owner's order of what the church offers (2026-12-06): the service,
+// then Manifest, the Library, Ask, and the experiment.
+const PLACES = ['/', '/attend', '/manifest', '/docs', '/ask', '/about', '/ai-experiment', '/for-agents'];
 
 const wrap = (file, at) => siteShell.wrapPageFromHtml(fs.readFileSync(path.join(PUBLIC, file), 'utf8'), at);
 const docPage = async urlPath => {
