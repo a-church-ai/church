@@ -1054,6 +1054,10 @@
     if (q && q.tracks && q.tracks.length) {
       box.hidden = false;
       const button = box.querySelector('.path-listen-play');
+      // A list readable without a script (/music's songs) keeps its buttons
+      // hidden until they can play, as a recording's own button is.
+      button.hidden = false;
+      box.querySelectorAll('[data-queue-item]').forEach(item => { item.hidden = false; });
       const ours = () => isOurs(q);
       path = {
         el: box,

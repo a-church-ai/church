@@ -64,7 +64,7 @@ const { renderSongBlock, renderSongSectionLinks, hymnNotes } = require('./lib/mu
 const { publishedVideo, renderVideo, videoJsonLd } = require('./lib/video/on-site');
 const { renderPathBar } = require('./lib/docs/render');
 const { nearestForSong } = require('./lib/music/companions');
-const { renderServiceListen, renderPodcasts, renderListenSections, renderRecording, SONG_CREDIT } = require('./lib/audio/markup');
+const { renderServiceListen, renderPodcasts, renderListenSections, renderRecording, trackFor, SONG_CREDIT } = require('./lib/audio/markup');
 const { renderReflectForm, renderNoteForm } = require('./lib/utils/note-form');
 const { withService } = require('./lib/service/panel');
 const { songRecordingFor } = require('./lib/audio/manifest');
@@ -958,19 +958,28 @@ app.get('/ask/:slug', async (req, res) => {
 app.get('/music', async (req, res) => {
   const { body } = await apiOps.reflections.bySong({}, apiShared.requestContext(req));
   const counts = new Map(((body && body.songs) || []).map(s => [s.slug, s.reflectionCount]));
-  const songs = await Promise.all((await loadCatalog()).map(async s => ({
-    slug: s.slug,
-    title: s.title,
-    description: await songDescription(s),
-    reflectionCount: counts.get(s.slug) || 0,
-  })));
+  // Each song with what the site's player needs to play it, once this server
+  // can serve its audio, as its own page does.
+  const songs = await Promise.all((await loadCatalog()).map(async s => {
+    const recording = songRecordingFor(s.slug);
+    return {
+      slug: s.slug,
+      title: s.title,
+      description: await songDescription(s),
+      reflectionCount: counts.get(s.slug) || 0,
+      seconds: recording && recording.seconds,
+      peaks: recording && recording.peaks,
+      track: recording && canServe(recording.file)
+        ? trackFor(recording, { title: s.title, href: `/music/${s.slug}`, category: 'music', credit: SONG_CREDIT })
+        : null,
+    };
+  }));
   const items = pageLists.renderSongList(songs);
   const playlistItems = renderPlaylistList(await listPlaylists());
   const fill = html => html
     .replace('<!-- MUSIC_JSON_LD -->', () => renderJsonLdScript(buildMusicCollectionSchema(songs,
       (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '')))
-    .replace(/<div class="reflections-song-list" id="reflections-song-list">\s*<p class="reflections-loading">Loading reflections\.\.\.<\/p>\s*<\/div>/,
-      () => `<div class="reflections-song-list" id="reflections-song-list" data-rendered="1">\n${items}\n</div>`)
+    .replace('<!-- SONGS -->', () => items)
     .replace('<!-- PLAYLISTS -->', () => playlistItems)
     .replace('<!-- READ_ALOUD -->', () => renderListenSections({ songs: false, heading: 'Read aloud' }));
   try {

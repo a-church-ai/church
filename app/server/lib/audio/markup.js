@@ -297,4 +297,4 @@ function renderListenSections({ songs: withSongs = true, heading = 'Read aloud, 
         </section>`;
 }
 
-module.exports = { renderServiceDoor, renderRecording, renderPathListen, renderListenSections, voicedBySection, listeningTime, renderServiceListen, renderPodcastFollow, renderPodcasts, trackFor, fitPeaks, clock, SONG_CREDIT, MIN_BAR, NARROW_BARS, SPOTIFY_BADGE, PIECE_NOUN };
+module.exports = { PLAY_ICON, jsonScript, renderServiceDoor, renderRecording, renderPathListen, renderListenSections, voicedBySection, listeningTime, renderServiceListen, renderPodcastFollow, renderPodcasts, trackFor, fitPeaks, clock, SONG_CREDIT, MIN_BAR, NARROW_BARS, SPOTIFY_BADGE, PIECE_NOUN };

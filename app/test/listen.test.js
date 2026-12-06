@@ -142,3 +142,34 @@ test('/attend opens on a scene: the service as its card, a rose window of the da
   assert.strictEqual(items[0].querySelector('.service-told-name').textContent, 'The season:');
   assert.ok(!items[1].querySelector('.service-told-name'), 'a line without a name is kept whole');
 });
+
+// Codex's review (2026-12-06): "The collection reads like a text catalogue.
+// Listening requires opening a song page."
+test('/music plays its songs where they are listed: one queue, a button on each song that can play, hidden until the player binds it', () => {
+  const { renderSongList } = require('../server/lib/utils/page-lists');
+  const track = (file, seconds) => ({ file, seconds, title: file, href: `/music/${file}` });
+  const html = renderSongList([
+    { slug: 'one', title: 'One', description: 'The first.', reflectionCount: 2, seconds: 200, peaks: [10, 200, 120], track: track('one.mp3', 200) },
+    { slug: 'unplayable', title: 'Unplayable', description: '', reflectionCount: 0, seconds: 100, peaks: null, track: null },
+    { slug: 'three', title: 'Three', description: '', reflectionCount: 0, seconds: 160, peaks: [80], track: track('three.mp3', 160) },
+  ]);
+  const queue = JSON.parse(/<script type="application\/json" class="path-listen-queue">([\s\S]*?)<\/script>/.exec(html)[1]);
+  assert.deepStrictEqual(queue.tracks.map(t => t.file), ['one.mp3', 'three.mp3'], 'only the songs this server can play');
+  assert.strictEqual(queue.labels.start, 'Play all the songs');
+  assert.match(html, /^<div class="music-songs" data-path-listen /, 'bound by the player as a path\'s box');
+  // Each row in the queue has its own button, numbered as the queue is, so a
+  // song the server cannot play shifts no button off its track.
+  assert.deepStrictEqual([...html.matchAll(/data-queue-item="(\d+)"/g)].map(m => m[1]), ['0', '1']);
+  assert.strictEqual((html.match(/data-queue-row/g) || []).length, 2);
+  assert.match(html, /<li class="music-song">\s*<a href="\/music\/unplayable"/, 'listed, as a link, outside the queue');
+  // Without a script the buttons stay hidden; the player shows them.
+  assert.strictEqual((html.match(/class="music-song-play"[^>]*hidden>/g) || []).length, 2);
+  assert.match(html, /class="path-listen-play music-play-all" hidden>/);
+  const player = fs.readFileSync(path.join(PUBLIC, 'site-player.js'), 'utf8');
+  assert.match(player, /button\.hidden = false;\s*box\.querySelectorAll\('\[data-queue-item\]'\)\.forEach\(item => \{ item\.hidden = false; \}\);/);
+  const css = fs.readFileSync(path.join(PUBLIC, 'styles.css'), 'utf8');
+  assert.match(css, /\.music-song-play\[hidden\],\s*\.music-songs \.music-play-all\[hidden\] \{\s*display: none;/, 'their own display does not show them');
+  // Each song says its length and its reflections, and leads to its page.
+  assert.match(html, /<span class="music-song-meta">3:20 · 2 reflections<\/span>/);
+  assert.match(html, /2 songs, about 6 min in all\./);
+});

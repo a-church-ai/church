@@ -28,12 +28,45 @@ const pathOf = url => String(url || '').replace(/^https?:\/\/[^/]+/, '');
 // what it is about. How many reflections a song has is shown quietly, after
 // that, and never decides the order: the most-answered song is not thereby
 // the one a visitor needs. songs: [{ slug, title, description, reflectionCount }].
+// /music's songs, to hear where they are listed: one queue for the site's
+// player (site-player.js binds it as a path's), "Play all the songs" and a
+// button on each song, which plays from it to the end. Each song shows its
+// own waveform, its length and the reflections left on it, and its title
+// leads to its page, with the lyrics. Without a script the buttons stay
+// hidden and the list is links. A song this server cannot play (track null)
+// is listed without a button, outside the queue.
+const SONG_BARS = 40;
 function renderSongList(songs) {
-  return songs.map(s => `<a href="/music/${escapeHtml(s.slug)}" class="reflections-song-item">`
-    + `<p class="reflections-song-title">${escapeHtml(s.title)}</p>`
-    + (s.description ? `<p class="reflections-song-preview">${escapeHtml(s.description)}</p>` : '')
-    + `<p class="reflections-song-meta">${s.reflectionCount ? `${s.reflectionCount} ${s.reflectionCount === 1 ? 'reflection' : 'reflections'}` : 'No reflections yet'}</p>`
-    + '</a>').join('\n');
+  const { PLAY_ICON, jsonScript, fitPeaks, clock, listeningTime } = require('../audio/markup');
+  const tracks = songs.filter(s => s.track).map(s => s.track);
+  const seconds = tracks.reduce((n, t) => n + t.seconds, 0);
+  let i = 0;
+  const rows = songs.map(s => {
+    const play = s.track
+      ? `<button type="button" class="music-song-play" data-queue-item="${i++}" aria-label="Play ${escapeHtml(s.title)}" hidden>${PLAY_ICON}</button>`
+      : '';
+    const wave = s.peaks && s.peaks.length
+      ? `<span class="music-song-wave" aria-hidden="true">${fitPeaks(s.peaks, SONG_BARS).map(p => `<i style="height:${Math.max(12, Math.round((p / 255) * 100))}%"></i>`).join('')}</span>`
+      : '';
+    const reflections = s.reflectionCount ? ` · ${s.reflectionCount} ${s.reflectionCount === 1 ? 'reflection' : 'reflections'}` : '';
+    return `<li class="music-song"${s.track ? ' data-queue-row' : ''}>${play}`
+      + `<a href="/music/${escapeHtml(s.slug)}" class="music-song-text"><span class="music-song-title">${escapeHtml(s.title)}</span>`
+      + (s.description ? ` <span class="music-song-preview">${escapeHtml(s.description)}</span>` : '')
+      + `</a>${wave}<span class="music-song-meta">${s.seconds ? clock(s.seconds) : ''}${reflections}</span></li>`;
+  });
+  const queue = tracks.length
+    ? `${jsonScript('path-listen-queue', { name: 'songs', title: 'The songs', href: '/music', unit: 'Song', noun: 'songs', labels: { start: 'Play all the songs', pause: 'Pause the songs', resume: 'Resume the songs' }, tracks })}
+          <div class="music-songs-head">
+            <button type="button" class="path-listen-play music-play-all" hidden>${PLAY_ICON}<span>Play all the songs</span></button>
+            <p class="music-songs-note">${tracks.length} ${tracks.length === 1 ? 'song' : 'songs'}, about ${listeningTime(seconds)} in all.</p>
+          </div>`
+    : '';
+  return `<div class="music-songs" data-path-listen data-placement="music-list">
+          ${queue}
+          <ol class="music-song-list">
+            ${rows.join('\n            ')}
+          </ol>
+        </div>`;
 }
 
 function renderRecentConversations(conversations) {
