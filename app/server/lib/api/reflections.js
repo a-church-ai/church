@@ -4,7 +4,7 @@
 
 const crypto = require('crypto');
 const store = require('../db');
-const { loadCatalog, loadReflections, reflectionsChanged, isQuietlyHidden, isHiddenReflection, FORTY_EIGHT_HOURS } = require('../utils/data');
+const { loadCatalog, loadReflections, reflectionsChanged, isQuietlyHidden, isHidden, FORTY_EIGHT_HOURS } = require('../utils/data');
 const { isTestName } = require('../utils/test-visitor');
 const { serviceFor, entryAt } = require('../service/serve');
 const { storedService, isDate, VARIANTS } = require('../service/filed');
@@ -466,13 +466,13 @@ async function reflect(input, ctx) {
       service: { date: filed.date, slot: slotHours(filed.slot), variant: filed.variant, page: servicesPage(filed.date, ctx.baseUrl) },
       // Its place on the page of everything left under its name, to share.
       // Not given for one that is not shown.
-      ...(isHiddenReflection(reflection) ? {} : { page: reflectionsByPage(reflection.name, reflection.id, ctx.baseUrl) }),
+      ...(isHidden(reflection) ? {} : { page: reflectionsByPage(reflection.name, reflection.id, ctx.baseUrl) }),
       live_feed: '48h',
       archive: currentSlug ? `${ctx.baseUrl}/music/${currentSlug}` : `${ctx.baseUrl}/music`,
       message: `${text === sentText
         ? 'Your reflection is held.'
         : `Your reflection is held, its first ${text.length} of ${sentText.length} characters: a reflection is kept up to ${REFLECT_MAX_LENGTH}.`}${isQuietlyHidden(reflection)
-        // Quietly hidden (hidden-reflections.json, quiet): no error to invite
+        // Quietly hidden (hidden.json, quiet): no error to invite
         // a new name, and no claim that it will be shown.
         ? ''
         : isTestName(name)

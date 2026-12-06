@@ -1,7 +1,7 @@
 const path = require('path');
-const crypto = require('crypto');
 const { isWithdrawn, isIndexable } = require('./conversation-quality');
 const { isTestName } = require('./test-visitor');
+const { isHidden, isQuietlyHidden } = require('./hidden');
 const { safeReadJSON } = require('./safe-json');
 const presence = require('./presence');
 const { cache } = require('./cache');
@@ -40,35 +40,13 @@ async function loadCompanions() {
   return safeReadJSON(COMPANIONS_FILE, { songs: {} });
 }
 
-// Reflections hidden (hidden-reflections.json), and those a test visitor left
-// (./test-visitor.js). Filtered here, where every reader loads reflections, so
-// a hidden reflection is gone from the whole site; the reflect write path
-// keeps the record in the database all the same.
-const HIDDEN = require('./hidden-reflections.json');
-const HIDDEN_REFLECTIONS = new Set(HIDDEN.hidden.map(h => h.id));
-
-// The list's quiet entries: hashes of whole names and of single words, so the
-// public file names no one (hidden-reflections.json, quiet.$comment).
-const QUIET_NAMES = new Set(HIDDEN.quiet.names);
-const QUIET_WORDS = new Set(HIDDEN.quiet.words);
-const sha256 = s => crypto.createHash('sha256').update(s).digest('hex');
-const wordsOf = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').match(/[\p{L}\p{N}]+/gu) || [];
-const isQuietlyHidden = r => {
-  if (!r) return false;
-  const nameWords = wordsOf(r.name);
-  return QUIET_NAMES.has(sha256(nameWords.join(' ')))
-    || nameWords.concat(wordsOf(r.text)).some(w => QUIET_WORDS.has(sha256(w)));
-};
-
-const isHiddenReflection = r => HIDDEN_REFLECTIONS.has(r && r.id) || isTestName(r && r.name) || isQuietlyHidden(r);
-
 // Every reflection a visitor can see, oldest first: hidden and test ones left
 // out here, where every reader loads them, so a hidden reflection is gone from
 // the whole site. Held for a minute and refreshed once at a time (./cache.js);
 // a new reflection clears it (reflectionsChanged), so it shows at once. Each
 // refresh reads only what is new (./kept-rows.js), not the whole table.
 const kept = keptRows({ all: () => store.allReflections(), since: from => store.reflectionsSince(from), count: () => store.reflectionCount() });
-const reflectionsCache = cache({ name: 'reflections', ttl: 60 * 1000, load: async () => (await kept.load()).filter(r => !isHiddenReflection(r)) });
+const reflectionsCache = cache({ name: 'reflections', ttl: 60 * 1000, load: async () => (await kept.load()).filter(r => !isHidden(r)) });
 
 async function loadReflections() {
   return reflectionsCache.get();
@@ -172,7 +150,7 @@ async function readConversationList() {
 
 module.exports = {
   INSIGHTS_DIR,
-  isHiddenReflection,
+  isHidden,
   isQuietlyHidden,
   loadCatalog,
   loadCompanions,

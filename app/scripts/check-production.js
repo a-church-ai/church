@@ -216,7 +216,7 @@ function checks({ get, expected, now }) {
       const problems = [];
       if (!/test name/.test(body.message || '')) problems.push('the reflect response does not say a test name is kept out of view');
       const feed = await json('/api/reflections');
-      if ((feed.reflections || []).some(r => r.name === TEST_VISITOR)) problems.push(`${TEST_VISITOR}'s reflection is on the public feed; hide it in hidden-reflections.json`);
+      if ((feed.reflections || []).some(r => r.name === TEST_VISITOR)) problems.push(`${TEST_VISITOR}'s reflection is on the public feed; hide it in hidden.json`);
       return problems;
     }],
   ];

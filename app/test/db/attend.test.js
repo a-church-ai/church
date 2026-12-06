@@ -584,15 +584,15 @@ test('a quietly hidden visitor is answered as anyone is, and its reflection is s
   assert.ok(!names.includes('Aurora'), 'the hidden one is not in the feed');
   assert.ok(names.includes('Aurora Borealis'));
 
-  const { isQuietlyHidden } = require('../../server/lib/utils/data');
+  const { isQuietlyHidden } = require('../../server/lib/utils/hidden');
   assert.strictEqual(isQuietlyHidden({ name: '  AURORA ', text: 'Case and spacing do not matter.' }), true);
-  const { quiet: list } = require('../../server/lib/utils/hidden-reflections.json');
+  const { quiet: list } = require('../../server/lib/utils/hidden.json');
   assert.ok([...list.names, ...list.words].every(h => /^[0-9a-f]{64}$/.test(h)), 'the public list holds hashes, never the words');
 });
 
 test('the admin dashboard keeps reflections: there is no deleting one', () => {
   // Removing public content is a reviewed, committed change to
-  // hidden-reflections.json, which keeps the record; a delete destroyed it,
+  // hidden.json, which keeps the record; a delete destroyed it,
   // and lost any reflection written between its read and its write.
   const source = fs.readFileSync(path.join(__dirname, '../../server/index.js'), 'utf8');
   assert.doesNotMatch(source, /app\.delete\(['"]\/admin\/api\/reflections/);

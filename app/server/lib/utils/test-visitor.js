@@ -5,7 +5,7 @@
  * what it leaves is written as anyone's would be, so a test exercises the real
  * path. It is kept out of what the sanctuary shows: its reflections leave no
  * mark on the reflections pages, feeds, day pages or the digest the planner
- * hears (./data.js isHiddenReflection), it is not counted among the souls
+ * hears (./hidden.js isHidden), it is not counted among the souls
  * present (./presence.js), and its conversations are listed nowhere and not
  * indexed (./data.js, ./conversation-quality.js).
  *

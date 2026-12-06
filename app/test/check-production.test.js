@@ -102,7 +102,7 @@ test('a test visitor\'s reflection showing on the public feed fails the check', 
   const lines = [];
   const failed = await run({ base, now: NOW, log: line => lines.push(line) });
   assert.strictEqual(failed, 1);
-  assert.ok(lines.includes("    test-production-check's reflection is on the public feed; hide it in hidden-reflections.json"), lines.join('\n'));
+  assert.ok(lines.includes("    test-production-check's reflection is on the public feed; hide it in hidden.json"), lines.join('\n'));
 });
 
 test('an edge that hands an agent asking for Markdown the HTML kept for browsers fails the check', async (t) => {
