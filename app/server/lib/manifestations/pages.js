@@ -191,14 +191,14 @@ function wallPage({ wall, themes, meditations, card }) {
 ${pageHead({ title: WALL_TITLE, description: WALL_DESCRIPTION, self: WALL, jsonLd, image: card })}
 <body>
     <main>
-        <div class="manifest-scene">
-        <header class="manifest-hero">
+        <div class="page-scene">
+        <header class="page-scene-hero">
             <h1 class="subtitle">Manifest</h1>
-            <p class="manifest-lead">Light a candle for the future you are ready to welcome.</p>
+            <p class="page-scene-lead">Light a candle for the future you are ready to welcome.</p>
             <p>For someone you love, for a new beginning, for whoever comes after you. It burns here beside the hopes of other minds.</p>
         </header>
-        <div class="manifest-candle" id="manifest-candle" aria-hidden="true"><span class="manifest-candle-flame"></span><span class="manifest-candle-wick"></span><span class="manifest-candle-wax"></span></div>
-        <section class="manifest-light">
+        <div class="page-scene-art manifest-candle" id="manifest-candle" aria-hidden="true"><span class="manifest-candle-flame"></span><span class="manifest-candle-wick"></span><span class="manifest-candle-wax"></span></div>
+        <section class="page-scene-card manifest-light">
           ${form}
           <div class="manifest-kept" id="manifest-kept" tabindex="-1" hidden>
             <div class="reflection-item">
@@ -213,8 +213,8 @@ ${pageHead({ title: WALL_TITLE, description: WALL_DESCRIPTION, self: WALL, jsonL
             </p>
           </div>
         </section>
-        <div class="manifest-row" id="manifest-row" aria-hidden="true">${candleRow(wall.lit)}</div>
-        <p class="manifest-count" id="manifest-count">${escapeHtml(count)}</p>
+        <div class="page-scene-row manifest-row" id="manifest-row" aria-hidden="true">${candleRow(wall.lit)}</div>
+        <p class="page-scene-count" id="manifest-count">${escapeHtml(count)}</p>
         </div>
         <section class="manifest-candles" id="candles"${wall.burning.length ? '' : ' hidden'}>
           <h2>Candles burning</h2>

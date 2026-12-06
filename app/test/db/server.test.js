@@ -692,6 +692,17 @@ test('one address may make 600 calls an hour, REST and MCP together; the next is
   assert.strictEqual((await fetch(`${base}/api/now`, { headers: { 'x-forwarded-for': '203.0.113.181' } })).status, 200);
 });
 
+// /ask's scene says how many writings an answer draws on, counted by the
+// search index's own rule, so the number on the page is the index's.
+test('/ask arrives with its shelf filled, counting what the search index reads', async () => {
+  const html = await (await fetch(`${base}/ask`)).text();
+  assert.doesNotMatch(html, /<!-- ASK_SHELF -->/);
+  const { isServedFile } = require('../../server/lib/rag/corpus');
+  const docs = (await require('../../server/lib/docs/discover').listAllDocs()).filter(d => isServedFile(`docs/${d.docsRelPath}`));
+  const songs = await require('../../server/lib/utils/data').loadCatalog();
+  assert.match(html, new RegExp(`Answers draw on ${docs.length} documents and the words of ${songs.length} songs\\.`));
+});
+
 // The Content-Security-Policy (server/index.js CSP), from 2026-11-20: the
 // site monitor graded the headers B for its absence. Each page's own script
 // moved to a file, so a policy without 'unsafe-inline' for scripts holds.

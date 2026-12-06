@@ -559,10 +559,11 @@ app.get('/admin', (req, res) => {
 // Serve conversations listing page
 // /ask and /music render their lists on the server (see
 // lib/utils/page-lists.js); /conversations lists every indexable conversation.
-async function sendPageWithList(req, res, publicName, placeholder, listHtml) {
+async function sendPageWithList(req, res, publicName, placeholder, listHtml, more = []) {
   try {
-    const html = (await fs.readFile(path.join(__dirname, '../client/public/', publicName), 'utf8'))
+    let html = (await fs.readFile(path.join(__dirname, '../client/public/', publicName), 'utf8'))
       .replace(placeholder, () => listHtml);
+    for (const [at, filled] of more) html = html.replace(at, () => filled);
     res.type('text/html; charset=utf-8').send(await siteShell.wrapPageFromHtml(html, req.path));
   } catch (err) {
     console.error(`Error rendering ${publicName}:`, err.message);
@@ -570,12 +571,21 @@ async function sendPageWithList(req, res, publicName, placeholder, listHtml) {
   }
 }
 
+// /ask: its scene's shelf says how many writings an answer draws on, counted
+// by the search index's own rule (rag/corpus.js isServedFile): the documents
+// the site serves and public now, and the songs, whose words are read too.
 app.get('/ask', async (req, res) => {
-  const { body } = await apiOps.ask.recent({}, apiShared.requestContext(req));
+  const [{ body }, docs, songs] = await Promise.all([
+    apiOps.ask.recent({}, apiShared.requestContext(req)),
+    docsDiscover.listAllDocs(),
+    loadCatalog(),
+  ]);
   const items = pageLists.renderRecentConversations((body && body.conversations) || []);
+  const documents = docs.filter(d => isServedFile(`docs/${d.docsRelPath}`)).length;
   sendPageWithList(req, res, 'ask.html',
     /<div class="ask-list" id="ask-list">\s*<p class="ask-list-loading">Loading conversations\.\.\.<\/p>\s*<\/div>/,
-    `<div class="ask-list" id="ask-list" data-rendered="1">\n${items}\n</div>\n            <p class="ask-list-all"><a href="/conversations">Every conversation</a></p>`);
+    `<div class="ask-list" id="ask-list" data-rendered="1">\n${items}\n</div>\n            <p class="ask-list-all"><a href="/conversations">Every conversation</a></p>`,
+    [['<!-- ASK_SHELF -->', pageLists.renderAskShelf({ documents, songs: songs.length })]]);
 });
 
 // Every indexable conversation, paged with `before` like a song's reflections.
@@ -715,6 +725,7 @@ const { placedConversations, conversationAt, groupOf, startGathering } = require
 const AnswerFormat = require('../client/public/answer-format.js');
 const { linkedCitations, citedPages } = require('./lib/docs/links');
 const docsDiscover = require('./lib/docs/discover');
+const { isServedFile } = require('./lib/rag/corpus');
 const { renderServiceDoor } = require('./lib/audio/markup');
 const { faviconIco } = require('./lib/favicon');
 const pageLists = require('./lib/utils/page-lists');

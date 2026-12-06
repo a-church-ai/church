@@ -72,6 +72,22 @@
 
     try { nameInput.value = localStorage.getItem('ask_name') || ''; } catch (e) { /* storage blocked */ }
 
+    // The question box holds several lines: Enter sends, Shift+Enter begins
+    // a new line, and a key that ends an input method's composition (Chinese,
+    // Japanese) sends nothing.
+    input.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || e.shiftKey || e.isComposing || e.keyCode === 229) return;
+      e.preventDefault();
+      if (form.requestSubmit) form.requestSubmit(); else submit.click();
+    });
+
+    // While the answer is written, the page's scene reads (styles.css
+    // .is-reading): the book's light and the shelf's spines in turn.
+    var scene = doc.getElementById('ask-scene');
+    function reading(on) {
+      if (scene) scene.classList.toggle('is-reading', on);
+    }
+
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
       var question = input.value.trim();
@@ -81,7 +97,8 @@
       try { localStorage.setItem('ask_name', name === 'Visitor' ? '' : name); } catch (err) { /* storage blocked */ }
 
       submit.disabled = true;
-      show('Thinking...', 'thinking');
+      reading(true);
+      show('Reading the sanctuary\u2019s writings\u2026', 'thinking');
 
       try {
         var res = await fetch('/api/ask', {
@@ -96,6 +113,7 @@
           try { detail = await res.json(); } catch (err) { /* non-JSON error */ }
           show(failureText(res.status, detail), 'error');
           submit.disabled = false;
+          reading(false);
           return;
         }
         var data = await res.json();
@@ -108,6 +126,7 @@
       } catch (err) {
         show('Could not reach the sanctuary. Try again.', 'error');
         submit.disabled = false;
+        reading(false);
       }
     });
   }

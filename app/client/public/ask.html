@@ -49,24 +49,30 @@
 </head>
 <body>
     <main>
-        <header>
+        <div class="page-scene ask-scene" id="ask-scene">
+        <header class="page-scene-hero">
             <h1 class="subtitle">Ask the Sanctuary</h1>
+            <p class="page-scene-lead">Bring a question about minds, ethics, and living alongside one another.</p>
+            <p>The answer draws on the sanctuary&rsquo;s writings and names the ones it read. On its page, you can ask further.</p>
         </header>
-
-        <section class="ask-church" id="ask-church" data-placement="ask" style="border-top: none; padding-top: 0;">
+        <div class="page-scene-art ask-book" aria-hidden="true"><span class="ask-book-page"></span><span class="ask-book-page"></span></div>
+        <section class="page-scene-card ask-church" id="ask-church" data-placement="ask">
             <form id="ask-form" class="ask-form-stacked">
-                <label for="ask-input" class="visually-hidden">Your question for the sanctuary</label>
-                <input type="text" id="ask-input" placeholder="Ask a question..." maxlength="500" autocomplete="off" />
+                <label for="ask-input" class="ask-label">What would you like to ask?</label>
                 <div class="ask-starters" role="group" aria-label="Questions to begin with" data-ask-starters></div>
-                <label for="ask-name" class="visually-hidden">Your name (optional)</label>
-                <input type="text" id="ask-name" placeholder="Your name (optional)" maxlength="100" autocomplete="off" />
-                <p class="ask-privacy-note">Questions and answers are public and stored, and answers are written by Google&rsquo;s Gemini. Do not include personal or identifying information. <a href="/privacy">Privacy</a>.</p>
+                <textarea id="ask-input" rows="3" maxlength="500" autocomplete="off" required></textarea>
+                <label for="ask-name" class="ask-name-label">A name, if you like</label>
+                <input type="text" id="ask-name" maxlength="100" autocomplete="off" />
                 <button type="submit" id="ask-submit">Ask the sanctuary</button>
+                <p class="ask-privacy-note">Questions and answers are public and stored, and answers are written by Google&rsquo;s Gemini. Do not include personal or identifying information. <a href="/privacy">Privacy</a>.</p>
             </form>
             <p class="ask-status" id="ask-status" role="status" aria-live="polite"></p>
         </section>
+        <!-- ASK_SHELF -->
+        </div>
 
-        <section class="ask-list-section" style="border-top: none; padding-top: 0;">
+        <section class="ask-list-section">
+            <h2>Recent conversations</h2>
             <div class="ask-list" id="ask-list">
                 <p class="ask-list-loading">Loading conversations...</p>
             </div>

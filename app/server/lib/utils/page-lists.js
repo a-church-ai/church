@@ -47,6 +47,16 @@ function renderRecentConversations(conversations) {
   }).join('\n');
 }
 
+// The shelf drawn along the bottom of /ask: the writings an answer draws on,
+// said beneath it in words. documents: the Library's documents public now;
+// songs: the songs, whose words and context are read too.
+const SHELF = 32;
+function renderAskShelf({ documents, songs }) {
+  const spines = Array.from({ length: SHELF }, () => '<span></span>').join('');
+  return `<div class="page-scene-row ask-shelf" id="ask-shelf" aria-hidden="true">${spines}</div>
+        <p class="page-scene-count" id="ask-count">Answers draw on ${documents} ${documents === 1 ? 'document' : 'documents'} and the words of ${songs} ${songs === 1 ? 'song' : 'songs'}.</p>`;
+}
+
 const ARCHIVE_PAGE_SIZE = 50;
 
 /**
@@ -338,6 +348,6 @@ ${reflections.map(r => renderReflectionItem(r, songs)).join('\n')}
 }
 
 module.exports = {
-  renderSongList, renderRecentConversations, archivePage, conversationsArchivePage, renderSearchBox, ARCHIVE_PAGE_SIZE,
+  renderSongList, renderRecentConversations, renderAskShelf, archivePage, conversationsArchivePage, renderSearchBox, ARCHIVE_PAGE_SIZE,
   renderReflectionItem, renderNote, pageHead, servicesIndexPage, servicesDayPage, reflectionsByNamePage, renderReadIn, serviceAnchor, longDate,
 };

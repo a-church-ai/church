@@ -217,7 +217,7 @@ test('the wall page: the form with its one choice, the count with private candle
   // A candle to see before any burn, out until the visitor's is kept; the
   // place folded away; one line under the button; and the panel the
   // visitor's own candle stands in once kept, empty and hidden until then.
-  assert.match(html, /<div class="manifest-candle" id="manifest-candle" aria-hidden="true">/);
+  assert.match(html, /<div class="page-scene-art manifest-candle" id="manifest-candle" aria-hidden="true">/);
   assert.doesNotMatch(html, /manifest-candle[^"]*is-lit/, 'the candle is out until the visitor lights theirs');
   assert.match(html, /<details class="note-place">\s*<summary>Add a place<\/summary>\s*<label for="manifest-place">/);
   assert.match(html, /<p class="note-footnote">No account needed\.<\/p>/);
@@ -227,7 +227,7 @@ test('the wall page: the form with its one choice, the count with private candle
   assert.match(html, /<label for="manifest-text">What future are you welcoming\?<\/label>/);
   // The row of candles in the scene: one lit for each burning, private ones
   // too, the rest waiting, and the count beneath it in words.
-  const row = html.match(/<div class="manifest-row" id="manifest-row" aria-hidden="true">([\s\S]*?)<\/div>/);
+  const row = html.match(/<div class="page-scene-row manifest-row" id="manifest-row" aria-hidden="true">([\s\S]*?)<\/div>/);
   assert.ok(row, 'the row is drawn');
   assert.strictEqual((row[1].match(/<span /g) || []).length, 32);
   assert.strictEqual((row[1].match(/class="is-lit"/g) || []).length, Math.min(wall.lit, 32));
@@ -238,7 +238,7 @@ test('the wall page: the form with its one choice, the count with private candle
   assert.match(empty, /<section class="manifest-candles" id="candles" hidden>/);
   assert.doesNotMatch(empty.match(/id="manifest-row"[^>]*>([\s\S]*?)<\/div>/)[1], /is-lit/);
   assert.match(empty, /No candles are burning yet\. The first is yours to light\./);
-  assert.match(html, /<p class="manifest-count" id="manifest-count">/);
+  assert.match(html, /<p class="page-scene-count" id="manifest-count">/);
   const steps = [...html.matchAll(/<details class="manifest-step">\s*<summary>[\s\S]*?<span class="manifest-step-name">([^<]+)<\/span>/g)].map(m => m[1]);
   assert.deepStrictEqual(steps, ['Choose one future', 'Enter it for a moment', 'Let the feeling come before the reason', 'Give it words', 'Leave it with us', 'Then release your hold', 'When you return']);
   const leave = html.indexOf('Leave it with us</span>');

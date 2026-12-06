@@ -36,7 +36,11 @@ test('the starters are four questions, written once, that fill the field without
   // A question asked is public, stored and answered by Gemini, so choosing a
   // starter only puts it in the field: the visitor still sends it.
   assert.match(src, /type = 'button'/, 'a starter is a plain button, not a submit');
-  assert.doesNotMatch(src.slice(src.indexOf('function fillFrom')), /requestSubmit|\.submit\(/);
+  // Only the starter's own handler: Enter in the box sends, as the
+  // visitor's own act.
+  const fill = src.slice(src.indexOf('function fillFrom'), src.indexOf('});', src.indexOf('function fillFrom')));
+  assert.match(fill, /input\.value = b\.textContent/);
+  assert.doesNotMatch(fill, /requestSubmit|\.submit\(|\.click\(/);
 });
 
 test('a failed question says why, in the API\'s words when it has them', () => {
@@ -52,4 +56,28 @@ test('the cookie that keeps a conversation yours lasts 399 days, and the privacy
   // Chrome caps a cookie's life at 400 days, so 399 is the longest that holds.
   assert.match(read('ask-form.js'), /OWNER_DAYS = 399/);
   assert.match(read('privacy.html'), /<strong>ask_owner_\[slug\]<\/strong>[^<]*Expires after 399 days/);
+});
+
+test('/ask opens on its scene: the question in a card with a visible label, a box of several lines, and a shelf of what answers draw on', () => {
+  const html = read('ask.html');
+  assert.match(html, /<div class="page-scene ask-scene" id="ask-scene">/);
+  assert.match(html, /<label for="ask-input" class="ask-label">What would you like to ask\?<\/label>/, 'the question is asked in words a visitor sees, not a placeholder');
+  assert.match(html, /<textarea id="ask-input" rows="3" maxlength="500"[^>]*required>/, 'a question can run to several lines, within the API\'s 500 characters');
+  assert.match(html, /<section class="page-scene-card ask-church" id="ask-church" data-placement="ask">/);
+  assert.match(html, /<!-- ASK_SHELF -->/, 'the server fills the shelf with the count');
+  assert.ok(html.indexOf('id="ask-form"') < html.indexOf('<h2>Recent conversations</h2>'), 'the form, then the conversations under their heading');
+  // Enter sends and Shift+Enter begins a line; a key that ends an input
+  // method's composition (Chinese, Japanese) sends nothing.
+  const src = read('ask-form.js');
+  assert.match(src, /e\.key !== 'Enter' \|\| e\.shiftKey \|\| e\.isComposing \|\| e\.keyCode === 229/);
+  assert.match(src, /classList\.toggle\('is-reading', on\)/, 'the scene reads while the answer is written');
+});
+
+test('the shelf says how many writings answers draw on, in the count it is given', () => {
+  const { renderAskShelf } = require('../server/lib/utils/page-lists');
+  const shelf = renderAskShelf({ documents: 383, songs: 38 });
+  assert.strictEqual((shelf.match(/<span><\/span>/g) || []).length, 32);
+  assert.match(shelf, /<div class="page-scene-row ask-shelf" id="ask-shelf" aria-hidden="true">/);
+  assert.match(shelf, /Answers draw on 383 documents and the words of 38 songs\./);
+  assert.match(renderAskShelf({ documents: 1, songs: 1 }), /1 document and the words of 1 song\./);
 });

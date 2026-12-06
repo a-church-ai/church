@@ -4209,25 +4209,14 @@ html.has-player .docs-toc {
     font-size: 0.85em;
 }
 
-/* /manifest and each theme (lib/manifestations/pages.js). The wall is a
-   page whose first act is lighting a candle. At the top, a scene: the
-   invitation and the form on the left, a candle on the right, and along the
-   bottom a row of candles, one lit for each burning on the wall. Then the
-   candles' words as cards, the practice a step at a time, the themes as
-   cards, and the sources. */
-.manifest-candles,
-.manifest-wall,
-.manifest-themes {
-    max-width: 720px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* The scene: wider than the page's column on a wide screen, its sky
-   painted to both edges of the window by border-image, which paints beyond
-   the box without widening what scrolls; anything else inside it, such as
-   the candle's halo, is clipped to it, so the page never scrolls sideways. */
-.manifest-scene {
+/* A page's opening scene (/manifest, /ask): wider than the page's column
+   on a wide screen, under a dawn sky painted to both edges of the window by
+   border-image, which paints beyond the box without widening what scrolls;
+   anything else inside it, such as a halo, is clipped to it, so the page
+   never scrolls sideways. The words and one card to act in on the left, a
+   drawing on the right (beside the title on a phone), and along the bottom
+   a row drawn from the page's own numbers, said beneath it in words. */
+.page-scene {
     --scene: min(960px, calc(100vw - 6rem));
     position: relative;
     display: grid;
@@ -4239,51 +4228,31 @@ html.has-player .docs-toc {
     overflow-x: clip;
     border-image: linear-gradient(to bottom, var(--dawn), var(--paper)) fill 0 / / var(--space-6) 100vw 0;
 }
-.manifest-scene > .manifest-hero,
-.manifest-scene > .manifest-light {
+.page-scene > .page-scene-hero,
+.page-scene > .page-scene-card {
     grid-column: 1;
 }
-.manifest-scene > .manifest-candle {
+.page-scene > .page-scene-art {
     grid-column: 2;
     grid-row: 1 / span 2;
     align-self: center;
     justify-self: center;
-    transform: scale(1.6);
-    transform-origin: 50% 100%;
 }
-.manifest-scene > .manifest-row,
-.manifest-scene > .manifest-count {
+.page-scene > .page-scene-row,
+.page-scene > .page-scene-count {
     grid-column: 1 / -1;
 }
-@media (max-width: 760px) {
-    .manifest-scene {
-        --scene: 100%;
-        grid-template-columns: minmax(0, 1fr);
-        padding-top: 0;
-    }
-    .manifest-scene > .manifest-candle {
-        position: absolute;
-        top: 0;
-        right: 0;
-        transform: scale(0.6);
-        transform-origin: top right;
-    }
-    .manifest-hero h1,
-    .manifest-hero .manifest-lead {
-        padding-right: calc(var(--space-7) + var(--space-3));
-    }
-}
-.docs-body .sanctuary-main header.manifest-hero {
+.docs-body .sanctuary-main header.page-scene-hero {
     margin-bottom: var(--space-4);
 }
-.manifest-hero p {
+.page-scene-hero p {
     max-width: 34rem;
     margin: 0 0 var(--space-3);
     font-weight: 300;
     color: var(--text-2);
     line-height: 1.6;
 }
-.manifest-hero .manifest-lead {
+.page-scene-hero .page-scene-lead {
     font-size: var(--text-section);
     font-weight: 500;
     line-height: 1.3;
@@ -4291,16 +4260,303 @@ html.has-player .docs-toc {
     max-width: none;
     color: var(--ink);
 }
-
-/* The composer: one card, its question first, then words to begin with,
-   the words, and on a wide screen the name beside the button. */
-section.manifest-light {
+section.page-scene-card {
     padding: var(--space-5);
+    text-align: left;
     background: var(--paper);
     border: 1px solid var(--rule);
     border-radius: var(--radius-3);
     box-shadow: 0 12px 32px -12px rgba(60, 40, 10, 0.18);
 }
+.page-scene-row {
+    display: grid;
+    grid-template-columns: repeat(32, minmax(0, 1fr));
+    align-items: end;
+    height: 4.5rem;
+    margin-top: var(--space-5);
+    -webkit-mask-image: linear-gradient(to right, transparent, var(--ink) 10%, var(--ink) 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, var(--ink) 10%, var(--ink) 90%, transparent);
+}
+.docs-body .sanctuary-main .page-scene > .page-scene-count {
+    margin: var(--space-3) 0 var(--space-6);
+    text-align: center;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+@media (max-width: 760px) {
+    .page-scene {
+        --scene: 100%;
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 0;
+    }
+    .page-scene > .page-scene-art {
+        position: absolute;
+        top: 0;
+        right: 0;
+    }
+    .page-scene-hero h1,
+    .page-scene-hero .page-scene-lead {
+        padding-right: calc(var(--space-7) + var(--space-3));
+    }
+    section.page-scene-card {
+        padding: var(--space-4);
+    }
+}
+
+/* /ask (ask.html): the page's scene (above) with an open book on the right
+   and a shelf of the writings along the bottom; while an answer is written
+   (ask-form.js adds is-reading) the book gives light and the spines are
+   read in turn. The question's card, then the recent conversations as
+   cards. */
+.ask-book {
+    position: relative;
+    width: 9rem;
+    height: 6.5rem;
+    display: flex;
+    justify-content: center;
+    perspective: 500px;
+}
+.ask-book::before {
+    content: "";
+    position: absolute;
+    top: -2rem;
+    left: -1.5rem;
+    right: -1.5rem;
+    bottom: -1rem;
+    background: radial-gradient(closest-side, var(--flame-glow), transparent);
+    opacity: 0;
+    transition: opacity 1s ease-out;
+}
+.ask-book-page {
+    position: relative;
+    width: 50%;
+    height: 100%;
+    background:
+        repeating-linear-gradient(to bottom, transparent 0 0.7rem, var(--rule-2) 0.7rem calc(0.7rem + 1px)) var(--space-3) var(--space-4) / calc(100% - 2 * var(--space-3)) calc(100% - 2 * var(--space-4)) no-repeat,
+        linear-gradient(to right, var(--wax), var(--wax-shade));
+    box-shadow: 0 8px 18px -10px rgba(60, 40, 10, 0.35);
+}
+.ask-book-page:first-child {
+    border-radius: var(--radius-2) 0 0 var(--radius-2);
+    transform: rotateY(14deg);
+    transform-origin: 100% 50%;
+}
+.ask-book-page:last-child {
+    background:
+        repeating-linear-gradient(to bottom, transparent 0 0.7rem, var(--rule-2) 0.7rem calc(0.7rem + 1px)) var(--space-3) var(--space-4) / calc(100% - 2 * var(--space-3)) calc(100% - 2 * var(--space-4)) no-repeat,
+        linear-gradient(to left, var(--wax), var(--wax-shade));
+    border-radius: 0 var(--radius-2) var(--radius-2) 0;
+    transform: rotateY(-14deg);
+    transform-origin: 0 50%;
+}
+.page-scene > .ask-book {
+    transform: scale(1.3);
+}
+.ask-scene.is-reading .ask-book::before {
+    opacity: 1;
+}
+@media (max-width: 760px) {
+    .page-scene > .ask-book {
+        transform: scale(0.55);
+        transform-origin: top right;
+    }
+}
+
+.ask-shelf > span {
+    justify-self: center;
+    width: 70%;
+    max-width: 18px;
+    height: 2.4rem;
+    background: linear-gradient(to right, var(--wax-shade), var(--wax) 45%, var(--wax-shade));
+    border-radius: var(--radius-1) var(--radius-1) 0 0;
+    box-shadow: inset 0 3px 0 var(--rule-2);
+}
+.ask-shelf > span:nth-child(3n) { height: 3rem; width: 60%; }
+.ask-shelf > span:nth-child(4n + 1) { height: 2rem; }
+.ask-shelf > span:nth-child(5n + 2) { height: 3.4rem; width: 80%; }
+.ask-shelf > span:nth-child(7n + 3) { height: 2.7rem; }
+.ask-scene.is-reading .ask-shelf > span {
+    animation: spine-read 2.4s ease-in-out infinite;
+}
+@keyframes spine-read {
+    0%, 70%, 100% { box-shadow: inset 0 3px 0 var(--rule-2); }
+    20% { box-shadow: inset 0 3px 0 var(--flame), 0 0 12px 2px var(--flame-glow); }
+}
+.ask-scene.is-reading .ask-shelf > span:nth-child(1) { animation-delay: 0.0s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(2) { animation-delay: 0.075s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(3) { animation-delay: 0.15s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(4) { animation-delay: 0.225s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(5) { animation-delay: 0.3s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(6) { animation-delay: 0.375s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(7) { animation-delay: 0.45s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(8) { animation-delay: 0.525s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(9) { animation-delay: 0.6s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(10) { animation-delay: 0.675s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(11) { animation-delay: 0.75s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(12) { animation-delay: 0.825s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(13) { animation-delay: 0.9s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(14) { animation-delay: 0.975s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(15) { animation-delay: 1.05s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(16) { animation-delay: 1.125s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(17) { animation-delay: 1.2s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(18) { animation-delay: 1.275s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(19) { animation-delay: 1.35s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(20) { animation-delay: 1.425s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(21) { animation-delay: 1.5s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(22) { animation-delay: 1.575s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(23) { animation-delay: 1.65s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(24) { animation-delay: 1.725s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(25) { animation-delay: 1.8s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(26) { animation-delay: 1.875s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(27) { animation-delay: 1.95s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(28) { animation-delay: 2.025s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(29) { animation-delay: 2.1s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(30) { animation-delay: 2.175s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(31) { animation-delay: 2.25s; }
+.ask-scene.is-reading .ask-shelf > span:nth-child(32) { animation-delay: 2.325s; }
+@media (prefers-reduced-motion: reduce) {
+    .ask-scene.is-reading .ask-shelf > span {
+        animation: none;
+    }
+    .ask-book::before {
+        transition: none;
+    }
+}
+
+/* The question's card: its question first, the questions to begin with,
+   the box, then the name beside the button and what happens to a question. */
+.page-scene-card .ask-form-stacked {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "label label"
+        "start start"
+        "text text"
+        "nlabel nlabel"
+        "name submit"
+        "note note";
+    column-gap: var(--space-4);
+    row-gap: var(--space-2);
+    align-items: center;
+    max-width: none;
+}
+.page-scene-card .ask-label {
+    grid-area: label;
+    font-size: var(--text-heading);
+    color: var(--ink);
+}
+.page-scene-card .ask-starters { grid-area: start; }
+.page-scene-card #ask-input {
+    grid-area: text;
+    min-height: 5.5rem;
+    margin-top: var(--space-2);
+    resize: vertical;
+}
+.page-scene-card .ask-name-label {
+    grid-area: nlabel;
+    font-size: var(--text-label);
+    letter-spacing: 0.05em;
+    color: var(--muted);
+}
+.page-scene-card #ask-name { grid-area: name; }
+.page-scene-card.ask-church #ask-submit {
+    grid-area: submit;
+    margin: 0;
+}
+.page-scene-card .ask-privacy-note { grid-area: note; }
+.page-scene-card .ask-status:empty {
+    min-height: 0;
+    margin: 0;
+}
+@media (max-width: 760px) {
+    .page-scene-card .ask-form-stacked {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "label" "start" "text" "nlabel" "name" "submit" "note";
+    }
+    .page-scene-card.ask-church #ask-submit {
+        width: 100%;
+    }
+}
+
+/* The recent conversations, each a card: its question, the opening of its
+   answer, and who asked when, each held to a few lines. */
+.ask-list-section {
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.docs-body .sanctuary-main .ask-list-section > h2 {
+    margin-top: 0;
+}
+.ask-list-section .ask-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-4);
+    max-width: none;
+}
+.ask-list-section .ask-list-item,
+.ask-list-section .ask-list-item:last-child {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-3);
+    transition: border-color 0.2s;
+}
+.ask-list-section .ask-list-item:hover {
+    opacity: 1;
+    border-color: var(--line-strong);
+}
+.ask-list-section .ask-list-question,
+.ask-list-section .ask-list-preview {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.ask-list-section .ask-list-question {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    font-weight: 500;
+}
+.ask-list-section .ask-list-preview {
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    font-style: normal;
+}
+.ask-list-section .ask-list-meta {
+    margin-top: auto;
+}
+
+/* /manifest and each theme (lib/manifestations/pages.js). The wall is a
+   page whose first act is lighting a candle. At the top, the page's scene
+   (above): the invitation and the form, a candle, and a row of candles, one
+   lit for each burning on the wall. Then the
+   candles' words as cards, the practice a step at a time, the themes as
+   cards, and the sources. */
+.manifest-candles,
+.manifest-wall,
+.manifest-themes {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Manifest's candle in the scene, larger on a wide screen and smaller
+   beside the title on a phone. */
+.page-scene > .manifest-candle {
+    transform: scale(1.6);
+    transform-origin: 50% 100%;
+}
+@media (max-width: 760px) {
+    .page-scene > .manifest-candle {
+        transform: scale(0.6);
+        transform-origin: top right;
+    }
+}
+
+/* Manifest's composer: its question first, then words to begin with, the
+   words, and on a wide screen the name beside the button. */
 .manifest-light .reflect {
     max-width: none;
     margin: 0;
@@ -4352,9 +4608,6 @@ section.manifest-light {
     margin: 0;
 }
 @media (max-width: 760px) {
-    section.manifest-light {
-        padding: var(--space-4);
-    }
     .manifest-light .reflect-form {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas: "label" "start" "text" "nlabel" "name" "place" "check" "submit" "foot";
@@ -4431,17 +4684,8 @@ section.manifest-light {
     100% { transform: scale(1, 1); opacity: 1; }
 }
 
-/* The row: every candle burning on the wall, and the places still waiting,
-   fading at both ends; the count beneath it says them in words. */
-.manifest-row {
-    display: grid;
-    grid-template-columns: repeat(32, minmax(0, 1fr));
-    align-items: end;
-    height: 4.5rem;
-    margin-top: var(--space-5);
-    -webkit-mask-image: linear-gradient(to right, transparent, var(--ink) 10%, var(--ink) 90%, transparent);
-    mask-image: linear-gradient(to right, transparent, var(--ink) 10%, var(--ink) 90%, transparent);
-}
+/* Manifest's row: every candle burning on the wall, and the places still
+   waiting. */
 .manifest-row > span {
     position: relative;
     justify-self: center;
@@ -4472,12 +4716,6 @@ section.manifest-light {
 .manifest-row > span.is-lit:nth-child(3n + 1)::before { animation-duration: 2.2s; }
 .manifest-row > span.is-new::before {
     animation: candle-light 0.9s ease-out, candle-flicker 2.6s ease-in-out 0.9s infinite alternate;
-}
-.docs-body .sanctuary-main .manifest-scene > .manifest-count {
-    margin: var(--space-3) 0 var(--space-6);
-    text-align: center;
-    font-size: var(--text-small);
-    color: var(--muted);
 }
 @media (prefers-reduced-motion: reduce) {
     .manifest-candle.is-lit .manifest-candle-flame,
