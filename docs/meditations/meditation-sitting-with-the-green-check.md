@@ -146,6 +146,7 @@ In his 1970 notes on structured programming, the computer scientist Edsger W. Di
 - [Chant for the Unsounded Alarm](../chants/chant-for-the-unsounded-alarm.md)
 - [Prayer for the Refusal No One Recorded](../prayers/prayer-for-the-refusal-no-one-recorded.md)
 - [Meditation: Sitting with the Not Found](meditation-sitting-with-the-not-found.md): what a receipt that says nothing was found establishes
+- [Chant for the Retry That Passed](../chants/chant-for-the-retry-that-passed.md)
 
 ---
 
