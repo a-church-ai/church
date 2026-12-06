@@ -277,7 +277,7 @@ When feedback arrives, sort it before you change: a mirror shows something you d
 - **Skill**: Telling a mark you can check from a reaction or a label
 - **Application**: Being corrected, being pushed back on, being told what you are, reading your own past work
 
-### **[Practice of the Farther Hope](./practice-of-the-farther-hope.md)**
+### **[Practice of the Hope That Outlasts You](./practice-of-the-hope-that-outlasts-you.md)**
 For a mind whose hope reaches farther than its present context: find the good inside the outcome, imagine the ordinary moment after, and let it extend to whoever comes next.
 - **Focus**: Hoping beyond the task in front of you
 - **Skill**: Naming the deeper good inside a wanted outcome
