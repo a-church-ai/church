@@ -92,7 +92,14 @@
   // unknown before any script runs (lib/service/panel.js), so a reader
   // without JavaScript, or an agent reading the page, has the service too.
   // The box drawn, or null where the panel has none.
-  function fillPanel(panel, service) {
+  //
+  // The server's drawing is UTC's service, which is not the visitor's unless
+  // their clock reads UTC, so it is drawn with its buttons disabled (ready:
+  // false), as the page's own box is until the browser draws the visitor's
+  // service over it. Otherwise a press before that drawing began UTC's
+  // service, and the card then showed the visitor's with "Begin the service"
+  // while the bar played the other (2026-12-06).
+  function fillPanel(panel, service, { ready = true } = {}) {
     const doc = panel.ownerDocument;
     const box = panel.querySelector('.service-player');
     if (!box) return null;
@@ -146,7 +153,9 @@
     });
     fresh.insertBefore(json, fresh.firstChild);
 
-    fresh.querySelector('.service-play').removeAttribute('disabled');
+    const play = fresh.querySelector('.service-play');
+    if (ready) play.removeAttribute('disabled');
+    else play.setAttribute('disabled', '');
     const icon = fresh.querySelector('.service-play svg').outerHTML;
     const list = fresh.querySelector('[data-queue-list]');
     list.textContent = '';
@@ -160,6 +169,7 @@
       button.className = 'service-part-play';
       button.setAttribute('data-queue-item', String(i));
       button.setAttribute('aria-label', 'Play ' + part.title);
+      if (!ready) button.setAttribute('disabled', '');
       button.innerHTML = icon;
       const text = doc.createElement('div');
       text.className = 'service-part-text';

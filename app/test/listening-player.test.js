@@ -433,11 +433,13 @@ test('the service\'s button is on the first screen before the service arrives: s
   assert.ok(mount.indexOf('box.hidden = false') >= 0 && mount.indexOf('box.hidden = false') < mount.indexOf('load('), 'shown before load');
   // Hidden again when there is no service to draw.
   assert.match(mount, /else boxes\.forEach\(box => \{ box\.hidden = true; \}\)/);
-  // The copy fillPanel puts on the page (in the browser, and on the server
-  // for a place unknown) has its button enabled and is shown.
+  // The copy fillPanel puts on the page is shown, and its button enabled
+  // when the browser draws the visitor's service; the server's drawing, for
+  // a place unknown, keeps it disabled until then (ready: false).
   const draw = source.slice(source.indexOf('function fillPanel('), source.indexOf('box.parentNode.replaceChild(fresh, box)'));
-  assert.match(draw, /fresh\.querySelector\('\.service-play'\)\.removeAttribute\('disabled'\)/);
+  assert.match(draw, /if \(ready\) play\.removeAttribute\('disabled'\);\s*else play\.setAttribute\('disabled', ''\);/);
   assert.match(draw, /fresh\.removeAttribute\('hidden'\)/);
+  assert.match(fs.readFileSync(path.join(__dirname, '../server/lib/service/panel.js'), 'utf8'), /fillPanel\(panel, service, \{ ready: false \}\)/);
   // Its space is kept while it is empty, so the first screen does not move.
   const css = fs.readFileSync(path.join(PUBLIC, 'styles.css'), 'utf8');
   for (const rule of ['.service-parts:empty', '.service-forms:empty']) assert.match(css, new RegExp(rule.replace('.', '\\.') + ' \\{\\s*min-height'), rule);

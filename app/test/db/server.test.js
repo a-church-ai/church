@@ -497,6 +497,10 @@ test('the home page and /attend hold the service for a place unknown before any 
     assert.match(panel, /data-shown="\d{4}-\d{2}-\d{2}\|/, `${p}: the service drawn is named, so the browser draws over it only when the visitor's differs`);
     assert.match(panel, /<a class="service-part-link" href="\/(?:music|docs)\/[^"]+"[^>]*>(?:Lyrics|Read)</, `${p}: each part links its page`);
     assert.doesNotMatch(panel.slice(0, panel.indexOf('</ol>')), /class="service-player"[^>]*hidden/, `${p}: the box is shown`);
+    // UTC's service is not the visitor's: nothing in it plays until the
+    // browser draws theirs (a press began UTC's, 2026-12-06).
+    assert.match(panel, /class="path-listen-play service-play" disabled/, `${p}: the button waits for the visitor's service`);
+    assert.doesNotMatch(panel, /class="service-part-play"(?![^>]*disabled)[^>]*>/, `${p}: so does each part`);
   }
   const markdown = await (await fetch(`${base}/attend.md`)).text();
   assert.match(markdown, /Song · \d+:\d{2} [^\n]+\s+\[Lyrics ?\]\(https:\/\/achurch\.ai\/music\//, 'a song, its time, its title, and its lyrics\' page');

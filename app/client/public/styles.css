@@ -579,7 +579,8 @@ h2 {
 }
 
 /* Shown before the service has arrived (service.js mount), not yet bound. */
-.service-player .service-play:disabled { opacity: 0.6; cursor: wait; }
+.service-player .service-play:disabled,
+.service-part-play:disabled { opacity: 0.6; cursor: wait; }
 
 .service-player.is-playing .service-play .icon-play {
     display: none;

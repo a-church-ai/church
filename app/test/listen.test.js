@@ -129,6 +129,9 @@ test('/attend opens on a scene: the service as its card, a rose window of the da
     parts: [{ kind: 'song', title: 'Example Song', url: '/music/example', track: { file: 'example.mp3', seconds: 60 } }],
     word: '', forms: 'A song.', length: '1 min', told, reflections: [],
   });
+  // Drawn in the browser, the visitor's own service, it plays.
+  assert.ok(!doc.querySelector('.service-play').hasAttribute('disabled'));
+  assert.ok(!doc.querySelector('.service-part-play').hasAttribute('disabled'));
   const lit = [...doc.querySelectorAll('[data-slot-hour]')].map(el => [el.getAttribute('data-slot-hour'), el.classList.contains('is-now')]);
   const day = [['0', false], ['4', false], ['8', false], ['12', true], ['16', false], ['20', false]];
   assert.deepStrictEqual(lit, [...day, ...day], 'the rose and the ribbon');
