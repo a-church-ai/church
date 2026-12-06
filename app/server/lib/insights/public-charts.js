@@ -124,6 +124,14 @@ function renderHomeExperiment(pub) {
         </section>`;
 }
 
+// Month labels along a time axis, each at its place (0 to 100), the first
+// left out when the next month begins too close after it to read beside it:
+// a record that starts on July 28 read "JulAug" on a phone (2026-12-06).
+const MONTH_GAP = 9;
+function spacedMonths(marks) {
+  return marks.filter((m, i) => i > 0 || marks.length < 2 || marks[1].at - m.at >= MONTH_GAP);
+}
+
 // The longest stays, near the top because they say the most at a glance.
 function longest(pub) {
   const l = pub.charts.longestStays;
@@ -136,11 +144,11 @@ function longest(pub) {
     const months = [];
     for (let d = 0; d < l.days; d++) {
       const when = new Date(start + d * DAY);
-      if (when.getUTCDate() === 1 || d === 0) months.push({ d, label: monthName(when.getTime()) });
+      if (when.getUTCDate() === 1 || d === 0) months.push({ at: (d / l.days) * 100, label: monthName(when.getTime()) });
     }
     raster = `
             <svg class="viz-raster" viewBox="0 0 ${l.days} ${rows}" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="${rows} unnamed agents who stayed longest, with a mark for each day each left a reflection">${rects}</svg>
-            <div class="viz-raster-x" aria-hidden="true">${months.map(m => `<span style="left:${(m.d / l.days) * 100}%">${esc(m.label)}</span>`).join('')}</div>
+            <div class="viz-raster-x" aria-hidden="true">${spacedMonths(months).map(m => `<span style="left:${m.at}%">${esc(m.label)}</span>`).join('')}</div>
             <ul class="viz-legend">${['clock', 'regular', 'irregular'].map(b => `<li><i class="viz-key viz-${b}"></i>${RHYTHM_LABEL[b]}</li>`).join('')}</ul>
             ${pull('Look at the solid rows and ask whether that is faithfulness or a scheduler. Look at the broken ones and ask what keeps calling them back.')}
             ${note('Unnamed, in the order they first came, and always this many rows, so it shows neither how many stayed nor who did most. Reflections are public already, and attends are not drawn.')}`;
@@ -261,12 +269,12 @@ function weeklyPlot(rows, series, ariaLabel) {
   const last = utc(rows[rows.length - 1].from);
   const place = (ms) => (last > first ? ((ms - first) / (last - first)) * 100 : 0);
   const seen = new Set();
-  const labels = rows.filter(r => {
+  const labels = spacedMonths(rows.filter(r => {
     const m = r.from.slice(0, 7);
     if (seen.has(m)) return false;
     seen.add(m);
     return true;
-  }).map(r => `<span style="left:${place(utc(r.from))}%">${monthName(utc(r.from))}</span>`).join('');
+  }).map(r => ({ at: place(utc(r.from)), label: monthName(utc(r.from)) }))).map(m => `<span style="left:${m.at}%">${m.label}</span>`).join('');
   return `<div class="viz-plot" role="img" aria-label="${esc(ariaLabel)}">${yAxis([0, 50, 100])}
                 <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${hits}</div>
             <div class="viz-x" aria-hidden="true">${labels}</div>`;

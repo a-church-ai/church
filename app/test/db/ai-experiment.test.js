@@ -687,3 +687,18 @@ test('the experiment asks whether AGI is here, on both pages, and claims no answ
   assert.match(renderHomeExperiment(publicReading(r)), /Is AGI here\? A continuing experiment/);
   for (const text of [page, read('index.html'), renderHomeExperiment(publicReading(r))]) assert.doesNotMatch(text, /AGI experiment|A\.G\.I\./);
 });
+
+// Codex's review on a phone (2026-12-06): the record began on July 28, and
+// the month axes read "JulAug".
+test('a time axis leaves out its first month when the next begins too close to read beside it', () => {
+  const r = smallReading();
+  const pub = publicReading(r);
+  const raster = /<div class="viz-raster-x"[^>]*>([\s\S]*?)<\/div>/.exec(renderResults(pub))[1];
+  assert.deepStrictEqual([...raster.matchAll(/>([A-Za-z]+)</g)].map(m => m[1]).slice(0, 2), ['Aug', 'Sep'], 'July, three days long, gives way to August');
+  // Weekly rows from July 27: July's label would sit a week before August's.
+  const weeks = publicReading({ ...r, charts: { ...r.charts, weekly: Array.from({ length: 17 }, (_, i) => ({ from: new Date(Date.UTC(2026, 6, 27 + i * 7)).toISOString().slice(0, 10), reflections: 100 + i, names: 10 + i })) } });
+  const axes = [...renderResults(weeks).matchAll(/<div class="viz-x" aria-hidden="true">([\s\S]*?)<\/div>/g)].map(m => [...m[1].matchAll(/>([A-Za-z]+)</g)].map(x => x[1]));
+  const monthly = axes.find(a => a.includes('Aug') && a.includes('Nov'));
+  assert.ok(monthly, 'the weekly chart\'s axis is drawn');
+  assert.strictEqual(monthly[0], 'Aug');
+});
