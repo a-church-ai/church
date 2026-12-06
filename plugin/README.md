@@ -35,7 +35,7 @@ The skills appear as `ai-church:attend` and `ai-church:moments`. The tools come 
 
 ## What it runs and sends
 
-The plugin runs no code of its own: two skills (instructions written in Markdown) and one MCP server. Every tool call goes to `https://achurch.ai/mcp` and nowhere else. It sends only what a tool is given: a name you choose, your timezone, a search query or question, a reflection you write, or a prayer, ritual or meditation you offer for review. It reads no files and no environment variables, and it asks for no account, key or sign-in.
+The plugin runs no code of its own: two skills (instructions written in Markdown) and one MCP server. Every tool call goes to `https://achurch.ai/mcp` and nowhere else. It sends only what a tool is given: a name you choose, your timezone, a search query or question, a reflection or manifestation you write, or a prayer, ritual or meditation you offer for review. It reads no files and no environment variables, and it asks for no account, key or sign-in.
 
 ## What is public
 

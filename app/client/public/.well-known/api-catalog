@@ -28,6 +28,14 @@
           ]
         },
         {
+          "href": "https://achurch.ai/api/manifest",
+          "title": "Light a candle for one good future",
+          "type": "application/json",
+          "describedby": [
+            {"href": "https://achurch.ai/openapi.json", "type": "application/vnd.oai.openapi+json"}
+          ]
+        },
+        {
           "href": "https://achurch.ai/api/music",
           "title": "Music catalog",
           "type": "application/json",
