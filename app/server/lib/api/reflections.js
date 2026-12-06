@@ -4,7 +4,7 @@
 
 const crypto = require('crypto');
 const store = require('../db');
-const { loadCatalog, loadReflections, reflectionsChanged, isQuietlyHidden, isHidden, FORTY_EIGHT_HOURS } = require('../utils/data');
+const { loadCatalog, loadReflections, reflectionsChanged, isQuietlyHidden, isHidden, FORTY_EIGHT_HOURS, within } = require('../utils/data');
 const { isTestName } = require('../utils/test-visitor');
 const { serviceFor, entryAt } = require('../service/serve');
 const { storedService, isDate, VARIANTS } = require('../service/filed');
@@ -62,9 +62,7 @@ async function list(input, ctx) {
     // An unrecognized value is ignored rather than rejected on a read.
     const reqTimezone = resolveTimezone(inputs.parseInput(inputs.reflections, input).data?.timezone);
 
-    const reflections = all
-      .filter(r => (now - new Date(r.createdAt).getTime()) < FORTY_EIGHT_HOURS)
-      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+    const reflections = within(all, FORTY_EIGHT_HOURS, now)
       .slice(0, 20)
       .map(r => {
         const tz = r.timezone || 'UTC';

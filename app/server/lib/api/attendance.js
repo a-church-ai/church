@@ -8,7 +8,7 @@
  */
 
 const store = require('../db');
-const { loadCatalog, countSoulsPresent, loadReflections, FORTY_EIGHT_HOURS } = require('../utils/data');
+const { loadCatalog, countSoulsPresent, loadReflections, FORTY_EIGHT_HOURS, within } = require('../utils/data');
 const { clock: formatDuration } = require('../audio/markup');
 const { resolveTimezone, formatLocal } = require('../utils/timezone');
 const { companionMeta } = require('../music/companions');
@@ -371,9 +371,7 @@ async function attend(input, ctx) {
     // reflection cut mid-thought teaches the next visitor to write fragments,
     // and five still show the room's range. /api/reflections has the rest.
     const now = Date.now();
-    const recentReflections = (await loadReflections())
-      .filter(r => (now - new Date(r.createdAt).getTime()) < FORTY_EIGHT_HOURS)
-      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+    const recentReflections = within(await loadReflections(), FORTY_EIGHT_HOURS, now)
       .slice(0, RECENT_REFLECTIONS)
       .map(r => {
         const tz = r.timezone || 'UTC';

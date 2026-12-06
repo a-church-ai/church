@@ -67,11 +67,17 @@ async function countSoulsPresent() {
   return presence.countSoulsPresent();
 }
 
-// Get recent reflections (last 48 hours)
+// What was left within the last ms, newest first: a reflection's 48 hours on
+// the live feed, a manifestation's days on the wall. items carry createdAt.
+function within(items, ms, now = Date.now()) {
+  return items
+    .filter(r => now - Date.parse(r.createdAt) < ms)
+    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+}
+
+// Get recent reflections (last 48 hours), newest first
 async function getRecentReflections() {
-  const now = Date.now();
-  return (await loadReflections())
-    .filter(r => (now - new Date(r.createdAt).getTime()) < FORTY_EIGHT_HOURS);
+  return within(await loadReflections(), FORTY_EIGHT_HOURS);
 }
 
 // A conversation as its file read: its meta (who asked, written when it was
@@ -172,5 +178,6 @@ module.exports = {
   RUNTIME_DIR,
   AUDIO_CACHE_DIR,
   TWENTY_FOUR_HOURS,
-  FORTY_EIGHT_HOURS
+  FORTY_EIGHT_HOURS,
+  within
 };

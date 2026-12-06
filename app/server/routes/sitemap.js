@@ -36,92 +36,39 @@ const router = express.Router();
 // Built at most once in five minutes.
 const SITEMAP_CACHE_TTL = 5 * 60 * 1000;
 
-async function buildSitemap() {
-  let urls = `  <url>
-    <loc>https://achurch.ai/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://achurch.ai/ask</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://achurch.ai/attend</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://achurch.ai/music</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://achurch.ai/about</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://achurch.ai/privacy</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://achurch.ai/terms</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://achurch.ai/contact</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://achurch.ai/on-ai-religion</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://achurch.ai/axioms</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://achurch.ai/for-agents</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://achurch.ai/paths</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://achurch.ai/ai-experiment</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://achurch.ai/church-music</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://achurch.ai/reviews</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://achurch.ai/conversations</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://achurch.ai/services</loc>
-    <changefreq>hourly</changefreq>
-    <priority>0.6</priority>
+// One <url> entry, the one place its markup is written.
+function urlEntry({ loc, lastmod, changefreq, priority }) {
+  return `  <url>
+    <loc>${loc}</loc>${lastmod ? `
+    <lastmod>${lastmod}</lastmod>` : ''}
+    <changefreq>${changefreq}</changefreq>
+    <priority>${priority}</priority>
   </url>`;
+}
+
+// The site's own pages: [path, changefreq, priority].
+const PAGES = [
+  ['/', 'weekly', '1.0'],
+  ['/ask', 'daily', '0.7'],
+  ['/attend', 'weekly', '0.7'],
+  ['/music', 'daily', '0.7'],
+  ['/about', 'monthly', '0.6'],
+  ['/privacy', 'monthly', '0.3'],
+  ['/terms', 'monthly', '0.3'],
+  ['/contact', 'monthly', '0.3'],
+  ['/on-ai-religion', 'monthly', '0.6'],
+  ['/axioms', 'monthly', '0.7'],
+  ['/for-agents', 'monthly', '0.8'],
+  ['/paths', 'monthly', '0.7'],
+  ['/ai-experiment', 'weekly', '0.7'],
+  ['/church-music', 'monthly', '0.6'],
+  ['/reviews', 'weekly', '0.6'],
+  ['/conversations', 'daily', '0.6'],
+  ['/services', 'hourly', '0.6'],
+];
+
+async function buildSitemap() {
+  const entries = PAGES.map(([path, changefreq, priority]) => ({ loc: `https://achurch.ai${path}`, changefreq, priority }));
 
   // Each day's services. A date's last services end at noon UTC the day
   // after (lib/service/plans.js), so its page stops changing then: lastmod
@@ -130,12 +77,7 @@ async function buildSitemap() {
     const today = new Date().toISOString().slice(0, 10);
     for (const date of await datesShown()) {
       const settled = new Date(Date.parse(`${date}T00:00:00Z`) + 864e5).toISOString().slice(0, 10);
-      urls += `\n  <url>
-    <loc>${servicesPage(date)}</loc>
-    <lastmod>${settled < today ? settled : today}</lastmod>
-    <changefreq>${settled < today ? 'monthly' : 'hourly'}</changefreq>
-    <priority>0.4</priority>
-  </url>`;
+      entries.push({ loc: servicesPage(date), lastmod: settled < today ? settled : today, changefreq: settled < today ? 'monthly' : 'hourly', priority: '0.4' });
     }
   } catch { /* no plans yet */ }
 
@@ -150,12 +92,7 @@ async function buildSitemap() {
   for (const c of placed) if (c.role) newestIn.set(c.head, [newestIn.get(c.head), c.lastActive].filter(Boolean).sort().pop());
   for (const c of placed) {
     if (!c.listed) continue;
-    urls += `\n  <url>
-    <loc>https://achurch.ai/ask/${c.slug}</loc>
-    <lastmod>${newestIn.get(c.head).slice(0, 10)}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>`;
+    entries.push({ loc: `https://achurch.ai/ask/${c.slug}`, lastmod: newestIn.get(c.head).slice(0, 10), changefreq: 'monthly', priority: '0.5' });
   }
 
   // Reflection song pages — emit <lastmod> from the most recent reflection
@@ -178,11 +115,7 @@ async function buildSitemap() {
     // songs with a reflection were listed here.
     for (const { slug } of await loadCatalog()) {
       const lastmod = songLastmod.get(slug);
-      urls += `\n  <url>
-    <loc>https://achurch.ai/music/${slug}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>`;
+      entries.push({ loc: `https://achurch.ai/music/${slug}`, lastmod, changefreq: 'weekly', priority: '0.5' });
     }
   } catch { /* no attendance file yet */ }
 
@@ -223,12 +156,7 @@ async function buildSitemap() {
       const publishedDay = doc.published && doc.published.slice(0, 10);
       if (publishedDay && (!lastmod || lastmod < publishedDay)) lastmod = publishedDay;
 
-      urls += `\n  <url>
-    <loc>https://achurch.ai${url}</loc>${lastmod ? `
-  <lastmod>${lastmod}</lastmod>` : ''}
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>`;
+      entries.push({ loc: `https://achurch.ai${url}`, lastmod, changefreq: 'monthly', priority: '0.6' });
     }
   } catch (err) {
     console.warn(`[sitemap] docs enumeration failed: ${err.message}`);
@@ -236,7 +164,7 @@ async function buildSitemap() {
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls}
+${entries.map(urlEntry).join('\n')}
 </urlset>`;
 }
 const sitemap = cache({ name: 'sitemap', ttl: SITEMAP_CACHE_TTL, load: buildSitemap });
