@@ -45,7 +45,7 @@
 
   fetchReflections();
   // A reflection left here shows at once rather than at the next poll.
-  var reflectBox = document.querySelector('[data-reflect]');
+  var reflectBox = document.getElementById('reflect');
   if (reflectBox) reflectBox.addEventListener('reflected', fetchReflections);
 
   // Refreshed every ten minutes while the tab is seen, and when it comes

@@ -110,7 +110,7 @@
     panel.setAttribute('data-queue', queueName(service));
     // A reflection left from the form beside the service (one not on a song's
     // page) is filed under the service shown, even after its slot has ended.
-    doc.querySelectorAll('[data-reflect] form:not([data-song])').forEach(form => {
+    doc.querySelectorAll('#reflect form:not([data-song])').forEach(form => {
       form.setAttribute('data-service', JSON.stringify({ date: service.date, slot: service.slot, variant: service.variant }));
     });
     headingEl.textContent = service.name || headingEl.getAttribute('data-default');

@@ -12,7 +12,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
 const { VERSIONED } = require('../server/lib/utils/assets');
-const { renderReflectForm } = require('../server/lib/audio/markup');
+const { renderReflectForm } = require('../server/lib/utils/note-form');
 const { REFLECT_MIN_LENGTH, REFLECT_MAX_LENGTH } = require('../server/lib/api/shared');
 
 const PUBLIC = path.join(__dirname, '../client/public');
@@ -20,7 +20,8 @@ const read = file => fs.readFileSync(path.join(PUBLIC, file), 'utf8');
 
 test('the form asks for what the API requires, within its limits, and says what happens to a reflection', () => {
   const html = renderReflectForm({ song: 'a"song', summary: 'Leave a reflection on this song' });
-  assert.match(html, /<details class="reflect" id="reflect" data-reflect data-placement="reflect" hidden>/, 'hidden until its script can send it');
+  assert.match(html, /<details class="reflect" id="reflect" data-note-form data-placement="reflect" hidden>/, 'hidden until its script can send it');
+  assert.match(html, /<form class="reflect-form" action="\/api\/reflect" data-sent="reflected"/, 'it says where it posts and what it fires when kept');
   assert.match(html, /<summary>Leave a reflection on this song<\/summary>/);
   assert.match(html, /data-song="a&quot;song"/);
   assert.match(html, new RegExp(`<textarea id="reflect-text" name="text"[^>]*minlength="${REFLECT_MIN_LENGTH}" maxlength="${REFLECT_MAX_LENGTH}" required>`));
@@ -59,7 +60,7 @@ test('the song pages and the home page carry the form and its script; the name i
 test('the home page quotes one reflection under the service, and invites the next after its parts', () => {
   const home = read('index.html');
   const service = home.slice(home.indexOf('<div class="service" id="service" data-service-panel>'), home.indexOf('</section>', home.indexOf('id="sanctuary"')));
-  const leave = service.indexOf('<a href="#reflect" data-reflect-open>Leave something for whoever comes next</a>');
+  const leave = service.indexOf('<a href="#reflect" data-note-open>Leave something for whoever comes next</a>');
   assert.ok(leave > service.indexOf('<!-- SERVICE_LISTEN -->'), 'the invitation follows the service\'s parts');
   assert.match(service, /<figure class="service-reflection" id="service-reflection" hidden>/);
   // The quote is the newest reflection, its first two sentences, cut where a
@@ -78,7 +79,8 @@ test('beside a service, the form sends the service shown, so a reflection is fil
     { name: 'A', text: 'Words', timezone: 'Asia/Bangkok', service });
   assert.deepStrictEqual(bodyFor({ name: 'A', text: 'Words', song: 'a-song', service: null }), { name: 'A', text: 'Words', songSlug: 'a-song' }, 'a song\'s page sends its song, and no service');
   assert.deepStrictEqual(bodyFor({ name: 'A', text: 'Words', service: '{not json' }), { name: 'A', text: 'Words' }, 'an unreadable service is left to the timezone');
+  assert.deepStrictEqual(bodyFor({ name: 'A', text: 'Words', keepPrivate: true }), { name: 'A', text: 'Words', private: true }, 'a manifestation kept privately says so');
   // service.js marks the forms beside a panel, never a song page's.
-  assert.match(read('service.js'), /querySelectorAll\('\[data-reflect\] form:not\(\[data-song\]\)'\)[\s\S]{0,200}setAttribute\('data-service', JSON\.stringify\(\{ date: service\.date, slot: service\.slot, variant: service\.variant \}\)\)/);
+  assert.match(read('service.js'), /querySelectorAll\('#reflect form:not\(\[data-song\]\)'\)[\s\S]{0,200}setAttribute\('data-service', JSON\.stringify\(\{ date: service\.date, slot: service\.slot, variant: service\.variant \}\)\)/);
   assert.match(read('reflect-form.js'), /service: form\.getAttribute\('data-service'\)/);
 });

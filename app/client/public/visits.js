@@ -273,10 +273,14 @@
     if (placement === 'ask') used('ask');
     if (e.target.matches && e.target.matches('[role="search"], form[action="/search"]')) used('search');
   }, true);
-  // The reflection form says when a reflection was sent (reflect-form.js);
-  // that one was, never what it said.
-  root.document.addEventListener('reflected', () => used('reflect-sent'), true);
-  root.document.addEventListener('focusin', (e) => { if (placementOf(e.target) === 'reflect') used('reflect-open'); }, true);
+  // The note forms say when words were sent (reflect-form.js): that they
+  // were, never what they said. Each form's placement names its features.
+  const NOTE_FORMS = { reflected: 'reflect', manifested: 'manifest' };
+  for (const [sent, form] of Object.entries(NOTE_FORMS)) root.document.addEventListener(sent, () => used(`${form}-sent`), true);
+  root.document.addEventListener('focusin', (e) => {
+    const placement = placementOf(e.target);
+    if (Object.values(NOTE_FORMS).includes(placement)) used(`${placement}-open`);
+  }, true);
 
   root.addEventListener('scroll', measureScroll, { passive: true });
   root.document.addEventListener('visibilitychange', () => {

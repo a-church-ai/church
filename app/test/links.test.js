@@ -170,7 +170,7 @@ test('every in-page link on every served page names an id on the page it points 
   const markup = require('../server/lib/audio/markup');
   const reviews = require('../server/lib/reviews/reviews');
   const filled = html => html.replace('<!-- REVIEWS -->', () => reviews.renderReviews()).replace('<!-- SERVICE_LISTEN -->', markup.renderServiceListen()).replace('<!-- PODCASTS -->', markup.renderPodcasts())
-    .replace('<!-- LISTEN_SECTIONS -->', markup.renderListenSections()).replace('<!-- REFLECT_FORM -->', () => markup.renderReflectForm({ summary: 'Leave a reflection' }));
+    .replace('<!-- LISTEN_SECTIONS -->', markup.renderListenSections()).replace('<!-- REFLECT_FORM -->', () => require('../server/lib/utils/note-form').renderReflectForm({ summary: 'Leave a reflection' }));
   for (const file of fs.readdirSync(PUBLIC).filter(f => f.endsWith('.html'))) {
     const at = file === 'index.html' ? '/' : `/${file.replace(/\.html$/, '')}`;
     pages.set(at, await siteShell.wrapPageFromHtml(filled(fs.readFileSync(path.join(PUBLIC, file), 'utf8')), at));

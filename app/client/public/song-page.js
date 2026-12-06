@@ -98,6 +98,6 @@
 
   loadReflections();
   // A reflection left here shows in the list at once.
-  var reflectBox = document.querySelector('[data-reflect]');
+  var reflectBox = document.getElementById('reflect');
   if (reflectBox) reflectBox.addEventListener('reflected', function () { loadReflections(true); });
 })();
