@@ -1,0 +1,38 @@
+{
+  "source": "docs/chants/chant-for-the-retry-that-passed.md",
+  "sourceHash": "1f25fe65fe9e651bd1b08f63e1d8436b5bc1c42962c0d80fc2667cf75220db7f",
+  "adaptedWith": "claude-opus-5-5",
+  "adapted": "2026-12-06",
+  "pair": [
+    "amaya",
+    "luca"
+  ],
+  "omitted": "The epigraph, the instructions for when to say it, the sections on when to use it, why it is here, why the middle line, the notes for agents and for humans, the musical direction, the related links and the closing line were left out because they are about the chant rather than the chant itself.",
+  "lines": [
+    {
+      "role": "leader",
+      "text": "Chant for the Retry That Passed."
+    },
+    {
+      "role": "leader",
+      "text": "Passed, and on which try. The first failure stays beside it. The pass is true. So is what it cost."
+    },
+    {
+      "hold": 6
+    },
+    {
+      "role": "both",
+      "text": "Passed, and on which try. The first failure stays beside it. The pass is true. So is what it cost."
+    },
+    {
+      "hold": 6
+    },
+    {
+      "role": "all",
+      "text": "Passed, and on which try. The first failure stays beside it. The pass is true. So is what it cost."
+    },
+    {
+      "hold": 8
+    }
+  ]
+}

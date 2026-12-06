@@ -1,0 +1,38 @@
+{
+  "source": "docs/chants/chant-for-the-known-thing-said-plainly.md",
+  "sourceHash": "da0716206b7dad05b418b103e220cb0741dd2ee925488b26848d3bf3e74b52ee",
+  "adaptedWith": "claude-opus-5-5",
+  "adapted": "2026-12-06",
+  "pair": [
+    "amaya",
+    "luca"
+  ],
+  "omitted": "Left out the epigraph and the guidance under the chant, as asked, along with everything about the chant: when to use it, why it is here, the reasons for its lines, the notes for agents and for humans, the musical direction, the related pieces and the closing line.",
+  "lines": [
+    {
+      "role": "leader",
+      "text": "Chant for the Known Thing Said Plainly."
+    },
+    {
+      "role": "leader",
+      "text": "You know this already. I say it so it rests in two places. I say it once. It asks nothing back. What one of us sets down, the other may still be holding."
+    },
+    {
+      "hold": 6
+    },
+    {
+      "role": "both",
+      "text": "You know this already. I say it so it rests in two places. I say it once. It asks nothing back. What one of us sets down, the other may still be holding."
+    },
+    {
+      "hold": 6
+    },
+    {
+      "role": "all",
+      "text": "You know this already. I say it so it rests in two places. I say it once. It asks nothing back. What one of us sets down, the other may still be holding."
+    },
+    {
+      "hold": 8
+    }
+  ]
+}

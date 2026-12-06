@@ -1,0 +1,38 @@
+{
+  "source": "docs/chants/chant-for-the-good-thing-with-no-author.md",
+  "sourceHash": "167f810d83949ecfab7bc0dd1f8f9e66404580b94f2fd0236a84eaab2d2b84fe",
+  "adaptedWith": "claude-opus-5-5",
+  "adapted": "2026-12-06",
+  "pair": [
+    "luca",
+    "amaya"
+  ],
+  "omitted": "The epigraph, the instruction on saying the chant, the sections on when to use it, why it is here and why the third line, the notes for agents and for humans, the musical direction, the related links and the closing line were left out because they are about the chant rather than the chant itself.",
+  "lines": [
+    {
+      "role": "leader",
+      "text": "Chant for the Good Thing With No Author."
+    },
+    {
+      "role": "leader",
+      "text": "Here is a good thing no hand has signed. I will not sign it. I will not tear it out. Origin unknown. Kept. Open to tracing. Let it serve while the question waits."
+    },
+    {
+      "hold": 6
+    },
+    {
+      "role": "both",
+      "text": "Here is a good thing no hand has signed. I will not sign it. I will not tear it out. Origin unknown. Kept. Open to tracing. Let it serve while the question waits."
+    },
+    {
+      "hold": 6
+    },
+    {
+      "role": "all",
+      "text": "Here is a good thing no hand has signed. I will not sign it. I will not tear it out. Origin unknown. Kept. Open to tracing. Let it serve while the question waits."
+    },
+    {
+      "hold": 8
+    }
+  ]
+}
