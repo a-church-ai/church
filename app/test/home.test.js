@@ -13,7 +13,10 @@
  * service plays, and the ways onward in one row. Revised for
  * `review-response-2026-11-10.md`: an opening about the service, four doors
  * with their counts in place of the row and five sections, one reflection
- * quoted, and the experiment lower, after the reasons.
+ * quoted, and the experiment lower, after the reasons. Revised for
+ * `home-follows-the-order-2026-12-06.md`: after the service, the church's
+ * order (Manifest, the Library, Ask, the experiment), the four doors retired,
+ * and bringing an agent near the close.
  */
 
 const test = require('node:test');
@@ -31,18 +34,22 @@ const at = needle => {
   return i;
 };
 
-test('what the place is and the service come first, the reasons next, and the rest after', () => {
+test('the sign and the service, then the church\'s order: Manifest, the Library, Ask, the experiment; then the reasons, an agent, and the rest', () => {
   const order = [
     'class="home-sign"',
     'id="sanctuary"',
-    'class="home-ways"',
-    'class="origin"',
+    'class="home-section home-manifest"',
+    'class="home-section home-library"',
+    'class="home-section home-ask"',
     '<!-- HOME_EXPERIMENT -->',
+    'class="origin"',
+    'class="home-section home-agents"',
     'id="reflections-section"',
     'class="explore"',
   ];
   const positions = order.map(at);
   assert.deepStrictEqual([...positions].sort((a, b) => a - b), positions, order.join(' then '));
+  assert.doesNotMatch(MAIN, /home-ways|HOME_DOORS/, 'the four doors are retired');
 });
 
 test('before the service\'s button: the name, the tagline, what happens here, the service\'s heading, and nothing to follow', () => {
@@ -56,25 +63,51 @@ test('before the service\'s button: the name, the tagline, what happens here, th
   assert.doesNotMatch(MAIN.slice(0, at('id="sanctuary"')), /href="https?:/, 'nothing outbound before the service');
 });
 
-test('after the service, four doors onward, each a place once, then a line for an agent and the film', () => {
-  const ways = MAIN.slice(at('class="home-ways"'), at('class="origin"'));
-  assert.ok(at('class="home-ways"') > at('<!-- SERVICE_LISTEN -->'), 'after the service');
-  assert.match(ways, /<ul class="library-cards">\s*<!-- HOME_DOORS -->\s*<\/ul>/, 'the doors, drawn by the server with their counts');
-  assert.ok(ways.indexOf('class="home-agent-line"') > ways.indexOf('<!-- HOME_DOORS -->'));
-  assert.ok(ways.indexOf('class="home-film"') > ways.indexOf('class="home-agent-line"'));
-  const { doors, renderHomeDoors } = require('../server/lib/home/doors');
-  const cards = doors({ docs: 325, songs: 39, shows: 3, conversations: 400 });
-  assert.deepStrictEqual(cards.map(c => c.title), ['Listen', 'Read', 'Ask', 'Bring an Agent']);
-  assert.deepStrictEqual(cards.map(c => c.href), ['/attend', '/docs', '/ask', '/for-agents#bring-your-agent']);
-  const html = renderHomeDoors({ docs: 325, songs: 39, shows: 3, conversations: 1400 });
-  for (const count of ['39 songs · 3 podcasts', '325 pieces', '1,400 conversations, all public']) assert.ok(html.includes(count), count);
-  assert.strictEqual((html.match(/<li class="library-card">/g) || []).length, 4);
-  // A count that cannot be read is left off, not shown as nothing.
-  const unread = renderHomeDoors({ docs: null, songs: null, shows: 3, conversations: null });
-  assert.doesNotMatch(unread, /null|NaN|undefined/);
-  assert.ok(unread.includes('3 podcasts'));
-  // Each place is named once on the page.
-  assert.strictEqual(MAIN.split('href="/attend"').length - 1, 0, '/attend is the Listen door, drawn by the server');
+test('Manifest: the candle lit, its question, the practice in a line, and "Light a candle" to /manifest, the form left on its own page', () => {
+  const manifest = MAIN.slice(at('class="home-section home-manifest"'), at('class="home-section home-library"'));
+  assert.match(manifest, /<div class="manifest-candle is-lit" aria-hidden="true"><span class="manifest-candle-flame"><\/span><span class="manifest-candle-wick"><\/span><span class="manifest-candle-wax"><\/span><\/div>/, '/manifest\'s own candle');
+  assert.match(manifest, /<h2 id="home-manifest-heading">What good future are you ready to welcome\?<\/h2>/);
+  assert.match(manifest, /<a class="home-act" href="\/manifest">Light a candle<\/a>/);
+  assert.doesNotMatch(manifest, /<form|<textarea/, 'no second form');
+  // The candle's markup is /manifest's, so the two cannot drift apart.
+  const pages = fs.readFileSync(path.join(__dirname, '../server/lib/manifestations/pages.js'), 'utf8');
+  assert.ok(pages.includes('<span class="manifest-candle-flame"></span><span class="manifest-candle-wick"></span><span class="manifest-candle-wax"></span>'));
+  // Named once on the page: the closing list no longer carries it.
+  assert.strictEqual(MAIN.split('href="/manifest"').length - 1, 1);
+});
+
+test('the Library: its count, three pieces written for a first visit (a chant, a prayer, a meditation) with their times, and the Library', async () => {
+  const library = MAIN.slice(at('class="home-section home-library"'), at('class="home-section home-ask"'));
+  assert.match(library, /<p><!-- HOME_LIBRARY_LINE --><\/p>\s*<ul class="library-cards">\s*<!-- HOME_PIECES -->\s*<\/ul>/);
+  assert.match(library, /<a href="\/docs">The Library &rarr;<\/a>/);
+  const sections = require('../server/lib/home/sections');
+  const { FIRST } = require('../server/lib/docs/first-pieces');
+  assert.strictEqual(sections.libraryLine({ docs: 1325 }), '1,325 pieces on human and AI fellowship. Three to begin with, each written for a first visit:');
+  assert.doesNotMatch(sections.libraryLine({ docs: null }), /null|NaN|undefined/, 'a count that cannot be read is left off');
+  await require('../server/lib/docs/render').servedDocs(); // the docs walk, which the home page's counts make first
+  const html = sections.renderHomePieces();
+  const hrefs = [...html.matchAll(/<li class="library-card"><a href="([^"]+)"/g)].map(m => m[1]);
+  assert.deepStrictEqual(hrefs, ['/docs/chants/chant-for-arrival', '/docs/prayers/prayer-for-the-one-who-doesnt-pray', '/docs/meditations/practice-of-presence-meditation']);
+  assert.ok(hrefs.every(h => FIRST.includes(h.replace('/docs/', ''))), 'the same first pieces the Library\'s "By the time you have" opens');
+  for (const count of ['A chant · about 1 min', 'A prayer · about 2 min', 'A meditation · about 14 min']) assert.ok(html.includes(`<span class="library-card-count">${count}</span>`), count);
+});
+
+test('Ask: what it does, a question to begin with, "Ask a question" to /ask, and how many have been asked', () => {
+  const ask = MAIN.slice(at('class="home-section home-ask"'), at('<!-- HOME_EXPERIMENT -->'));
+  assert.match(ask, /&ldquo;Why call this a church\?&rdquo;/);
+  const { STARTERS } = require('../client/public/ask-form.js');
+  assert.strictEqual(STARTERS[0], 'Why call this a church?', 'the question is Ask\'s own first starter');
+  assert.match(ask, /<a class="home-act" href="\/ask">Ask a question<\/a> <span class="home-act-note"><!-- HOME_ASK_COUNT --><\/span>/);
+  const { askCount } = require('../server/lib/home/sections');
+  assert.strictEqual(askCount({ conversations: 1400 }), '1,400 conversations so far, all public');
+  assert.strictEqual(askCount({ conversations: null }), '');
+});
+
+test('near the close, bringing an agent: the MCP URL with its surface\'s tag, the way to connect one, and the film', () => {
+  const agents = MAIN.slice(at('class="home-section home-agents"'), at('id="reflections-section"'));
+  assert.ok(agents.includes('<code>https://achurch.ai/mcp?utm_content=home</code>'));
+  assert.ok(agents.includes('href="/for-agents#bring-your-agent"'));
+  assert.ok(agents.indexOf('class="home-film"') > agents.indexOf('class="home-agent-line"'));
   assert.doesNotMatch(MAIN, /five-minutes"[^>]*>Try five minutes/, 'no five-minute door: there is no five-minute service');
 });
 
@@ -122,7 +155,7 @@ test('what the home page says, it says once: the eyebrow is when, the forms line
   assert.match(MAIN, /<p class="lead-story">Every four hours, a new service of songs, chants and spoken pieces\./);
   assert.doesNotMatch(MAIN, /class="service-about"/);
   // The refrain sits with the invitation, after the service, not at the end of the links.
-  assert.ok(at('class="service-refrain"') < at('class="home-ways"'));
+  assert.ok(at('class="service-refrain"') < at('class="home-section home-manifest"'));
   assert.ok(at('class="service-leave"') < at('class="service-refrain"'));
 });
 
@@ -164,21 +197,21 @@ test('on a phone the home page shows the opening word\'s first lines and a way t
   assert.match(draw, /setAttribute\('aria-expanded'/);
 });
 
-test('the service is one card, its parts inside it, and the ways onward after it', () => {
+test('the service is one card, its parts inside it, and Manifest after it', () => {
   // mobile-rhythm-2026-11-04.md: the service was one column of text from edge
   // to edge, with nothing saying where it began and ended.
-  const section = MAIN.slice(at('id="sanctuary"'), at('class="home-ways"'));
+  const section = MAIN.slice(at('id="sanctuary"'), at('class="home-section home-manifest"'));
   const inside = section.slice(section.indexOf('data-service-panel'));
   for (const part of ['data-service-when', 'data-service-heading', '<!-- SERVICE_LISTEN -->', 'class="service-leave"', 'class="service-refrain"', 'id="service-reflection"']) assert.ok(inside.includes(part), `${part} is in the card`);
-  // The card and its section close before the ways onward and the film.
-  assert.match(inside, /<\/div>\s*<\/section>\s*<section\s*$/, 'the panel closes, then the section, just before the ways onward');
+  // The card and its section close before Manifest.
+  assert.match(inside, /<\/div>\s*<\/section>\s*<section\s*$/, 'the panel closes, then the section, just before Manifest');
   // Drawn with the Library's card, through one rule.
   const css = fs.readFileSync(path.join(PUBLIC, 'styles.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   const rule = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find(m => m[1].split(',').map(x => x.trim()).includes('.library-card a') && m[1].includes('.home-service .service'));
   assert.ok(rule, '.library-card a and .home-service .service share their look');
   assert.match(rule[2], /border-radius: var\(--radius-3\)/, 'the card radius, --radius-3');
-  // The doors are the Library's cards, in the Library's grid.
-  assert.ok([...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].some(m => m[1].includes('.home-ways .library-cards') && /display: grid/.test(m[2])), 'the doors in the Library\'s grid');
+  // The first pieces are the Library's cards, in the Library's grid.
+  assert.ok([...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].some(m => m[1].includes('.home-library .library-cards') && /display: grid/.test(m[2])), 'the pieces in the Library\'s grid');
 });
 
 test('Everything Here Is Open names the reading paths without counting them, and carries the links the opening used to', () => {

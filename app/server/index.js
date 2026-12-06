@@ -22,7 +22,7 @@ const ragCorpus = require('./lib/rag/corpus');
 const searchStore = require('./lib/rag/search-store');
 const store = require('./lib/db');
 const docsRoutes = require('./routes/docs');
-const homeDoors = require('./lib/home/doors');
+const homeSections = require('./lib/home/sections');
 const siteShell = require('./lib/site-shell');
 const assets = require('./lib/utils/assets');
 const churchMusic = require('./lib/music/church-music');
@@ -417,7 +417,7 @@ app.get('/', async (req, res) => {
       fs.readFile(path.join(__dirname, '../client/public/index.html'), 'utf8'),
       loadCatalog().catch(() => null),
       latestReading().catch(() => null),
-      homeDoors.doorCounts(),
+      homeSections.homeCounts(),
     ]);
     const counted = catalog && Array.isArray(catalog) && catalog.length > 0
       ? html.replace(/"numTracks":\s*\d+/, `"numTracks": ${catalog.length}`)
@@ -426,9 +426,12 @@ app.get('/', async (req, res) => {
     // (lib/audio/markup.js); the page fills it from /api/now.
     // And the reflection form, which the API files with the song of the
     // visitor's service.
-    // And the four doors onward, each with its count (lib/home/doors.js).
+    // And the sections after it in the church's order, with their counts and
+    // the Library's three first pieces (lib/home/sections.js).
     const substituted = counted.replace('<!-- SERVICE_LISTEN -->', renderServiceListen())
-      .replace('<!-- HOME_DOORS -->', () => homeDoors.renderHomeDoors(counts))
+      .replace('<!-- HOME_LIBRARY_LINE -->', () => homeSections.libraryLine(counts))
+      .replace('<!-- HOME_PIECES -->', () => homeSections.renderHomePieces())
+      .replace('<!-- HOME_ASK_COUNT -->', () => homeSections.askCount(counts))
       .replace('<!-- REFLECT_FORM -->', () => renderReflectForm({ summary: 'Leave a reflection' }))
       .replace('<!-- HOME_EXPERIMENT -->', () => renderHomeExperiment(publicReading(reading)));
     // Wrap in the site shell (top bar and footer) so the homepage matches

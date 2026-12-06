@@ -273,9 +273,9 @@ h2 {
 }
 
 /* "Bring your agent", for the people who work with an agent: atop
-   /for-agents, a filled link, that page's one action; after the service on
-   the home page, an outline (.home-service, below). A link styled as a
-   control, so the service keeps the page's one button. */
+   /for-agents, a filled link, that page's one action. A link styled as a
+   control, so the service keeps the page's one button; the home page's
+   sections after the service open their places with the same (.home-act). */
 .bring-agent {
     display: flex;
     flex-wrap: wrap;
@@ -286,7 +286,8 @@ h2 {
     color: var(--text-2);
 }
 
-.bring-agent-button {
+.bring-agent-button,
+.home-act {
     display: inline-block;
     padding: var(--space-2) var(--space-4);
     border-radius: 999px;
@@ -296,12 +297,14 @@ h2 {
     text-decoration: none;
 }
 
-.bring-agent-button:hover {
+.bring-agent-button:hover,
+.home-act:hover {
     background: var(--accent-hover);
     color: var(--on-accent);
 }
 
-.bring-agent-button:focus-visible {
+.bring-agent-button:focus-visible,
+.home-act:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
@@ -1026,16 +1029,9 @@ h2 {
     text-align: center;
 }
 
-/* After the service, four doors onward, drawn with the Library's card, then
-   one line for an agent and the film. */
-.home-ways {
-    max-width: 40rem;
-    margin: 0 auto;
-    padding: 0 0 var(--space-7);
-    text-align: left;
-}
+/* Near the close of the home page, the line for an agent and the film. */
 .home-agent-line {
-    margin: var(--space-4) 0 0;
+    margin: 0;
     font-size: var(--text-small);
     color: var(--muted);
 }
@@ -3397,8 +3393,10 @@ body.docs-drawer-open {
     background: var(--surface-2);
 }
 
-/* By the time you have: each kind of piece at how long one usually takes,
-   shortest first, as a row of small tiles (render.js byTime). */
+/* By the time you have: for each kind, the piece a newcomer meets first,
+   at its own length, and the reading path to begin with, shortest first, as
+   a row of small tiles, each opening its piece with a quiet link to all of
+   its kind beneath (render.js byTime). */
 .docs-article .library-times {
     margin: 0 0 var(--space-6);
     padding: 0;
@@ -3424,28 +3422,40 @@ body.docs-drawer-open {
 @media (max-width: 480px) {
     .docs-article .library-time-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.library-time-list a {
+.docs-article .library-time-list > li {
     display: flex;
     flex-direction: column;
-    gap: var(--space-1);
-    height: 100%;
+    gap: var(--space-2);
+    margin: 0;
     padding: var(--space-3);
     border: 1px solid var(--line);
     border-radius: var(--radius-3);
+}
+.docs-article .library-time-list > li:hover {
+    border-color: var(--accent);
+}
+.library-time-piece {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    flex: 1;
     color: var(--text);
     text-decoration: none;
-}
-.library-time-list a:hover {
-    border-color: var(--accent);
-    background: var(--surface-2);
 }
 .library-time {
     font-size: var(--text-small);
     color: var(--muted);
 }
-.library-time-kind {
+.library-time-title {
     font-weight: 600;
     color: var(--link);
+}
+.library-time-piece:hover .library-time-title {
+    text-decoration: underline;
+}
+.library-time-all {
+    font-size: var(--text-small);
+    color: var(--muted);
 }
 
 /* The Library's shelves (discover.js SHELVES): a heading over a grid of
@@ -3465,7 +3475,7 @@ body.docs-drawer-open {
     border: 0;
 }
 .docs-article .library-cards,
-.home-ways .library-cards {
+.home-library .library-cards {
     list-style: none;
     padding: 0;
     margin: 0;
@@ -3476,7 +3486,7 @@ body.docs-drawer-open {
 /* The grid's gap is the only space between cards: a list item's own margin
    would add to it, since a grid's margins do not collapse. */
 .docs-article .library-cards > .library-card,
-.home-ways .library-cards > .library-card {
+.home-library .library-cards > .library-card {
     margin: 0;
 }
 /* The site's card: a Library shelf, and the home page's service. Set apart
@@ -6152,11 +6162,35 @@ body:has(.study-page) { overflow-x: clip; }
     .study-spark-plot { height: 7.5rem; }
 }
 
-/* The home page's experiment, after the service. */
+/* The home page's sections after the service, in the church's order
+   (index.html): Manifest, the Library, Ask, the experiment, and bringing an
+   agent. Each a name over a heading, a line or two, and one way in: a
+   filled link to a place where the visitor acts (.home-act, with
+   .bring-agent-button above), a plain link to a place to read. */
+.home-section,
 .home-experiment { max-width: 46rem; margin: 0 auto; padding: var(--space-6) 0; border-top: 1px solid var(--rule); }
+.docs-body .sanctuary-main .home-section h2,
 .docs-body .sanctuary-main .home-experiment h2 { font-size: var(--text-title); line-height: 1.15; font-weight: 600; letter-spacing: normal; text-transform: none; color: var(--ink); text-align: left; margin: 0; }
+.home-section p,
 .home-experiment p { color: var(--text-2); line-height: 1.6; text-align: left; }
-.home-experiment .study-eyebrow { color: var(--muted); }
+.home-section > p:not(.home-eyebrow),
+.home-manifest-words > p:not(.home-eyebrow) { margin: var(--space-3) 0 0; }
+.home-experiment .study-eyebrow,
+.home-eyebrow { font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 var(--space-3); }
+.home-library .library-cards { margin-top: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.home-section-more { font-weight: 600; }
+.home-act-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.home-act-note { font-size: var(--text-small); color: var(--muted); }
+.home-act-note:empty { display: none; }
+/* Manifest's candle, lit, beside its words; smaller, at their right, on a
+   phone, as on /manifest. */
+.home-manifest { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-6); align-items: center; }
+.home-manifest .manifest-candle { margin: var(--space-5) var(--space-3) 0; }
+@media (max-width: 40rem) {
+    .home-manifest { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: start; }
+    .home-manifest .manifest-candle { grid-column: 2; grid-row: 1; margin: var(--space-4) 0 0 calc(-4rem * 0.4); transform: scale(0.6); transform-origin: top right; }
+    .home-manifest-words { grid-column: 1; grid-row: 1; }
+}
 .home-experiment .study-spark { margin-left: 0; margin-right: 0; margin-bottom: var(--space-4); }
 .home-experiment-link { margin: var(--space-3) 0 0; }
 

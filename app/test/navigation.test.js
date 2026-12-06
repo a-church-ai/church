@@ -129,7 +129,11 @@ test('the Library is a hub: its search first, a link to each shelf, and shelves 
     assert.match(article, new RegExp(`<a href="${RegExp.escape(c.href)}" target="_blank" rel="noopener noreferrer"><span class="library-card-title">${RegExp.escape(c.title)} <span aria-hidden="true">↗</span>`), `${c.href} is marked as leaving the site`);
   }
   const served = await servedDocs();
-  assert.deepStrictEqual(served.filter(d => article.includes(`href="/docs/${d.urlPath}"`)).map(d => d.urlPath), [], 'no document is listed on the hub');
+  // The hub lists shelves, not documents; only "By the time you have" opens
+  // pieces, its first pieces (below).
+  const shelvesOnly = article.replace(/<section class="library-times"[\s\S]*?<\/section>/, '');
+  assert.ok(shelvesOnly.length < article.length, 'the by-time row is there to set aside');
+  assert.deepStrictEqual(served.filter(d => shelvesOnly.includes(`href="/docs/${d.urlPath}"`)).map(d => d.urlPath), [], 'no document is listed on the hub');
 
   // A card counts its section's documents, and says how much is read aloud:
   // all of them, or how many, counted from the recordings listed. Not assumed:
@@ -147,24 +151,28 @@ test('the Library is a hub: its search first, a link to each shelf, and shelves 
   const pathCount = fs.readdirSync(require('path').join(__dirname, '../../docs/collections')).filter(f => f.endsWith('.md') && f.toLowerCase() !== 'readme.md').length;
   assert.match(article, new RegExp(`<span class="library-card-count">${pathCount} paths</span>`));
 
-  // By the time you have: each voiced kind at how long one of its recordings
-  // usually plays (the median, from the manifest), shortest first, then a
-  // reading path at its typical reading time, opening /paths (2026-12-06).
-  const times = [...article.matchAll(/<li><a href="([^"]+)"><span class="library-time">about ([^<]+)<\/span><span class="library-time-kind">a ([^<]+)<\/span><\/a><\/li>/g)].map(m => [m[1], m[2], m[3]]);
+  // By the time you have: for each voiced kind, the piece a newcomer meets
+  // first, opened directly at its own length, with a quiet way to all of its
+  // kind, and the reading path to begin with, begun at its first reading;
+  // shortest first (2026-12-06). Each first piece is public and voiced.
+  const times = [...article.matchAll(/<li><a class="library-time-piece" href="([^"]+)"><span class="library-time">about ([^<]+) · a ([^<]+)<\/span><span class="library-time-title">([^<]+)<\/span><\/a><a class="library-time-all" href="([^"]+)">([^<]+)<\/a><\/li>/g)].map(m => m.slice(1));
   const { KIND_OF_SECTION } = require('../server/lib/docs/kinds');
-  const { median, listeningTime } = require('../server/lib/audio/markup');
-  const lengths = {};
-  for (const [source, recording] of Object.entries(listed)) {
-    const section = source.split('/')[1];
-    if (KIND_OF_SECTION[section] && discover.docAt(source.replace(/^docs\//, '').replace(/\.md$/, ''))) (lengths[section] ||= []).push(recording.seconds);
-  }
-  const expected = Object.entries(lengths)
-    .map(([section, l]) => [`/docs/${section}`, median(l), KIND_OF_SECTION[section]])
-    .sort((a, b) => a[1] - b[1])
-    .map(([href, seconds, kind]) => [href, listeningTime(seconds), kind]);
-  assert.strictEqual(expected.length, Object.keys(KIND_OF_SECTION).length, 'every voiced kind has recordings');
-  assert.deepStrictEqual(times.slice(0, -1), expected);
-  assert.deepStrictEqual([times.at(-1)[0], times.at(-1)[2]], ['/paths', 'reading path']);
+  const { listeningTime } = require('../server/lib/audio/markup');
+  const { FIRST, FIRST_PATH } = require('../server/lib/docs/first-pieces');
+  const { pathSummary } = require('../server/lib/docs/links');
+  assert.deepStrictEqual(FIRST.map(p => KIND_OF_SECTION[p.split('/')[0]]).sort(), Object.values(KIND_OF_SECTION).sort(), 'one first piece for every voiced kind');
+  const expected = FIRST.map(p => {
+    const doc = discover.docAt(p);
+    assert.ok(doc, `${p} is public`);
+    assert.ok(listed[`docs/${p}.md`], `${p} is voiced`);
+    const section = p.split('/')[0];
+    return { seconds: listed[`docs/${p}.md`].seconds, row: [`/docs/${p}`, listeningTime(listed[`docs/${p}.md`].seconds), KIND_OF_SECTION[section], doc.title, `/docs/${section}`, `All ${discover.sectionTitle(section).toLowerCase()}`] };
+  });
+  const summary = pathSummary(FIRST_PATH);
+  expected.push({ seconds: summary.minutes * 60, row: [`${summary.first}?path=${FIRST_PATH}`, listeningTime(summary.minutes * 60), 'reading path', discover.docAt(`collections/${FIRST_PATH}`).title, '/paths', 'All reading paths'] });
+  expected.sort((a, b) => a.seconds - b.seconds);
+  assert.deepStrictEqual(times, expected.map(e => e.row));
+  assert.deepStrictEqual(times.find(t => t[2] === 'reading path')[0], '/docs/what?path=foundations', 'Foundations begun at its first reading');
 
   // Every card opens a page that exists. One that leaves the site is not
   // fetched: that would put another site's uptime into this suite. It must

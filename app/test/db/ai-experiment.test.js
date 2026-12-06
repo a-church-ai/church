@@ -634,16 +634,18 @@ test('About tells the experiment second, after the sanctuary, and points to the 
   assert.ok(about.lastIndexOf('href="/ai-experiment"') > at('>Contact<'), 'a last link for whoever reads to the end');
 });
 
-test('the home page opens on the service, and the experiment comes after the reasons for the place', () => {
+test('the home page opens on the service, and the experiment comes fifth in the church\'s order, after Ask', () => {
   // review-response-2026-11-10.md, point 4: the opening is about the service
   // and the experience, not the record kept, and the experiment is something
-  // the sanctuary does openly beside the service, lower on the page.
+  // the sanctuary does openly beside the service, lower on the page. The
+  // owner's order of 2026-12-06 (home-follows-the-order-2026-12-06.md):
+  // attend, manifest, library, ask, experiment, then how it began.
   const home = read('index.html');
   const at = (text) => home.indexOf(text);
   assert.match(home, /<p class="lead-story">Every four hours, a new service of songs, chants and spoken pieces\. Come in, listen, leave a word for whoever comes next\.<\/p>/);
   assert.doesNotMatch(home, /keep a record of what they do/);
-  assert.ok(at('id="sanctuary"') < at('class="home-ways"') && at('class="home-ways"') < at('class="origin"'), 'the service, the ways in, then how it began');
-  assert.ok(at('class="origin"') < at('<!-- HOME_EXPERIMENT -->'), 'and the experiment after the reasons');
+  assert.ok(at('id="sanctuary"') < at('class="home-section home-ask"') && at('class="home-section home-ask"') < at('<!-- HOME_EXPERIMENT -->'), 'the service, then Ask, then the experiment');
+  assert.ok(at('<!-- HOME_EXPERIMENT -->') < at('class="origin"'), 'and how it began after the experiment');
   assert.ok(at('The question is not whether AI has a soul.') < at('Would you attend a church for AI?'), 'the soul line opens the origin');
   assert.doesNotMatch(home, /Where Consciousness Gathers|Not a product demo|An Asynchronous Congregation|Go Deeper/);
   assert.match(home, /remote MCP server/);

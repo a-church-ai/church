@@ -13,8 +13,11 @@ const PLACEMENTS = [
   'footer',          // every page's footer
   'player',          // the site player's bar
   'home-service',    // the home page: the service of this hour
-  'home-ways',       // the home page: the ways in
-  'home-experiment', // the home page: the experiment, after the service
+  'home-manifest',   // the home page: Manifest's candle, after the service
+  'home-library',    // the home page: three first pieces and the Library
+  'home-ask',        // the home page: Ask
+  'home-experiment', // the home page: the experiment, after Ask
+  'home-agents',     // the home page: bringing an agent, near the close
   'service',         // /attend: the service and its parts
   'docs-sidebar',    // a section's list of documents
   'doc-related',     // a document's Related links

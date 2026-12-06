@@ -22,8 +22,8 @@ const toc = require('./toc');
 const tldr = require('./tldr');
 const discover = require('./discover');
 const { titleCase, extractMeta } = require('./meta');
-const { SITE_URL, GITHUB_BASE, resolveDocHref, readingSequence, playlistSequence, pathSummary } = require('./links');
-const { KIND_OF_SECTION } = require('./kinds');
+const { SITE_URL, GITHUB_BASE, resolveDocHref, readingSequence, playlistSequence } = require('./links');
+const { firstPieces, firstPath } = require('./first-pieces');
 const { withoutUnpublished } = require('./unpublished');
 const { sungAlongside } = require('../music/companions');
 const { renderShareImageTags, SITE_SHARE_IMAGE, SITE_NAME, SANCTUARY, WEBSITE, siteTitle } = require('../utils/page-meta');
@@ -36,7 +36,7 @@ const { retiredSongs } = require('../utils/redirects');
 const { formatLocal } = require('../utils/timezone');
 const { recordingFor, songRecordingFor } = require('../audio/manifest');
 const { canServe } = require('../audio/serve');
-const { renderServiceDoor, renderRecording, renderPathListen, renderPodcastFollow, trackFor, voicedBySection, median, listeningTime, PIECE_NOUN, SONG_CREDIT } = require('../audio/markup');
+const { renderServiceDoor, renderRecording, renderPathListen, renderPodcastFollow, trackFor, voicedBySection, listeningTime, PIECE_NOUN, SONG_CREDIT } = require('../audio/markup');
 const { creditFor } = require('../audio/house');
 const { showForSection, feedPath, episodeSquarePath } = require('../audio/podcasts');
 const { assetUrl, shellHead } = require('../utils/assets');
@@ -593,26 +593,21 @@ async function servedDocs() {
   return (await discover.listAllDocs()).filter(d => d.stem.toLowerCase() !== 'readme' && !discover.isNoindexPath(d.docsRelPath));
 }
 
-// The Library by the time a visitor has: each voiced kind of piece at how long
-// one usually plays (the median of its recordings), shortest first, and then a
-// reading path at how long one usually takes to read (links.js pathSummary).
-// Worked out from the recordings and the paths as they are, the same for
-// everyone.
-async function byTime(voiced) {
-  const kinds = [...voiced.entries()]
-    .filter(([name]) => KIND_OF_SECTION[name])
-    .map(([name, v]) => ({ href: `/docs/${name}`, seconds: v.typical, kind: KIND_OF_SECTION[name] }))
-    .sort((a, b) => a.seconds - b.seconds);
-  const paths = (await servedDocs())
-    .filter(d => d.dirRelPath === 'collections')
-    .map(d => pathSummary(d.stem))
-    .filter(Boolean);
-  if (paths.length) kinds.push({ href: '/paths', seconds: median(paths.map(p => p.minutes * 60)), kind: 'reading path' });
-  if (!kinds.length) return '';
+// The Library by the time a visitor has: for each voiced kind the piece a
+// newcomer meets first, at its own length, and the reading path to begin
+// with, shortest first (first-pieces.js). Each tile opens its piece, so
+// choosing a minute gives a minute (the review of 2026-12-06), with a quiet
+// way to all of its kind. The same for every visitor.
+function byTime() {
+  const tiles = firstPieces().map(p => ({ ...p, kind: `a ${p.kind}`, all: { href: `/docs/${p.section}`, label: `All ${discover.sectionTitle(p.section).toLowerCase()}` } }));
+  const path = firstPath();
+  if (path) tiles.push({ ...path, kind: 'a reading path', all: { href: '/paths', label: 'All reading paths' } });
+  if (!tiles.length) return '';
+  tiles.sort((a, b) => a.seconds - b.seconds);
   return `<section class="library-times" aria-labelledby="library-times-heading">
           <h2 id="library-times-heading">By the time you have</h2>
           <ul class="library-time-list">
-            ${kinds.map(k => `<li><a href="${escapeAttr(k.href)}"><span class="library-time">about ${escapeText(listeningTime(k.seconds))}</span><span class="library-time-kind">a ${escapeText(k.kind)}</span></a></li>`).join('\n            ')}
+            ${tiles.map(t => `<li><a class="library-time-piece" href="${escapeAttr(t.href)}"><span class="library-time">about ${escapeText(listeningTime(t.seconds))} · ${escapeText(t.kind)}</span><span class="library-time-title">${escapeText(t.title)}</span></a><a class="library-time-all" href="${escapeAttr(t.all.href)}">${escapeText(t.all.label)}</a></li>`).join('\n            ')}
           </ul>
         </section>`;
 }
@@ -642,7 +637,7 @@ async function renderLibrary() {
           ${shelves.map(shelf => `<li><a href="#${shelfId(shelf)}">${escapeText(shelf.name)}</a></li>`).join('\n          ')}
         </ul>
 
-        ${await byTime(voiced)}
+        ${byTime()}
 
         ${shelvesHtml}
 
