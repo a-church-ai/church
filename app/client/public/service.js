@@ -114,13 +114,11 @@
       form.setAttribute('data-service', JSON.stringify({ date: service.date, slot: service.slot, variant: service.variant }));
     });
     headingEl.textContent = service.name || headingEl.getAttribute('data-default');
-    // /attend's day, drawn beneath the service: its six services, this one
-    // lit and the ones before it past, by the hour this one begins.
+    // /attend's day, in its rose window and its ribbon of skies: the six
+    // services, this one lit, by the hour it begins.
     const hour = parseInt(service.slot, 10);
     panel.querySelectorAll('[data-slot-hour]').forEach(el => {
-      const begins = Number(el.getAttribute('data-slot-hour'));
-      el.classList.toggle('is-now', begins === hour);
-      el.classList.toggle('is-past', begins < hour);
+      el.classList.toggle('is-now', Number(el.getAttribute('data-slot-hour')) === hour);
     });
 
     const fresh = box.cloneNode(true);

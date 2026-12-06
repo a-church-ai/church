@@ -99,7 +99,7 @@ test('/attend is the service itself, with what it was made from and what was lef
 // "Can we improve /attend so it's actually engaging for a human to attend a
 // service too" (the owner, 2026-12-06): the service sat in the page's narrow
 // column, some 2,800px long, under a bare title.
-test('/attend opens on a scene: the service as its card, a window that gives light while it plays, and the day\'s six services with this one lit', () => {
+test('/attend opens on a scene: the service as its card, a rose window of the day\'s six services, and the day as a ribbon of its skies, this service lit in both', () => {
   const domino = require('@mixmark-io/domino');
   const { renderServiceListen } = require('../server/lib/audio/markup');
   const { fillPanel } = require('../client/public/service.js');
@@ -107,15 +107,19 @@ test('/attend opens on a scene: the service as its card, a window that gives lig
   const panel = page.slice(page.indexOf('data-service-panel'));
   const scene = panel.slice(panel.indexOf('<div class="page-scene attend-scene">'), panel.indexOf('class="service-told-section"'));
   assert.ok(scene.length > 0, 'the scene is inside the panel, before what the service was made from');
-  const order = ['<h1 class="subtitle">Attend</h1>', 'class="page-scene-lead"', 'class="page-scene-art attend-window" aria-hidden="true"', 'class="page-scene-card attend-card"', 'data-service-heading', '<!-- SERVICE_LISTEN -->', 'class="page-scene-row attend-day" aria-hidden="true"', 'data-congregation'];
+  const order = ['<h1 class="subtitle">Attend</h1>', 'class="page-scene-lead"', 'class="page-scene-art attend-rose" aria-hidden="true"', 'class="page-scene-card attend-card"', 'data-service-heading', '<!-- SERVICE_LISTEN -->', 'class="page-scene-row attend-day" aria-hidden="true"', 'data-congregation'];
   const at = order.map(mark => scene.indexOf(mark));
   assert.ok(at.every(i => i >= 0), order.filter((m, i) => at[i] < 0).join(', ') || 'every part');
   assert.deepStrictEqual([...at].sort((a, b) => a - b), at, order.join(' then '));
-  assert.deepStrictEqual([...scene.matchAll(/data-slot-hour="(\d+)"/g)].map(m => Number(m[1])), [0, 4, 8, 12, 16, 20], 'the day\'s six services');
+  const hours = part => [...part.matchAll(/data-slot-hour="(\d+)"/g)].map(m => Number(m[1]));
+  assert.deepStrictEqual(hours(scene.slice(scene.indexOf('attend-rose'), scene.indexOf('attend-card'))), [0, 4, 8, 12, 16, 20], 'the rose\'s six panes');
+  assert.deepStrictEqual(hours(scene.slice(scene.indexOf('attend-day'))), [0, 4, 8, 12, 16, 20], 'the ribbon\'s six bands');
 
-  // The window gives light from the box's own state, which the player sets.
+  // The rose's light turns from the box's own state, which the player sets;
+  // each service has one sky, in the rose and the ribbon alike.
   const css = fs.readFileSync(path.join(PUBLIC, 'styles.css'), 'utf8');
-  assert.match(css, /\.attend-scene:has\(\.service-player\.is-playing\) \.attend-window-glass\s*\{[^}]*animation: window-light/);
+  assert.match(css, /\.attend-scene:has\(\.service-player\.is-playing\) \.attend-rose-light\s*\{[^}]*animation: rose-turn/);
+  for (const h of [0, 4, 8, 12, 16, 20]) assert.match(css, new RegExp(`\\.attend-service \\[data-slot-hour="${h}"\\] \\{ --sky: var\\(--sky-${h}\\); \\}`));
 
   // Drawn as the server draws it, and as the browser draws over it.
   const doc = domino.createDocument(page.replace('<!-- SERVICE_LISTEN -->', renderServiceListen({ visual: true })).replace('<!-- REFLECT_FORM -->', ''));
@@ -125,8 +129,9 @@ test('/attend opens on a scene: the service as its card, a window that gives lig
     parts: [{ kind: 'song', title: 'Example Song', url: '/music/example', track: { file: 'example.mp3', seconds: 60 } }],
     word: '', forms: 'A song.', length: '1 min', told, reflections: [],
   });
-  const lit = [...doc.querySelectorAll('[data-slot-hour]')].map(el => [el.getAttribute('data-slot-hour'), el.classList.contains('is-now'), el.classList.contains('is-past')]);
-  assert.deepStrictEqual(lit, [['0', false, true], ['4', false, true], ['8', false, true], ['12', true, false], ['16', false, false], ['20', false, false]]);
+  const lit = [...doc.querySelectorAll('[data-slot-hour]')].map(el => [el.getAttribute('data-slot-hour'), el.classList.contains('is-now')]);
+  const day = [['0', false], ['4', false], ['8', false], ['12', true], ['16', false], ['20', false]];
+  assert.deepStrictEqual(lit, [...day, ...day], 'the rose and the ribbon');
   // What the service was made from keeps each line's words; a line that
   // opens by naming what it tells has the name set apart.
   const items = [...doc.querySelectorAll('[data-service-told] li')];

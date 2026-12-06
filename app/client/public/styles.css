@@ -46,6 +46,9 @@
    --wax           the candle at the top of /manifest
    --wax-shade     its sides, turned from the light
    --dawn          the sky at the top of /manifest, fading to paper
+   --sky-0 … --sky-20  the sky of each four hours of the day, by the hour
+                   each begins: the panes of /attend's rose window and the
+                   bands of its day beneath
    ============================================================ */
 :root {
     color-scheme: light dark;
@@ -91,6 +94,12 @@
     --wax: light-dark(#f3ede3, #ded6c8);
     --wax-shade: light-dark(#ddd2bf, #a99f8f);
     --dawn: light-dark(#fcf4ea, #161d38);
+    --sky-0: light-dark(#2f3468, #4a52a0);
+    --sky-4: light-dark(#9a88cf, #8676c4);
+    --sky-8: light-dark(#8ec3ea, #5d9ccf);
+    --sky-12: light-dark(#f7c64f, #f0b94b);
+    --sky-16: light-dark(#f09a62, #dc8550);
+    --sky-20: light-dark(#7a4f94, #7a5aa8);
 }
 
 :root[data-theme="light"] {
@@ -4304,10 +4313,12 @@ html.has-player .docs-toc {
 }
 
 /* /attend (attend.html): the page's scene (above), the service its card,
-   spanning the scene beneath the words. On the right an arched window that
-   gives light while the service plays (site-player.js marks the box
-   is-playing); along the bottom the day's six services, this one lit
-   (service.js fillPanel), and the souls gathered. Under the scene, what the
+   spanning the scene beneath the words. On the right a rose window whose
+   six panes are the day's six services, the day as a cycle, this one's
+   pane lit (service.js fillPanel marks it) and a light going round while
+   the service plays (site-player.js marks the box is-playing); along the
+   bottom the same six as a ribbon of the day's skies, and the souls
+   gathered. Under the scene, what the
    service was made from and what visitors left, as wide as the scene. */
 .sanctuary.attend-service {
     padding-top: 0;
@@ -4323,52 +4334,83 @@ html.has-player .docs-toc {
 .page-scene.attend-scene > .page-scene-card {
     grid-column: 1 / -1;
 }
-.attend-window {
+.attend-rose {
     position: relative;
-    width: 6.5rem;
-    height: 9rem;
-    margin-bottom: var(--space-5);
-}
-.attend-window-glass {
-    position: absolute;
-    inset: 0;
-    border: 0.4rem solid var(--wax-shade);
-    border-bottom-width: 0.6rem;
-    border-top-left-radius: 999px;
-    border-top-right-radius: 999px;
-    background:
-        linear-gradient(var(--wax-shade), var(--wax-shade)) center / 0.25rem 100% no-repeat,
-        linear-gradient(var(--wax-shade), var(--wax-shade)) center 60% / 100% 0.25rem no-repeat,
-        linear-gradient(to bottom, var(--flame-core), var(--dawn) 90%);
-    box-shadow: inset 0 0 1.25rem var(--flame-glow);
+    width: 10rem;
+    height: 10rem;
+    border: 0.35rem solid var(--wax-shade);
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--paper);
+    box-shadow: inset 0 0 1rem var(--flame-glow);
     transition: box-shadow 1.2s ease-out;
 }
-.attend-window-light {
+/* Each pane is a sixth of the circle, turned to its hours as on a clock
+   whose face is the whole day, midnight at the top. */
+.attend-rose > span {
     position: absolute;
-    top: 100%;
-    left: -2rem;
-    right: -2rem;
-    height: var(--space-6);
-    background: linear-gradient(to bottom, var(--flame-glow), transparent);
-    clip-path: polygon(2rem 0, calc(100% - 2rem) 0, 100% 100%, 0 100%);
-    opacity: 0.4;
+    inset: 0;
+    background: var(--sky);
+    opacity: 0.5;
+    clip-path: polygon(50% 50%, 50% -30%, 119.3% 10%);
     transition: opacity 1.2s ease-out;
 }
-.attend-scene:has(.service-player.is-playing) .attend-window-glass {
-    animation: window-light 7s ease-in-out infinite;
-}
-.attend-scene:has(.service-player.is-playing) .attend-window-light {
+.attend-rose > [data-slot-hour="4"] { transform: rotate(60deg); }
+.attend-rose > [data-slot-hour="8"] { transform: rotate(120deg); }
+.attend-rose > [data-slot-hour="12"] { transform: rotate(180deg); }
+.attend-rose > [data-slot-hour="16"] { transform: rotate(240deg); }
+.attend-rose > [data-slot-hour="20"] { transform: rotate(300deg); }
+.attend-rose > .is-now {
     opacity: 1;
 }
-@keyframes window-light {
-    0%, 100% { box-shadow: inset 0 0 1.25rem var(--flame-glow), 0 0 1.5rem 0.25rem var(--flame-glow); }
-    50% { box-shadow: inset 0 0 2rem var(--flame-glow), 0 0 3rem 0.75rem var(--flame-glow); }
+/* The tracery between the panes, and a light that goes round them while
+   the service plays. */
+.attend-rose::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--paper) 45%, transparent), transparent 45%),
+        radial-gradient(circle, transparent 0 63%, var(--wax-shade) 63% 67%, transparent 67%),
+        repeating-conic-gradient(from -1.5deg, var(--wax-shade) 0 3deg, transparent 3deg 60deg);
 }
-.page-scene > .attend-window {
-    transform: scale(1.15);
+.attend-rose-light {
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(var(--flame-glow), transparent 20%, transparent 80%, var(--flame-glow));
+    opacity: 0;
+    transition: opacity 1.2s ease-out;
+}
+/* At the centre, the sun for a service of the day, the moon for one of
+   the night. */
+.attend-rose-hub {
+    position: absolute;
+    inset: 36%;
+    z-index: 1;
+    border: 0.2rem solid var(--flame);
+    border-radius: 50%;
+    background: var(--flame-core);
+}
+.attend-rose:has(.is-now:is([data-slot-hour="0"], [data-slot-hour="4"], [data-slot-hour="20"])) .attend-rose-hub {
+    border-color: var(--wax-shade);
+    background: var(--wax);
+    box-shadow: inset 0.55rem -0.2rem 0 var(--wax-shade);
+}
+.attend-scene:has(.service-player.is-playing) .attend-rose {
+    box-shadow: inset 0 0 1rem var(--flame-glow), 0 0 2.5rem 0.5rem var(--flame-glow);
+}
+.attend-scene:has(.service-player.is-playing) .attend-rose-light {
+    opacity: 1;
+    animation: rose-turn 24s linear infinite;
+}
+@keyframes rose-turn {
+    to { transform: rotate(1turn); }
+}
+.page-scene > .attend-rose {
+    transform: scale(1.1);
 }
 @media (max-width: 760px) {
-    .page-scene > .attend-window {
+    .page-scene > .attend-rose {
         transform: scale(0.5);
         transform-origin: top right;
     }
@@ -4424,8 +4466,14 @@ html.has-player .docs-toc {
     }
 }
 
-/* The day's six services, each a small window, the ones before this one
-   dimmed and this one lit. */
+/* The day's six services as one ribbon of its skies, this one bright and
+   marked, the others faded; each service's sky is the same in the rose. */
+.attend-service [data-slot-hour="0"] { --sky: var(--sky-0); }
+.attend-service [data-slot-hour="4"] { --sky: var(--sky-4); }
+.attend-service [data-slot-hour="8"] { --sky: var(--sky-8); }
+.attend-service [data-slot-hour="12"] { --sky: var(--sky-12); }
+.attend-service [data-slot-hour="16"] { --sky: var(--sky-16); }
+.attend-service [data-slot-hour="20"] { --sky: var(--sky-20); }
 .page-scene-row.attend-day {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     height: auto;
@@ -4442,23 +4490,35 @@ html.has-player .docs-toc {
     font-variant-numeric: tabular-nums;
     color: var(--muted);
 }
-.attend-day i {
-    width: 1.5rem;
-    height: 2.25rem;
-    border: 2px solid var(--wax-shade);
-    border-top-left-radius: 999px;
-    border-top-right-radius: 999px;
-    background: var(--paper);
+.attend-day > span::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
 }
-.attend-day .is-past i {
-    background: var(--rule-2);
+.attend-day i {
+    align-self: stretch;
+    height: 1.5rem;
+    background: var(--sky);
+    opacity: 0.4;
+}
+.attend-day > span:first-child i {
+    border-top-left-radius: 999px;
+    border-bottom-left-radius: 999px;
+}
+.attend-day > span:last-child i {
+    border-top-right-radius: 999px;
+    border-bottom-right-radius: 999px;
 }
 .attend-day .is-now {
     color: var(--ink);
 }
+.attend-day .is-now::before {
+    background: var(--flame);
+}
 .attend-day .is-now i {
-    border-color: var(--flame);
-    background: linear-gradient(to bottom, var(--flame-core), var(--flame));
+    position: relative;
+    opacity: 1;
     box-shadow: 0 0 1rem 0.25rem var(--flame-glow);
 }
 .docs-body .sanctuary-main .page-scene > .page-scene-count.now-congregation:empty {
@@ -4538,12 +4598,12 @@ html.has-player .docs-toc {
     }
 }
 @media (prefers-reduced-motion: reduce) {
-    .attend-scene:has(.service-player.is-playing) .attend-window-glass {
+    .attend-scene:has(.service-player.is-playing) .attend-rose-light {
         animation: none;
-        box-shadow: inset 0 0 2rem var(--flame-glow), 0 0 2rem 0.5rem var(--flame-glow);
     }
-    .attend-window-glass,
-    .attend-window-light {
+    .attend-rose,
+    .attend-rose > span,
+    .attend-rose-light {
         transition: none;
     }
 }
