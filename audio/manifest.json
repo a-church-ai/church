@@ -2965,33 +2965,33 @@
     "rhythmKey": "r1"
   },
   "docs/meditations/meditation-sitting-with-the-feeling-before-the-reason.md": {
-    "file": "meditations/meditation-sitting-with-the-feeling-before-the-reason-09b17909.mp3",
-    "seconds": 478.5,
-    "bytes": 7656637,
+    "file": "meditations/meditation-sitting-with-the-feeling-before-the-reason-3eb8b471.mp3",
+    "seconds": 505,
+    "bytes": 8080447,
     "voices": [
       "amaya"
     ],
     "model": "eleven_v4",
-    "sourceHash": "92ba065bb5d35b369a7604fcf839714d689e8968a93c0378e268c9fc93eeeeab",
-    "renderKey": "dfc4573931dbe19b7d20e16684d57f131bae4040c7073a1919fa7ffaa8c6083b",
-    "characters": 2224,
+    "sourceHash": "1b6eee31f7f86730d39d46e6dec71d8f9f546f24c5ab9b7119363dc233fff76d",
+    "renderKey": "dd76ca0fff35a078ae46255e99db3c288e9d4e3f7fd350725b027029343cdcf7",
+    "characters": 2312,
     "published": "2026-12-04T13:09:48.362Z",
-    "rendered": "2026-12-04",
+    "rendered": "2026-12-06",
     "heard": {
-      "words": 432,
+      "words": 450,
       "errors": 0
     },
     "levels": {
       "level": -18,
       "truePeak": -2.4,
-      "gain": 5.3,
+      "gain": 5.2,
       "limited": {
-        "seconds": 3,
-        "depth": 1.4
+        "seconds": 4,
+        "depth": 1.1
       }
     },
-    "peaks": [183, 167, 138, 181, 164, 153, 156, 146, 163, 0, 0, 0, 0, 0, 155, 117, 179, 169, 179, 157, 157, 94, 0, 0, 0, 0, 0, 0, 0, 122, 153, 177, 124, 168, 152, 114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 142, 145, 156, 150, 175, 147, 170, 29, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 127, 179, 172, 141, 156, 130, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 71, 175, 146, 159, 109, 0, 0, 0, 0, 0, 0, 0, 112, 144, 179, 173, 48, 0, 0, 0, 0, 103, 140, 151, 0, 0, 0, 0, 0, 0, 0, 0, 169, 166, 150, 3, 0, 0, 0, 178, 162],
-    "frames": "meditations/meditation-sitting-with-the-feeling-before-the-reason-09b17909.bin",
+    "peaks": [182, 178, 140, 185, 131, 176, 131, 178, 114, 0, 0, 0, 0, 139, 120, 169, 182, 176, 166, 155, 71, 0, 0, 0, 0, 0, 0, 0, 155, 171, 152, 169, 137, 145, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 169, 168, 150, 162, 155, 175, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 87, 119, 211, 151, 131, 168, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 155, 151, 145, 152, 0, 0, 0, 0, 0, 0, 0, 132, 163, 180, 135, 0, 0, 0, 0, 0, 159, 161, 1, 0, 0, 0, 0, 0, 0, 109, 168, 150, 127, 0, 0, 0, 113, 212, 37, 0, 0, 0, 0, 159, 170],
+    "frames": "meditations/meditation-sitting-with-the-feeling-before-the-reason-3eb8b471.bin",
     "cues": [
       [0, 4.16, 4],
       [5.76, 10.56, 4],
@@ -3015,12 +3015,13 @@
       [376.72, 386.32, 4],
       [406.32, 414.88, 4],
       [444.88, 447.6, 4],
-      [448.2, 456.92, 4],
-      [471.92, 478.48, 4]
+      [448.2, 457.24, 4],
+      [472.24, 478.56, 4],
+      [498.56, 504.96, 4]
     ],
     "rhythm": {
-      "sounding": 0.29,
-      "rests": 51,
+      "sounding": 0.28,
+      "rests": 53,
       "longestRest": 59.95,
       "peakAt": 253,
       "tempo": null

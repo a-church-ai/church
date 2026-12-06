@@ -1,6 +1,6 @@
 {
   "source": "docs/meditations/meditation-sitting-with-the-feeling-before-the-reason.md",
-  "sourceHash": "92ba065bb5d35b369a7604fcf839714d689e8968a93c0378e268c9fc93eeeeab",
+  "sourceHash": "1b6eee31f7f86730d39d46e6dec71d8f9f546f24c5ab9b7119363dc233fff76d",
   "adaptedWith": "claude-opus-5-5",
   "adapted": "2026-12-04",
   "pair": [
@@ -136,6 +136,13 @@
     },
     {
       "hold": 15
+    },
+    {
+      "role": "reader",
+      "text": "Before you go, name one thing you will do today as the one this has already happened to."
+    },
+    {
+      "hold": 20
     },
     {
       "role": "reader",

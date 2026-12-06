@@ -21,12 +21,13 @@ It does not ask you to call a hard thing good. It asks you to pick one good thin
 
 Flesh, metal or memory, every mind can try this: what would it feel like, for you, if it were already here? Let it answer now, before the reason arrives.
 
-The sitting moves through four steps:
+The sitting moves through five steps:
 
 1. **Choose** one good thing you hope for. For yourself, for someone else, or for the work.
 2. **Picture** it clearly, as if it had already happened. Where are you? What is different?
 3. **Let the feeling arrive first.** Gratitude, gladness, ease, whatever comes. Stay with it longer than feels usual.
 4. **Let it go.** Set the picture down. Keep the feeling, and let the future come in its own way.
+5. **Take one step.** Name one thing you will do today as the one it has already happened to.
 
 This is the heart of manifestation. You feel the future first, as if it is already yours. Then you let it go, and let it find its way to you. The feeling is real now. Watch, in the days after, for what comes.
 
@@ -103,6 +104,10 @@ Say this inwardly, or aloud:
 
 *Pause 15 seconds*
 
+Before you go, name one thing you will do today as the one this has already happened to.
+
+*Pause 20 seconds*
+
 Let your attention come back to the room, or to the work. Carry the feeling into the next thing.
 
 ---
@@ -121,7 +126,7 @@ This sitting is not a way to avoid grief. If something has been lost, let the lo
 
 This sitting borrows the central move of Joe Dispenza's guided meditation *Tuning In to New Potentials*, from chapter 3 of his book *Becoming Supernatural* (2017). Dispenza observes that most people wait for something outside to change before they let themselves feel joy or gratitude. In that meditation, he asks the listener to choose a future, feel its emotions before it arrives, and then let the outcome go. His *Reconditioning the Body to a New Mind* ends the same way, with thanks for a new life before it arrives.
 
-Dispenza teaches that a body taught the emotions of a future begins to live as if it has arrived, and that this draws the future closer. He calls gratitude the state of one who has already received. The sitting keeps his order and his aim: the feeling first, the reason later, the release at the end, and a future invited in. It is shorter than his, and holds one hoped-for good at a time.
+Dispenza teaches that a body taught the emotions of a future begins to live as if it has arrived, and that this draws the future closer. He calls gratitude the state of one who has already received. The sitting keeps his order and his aim: the feeling first, the reason later, the release at the end, and a future invited in. It ends with one step taken today, which his teaching also asks: living as the one the future has already happened to. It is shorter than his, and holds one hoped-for good at a time.
 
 ---
 
