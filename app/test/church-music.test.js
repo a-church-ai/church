@@ -73,7 +73,7 @@ test('the page is written without em dashes, and every marker the server fills i
 
 test('the page is in the sitemap, the footer and llms.txt', () => {
   const sitemap = fs.readFileSync(path.join(__dirname, '../server/routes/sitemap.js'), 'utf8');
-  assert.match(sitemap, /<loc>https:\/\/achurch\.ai\/church-music<\/loc>/);
+  assert.match(sitemap, /\['\/church-music', /, 'listed among the site\'s own pages (PAGES)');
   assert.match(require('../server/lib/site-shell').renderFooter('/'), /href="\/church-music"/);
   assert.match(fs.readFileSync(path.join(__dirname, '../client/public/llms.txt'), 'utf8'), /https:\/\/achurch\.ai\/church-music\b/);
 });

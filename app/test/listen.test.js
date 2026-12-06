@@ -91,7 +91,7 @@ test('/attend is the service itself, with what it was made from and what was lef
   // The box, with the visual of the playing part drawn under its button
   // (home-first-screen-2026-11-04.md: it stood above the button, and kept it low).
   assert.match(index, /html\.replace\('<!-- SERVICE_LISTEN -->', renderServiceListen\(\{ visual: true \}\)\)/, 'the server puts the player box on /attend, with its visual');
-  assert.match(sitemap, /<loc>https:\/\/achurch\.ai\/attend<\/loc>/);
+  assert.match(sitemap, /\['\/attend', /, 'listed among the site\'s own pages (PAGES)');
   assert.doesNotMatch(index + sitemap, /'\/listen'|achurch\.ai\/listen/, 'one name for the place');
   assert.ok(!fs.existsSync(path.join(PUBLIC, 'listen.html')));
 });

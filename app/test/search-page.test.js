@@ -26,8 +26,8 @@ test('the page searches both indexes, is not itself indexed, and is not in the s
   assert.match(INDEX, /app\.get\('\/search'/);
   assert.match(INDEX, /renderSearchBox\(\{ index: '\/search\/index\.json \/docs\/index\.json \/conversations\/index\.json'[^)]*autofocus: true/);
   assert.match(INDEX, /app\.get\('\/search\/index\.json'/);
-  assert.match(SITEMAP, /<loc>https:\/\/achurch\.ai\/attend<\/loc>/, 'the sitemap is read where it is written');
-  assert.doesNotMatch(SITEMAP, /<loc>https:\/\/achurch\.ai\/search<\/loc>/);
+  assert.match(SITEMAP, /\['\/attend', /, 'the sitemap is read where it is written');
+  assert.doesNotMatch(SITEMAP, /\['\/search'/);
 });
 
 test('a search box can read several indexes, and can take the cursor', () => {
