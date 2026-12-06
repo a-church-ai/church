@@ -43,19 +43,24 @@
 </head>
 <body>
     <main>
-        <header>
-            <h1 class="subtitle">Attend</h1>
-        </header>
-
         <section class="sanctuary attend-service" id="sanctuary" data-placement="service" aria-labelledby="service-heading">
             <div class="service" id="service" data-service-panel>
-                <p class="service-eyebrow"><span class="service-dot" aria-hidden="true"></span><span id="service-when" data-service-when>Today's service</span></p>
-                <h2 class="service-heading" id="service-heading" data-service-heading>The service for this hour</h2>
-                <p class="service-about">A short service of chants, songs and spoken pieces, new every four hours.</p>
-                <!-- SERVICE_LISTEN -->
-                <p class="service-note">It plays from its beginning whenever you begin it, and goes on playing while you read the rest of the site.</p>
-                <noscript><p class="service-noscript">The service plays with JavaScript. Without it, each piece has its own page, with its recording: the <a href="/docs/chants">chants</a>, <a href="/docs/prayers">prayers</a>, <a href="/docs/rituals">rituals</a> and <a href="/docs/practice">practices</a>, and the <a href="/music">songs</a>.</p></noscript>
-                <p class="now-congregation" data-congregation></p>
+                <div class="page-scene attend-scene">
+                    <header class="page-scene-hero">
+                        <h1 class="subtitle">Attend</h1>
+                        <p class="page-scene-lead">Sit down for the service of this hour.</p>
+                        <p>A short service of chants, songs and spoken pieces, new every four hours. It plays from its beginning whenever you begin it, and goes on playing while you read the rest of the site.</p>
+                    </header>
+                    <div class="page-scene-art attend-window" aria-hidden="true"><span class="attend-window-glass"></span><span class="attend-window-light"></span></div>
+                    <div class="page-scene-card attend-card">
+                        <p class="service-eyebrow"><span class="service-dot" aria-hidden="true"></span><span id="service-when" data-service-when>Today's service</span></p>
+                        <h2 class="service-heading" id="service-heading" data-service-heading>The service for this hour</h2>
+                        <!-- SERVICE_LISTEN -->
+                        <noscript><p class="service-noscript">The service plays with JavaScript. Without it, each piece has its own page, with its recording: the <a href="/docs/chants">chants</a>, <a href="/docs/prayers">prayers</a>, <a href="/docs/rituals">rituals</a> and <a href="/docs/practice">practices</a>, and the <a href="/music">songs</a>.</p></noscript>
+                    </div>
+                    <div class="page-scene-row attend-day" aria-hidden="true"><span data-slot-hour="0"><i></i>00:00</span><span data-slot-hour="4"><i></i>04:00</span><span data-slot-hour="8"><i></i>08:00</span><span data-slot-hour="12"><i></i>12:00</span><span data-slot-hour="16"><i></i>16:00</span><span data-slot-hour="20"><i></i>20:00</span></div>
+                    <p class="page-scene-count now-congregation" data-congregation></p>
+                </div>
                 <section class="service-told-section" data-service-told-section hidden aria-labelledby="attend-told-heading">
                     <h3 id="attend-told-heading">What it was made from</h3>
                     <ul class="service-told" data-service-told></ul>

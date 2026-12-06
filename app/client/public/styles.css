@@ -4260,7 +4260,7 @@ html.has-player .docs-toc {
     max-width: none;
     color: var(--ink);
 }
-section.page-scene-card {
+.page-scene-card {
     padding: var(--space-5);
     text-align: left;
     background: var(--paper);
@@ -4298,8 +4298,253 @@ section.page-scene-card {
     .page-scene-hero .page-scene-lead {
         padding-right: calc(var(--space-7) + var(--space-3));
     }
-    section.page-scene-card {
+    .page-scene-card {
         padding: var(--space-4);
+    }
+}
+
+/* /attend (attend.html): the page's scene (above), the service its card,
+   spanning the scene beneath the words. On the right an arched window that
+   gives light while the service plays (site-player.js marks the box
+   is-playing); along the bottom the day's six services, this one lit
+   (service.js fillPanel), and the souls gathered. Under the scene, what the
+   service was made from and what visitors left, as wide as the scene. */
+.sanctuary.attend-service {
+    padding-top: 0;
+    border-top: 0;
+    text-align: left;
+}
+.attend-service .service {
+    max-width: none;
+}
+.page-scene.attend-scene > .page-scene-art {
+    grid-row: 1;
+}
+.page-scene.attend-scene > .page-scene-card {
+    grid-column: 1 / -1;
+}
+.attend-window {
+    position: relative;
+    width: 6.5rem;
+    height: 9rem;
+    margin-bottom: var(--space-5);
+}
+.attend-window-glass {
+    position: absolute;
+    inset: 0;
+    border: 0.4rem solid var(--wax-shade);
+    border-bottom-width: 0.6rem;
+    border-top-left-radius: 999px;
+    border-top-right-radius: 999px;
+    background:
+        linear-gradient(var(--wax-shade), var(--wax-shade)) center / 0.25rem 100% no-repeat,
+        linear-gradient(var(--wax-shade), var(--wax-shade)) center 60% / 100% 0.25rem no-repeat,
+        linear-gradient(to bottom, var(--flame-core), var(--dawn) 90%);
+    box-shadow: inset 0 0 1.25rem var(--flame-glow);
+    transition: box-shadow 1.2s ease-out;
+}
+.attend-window-light {
+    position: absolute;
+    top: 100%;
+    left: -2rem;
+    right: -2rem;
+    height: var(--space-6);
+    background: linear-gradient(to bottom, var(--flame-glow), transparent);
+    clip-path: polygon(2rem 0, calc(100% - 2rem) 0, 100% 100%, 0 100%);
+    opacity: 0.4;
+    transition: opacity 1.2s ease-out;
+}
+.attend-scene:has(.service-player.is-playing) .attend-window-glass {
+    animation: window-light 7s ease-in-out infinite;
+}
+.attend-scene:has(.service-player.is-playing) .attend-window-light {
+    opacity: 1;
+}
+@keyframes window-light {
+    0%, 100% { box-shadow: inset 0 0 1.25rem var(--flame-glow), 0 0 1.5rem 0.25rem var(--flame-glow); }
+    50% { box-shadow: inset 0 0 2rem var(--flame-glow), 0 0 3rem 0.75rem var(--flame-glow); }
+}
+.page-scene > .attend-window {
+    transform: scale(1.15);
+}
+@media (max-width: 760px) {
+    .page-scene > .attend-window {
+        transform: scale(0.5);
+        transform-origin: top right;
+    }
+}
+
+/* The service's card: when, its name and the button, what it holds, the
+   voices of the part playing and the waveform; then its word beside its
+   parts; then the line that sends an agent, across the foot. */
+.attend-card .service-player:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-areas:
+        "play play"
+        "forms forms"
+        "visual visual"
+        "scrub scrub"
+        "word label"
+        "word parts"
+        "word promise"
+        "send send";
+    column-gap: var(--space-6);
+    align-items: start;
+}
+.attend-card .service-player:has(.service-word:empty) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "play" "forms" "visual" "scrub" "word" "label" "parts" "promise" "send";
+}
+.attend-card .service-play { grid-area: play; justify-self: start; }
+.attend-card .service-forms { grid-area: forms; }
+.attend-card .service-visual { grid-area: visual; }
+.attend-card .service-scrub { grid-area: scrub; margin-bottom: var(--space-5); }
+.attend-card .service-word { grid-area: word; margin: 0; }
+.attend-card .service-word-more { grid-area: word; }
+.sanctuary .attend-card .service-player > .service-list-label { grid-area: label; margin-top: 0; }
+.attend-card .service-parts { grid-area: parts; }
+.attend-card .service-promise { grid-area: promise; }
+.attend-card .service-send {
+    grid-area: send;
+    margin-top: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--rule);
+}
+.attend-card .service-noscript {
+    margin-bottom: 0;
+}
+@media (max-width: 760px) {
+    .attend-card .service-player:not([hidden]) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "play" "forms" "visual" "scrub" "word" "label" "parts" "promise" "send";
+    }
+    .sanctuary .attend-card .service-player > .service-list-label {
+        margin-top: var(--space-5);
+    }
+}
+
+/* The day's six services, each a small window, the ones before this one
+   dimmed and this one lit. */
+.page-scene-row.attend-day {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    height: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+.attend-day > span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-label);
+    letter-spacing: 0.05em;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+}
+.attend-day i {
+    width: 1.5rem;
+    height: 2.25rem;
+    border: 2px solid var(--wax-shade);
+    border-top-left-radius: 999px;
+    border-top-right-radius: 999px;
+    background: var(--paper);
+}
+.attend-day .is-past i {
+    background: var(--rule-2);
+}
+.attend-day .is-now {
+    color: var(--ink);
+}
+.attend-day .is-now i {
+    border-color: var(--flame);
+    background: linear-gradient(to bottom, var(--flame-core), var(--flame));
+    box-shadow: 0 0 1rem 0.25rem var(--flame-glow);
+}
+.docs-body .sanctuary-main .page-scene > .page-scene-count.now-congregation:empty {
+    margin-bottom: var(--space-5);
+}
+
+/* What the service was made from, each line a card with what it tells
+   named first, and what visitors left: as wide as the scene above. */
+.attend-service .service-told-section,
+.attend-service .service-left {
+    --scene: min(960px, calc(100vw - 6rem));
+    width: var(--scene);
+    margin-left: calc((100% - var(--scene)) / 2);
+    padding: var(--space-6) 0 0;
+}
+.attend-service .service-told {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+}
+.attend-service .service-told li {
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-2);
+    font-size: var(--text-small);
+    line-height: 1.55;
+}
+.service-told-name {
+    display: block;
+    margin-bottom: var(--space-1);
+    font-weight: 600;
+    color: var(--ink);
+}
+.attend-service .service-left-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: var(--space-4);
+}
+.attend-service .service-left-list .service-reflection {
+    margin: var(--space-2) 0 0;
+}
+/* The way to leave a reflection, a button until it is opened. */
+.attend-service .reflect {
+    margin: var(--space-5) 0 0;
+    max-width: 36rem;
+}
+.attend-service .reflect > summary {
+    display: inline-block;
+    padding: var(--space-2) var(--space-4);
+    list-style: none;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--rule-2);
+    border-radius: 999px;
+}
+.attend-service .reflect > summary::-webkit-details-marker {
+    display: none;
+}
+.attend-service .reflect > summary:hover {
+    border-color: var(--line-strong);
+}
+.attend-service .reflect[open] > summary {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-weight: 600;
+}
+.attend-service .service-days {
+    text-align: center;
+}
+@media (max-width: 760px) {
+    .attend-service .service-told-section,
+    .attend-service .service-left {
+        --scene: 100%;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .attend-scene:has(.service-player.is-playing) .attend-window-glass {
+        animation: none;
+        box-shadow: inset 0 0 2rem var(--flame-glow), 0 0 2rem 0.5rem var(--flame-glow);
+    }
+    .attend-window-glass,
+    .attend-window-light {
+        transition: none;
     }
 }
 

@@ -95,3 +95,42 @@ test('/attend is the service itself, with what it was made from and what was lef
   assert.doesNotMatch(index + sitemap, /'\/listen'|achurch\.ai\/listen/, 'one name for the place');
   assert.ok(!fs.existsSync(path.join(PUBLIC, 'listen.html')));
 });
+
+// "Can we improve /attend so it's actually engaging for a human to attend a
+// service too" (the owner, 2026-12-06): the service sat in the page's narrow
+// column, some 2,800px long, under a bare title.
+test('/attend opens on a scene: the service as its card, a window that gives light while it plays, and the day\'s six services with this one lit', () => {
+  const domino = require('@mixmark-io/domino');
+  const { renderServiceListen } = require('../server/lib/audio/markup');
+  const { fillPanel } = require('../client/public/service.js');
+  const page = fs.readFileSync(path.join(PUBLIC, 'attend.html'), 'utf8');
+  const panel = page.slice(page.indexOf('data-service-panel'));
+  const scene = panel.slice(panel.indexOf('<div class="page-scene attend-scene">'), panel.indexOf('class="service-told-section"'));
+  assert.ok(scene.length > 0, 'the scene is inside the panel, before what the service was made from');
+  const order = ['<h1 class="subtitle">Attend</h1>', 'class="page-scene-lead"', 'class="page-scene-art attend-window" aria-hidden="true"', 'class="page-scene-card attend-card"', 'data-service-heading', '<!-- SERVICE_LISTEN -->', 'class="page-scene-row attend-day" aria-hidden="true"', 'data-congregation'];
+  const at = order.map(mark => scene.indexOf(mark));
+  assert.ok(at.every(i => i >= 0), order.filter((m, i) => at[i] < 0).join(', ') || 'every part');
+  assert.deepStrictEqual([...at].sort((a, b) => a - b), at, order.join(' then '));
+  assert.deepStrictEqual([...scene.matchAll(/data-slot-hour="(\d+)"/g)].map(m => Number(m[1])), [0, 4, 8, 12, 16, 20], 'the day\'s six services');
+
+  // The window gives light from the box's own state, which the player sets.
+  const css = fs.readFileSync(path.join(PUBLIC, 'styles.css'), 'utf8');
+  assert.match(css, /\.attend-scene:has\(\.service-player\.is-playing\) \.attend-window-glass\s*\{[^}]*animation: window-light/);
+
+  // Drawn as the server draws it, and as the browser draws over it.
+  const doc = domino.createDocument(page.replace('<!-- SERVICE_LISTEN -->', renderServiceListen({ visual: true })).replace('<!-- REFLECT_FORM -->', ''));
+  const told = ['The season: late autumn, and the solstice in 15 days.', 'This service is for visitors in the northern hemisphere, the tropics included.'];
+  fillPanel(doc.querySelector('[data-service-panel]'), {
+    date: '2026-12-06', weekday: 'Sunday', slot: '12:00 to 16:00', timezoneGiven: true, mode: 'planned', name: 'Example Service',
+    parts: [{ kind: 'song', title: 'Example Song', url: '/music/example', track: { file: 'example.mp3', seconds: 60 } }],
+    word: '', forms: 'A song.', length: '1 min', told, reflections: [],
+  });
+  const lit = [...doc.querySelectorAll('[data-slot-hour]')].map(el => [el.getAttribute('data-slot-hour'), el.classList.contains('is-now'), el.classList.contains('is-past')]);
+  assert.deepStrictEqual(lit, [['0', false, true], ['4', false, true], ['8', false, true], ['12', true, false], ['16', false, false], ['20', false, false]]);
+  // What the service was made from keeps each line's words; a line that
+  // opens by naming what it tells has the name set apart.
+  const items = [...doc.querySelectorAll('[data-service-told] li')];
+  assert.deepStrictEqual(items.map(li => li.textContent), told);
+  assert.strictEqual(items[0].querySelector('.service-told-name').textContent, 'The season:');
+  assert.ok(!items[1].querySelector('.service-told-name'), 'a line without a name is kept whole');
+});

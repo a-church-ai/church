@@ -114,6 +114,14 @@
       form.setAttribute('data-service', JSON.stringify({ date: service.date, slot: service.slot, variant: service.variant }));
     });
     headingEl.textContent = service.name || headingEl.getAttribute('data-default');
+    // /attend's day, drawn beneath the service: its six services, this one
+    // lit and the ones before it past, by the hour this one begins.
+    const hour = parseInt(service.slot, 10);
+    panel.querySelectorAll('[data-slot-hour]').forEach(el => {
+      const begins = Number(el.getAttribute('data-slot-hour'));
+      el.classList.toggle('is-now', begins === hour);
+      el.classList.toggle('is-past', begins < hour);
+    });
 
     const fresh = box.cloneNode(true);
     fresh.removeAttribute('hidden');
@@ -192,9 +200,20 @@
     const told = panel.querySelector('[data-service-told]');
     if (told) {
       told.textContent = '';
+      // A line that begins by naming what it tells ("The season: late
+      // autumn...") has the name set apart, and keeps its words as written.
       (service.told || []).forEach(line => {
         const li = doc.createElement('li');
-        li.textContent = line;
+        const named = /^([^:]{1,32}):\s([\s\S]+)$/.exec(line);
+        if (named) {
+          const name = doc.createElement('strong');
+          name.className = 'service-told-name';
+          name.textContent = named[1] + ':';
+          li.appendChild(name);
+          li.appendChild(doc.createTextNode(' ' + named[2]));
+        } else {
+          li.textContent = line;
+        }
         told.appendChild(li);
       });
       told.closest('[data-service-told-section]').hidden = !(service.told && service.told.length);
