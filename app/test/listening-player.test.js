@@ -466,6 +466,20 @@ test('site-player: the bar\'s second line names the queue and leads back to it; 
   assert.match(fs.readFileSync(path.join(PUBLIC, 'service.js'), 'utf8'), /const SERVICE_PAGE = '\/attend'/);
 });
 
+test('site-player: while a service plays, its part\'s words are offered beside the title: lyrics for a song, Read along for the rest', () => {
+  const { alongFor } = require('../client/public/site-player.js');
+  const service = { name: 'service:2026-12-06:12:00', href: '/attend' };
+  assert.strictEqual(alongFor(service, { title: 'Chant of the Particular', href: '/docs/chants/chant-of-the-particular' }), 'Read along');
+  assert.strictEqual(alongFor(service, { title: 'Creed of a Church', href: '/music/creed-of-a-church' }), 'Lyrics');
+  assert.strictEqual(alongFor({ name: 'path:foundations' }, { href: '/docs/what' }), '', 'a reading path is read on its own pages');
+  assert.strictEqual(alongFor(null, { href: '/docs/what' }), '', 'a lone track');
+  assert.strictEqual(alongFor(service, { title: 'x' }), '', 'a part without a page');
+  // In the bar and in the sheet, beside the title, hidden until there is one.
+  const source = fs.readFileSync(path.join(PUBLIC, 'site-player.js'), 'utf8');
+  assert.strictEqual((source.match(/<span class="pb-head"><a class="pb-title" href="\/"><\/a><a class="pb-along" hidden><\/a><\/span>/g) || []).length, 2);
+  assert.match(source, /const along = alongFor\(queue, track\);/);
+});
+
 test('site-nav: a new page opens at its top or its fragment; back and forward return where the reader was', () => {
   // On an iPhone a link opened the next page where the last one had been
   // scrolled to (2026-11-04): the handler left a pushed page to event.scroll(),

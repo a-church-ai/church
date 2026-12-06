@@ -195,7 +195,16 @@
     return q.index + 1 < q.tracks.length ? q.index + 1 : null;
   }
 
-  const helpers = { clock, spoken, seekForKey, fitPeaks, parseFrames, frameAt, cueAt, colorAt, queueTimeline, queueAt, queuePeaks, nextInQueue, sameQueue, RATES, SKIP_SECONDS };
+  // While a service plays, the way to the playing part's words, offered
+  // beside its title so a newcomer knows they are there: a song's lyrics,
+  // the rest read along; nothing for any other queue or a lone track
+  // (home-follows-the-order-2026-12-06.md, phase 5).
+  function alongFor(q, t) {
+    if (!q || !/^service:/.test(q.name || '') || !t || !t.href) return '';
+    return /^\/music\//.test(t.href) ? 'Lyrics' : 'Read along';
+  }
+
+  const helpers = { clock, spoken, seekForKey, fitPeaks, parseFrames, frameAt, cueAt, colorAt, queueTimeline, queueAt, queuePeaks, nextInQueue, sameQueue, alongFor, RATES, SKIP_SECONDS };
   if (typeof module === 'object' && module.exports) {
     module.exports = helpers;
     return;
@@ -573,7 +582,7 @@
         <div class="pb-controls">${controls}
         </div>
         <div class="pb-text">
-          <a class="pb-title" href="/"></a>
+          <span class="pb-head"><a class="pb-title" href="/"></a><a class="pb-along" hidden></a></span>
           <a class="pb-sub"></a>
         </div>
         <div class="pb-wave doc-audio-wave"></div>
@@ -585,7 +594,7 @@
       <dialog class="pb-sheet" aria-label="Audio player">
         <div class="pb-sheet-head">
           <div class="pb-text">
-            <a class="pb-title" href="/"></a>
+            <span class="pb-head"><a class="pb-title" href="/"></a><a class="pb-along" hidden></a></span>
             <a class="pb-sub"></a>
           </div>
           <button type="button" class="pb-btn pb-sheet-close" aria-label="Close these controls">${ICONS.close}</button>
@@ -761,6 +770,14 @@
       el.querySelectorAll('.pb-title').forEach(a => {
         if (a.textContent !== track.title) a.textContent = track.title;
         a.setAttribute('href', track.href);
+      });
+      const along = alongFor(queue, track);
+      el.querySelectorAll('.pb-along').forEach(a => {
+        a.hidden = !along;
+        if (!along) return;
+        if (a.textContent !== along) a.textContent = along;
+        a.setAttribute('href', track.href);
+        a.setAttribute('aria-label', `${along}: ${track.title}`);
       });
       const sub = queue ? `${queue.unit || 'Reading'} ${queue.index + 1} of ${queue.tracks.length}: ${queue.title}` : track.album;
       // The second line names the queue, and leads back to it: from a

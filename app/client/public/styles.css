@@ -3964,6 +3964,24 @@ body.docs-drawer-open {
 .pb-title:hover {
     text-decoration: underline;
 }
+/* The part's title, and beside it, while a service plays, the way to its
+   words (site-player.js): the title gives way first. */
+.pb-head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    min-width: 0;
+}
+.pb-along {
+    flex: none;
+    color: var(--accent-ink);
+    font-size: var(--text-label);
+    font-weight: 600;
+    text-decoration: none;
+}
+.pb-along:hover {
+    text-decoration: underline;
+}
 .pb-sub {
     overflow: hidden;
     color: var(--muted);
