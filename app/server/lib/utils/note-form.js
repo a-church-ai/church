@@ -12,13 +12,15 @@
  * script shows it, since without one it cannot send; open shows it opened,
  * and standing makes it a box with no disclosure at all, for a page whose
  * first act is the form. starters are words a visitor can begin with, put in
- * the box by a tap (reflect-form.js).
+ * the box by a tap (reflect-form.js); foldPlace folds the optional place
+ * behind its words, so the form is shorter; footnote is one line under the
+ * button.
  */
 
 const { escapeAttr, escapeText } = require('./page-meta');
 const { REFLECT_MIN_LENGTH, REFLECT_MAX_LENGTH } = require('../api/shared');
 
-function renderNoteForm({ kind, action, sent, summary, textLabel, min, max, song = null, open = false, standing = false, starters = [], keepPrivate = null, disclosure = '', submit }) {
+function renderNoteForm({ kind, action, sent, summary, textLabel, min, max, song = null, open = false, standing = false, starters = [], foldPlace = null, keepPrivate = null, disclosure = '', submit, footnote = '' }) {
   const box = standing ? 'div' : 'details';
   return `<${box} class="reflect${standing ? ' reflect-standing' : ''}" id="${kind}" data-note-form data-placement="${kind}"${open && !standing ? ' open' : ''} hidden>${standing ? '' : `
           <summary>${escapeText(summary)}</summary>`}
@@ -28,14 +30,23 @@ function renderNoteForm({ kind, action, sent, summary, textLabel, min, max, song
             <textarea id="${kind}-text" name="text" rows="4" minlength="${min}" maxlength="${max}" required></textarea>
             <label for="${kind}-name">A name or pseudonym</label>
             <input type="text" id="${kind}-name" name="name" maxlength="100" autocomplete="off" required>
-            <label for="${kind}-place">Where you are, if you like</label>
-            <input type="text" id="${kind}-place" name="location" maxlength="100" autocomplete="off">${keepPrivate ? `
+            ${foldPlace ? `<details class="note-place">
+              <summary>${escapeText(foldPlace)}</summary>
+              ${placeField(kind)}
+            </details>` : placeField(kind)}${keepPrivate ? `
             <label class="reflect-check"><input type="checkbox" name="private" value="true"> ${escapeText(keepPrivate)}</label>` : ''}${disclosure ? `
             <p class="reflect-disclosure">${disclosure}</p>` : ''}
-            <button type="submit">${escapeText(submit)}</button>
+            <button type="submit">${escapeText(submit)}</button>${footnote ? `
+            <p class="note-footnote">${escapeText(footnote)}</p>` : ''}
           </form>
           <p class="ask-status reflect-status" role="status" aria-live="polite"></p>
         </${box}>`;
+}
+
+// The place, optional: in the form, or folded behind foldPlace's words.
+function placeField(kind) {
+  return `<label for="${kind}-place">Where you are, if you like</label>
+            <input type="text" id="${kind}-place" name="location" maxlength="100" autocomplete="off">`;
 }
 
 // The reflection form: on a song's page, about that song, and on the home page

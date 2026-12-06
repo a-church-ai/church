@@ -28,6 +28,7 @@ test('the form asks for what the API requires, within its limits, and says what 
   assert.match(html, /<input type="text" id="reflect-name" name="name" maxlength="100"[^>]*required>/);
   assert.match(html, /<input type="text" id="reflect-place" name="location" maxlength="100"[^>]*>/);
   assert.doesNotMatch(html.match(/<input[^>]*id="reflect-place"[^>]*>/)[0], /required/, 'the place is optional');
+  assert.doesNotMatch(html, /note-place|note-footnote/, 'a reflection keeps its place in the open, and no line under the button');
   for (const said of [/public/, /kept indefinitely/, /without links/, /mailto:hello@achurch\.ai/]) assert.match(html, said);
   assert.doesNotMatch(renderReflectForm({ summary: 'Leave a reflection' }), /data-song/, 'on the home page, the API files it with the service\'s song');
 });

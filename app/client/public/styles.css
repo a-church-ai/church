@@ -43,6 +43,8 @@
                    written from within a hoped-for future
    --flame-core    the flame's bright heart
    --flame-glow    the light around the flame
+   --wax           the candle at the top of /manifest
+   --wax-shade     its sides, turned from the light
    ============================================================ */
 :root {
     color-scheme: light dark;
@@ -85,6 +87,8 @@
     --flame: light-dark(#e07b24, #f0a04b);
     --flame-core: light-dark(#ffd36b, #ffe3a1);
     --flame-glow: light-dark(rgba(224, 123, 36, 0.35), rgba(240, 160, 75, 0.4));
+    --wax: light-dark(#f3ede3, #ded6c8);
+    --wax-shade: light-dark(#ddd2bf, #a99f8f);
 }
 
 :root[data-theme="light"] {
@@ -4204,17 +4208,64 @@ html.has-player .docs-toc {
 }
 
 /* /manifest and each theme (lib/manifestations/pages.js). The wall is a
-   page whose first act is lighting a candle: the invitation and the form at
-   the top, the candles burning as cards beneath it, then the practice a step
-   at a time, the themes as cards, and the sources. */
-.manifest-hero,
-.manifest-light,
+   page whose first act is lighting a candle: the invitation, an unlit
+   candle and the form at the top, the candles burning as cards beneath it,
+   then the practice a step at a time, the themes as cards, and the
+   sources. */
+.manifest-top,
 .manifest-candles,
 .manifest-wall,
 .manifest-themes {
     max-width: 720px;
     margin-left: auto;
     margin-right: auto;
+}
+/* The invitation and the form, with the candle beside them: in a column of
+   its own on a wide screen, beside the title on a narrow one. */
+.manifest-top {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 7rem;
+    column-gap: var(--space-5);
+}
+.manifest-top > .manifest-hero,
+.manifest-top > .manifest-light {
+    grid-column: 1;
+}
+.manifest-top > .manifest-candle {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    margin-top: var(--space-6);
+}
+@media (max-width: 640px) {
+    .manifest-top {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .manifest-top > .manifest-candle {
+        position: absolute;
+        top: 0;
+        right: 0;
+        margin: 0;
+        transform: scale(0.6);
+        transform-origin: top right;
+    }
+    .manifest-hero h1 {
+        padding-right: calc(var(--space-7) + var(--space-3));
+    }
+    .manifest-top .manifest-light .reflect-form textarea {
+        min-height: 5rem;
+        height: 5rem;
+    }
+    .manifest-hero p {
+        margin-bottom: var(--space-2);
+    }
+    .manifest-light .note-starters {
+        row-gap: var(--space-1);
+    }
+}
+.docs-body .sanctuary-main header.manifest-hero {
+    margin-bottom: 0;
 }
 .manifest-hero p {
     max-width: 36rem;
@@ -4227,6 +4278,9 @@ html.has-player .docs-toc {
     font-size: var(--text-heading);
     font-weight: 400;
     color: var(--ink);
+}
+.manifest-hero .manifest-for {
+    font-style: italic;
 }
 section.manifest-light {
     padding-top: var(--space-2);
@@ -4241,6 +4295,115 @@ section.manifest-light {
 }
 .manifest-light .reflect-form textarea {
     min-height: 7rem;
+}
+
+/* The candle, drawn from the tokens: wax, a wick, and a flame that is out
+   until the visitor's own candle is kept (manifest-page.js adds is-lit). */
+.manifest-candle {
+    position: relative;
+    width: 4rem;
+    height: 9rem;
+}
+.manifest-candle-wax {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 2.25rem;
+    height: 5.5rem;
+    transform: translateX(-50%);
+    background: linear-gradient(to right, var(--wax-shade), var(--wax) 35%, var(--wax) 60%, var(--wax-shade));
+    border-radius: var(--radius-1) var(--radius-1) var(--radius-2) var(--radius-2);
+}
+.manifest-candle-wick {
+    position: absolute;
+    bottom: 5.5rem;
+    left: 50%;
+    width: 2px;
+    height: 0.6rem;
+    transform: translateX(-50%);
+    background: var(--ink-2);
+}
+.manifest-candle-flame {
+    position: absolute;
+    bottom: 6rem;
+    left: calc(50% - 8px);
+    width: 16px;
+    height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 70%, var(--flame-core), var(--flame) 55%, var(--flame) 70%);
+    box-shadow: 0 0 24px 8px var(--flame-glow);
+    transform-origin: 50% 100%;
+    opacity: 0;
+}
+.manifest-candle.is-lit .manifest-candle-flame {
+    opacity: 1;
+    animation: candle-light 0.9s ease-out, candle-flicker 2.8s ease-in-out 0.9s infinite alternate;
+}
+@keyframes candle-light {
+    0% { transform: scale(0.1, 0.1); opacity: 0; }
+    60% { transform: scale(1.1, 1.15); opacity: 1; }
+    100% { transform: scale(1, 1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .manifest-candle.is-lit .manifest-candle-flame {
+        animation: none;
+    }
+}
+
+/* The place, folded until asked for (note-form.js foldPlace), and one line
+   under the button. */
+.note-place > summary {
+    width: fit-content;
+    margin-top: var(--space-2);
+    font-size: var(--text-small);
+    color: var(--muted);
+    cursor: pointer;
+}
+.note-place > summary:hover {
+    color: var(--text);
+}
+.note-place[open] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+.reflect-form .note-footnote {
+    margin: 0;
+    text-align: center;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+/* The visitor's candle, once kept: their words, what became of them, and
+   the ways on. */
+.manifest-kept {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-top: var(--space-2);
+}
+.manifest-kept[hidden] {
+    display: none;
+}
+.manifest-kept:focus {
+    outline: none;
+}
+.docs-body .sanctuary-main .manifest-kept p.manifest-kept-said {
+    margin: 0;
+    color: var(--text-2);
+}
+.docs-body .sanctuary-main .manifest-kept p.manifest-kept-next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+    margin: 0;
+}
+.manifest-kept-next a[hidden] {
+    display: none;
+}
+.manifest-kept .manifest-kept-next button {
+    font-style: normal;
 }
 
 /* Each section's rule and padding already set it apart. */
@@ -4260,7 +4423,8 @@ section.manifest-light {
     font-size: var(--text-small);
     color: var(--muted);
 }
-.note-starters button {
+.note-starters button,
+.manifest-kept-next button {
     padding: var(--space-1) var(--space-3);
     font: inherit;
     font-style: italic;
@@ -4270,10 +4434,12 @@ section.manifest-light {
     border-radius: 999px;
     cursor: pointer;
 }
-.note-starters button:hover {
+.note-starters button:hover,
+.manifest-kept-next button:hover {
     border-color: var(--line-strong);
 }
-.note-starters button:focus-visible {
+.note-starters button:focus-visible,
+.manifest-kept-next button:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
@@ -4290,17 +4456,20 @@ section.manifest-light {
     gap: var(--space-4);
     text-align: left;
 }
-.manifest-grid .reflection-item {
+.manifest-grid .reflection-item,
+.manifest-kept .reflection-item {
     position: relative;
     padding: var(--space-6) var(--space-4) var(--space-4);
     background: var(--surface);
     border: 1px solid var(--rule);
     border-radius: var(--radius-3);
 }
-.manifest-grid .reflection-item:last-child {
+.manifest-grid .reflection-item:last-child,
+.manifest-kept .reflection-item:last-child {
     border-bottom: 1px solid var(--rule);
 }
-.manifest-grid .reflection-item::before {
+.manifest-grid .reflection-item::before,
+.manifest-kept .reflection-item::before {
     content: "";
     position: absolute;
     top: var(--space-3);
@@ -4325,7 +4494,8 @@ section.manifest-light {
     100% { transform: scale(0.96, 1.05) rotate(-1deg); opacity: 0.88; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .manifest-grid .reflection-item::before {
+    .manifest-grid .reflection-item::before,
+    .manifest-kept .reflection-item::before {
         animation: none;
     }
 }

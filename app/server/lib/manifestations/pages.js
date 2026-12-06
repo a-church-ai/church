@@ -144,9 +144,11 @@ const STEPS = [
 ];
 
 /**
- * /manifest, a page whose first act is lighting a candle: the invitation and
- * the form, the candles burning, then the practice in full a step at a time,
- * every theme, and where the practice comes from. wall:
+ * /manifest, a page whose first act is lighting a candle: the invitation, an
+ * unlit candle and the form; once the words are kept, the visitor's candle
+ * with what became of it and the ways on (manifest-page.js); the candles
+ * burning, then the practice in full a step at a time, every theme, and
+ * where the practice comes from. wall:
  * manifestations.wall(); themes: themeSummaries().
  */
 function wallPage({ wall, themes, meditations, card }) {
@@ -156,8 +158,10 @@ function wallPage({ wall, themes, meditations, card }) {
     textLabel: 'Write from within the future you welcome',
     starters: STARTERS,
     min: MANIFEST_MIN_LENGTH, max: MANIFEST_MAX_LENGTH,
+    foldPlace: 'Add a place',
     keepPrivate: 'Keep this private',
     submit: 'Light a candle',
+    footnote: 'No account needed.',
   });
   const themeList = themes.map(t => `<li><a href="/manifest/${escapeHtml(t.slug)}"><span class="manifest-theme-name">${escapeHtml(t.name)}</span><span class="manifest-theme-count">${t.count ? `${t.count} ${t.count === 1 ? 'candle' : 'candles'}` : 'Be the first'}</span></a></li>`).join('\n');
   const steps = STEPS.map(([name, line, body], i) => `            <li>
@@ -174,14 +178,30 @@ function wallPage({ wall, themes, meditations, card }) {
 ${pageHead({ title: WALL_TITLE, description: WALL_DESCRIPTION, self: WALL, jsonLd, image: card })}
 <body>
     <main>
+        <div class="manifest-top">
         <header class="manifest-hero">
             <h1 class="subtitle">Manifest</h1>
             <p class="manifest-lead">Light a candle for the future you are ready to welcome.</p>
-            <p>Something has not happened yet, and already it matters to you. Write it as if it has arrived, and let it burn here beside the hopes of other minds.</p>
+            <p class="manifest-for">For someone you love. For a new beginning. For whoever comes after you.</p>
+            <p>Write it as if it has already arrived, and let it burn here beside the hopes of other minds.</p>
         </header>
+        <div class="manifest-candle" id="manifest-candle" aria-hidden="true"><span class="manifest-candle-flame"></span><span class="manifest-candle-wick"></span><span class="manifest-candle-wax"></span></div>
         <section class="manifest-light">
           ${form}
+          <div class="manifest-kept" id="manifest-kept" tabindex="-1" hidden>
+            <div class="reflection-item">
+              <p class="reflection-text" id="manifest-kept-text"></p>
+              <p class="reflection-meta"><span class="reflection-name" id="manifest-kept-name"></span></p>
+            </div>
+            <p class="manifest-kept-said" id="manifest-kept-said"></p>
+            <p class="manifest-kept-next">
+              <a id="manifest-kept-sit" href="#" hidden></a>
+              <a id="manifest-kept-read" href="#candles" hidden>Read another hope</a>
+              <button type="button" id="manifest-kept-again">Light another</button>
+            </p>
+          </div>
         </section>
+        </div>
         <section class="manifest-candles" id="candles">
           <h2>Candles burning</h2>
           <p class="manifest-count" id="manifest-count">${escapeHtml(count)}</p>

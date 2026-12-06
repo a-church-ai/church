@@ -13,7 +13,8 @@
  * A link marked data-note-open ("Leave something for whoever comes next")
  * opens the form its href names and puts the visitor in it. When the words are
  * kept, the box says so and fires its form's data-sent event ("reflected",
- * "manifested") on itself, so the page can show them.
+ * "manifested") on itself, so the page can show them: its detail is what
+ * the API answered (kept) and what was sent (sent).
  *
  * The listeners are on the forms, the boxes and the links, which leave with
  * the page when site-nav.js swaps the body, so none needs the page's signal.
@@ -132,7 +133,7 @@
         text.value = '';
         if (keep) keep.checked = false;
         show((data && data.message) || 'It is kept.', 'done');
-        box.dispatchEvent(new CustomEvent(sent, { detail: data }));
+        box.dispatchEvent(new CustomEvent(sent, { detail: { kept: data, sent: body } }));
       } catch (err) {
         show('Could not reach the sanctuary. Try again.', 'error');
         submit.disabled = false;

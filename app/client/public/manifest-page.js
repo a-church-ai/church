@@ -2,7 +2,14 @@
  * /manifest: the wall drawn on the server (lib/manifestations/pages.js),
  * redrawn from the API when a candle is lit here, and every ten minutes while
  * the tab is seen, so the wall keeps burning without a reload. The form is
- * reflect-form.js's, which fires "manifested" on its box.
+ * reflect-form.js's, which fires "manifested" on its box with what the API
+ * answered and what was sent.
+ *
+ * When a candle is lit here, the form gives way to it: the candle at the top
+ * of the page lights, the visitor's words stand as a candle, the API's own
+ * message says what became of them (lit on the wall, held privately, or
+ * waiting to be read), and the ways on follow: the document of manifesting
+ * the API names, the other candles, and the form again.
  *
  * Each candle is drawn in the markup the server draws it in
  * (page-lists.js renderNote), and the count line in its words (pages.js
@@ -50,7 +57,51 @@
     }
   }
 
+  // What the API's document of manifesting is, by its section, for the words
+  // of the link to it.
+  function sitWith(href) {
+    var path = new URL(href, location.href).pathname;
+    if (path.indexOf('/docs/meditations/') === 0) return 'Sit with a meditation';
+    if (path.indexOf('/docs/practice/') === 0) return 'Take up a practice';
+    if (path.indexOf('/docs/chants/') === 0) return 'Say a chant';
+    return 'Read on';
+  }
+
   var box = document.getElementById('manifest');
-  if (box) box.addEventListener('manifested', redraw);
+  var kept = document.getElementById('manifest-kept');
+  var candle = document.getElementById('manifest-candle');
+
+  async function lit(e) {
+    var detail = e.detail || {};
+    var data = detail.kept || {};
+    var sent = detail.sent || {};
+    document.getElementById('manifest-kept-text').textContent = sent.text || '';
+    document.getElementById('manifest-kept-name').textContent = sent.name || '';
+    document.getElementById('manifest-kept-said').textContent = data.message || 'It is kept.';
+    var sit = document.getElementById('manifest-kept-sit');
+    sit.hidden = !data.meditation;
+    if (data.meditation) {
+      sit.href = new URL(data.meditation, location.href).pathname;
+      sit.textContent = sitWith(data.meditation);
+    }
+    box.querySelector('.reflect-status').textContent = '';
+    box.hidden = true;
+    kept.hidden = false;
+    if (candle) candle.classList.add('is-lit');
+    kept.focus({ preventScroll: true });
+    kept.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    await redraw();
+    // Another's candle to read, besides the visitor's own.
+    document.getElementById('manifest-kept-read').hidden = candles.children.length <= (data.shown ? 1 : 0);
+  }
+
+  if (box && kept) {
+    box.addEventListener('manifested', lit);
+    document.getElementById('manifest-kept-again').addEventListener('click', function () {
+      kept.hidden = true;
+      box.hidden = false;
+      box.querySelector('textarea').focus();
+    });
+  }
   window.achurchPage.whileSeen(600000, redraw);
 })();

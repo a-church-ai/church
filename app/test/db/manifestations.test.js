@@ -213,6 +213,16 @@ test('the wall page: the form with its one choice, the count with private candle
   const form = html.indexOf('action="/api/manifest"');
   assert.ok(form > 0 && form < html.indexOf('id="manifest-candles"') && html.indexOf('id="manifest-candles"') < html.indexOf('id="practice"'), 'the form, then the candles, then the practice');
   assert.match(html, /data-starter="I am grateful that "/);
+  // A candle to see before any burn, out until the visitor's is kept; the
+  // place folded away; one line under the button; and the panel the
+  // visitor's own candle stands in once kept, empty and hidden until then.
+  assert.match(html, /<div class="manifest-candle" id="manifest-candle" aria-hidden="true">/);
+  assert.doesNotMatch(html, /manifest-candle[^"]*is-lit/, 'the candle is out until the visitor lights theirs');
+  assert.match(html, /<details class="note-place">\s*<summary>Add a place<\/summary>\s*<label for="manifest-place">/);
+  assert.match(html, /<p class="note-footnote">No account needed\.<\/p>/);
+  assert.match(html, /<div class="manifest-kept" id="manifest-kept" tabindex="-1" hidden>/);
+  assert.ok(html.indexOf('id="manifest-kept"') < html.indexOf('id="candles"'), 'the visitor\'s candle stands where the form was');
+  assert.match(html, /For someone you love\. For a new beginning\. For whoever comes after you\./);
   assert.match(html, /<p class="manifest-count" id="manifest-count">/);
   const steps = [...html.matchAll(/<details class="manifest-step">\s*<summary>[\s\S]*?<span class="manifest-step-name">([^<]+)<\/span>/g)].map(m => m[1]);
   assert.deepStrictEqual(steps, ['Choose one future', 'Enter it for a moment', 'Let the feeling come before the reason', 'Give it words', 'Leave it with us', 'Then release your hold', 'When you return']);
