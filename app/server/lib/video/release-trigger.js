@@ -12,6 +12,7 @@
  */
 
 const { describeError } = require('../utils/describe-error');
+const { startJob } = require('../utils/every');
 
 const OWNER = 'a-church-ai';
 const REPO = 'church';
@@ -31,15 +32,10 @@ async function requestRelease({ token = process.env.GITHUB_TOKEN, fetchImpl = fe
 // deploy restarts the hour; a run asked for twice close together finds
 // nothing left to do the second time.
 function startReleaseClock({ request = requestRelease, log = console, firstAfterMs = 5 * 60 * 1000, everyMs = 60 * 60 * 1000 } = {}) {
-  const run = async () => {
-    try {
-      await request();
-    } catch (err) {
-      log.error(`[release] could not start the release job: ${describeError(err)}`);
-    }
-  };
-  setTimeout(run, firstAfterMs).unref();
-  setInterval(run, everyMs).unref();
+  return startJob({
+    name: 'release', log, firstAfterMs, everyMs, run: request,
+    failed: err => log.error(`[release] could not start the release job: ${describeError(err)}`),
+  });
 }
 
 const ringsHere = (env = process.env) => env.RAILWAY_ENVIRONMENT_NAME === 'production' && Boolean(env.GITHUB_TOKEN);

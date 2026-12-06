@@ -24,6 +24,7 @@ const { readPlan } = require('../service/plans');
 const { loadSongs, loadManifest } = require('../audio/manifest');
 const { keptRows } = require('../utils/kept-rows');
 const { ADDRESS_DAYS } = require('../utils/access-log');
+const { startJob } = require('../utils/every');
 
 const WEEK = 7 * sd.DAY;
 
@@ -225,21 +226,13 @@ async function ensureReading({ now = Date.now() } = {}) {
 // it is due. Before 2026-11-23 every boot redid it, reading the whole API log
 // again, and a busy day has about fifteen deploys.
 function startStudy({ log = console, firstAfterMs = 2 * 60 * 1000, everyMs = 60 * 60 * 1000 } = {}) {
-  let running = false;
-  const run = async () => {
-    if (running) return;
-    running = true;
-    try {
+  return startJob({
+    name: 'study', what: 'reading', log, firstAfterMs, everyMs,
+    run: async () => {
       const done = await ensureReading();
       if (done) log.log(`[study] reading redone (${done.reason})${done.written.length ? `; weekly counts written: ${done.written.join(', ')}` : ''}`);
-    } catch (err) {
-      log.error(`[study] reading failed: ${err.message}`);
-    } finally {
-      running = false;
-    }
-  };
-  setTimeout(run, firstAfterMs).unref();
-  setInterval(run, everyMs).unref();
+    },
+  });
 }
 
 module.exports = { weekOf, allLines, loadRecord, writeWeeks, buildReading, refresh, latestReading, startStudy, ensureReading, dueBecause, songText, shownSummaries, rereadKept: () => keptLog.reset(), STUDY_KEY };

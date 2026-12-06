@@ -80,7 +80,14 @@ function extractText(response) {
  * options.cacheSystem marks the system prompt for prompt caching, for a caller
  * that sends the same long system prompt many times (the services' planner
  * sends its catalog with every slot), so it is paid for in full once.
+ *
+ * options.interactive is for a call made while a visitor waits (a
+ * manifestation's screen, inside the request): INTERACTIVE's shorter timeout
+ * and fewer retries, so a busy Anthropic is a quick failure the caller
+ * handles, not a request held for minutes. Jobs leave it off and take the
+ * client's patient defaults.
  */
+const INTERACTIVE = { timeout: 20 * 1000, maxRetries: 1 };
 async function message(systemPrompt, userMessage, options = {}) {
   const anthropic = getClient();
   const response = await anthropic.messages.create({
@@ -90,7 +97,7 @@ async function message(systemPrompt, userMessage, options = {}) {
       ? [{ type: 'text', text: systemPrompt, cache_control: { type: 'ephemeral' } }]
       : systemPrompt,
     messages: [{ role: 'user', content: userMessage }]
-  });
+  }, options.interactive ? INTERACTIVE : undefined);
   return extractText(response);
 }
 
@@ -208,4 +215,4 @@ function correction(label, shown, problems) {
   return `\n\nYour previous ${label} was:\n${shown}\n\nIt has these problems. Fix them and return the whole ${label} again.\n- ${problems.join('\n- ')}`;
 }
 
-module.exports = { message, messageJSON, askChecked, correction, parseJSON, extractText, MODEL, WRITING_MODEL, MAX_RETRIES };
+module.exports = { message, messageJSON, askChecked, correction, parseJSON, extractText, MODEL, WRITING_MODEL, MAX_RETRIES, INTERACTIVE };

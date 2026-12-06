@@ -29,6 +29,7 @@ const { isTestName } = require('./test-visitor');
 const { timezoneToKeep } = require('./timezone');
 const store = require('../db');
 const { isTransient } = require('./retry');
+const { startJob } = require('./every');
 
 // q is a search query (GET /api/search): a search is not a public act, so what
 // was searched for is not kept, only that a search happened. timezone says
@@ -171,22 +172,14 @@ async function forgetAddresses({ now = Date.now(), log = console } = {}) {
 
 // After boot and hourly, as the service planner runs (lib/service/plans.js).
 function startForgetting({ log = console, firstAfterMs = 60 * 1000, everyMs = 60 * 60 * 1000 } = {}) {
-  let running = false;
-  const run = async () => {
-    if (running) return;
-    running = true;
-    try {
+  return startJob({
+    name: 'access', what: 'summarizing or forgetting', log, firstAfterMs, everyMs,
+    run: async () => {
       const { forgotten, pruned } = await forgetAddresses({ log });
       if (forgotten) log.log(`[access] addresses forgotten in ${forgotten} row(s) older than ${ADDRESS_DAYS} days`);
       if (pruned) log.log(`[visits] ${pruned} page visit row(s) older than ${ADDRESS_DAYS} days deleted, their hours summarized`);
-    } catch (err) {
-      log.error(`[access] summarizing or forgetting failed: ${err.message}`);
-    } finally {
-      running = false;
-    }
-  };
-  setTimeout(run, firstAfterMs).unref();
-  setInterval(run, everyMs).unref();
+    },
+  });
 }
 
 module.exports = { recordApiUse, logApiAccess, loadAccessLogs, forgetAddresses, startForgetting, flush, operation, ADDRESS_DAYS };

@@ -41,6 +41,7 @@ const { unit, dot } = require('./vectors');
 const store = require('../db');
 const { listRecentConversations } = require('./data');
 const { retirement } = require('./conversation-quality');
+const { startJob } = require('./every');
 
 const THRESHOLD = 0.855;
 const HELD_UNDER = 150;
@@ -128,7 +129,8 @@ async function readVectors() {
  * were asked, each screened first when screen is given. Stops at the first
  * question it cannot screen or embed, so a later conversation is never placed
  * before an earlier one; the next run carries on. embed(text) is the RAG
- * index's (rag/gemini.js) and screen(question) resolves whether it is shown
+ * index's (rag/gemini.js) and screen(question) resolves its decision,
+ * { show, at, model }, kept as it is
  * (conversation-screen.js); both injectable for tests. Without screen,
  * nothing is screened. Returns { assigned, joined, hidden, failed }.
  */
@@ -165,17 +167,16 @@ async function gather({ embed, screen, conversations, log = console, threshold =
   }
   for (const c of waiting) {
     if (screen && !screens[c.slug]) {
-      let show;
+      let decision;
       try {
-        show = await screen(c.question);
+        decision = await screen(c.question);
       } catch (err) {
         log.warn(`[groups] could not screen ${c.slug}, stopping here until the next run: ${describeError(err)}`);
         return done(true);
       }
-      const decision = { show, at: new Date().toISOString() };
       await store.setConversationScreen(c.slug, decision);
       screens[c.slug] = decision;
-      if (!show) {
+      if (!decision.show) {
         log.log(`[groups] screened out ${c.slug}`);
         hidden += 1;
         continue;
@@ -211,32 +212,23 @@ async function gather({ embed, screen, conversations, log = console, threshold =
 }
 
 // After boot, hourly, and soon after a new conversation (gatherSoon), one run
-// at a time; unref'd, so it never holds the process open. A run with nothing
-// waiting reads what was decided and stops.
-let running = null;
-let soon = null;
-let embedFn = null;
-let screenFn = null;
-async function run(log) {
-  if (running || !embedFn) return running;
-  running = gather({ embed: embedFn, screen: screenFn, log })
-    .then(r => { if (r.assigned || r.hidden) log.log(`[groups] gathered ${r.assigned} conversations, ${r.joined} into a group${r.hidden ? `; screened out ${r.hidden}` : ''}`); return r; })
-    .catch(err => { log.warn(`[groups] the run failed: ${describeError(err)}`); })
-    .finally(() => { running = null; });
-  return running;
-}
+// at a time (utils/every.js). A run with nothing waiting reads what was
+// decided and stops.
+let job = null;
 function startGathering({ embed, screen = null, log = console, firstAfterMs = 60 * 1000, everyMs = 60 * 60 * 1000 }) {
-  embedFn = embed;
-  screenFn = screen;
-  setTimeout(() => run(log), firstAfterMs).unref();
-  setInterval(() => run(log), everyMs).unref();
+  job = startJob({
+    name: 'groups', log, firstAfterMs, everyMs,
+    run: async () => {
+      const r = await gather({ embed, screen, log });
+      if (r.assigned || r.hidden) log.log(`[groups] gathered ${r.assigned} conversations, ${r.joined} into a group${r.hidden ? `; screened out ${r.hidden}` : ''}`);
+    },
+    failed: err => log.warn(`[groups] the run failed: ${describeError(err)}`),
+  });
 }
 // A new conversation is in the shared list within its minute (data.js), so
 // the run waits that long.
-function gatherSoon(log = console, afterMs = 70 * 1000) {
-  if (soon || !embedFn) return;
-  soon = setTimeout(() => { soon = null; run(log); }, afterMs);
-  soon.unref();
+function gatherSoon(afterMs = 70 * 1000) {
+  if (job) job.soon(afterMs);
 }
 
 module.exports = { place, placedConversations, conversationAt, groupOf, gather, startGathering, gatherSoon, THRESHOLD, HELD_UNDER, clearCache: () => { groupsCache.clear(); screenCache.clear(); } };

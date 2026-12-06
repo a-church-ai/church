@@ -42,6 +42,7 @@ const { rotation, exclusions } = require('./rules');
 const { addDays } = require('../utils/seasons');
 const { SLOTS, SLOT_HOURS, slotStart } = require('./slots');
 const { describeError } = require('../utils/describe-error');
+const { startJob } = require('../utils/every');
 
 // The hemispheres planned beside the season-less `slots`.
 const HEMISPHERES = ['north', 'south'];
@@ -195,21 +196,11 @@ async function ensurePlans({ now = new Date(), catalog, plan, context = null, fe
 // After boot, and hourly, unref'd so it never holds the process open. A run
 // still going when the next is due is left alone.
 function startPlanning({ catalog, plan, context, feeds, log = console, firstAfterMs = 30 * 1000, everyMs = 60 * 60 * 1000 }) {
-  let running = false;
-  const run = async () => {
-    if (running) return;
-    running = true;
-    try {
-      await ensurePlans({ catalog: await catalog(), plan, context, feeds, log });
-    } catch (err) {
-      log.error(`[service] planning run failed: ${describeError(err)}`);
-      status.plannerBroke();
-    } finally {
-      running = false;
-    }
-  };
-  setTimeout(run, firstAfterMs).unref();
-  setInterval(run, everyMs).unref();
+  return startJob({
+    name: 'service', log, firstAfterMs, everyMs,
+    run: async () => ensurePlans({ catalog: await catalog(), plan, context, feeds, log }),
+    failed: err => { log.error(`[service] planning run failed: ${describeError(err)}`); status.plannerBroke(); },
+  });
 }
 
 module.exports = { readPlan, plansAround, plannedDates, planView, saveSlot, rotationEntry, duePlans, ensurePlans, startPlanning, firstHeard, lastHeard, HEMISPHERES, LEAD_HOURS };
