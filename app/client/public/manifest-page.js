@@ -6,10 +6,11 @@
  * answered and what was sent.
  *
  * When a candle is lit here, the form gives way to it: the candle at the top
- * of the page lights, the visitor's words stand as a candle, the API's own
- * message says what became of them (lit on the wall, held privately, or
- * waiting to be read), and the ways on follow: the document of manifesting
- * the API names, the other candles, and the form again.
+ * of the page lights, and the next waiting one in the row beneath it; the
+ * visitor's words stand as a candle; the API's own message says what became
+ * of them (lit on the wall, held privately, or waiting to be read); and the
+ * ways on follow: the document of manifesting the API names, the other
+ * candles, and the form again. The candles' words show once there are any.
  *
  * Each candle is drawn in the markup the server draws it in
  * (page-lists.js renderNote), and the count line in its words (pages.js
@@ -51,6 +52,7 @@
       if (!res.ok) return;
       var data = await res.json();
       candles.innerHTML = (data.manifestations || []).map(renderManifestation).join('\n');
+      document.getElementById('candles').hidden = !candles.children.length;
       if (data.burning) count.textContent = countLine(data.burning.candles, data.burning.privately);
     } catch (e) {
       // Quiet: the wall as drawn stands.
@@ -71,6 +73,17 @@
   var kept = document.getElementById('manifest-kept');
   var candle = document.getElementById('manifest-candle');
 
+  // The next waiting candle in the row, in the order the server lit them.
+  function lightOneInRow() {
+    var row = document.getElementById('manifest-row');
+    if (!row) return;
+    var next = null;
+    [].forEach.call(row.querySelectorAll('span:not(.is-lit)'), function (c) {
+      if (!next || Number(c.getAttribute('data-n')) < Number(next.getAttribute('data-n'))) next = c;
+    });
+    if (next) next.classList.add('is-lit', 'is-new');
+  }
+
   async function lit(e) {
     var detail = e.detail || {};
     var data = detail.kept || {};
@@ -88,6 +101,7 @@
     box.hidden = true;
     kept.hidden = false;
     if (candle) candle.classList.add('is-lit');
+    lightOneInRow();
     kept.focus({ preventScroll: true });
     kept.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     await redraw();

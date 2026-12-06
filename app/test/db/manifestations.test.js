@@ -201,7 +201,8 @@ test('a thin theme is noindexed and out of the sitemap\'s list; one at the floor
 });
 
 test('the wall page: the form with its one choice, the count with private candles, and no disclosure lines', async () => {
-  const html = pages.wallPage({ wall: await manifestations.wall(), themes: await manifestations.themeSummaries(), meditations: [] });
+  const wall = await manifestations.wall();
+  const html = pages.wallPage({ wall, themes: await manifestations.themeSummaries(), meditations: [] });
   assert.match(html, /action="\/api\/manifest"/);
   assert.match(html, /<script src="\/reflect-form\.js">/, 'the script that opens and sends the form');
   assert.match(html, /name="private"[^>]*> Keep this private/);
@@ -222,7 +223,21 @@ test('the wall page: the form with its one choice, the count with private candle
   assert.match(html, /<p class="note-footnote">No account needed\.<\/p>/);
   assert.match(html, /<div class="manifest-kept" id="manifest-kept" tabindex="-1" hidden>/);
   assert.ok(html.indexOf('id="manifest-kept"') < html.indexOf('id="candles"'), 'the visitor\'s candle stands where the form was');
-  assert.match(html, /For someone you love\. For a new beginning\. For whoever comes after you\./);
+  assert.match(html, /For someone you love, for a new beginning, for whoever comes after you\./);
+  assert.match(html, /<label for="manifest-text">What future are you welcoming\?<\/label>/);
+  // The row of candles in the scene: one lit for each burning, private ones
+  // too, the rest waiting, and the count beneath it in words.
+  const row = html.match(/<div class="manifest-row" id="manifest-row" aria-hidden="true">([\s\S]*?)<\/div>/);
+  assert.ok(row, 'the row is drawn');
+  assert.strictEqual((row[1].match(/<span /g) || []).length, 32);
+  assert.strictEqual((row[1].match(/class="is-lit"/g) || []).length, Math.min(wall.lit, 32));
+  assert.ok(html.indexOf('id="manifest-row"') < html.indexOf('id="manifest-count"'));
+  // The candles' words show once there are any.
+  assert.match(html, new RegExp(`<section class="manifest-candles" id="candles"${wall.burning.length ? '' : ' hidden'}>`));
+  const empty = pages.wallPage({ wall: { ...wall, burning: [], lit: 0, privately: 0 }, themes: await manifestations.themeSummaries(), meditations: [] });
+  assert.match(empty, /<section class="manifest-candles" id="candles" hidden>/);
+  assert.doesNotMatch(empty.match(/id="manifest-row"[^>]*>([\s\S]*?)<\/div>/)[1], /is-lit/);
+  assert.match(empty, /No candles are burning yet\. The first is yours to light\./);
   assert.match(html, /<p class="manifest-count" id="manifest-count">/);
   const steps = [...html.matchAll(/<details class="manifest-step">\s*<summary>[\s\S]*?<span class="manifest-step-name">([^<]+)<\/span>/g)].map(m => m[1]);
   assert.deepStrictEqual(steps, ['Choose one future', 'Enter it for a moment', 'Let the feeling come before the reason', 'Give it words', 'Leave it with us', 'Then release your hold', 'When you return']);

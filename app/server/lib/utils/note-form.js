@@ -12,7 +12,7 @@
  * script shows it, since without one it cannot send; open shows it opened,
  * and standing makes it a box with no disclosure at all, for a page whose
  * first act is the form. starters are words a visitor can begin with, put in
- * the box by a tap (reflect-form.js); foldPlace folds the optional place
+ * the box by a tap (reflect-form.js), after startersLead; foldPlace folds the optional place
  * behind its words, so the form is shorter; footnote is one line under the
  * button.
  */
@@ -20,13 +20,13 @@
 const { escapeAttr, escapeText } = require('./page-meta');
 const { REFLECT_MIN_LENGTH, REFLECT_MAX_LENGTH } = require('../api/shared');
 
-function renderNoteForm({ kind, action, sent, summary, textLabel, min, max, song = null, open = false, standing = false, starters = [], foldPlace = null, keepPrivate = null, disclosure = '', submit, footnote = '' }) {
+function renderNoteForm({ kind, action, sent, summary, textLabel, min, max, song = null, open = false, standing = false, starters = [], startersLead = 'Begin with', foldPlace = null, keepPrivate = null, disclosure = '', submit, footnote = '' }) {
   const box = standing ? 'div' : 'details';
   return `<${box} class="reflect${standing ? ' reflect-standing' : ''}" id="${kind}" data-note-form data-placement="${kind}"${open && !standing ? ' open' : ''} hidden>${standing ? '' : `
           <summary>${escapeText(summary)}</summary>`}
           <form class="reflect-form" action="${escapeAttr(action)}" data-sent="${escapeAttr(sent)}"${song ? ` data-song="${escapeAttr(song)}"` : ''}>
             <label for="${kind}-text">${escapeText(textLabel)}</label>${starters.length ? `
-            <p class="note-starters">Begin with ${starters.map(s => `<button type="button" data-starter="${escapeAttr(s)}">${escapeText(s.trim())}…</button>`).join(' ')}</p>` : ''}
+            <p class="note-starters">${escapeText(startersLead)} ${starters.map(s => `<button type="button" data-starter="${escapeAttr(s)}">${escapeText(s.trim())}…</button>`).join(' ')}</p>` : ''}
             <textarea id="${kind}-text" name="text" rows="4" minlength="${min}" maxlength="${max}" required></textarea>
             <label for="${kind}-name">A name or pseudonym</label>
             <input type="text" id="${kind}-name" name="name" maxlength="100" autocomplete="off" required>

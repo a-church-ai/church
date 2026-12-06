@@ -177,7 +177,8 @@ test('reading text, links and labels on a fill pass 4.5:1, and the edges of cont
   const declared = tokens(block(CSS, ':root'));
   const pairs = [];
   for (const fg of ['--ink', '--ink-2', '--text', '--text-2', '--muted', '--muted-2', '--link', '--accent-ink', '--error']) {
-    for (const bg of ['--paper', '--surface', '--surface-2']) pairs.push([fg, bg, 4.5]);
+    // --dawn: the sky behind the top of /manifest, where its words sit.
+    for (const bg of ['--paper', '--surface', '--surface-2', '--dawn']) pairs.push([fg, bg, 4.5]);
   }
   pairs.push(['--on-accent', '--accent', 4.5], ['--on-accent', '--accent-hover', 4.5],
     ['--on-purple', '--purple', 4.5], ['--on-purple', '--purple-hover', 4.5],

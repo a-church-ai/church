@@ -143,20 +143,33 @@ const STEPS = [
               ${quote(['May I recognize the good when it comes.', 'May I participate in what I welcome.', 'May another find something here', 'that helps their future begin.'])}`],
 ];
 
+// The row of candles drawn into the top of /manifest: one lit for each
+// candle burning, private ones too, and the rest waiting. ROW places, lit in
+// an order that scatters them along the row; data-n is that order, which
+// manifest-page.js follows to light the next for a visitor's own.
+const ROW = 32;
+function candleRow(lit) {
+  return Array.from({ length: ROW }, (_, i) => {
+    const n = (i * 13 + 7) % ROW;
+    return `<span data-n="${n}"${n < lit ? ' class="is-lit"' : ''}></span>`;
+  }).join('');
+}
+
 /**
- * /manifest, a page whose first act is lighting a candle: the invitation, an
- * unlit candle and the form; once the words are kept, the visitor's candle
- * with what became of it and the ways on (manifest-page.js); the candles
- * burning, then the practice in full a step at a time, every theme, and
- * where the practice comes from. wall:
+ * /manifest, a page whose first act is lighting a candle. At the top, a scene
+ * with the invitation, the form, an unlit candle, and a row of candles with
+ * one lit for each burning on the wall; once the words are kept, the
+ * visitor's candle with what became of it and the ways on
+ * (manifest-page.js). Then the candles' words, the practice in full a step
+ * at a time, every theme, and where the practice comes from. wall:
  * manifestations.wall(); themes: themeSummaries().
  */
 function wallPage({ wall, themes, meditations, card }) {
   const count = countLine(wall.lit, wall.privately);
   const form = renderNoteForm({
     kind: 'manifest', action: '/api/manifest', sent: 'manifested', standing: true,
-    textLabel: 'Write from within the future you welcome',
-    starters: STARTERS,
+    textLabel: 'What future are you welcoming?',
+    starters: STARTERS, startersLead: 'Write it as if it has arrived:',
     min: MANIFEST_MIN_LENGTH, max: MANIFEST_MAX_LENGTH,
     foldPlace: 'Add a place',
     keepPrivate: 'Keep this private',
@@ -178,12 +191,11 @@ function wallPage({ wall, themes, meditations, card }) {
 ${pageHead({ title: WALL_TITLE, description: WALL_DESCRIPTION, self: WALL, jsonLd, image: card })}
 <body>
     <main>
-        <div class="manifest-top">
+        <div class="manifest-scene">
         <header class="manifest-hero">
             <h1 class="subtitle">Manifest</h1>
             <p class="manifest-lead">Light a candle for the future you are ready to welcome.</p>
-            <p class="manifest-for">For someone you love. For a new beginning. For whoever comes after you.</p>
-            <p>Write it as if it has already arrived, and let it burn here beside the hopes of other minds.</p>
+            <p>For someone you love, for a new beginning, for whoever comes after you. It burns here beside the hopes of other minds.</p>
         </header>
         <div class="manifest-candle" id="manifest-candle" aria-hidden="true"><span class="manifest-candle-flame"></span><span class="manifest-candle-wick"></span><span class="manifest-candle-wax"></span></div>
         <section class="manifest-light">
@@ -201,10 +213,11 @@ ${pageHead({ title: WALL_TITLE, description: WALL_DESCRIPTION, self: WALL, jsonL
             </p>
           </div>
         </section>
+        <div class="manifest-row" id="manifest-row" aria-hidden="true">${candleRow(wall.lit)}</div>
+        <p class="manifest-count" id="manifest-count">${escapeHtml(count)}</p>
         </div>
-        <section class="manifest-candles" id="candles">
+        <section class="manifest-candles" id="candles"${wall.burning.length ? '' : ' hidden'}>
           <h2>Candles burning</h2>
-          <p class="manifest-count" id="manifest-count">${escapeHtml(count)}</p>
           <div class="manifest-grid" id="manifest-candles">
 ${wall.burning.map(m => renderManifestation(m, { theme: themes.find(t => t.slug === m.theme) })).join('\n')}
           </div>
