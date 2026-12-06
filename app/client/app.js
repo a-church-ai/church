@@ -109,6 +109,16 @@ document.getElementById('btn-download-ask-logs').addEventListener('click', downl
 document.getElementById('btn-refresh-reflections').addEventListener('click', loadReflections);
 document.getElementById('btn-download-reflections').addEventListener('click', downloadReflections);
 
+// A model screen's decision ({ show, at, model }), or a dash where none was
+// made: shown, or hidden, with the model that decided.
+function screenBadge(screen) {
+    if (!screen) return '<span class="text-gray-300">-</span>';
+    const by = screen.model ? ` title="${escapeHtml(`${screen.model}, ${screen.at || ''}`)}"` : '';
+    return screen.show
+        ? `<span class="text-green-700"${by}>shown</span>`
+        : `<span class="px-2 py-0.5 bg-red-100 text-red-700 rounded-full"${by}>hidden</span>`;
+}
+
 function escapeHtml(text) {
     const div = document.createElement('div');
     div.textContent = text;
@@ -385,7 +395,7 @@ function renderAskLogs(sessions) {
     const tbody = document.getElementById('ask-logs-body');
 
     if (!sessions || sessions.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" class="text-center py-16 text-muted">No ask sessions yet</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center py-16 text-muted">No ask sessions yet</td></tr>';
         return;
     }
 
@@ -409,10 +419,11 @@ function renderAskLogs(sessions) {
                 </td>
                 <td class="py-2 px-3 text-sm text-gray-500">${lastStr}</td>
                 <td class="py-2 px-3 font-mono text-xs text-gray-400">${escapeHtml(session.session_id)}</td>
+                <td class="py-2 px-3 text-xs">${screenBadge(session.screen)}</td>
                 <td class="py-2 px-3 font-mono text-[10px] text-gray-400 max-w-[12rem] truncate select-all" title="Add this to app/server/lib/utils/withdrawn-conversations.json to withdraw the conversation">${session.withdrawn ? '<span class="text-xs text-gray-500 italic">withdrawn</span>' : escapeHtml(session.withdraw_key || '')}</td>
             </tr>
             <tr class="ask-session-detail hidden" data-detail="${escapeHtml(session.session_id)}">
-                <td colspan="7" class="p-0">
+                <td colspan="8" class="p-0">
                     <div class="bg-gray-50 p-5 border-t border-gray-200">
                         <div class="text-center text-muted text-sm">Click to load conversation...</div>
                     </div>

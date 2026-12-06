@@ -89,8 +89,9 @@ function songCard(song) {
   return shareCard('song', song.slug, { label: 'Song', text: oneLine(song.title) });
 }
 
-// What each voiced section's piece is called, in the listen card's words.
-const KIND = { chants: 'chant', prayers: 'prayer', rituals: 'ritual', practice: 'practice', meditations: 'meditation' };
+// What each voiced section's piece is called, in the listen card's words: the
+// one map of them (docs/kinds.js).
+const { KIND_OF_SECTION: KIND } = require('./docs/kinds');
 
 // A document's section is its first path segment, labelled as its page's
 // breadcrumb and "Elsewhere in" block label it (discover.sectionTitle).

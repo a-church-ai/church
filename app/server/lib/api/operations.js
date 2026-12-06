@@ -122,6 +122,7 @@ const OPERATIONS = [
       invalid_value: 'A field is not text, or service is not in the form attend gives.',
       invalid_timezone: 'timezone is not an IANA name.',
       links_not_kept: 'text, name or location holds a web address.',
+      example_values: 'text is still the placeholder from the step.',
       unknown_song: 'songSlug names no song.',
       service_not_heard: 'The service named is not being heard anywhere now: send it again without service.',
       already_reflected: 'A repeat: the same words from the same name within 30 days.',

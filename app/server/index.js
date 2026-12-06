@@ -1444,7 +1444,7 @@ app.get('/admin/api/ask-logs', requireAuth, async (req, res) => {
 
     // Summary list of all sessions
     const sessions = [];
-    for (const { slug: sessionId, meta, messages: turns } of all) {
+    for (const { slug: sessionId, meta, messages: turns, screen } of all) {
       const messages = [...(meta ? [meta] : []), ...turns];
       if (messages.length === 0) continue;
 
@@ -1480,7 +1480,10 @@ app.get('/admin/api/ask-logs', requireAuth, async (req, res) => {
         exchanges: questions.length,
         first_asked: firstMsg.timestamp || null,
         last_asked: lastMsg.timestamp || null,
-        withdraw_key: withdrawKey(sessionId), withdrawn: isWithdrawn(sessionId)
+        withdraw_key: withdrawKey(sessionId), withdrawn: isWithdrawn(sessionId),
+        // The model screen's decision on its first question, made once
+        // (conversation-screen.js), or null where none was made.
+        screen: screen || null
       });
     }
 
