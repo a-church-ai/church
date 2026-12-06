@@ -208,7 +208,13 @@ test('the study is disclosed where a visitor would look, and the old promises ar
 });
 
 test('the website\'s three forms mark what they send, and the server reads the mark', () => {
-  assert.match(read('reflect-form.js'), /fetch\('\/api\/reflect', \{[^}]*headers: \{[^}]*'X-Achurch-Door': 'website'/);
+  // The one form for words left (lib/utils/note-form.js) posts to its form's
+  // action: /api/reflect, or /api/manifest.
+  assert.match(read('reflect-form.js'), /fetch\(action, \{[^}]*headers: \{[^}]*'X-Achurch-Door': 'website'/);
+  const noteForm = fs.readFileSync(path.join(__dirname, '../../server/lib/utils/note-form.js'), 'utf8');
+  assert.match(noteForm, /kind: 'reflect', action: '\/api\/reflect'/);
+  const manifestPage = fs.readFileSync(path.join(__dirname, '../../server/lib/manifestations/pages.js'), 'utf8');
+  assert.match(manifestPage, /kind: 'manifest', action: '\/api\/manifest'/);
   for (const file of ['ask-form.js', 'conversation-page.js']) {
     assert.match(read(file), /fetch\('\/api\/ask', \{\s*method: 'POST',\s*headers: \{[^}]*'X-Achurch-Door': 'website'/, file);
   }

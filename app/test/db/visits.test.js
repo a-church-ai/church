@@ -112,10 +112,17 @@ test('the section list and the pages name the same sections', () => {
     const text = fs.readFileSync(f, 'utf8');
     for (const m of text.matchAll(/data-placement="([a-z-]+)"/g)) used.add(m[1]);
     for (const m of text.matchAll(/setAttribute\('data-placement', '([a-z-]+)'\)/g)) used.add(m[1]);
+    // The one form for words left (lib/utils/note-form.js) is placed by its kind.
+    for (const m of text.matchAll(/renderNoteForm\(\{\s*kind: '([a-z-]+)'/g)) used.add(m[1]);
   }
   assert.deepStrictEqual([...used].filter(n => !PLACEMENTS.includes(n)), [], 'named in markup but not in lib/insights/placements.js');
   assert.deepStrictEqual(PLACEMENTS.filter(n => !used.has(n)), [], 'listed but used by no page');
-  assert.ok(FEATURES.every(f => fs.readFileSync(path.join(root, 'client/public/visits.js'), 'utf8').includes(`'${f}'`)), 'every feature is one visits.js records');
+  // visits.js names most features as they are; the note forms' it builds from
+  // NOTE_FORMS, an -open and a -sent for each.
+  const visits = fs.readFileSync(path.join(root, 'client/public/visits.js'), 'utf8');
+  const noteForms = [...visits.match(/const NOTE_FORMS = \{([^}]*)\}/)[1].matchAll(/: '([a-z-]+)'/g)].map(m => m[1]);
+  const recorded = f => visits.includes(`'${f}'`) || noteForms.some(n => f === `${n}-open` || f === `${n}-sent`);
+  assert.deepStrictEqual(FEATURES.filter(f => !recorded(f)), [], 'every feature is one visits.js records');
 });
 
 test('the report counts visitors, returning ones, each view once, and how far services are heard', async () => {
