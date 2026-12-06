@@ -260,17 +260,27 @@ function renderPodcasts() {
 // its page is listed from it: until then a card said "42 pieces, 43 read aloud".
 // `now` is the moment counted at: music/readme.md passes Infinity, every
 // piece in the repository, so the file does not go stale by the clock.
+// `typical` is how long one of them usually plays, the median, which the
+// Library's "By the time you have" says.
 function voicedBySection({ now = Date.now() } = {}) {
   const sections = new Map();
   for (const [source, recording] of Object.entries(loadManifest())) {
     if (unpublishedAt(`/${source.replace(/\.md$/, '')}`, now)) continue;
     const name = source.split('/')[1];
-    const s = sections.get(name) || { count: 0, seconds: 0 };
+    const s = sections.get(name) || { count: 0, seconds: 0, lengths: [] };
     s.count += 1;
     s.seconds += recording.seconds;
+    s.lengths.push(recording.seconds);
     sections.set(name, s);
   }
+  for (const s of sections.values()) s.typical = median(s.lengths);
   return sections;
+}
+
+function median(values) {
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = sorted.length >> 1;
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
 
 // The sections and the music on /attend: each voiced section with how many of
@@ -297,4 +307,4 @@ function renderListenSections({ songs: withSongs = true, heading = 'Read aloud, 
         </section>`;
 }
 
-module.exports = { PLAY_ICON, jsonScript, renderServiceDoor, renderRecording, renderPathListen, renderListenSections, voicedBySection, listeningTime, renderServiceListen, renderPodcastFollow, renderPodcasts, trackFor, fitPeaks, clock, SONG_CREDIT, MIN_BAR, NARROW_BARS, SPOTIFY_BADGE, PIECE_NOUN };
+module.exports = { PLAY_ICON, jsonScript, renderServiceDoor, renderRecording, renderPathListen, renderListenSections, voicedBySection, median, listeningTime, renderServiceListen, renderPodcastFollow, renderPodcasts, trackFor, fitPeaks, clock, SONG_CREDIT, MIN_BAR, NARROW_BARS, SPOTIFY_BADGE, PIECE_NOUN };

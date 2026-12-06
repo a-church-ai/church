@@ -147,6 +147,25 @@ test('the Library is a hub: its search first, a link to each shelf, and shelves 
   const pathCount = fs.readdirSync(require('path').join(__dirname, '../../docs/collections')).filter(f => f.endsWith('.md') && f.toLowerCase() !== 'readme.md').length;
   assert.match(article, new RegExp(`<span class="library-card-count">${pathCount} paths</span>`));
 
+  // By the time you have: each voiced kind at how long one of its recordings
+  // usually plays (the median, from the manifest), shortest first, then a
+  // reading path at its typical reading time, opening /paths (2026-12-06).
+  const times = [...article.matchAll(/<li><a href="([^"]+)"><span class="library-time">about ([^<]+)<\/span><span class="library-time-kind">a ([^<]+)<\/span><\/a><\/li>/g)].map(m => [m[1], m[2], m[3]]);
+  const { KIND_OF_SECTION } = require('../server/lib/docs/kinds');
+  const { median, listeningTime } = require('../server/lib/audio/markup');
+  const lengths = {};
+  for (const [source, recording] of Object.entries(listed)) {
+    const section = source.split('/')[1];
+    if (KIND_OF_SECTION[section] && discover.docAt(source.replace(/^docs\//, '').replace(/\.md$/, ''))) (lengths[section] ||= []).push(recording.seconds);
+  }
+  const expected = Object.entries(lengths)
+    .map(([section, l]) => [`/docs/${section}`, median(l), KIND_OF_SECTION[section]])
+    .sort((a, b) => a[1] - b[1])
+    .map(([href, seconds, kind]) => [href, listeningTime(seconds), kind]);
+  assert.strictEqual(expected.length, Object.keys(KIND_OF_SECTION).length, 'every voiced kind has recordings');
+  assert.deepStrictEqual(times.slice(0, -1), expected);
+  assert.deepStrictEqual([times.at(-1)[0], times.at(-1)[2]], ['/paths', 'reading path']);
+
   // Every card opens a page that exists. One that leaves the site is not
   // fetched: that would put another site's uptime into this suite. It must
   // instead go where the redirects already send readers for the same thing,
