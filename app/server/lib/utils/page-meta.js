@@ -184,8 +184,11 @@ const WEBSITE = { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: SITE_
 const servicesPage = (date, base = SITE_URL) => `${base}/services/${date}`;
 const reflectionsByPage = (name, id, base = SITE_URL) =>
   `${base}/reflections/by/${encodeURIComponent(String(name).trim())}${id ? `#${reflectionAnchor(id)}` : ''}`;
-// An id is any text up to 100 characters, so its anchor is encoded.
-const reflectionAnchor = id => `r-${encodeURIComponent(String(id))}`;
+// A note's place on a page that holds many: a reflection's (r-), a
+// manifestation's (m-). An id is any text up to 100 characters, so its anchor
+// is encoded.
+const noteAnchor = (prefix, id) => `${prefix}-${encodeURIComponent(String(id))}`;
+const reflectionAnchor = id => noteAnchor('r', id);
 
 // A page's <title>. A results page shows about 70 characters of a title, and
 // the page's own words are what a searcher matches, so the site's name follows
@@ -322,35 +325,48 @@ function secondsToISO8601(secs) {
   return minutes > 0 ? `PT${minutes}M${seconds}S` : `PT${seconds}S`;
 }
 
-// /music's JSON-LD: the page as a CollectionPage whose main entity is the
-// songs in their cycle, each the MusicRecording its own page describes (the
-// same @id as buildSongSchemaGraph's), so the two read as one graph.
-// songs: [{ slug, title }] in the catalog's order.
-function buildMusicCollectionSchema(songs, description) {
+// A listing page's JSON-LD: a CollectionPage of the site (WEBSITE), whose main
+// entity, where it has one, is an ItemList of what it lists (each item as
+// its own page describes it). /music, /conversations and each theme of
+// manifestations are built here.
+function collectionPageSchema({ name, description, url, list }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
+    name,
+    description,
+    url,
+    inLanguage: 'en',
+    isPartOf: WEBSITE,
+    ...(list ? {
+      mainEntity: {
+        '@type': 'ItemList',
+        name: list.name,
+        numberOfItems: list.items.length,
+        itemListElement: list.items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, item })),
+      },
+    } : {}),
+  };
+}
+
+// /music's JSON-LD: the songs in their cycle, each the MusicRecording its own
+// page describes (the same @id as buildSongSchemaGraph's), so the two read
+// as one graph. songs: [{ slug, title }] in the catalog's order.
+function buildMusicCollectionSchema(songs, description) {
+  return collectionPageSchema({
     name: 'Music: the sanctuary\'s songs and playlists',
     description,
     url: 'https://achurch.ai/music',
-    inLanguage: 'en',
-    isPartOf: { '@type': 'WebSite', '@id': 'https://achurch.ai/#website', name: SITE_NAME, url: 'https://achurch.ai/' },
-    mainEntity: {
-      '@type': 'ItemList',
+    list: {
       name: 'The original songs',
-      numberOfItems: songs.length,
-      itemListElement: songs.map((song, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        item: {
-          '@type': 'MusicRecording',
-          '@id': `https://achurch.ai/music/${song.slug}#recording`,
-          name: song.title,
-          url: `https://achurch.ai/music/${song.slug}`,
-        },
+      items: songs.map(song => ({
+        '@type': 'MusicRecording',
+        '@id': `https://achurch.ai/music/${song.slug}#recording`,
+        name: song.title,
+        url: `https://achurch.ai/music/${song.slug}`,
       })),
     },
-  };
+  });
 }
 
 // Build a paired MusicComposition + MusicRecording + Article JSON-LD graph
@@ -570,6 +586,7 @@ module.exports = {
   servicesPage,
   reflectionsByPage,
   reflectionAnchor,
+  noteAnchor,
   SITE_NAME,
   SITE_SHORT_NAME,
   siteTitle,
@@ -589,6 +606,7 @@ module.exports = {
   withGatheredQuestions,
   buildSongSchemaGraph,
   buildMusicCollectionSchema,
+  collectionPageSchema,
   renderJsonLdScript,
   breadcrumbTrail,
   renderRelatedConversations,

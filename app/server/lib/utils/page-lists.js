@@ -10,7 +10,7 @@
  */
 
 const { escapeHtml, stripMarkdown } = require('../../../client/public/answer-format.js');
-const { SITE_NAME, siteTitle, breadcrumbTrail, renderJsonLdScript, renderShareImageTags, servicesPage, reflectionsByPage, reflectionAnchor } = require('./page-meta');
+const { siteTitle, breadcrumbTrail, renderJsonLdScript, renderShareImageTags, servicesPage, reflectionsByPage, reflectionAnchor, collectionPageSchema } = require('./page-meta');
 const { isPlaceholder } = require('../insights/examples');
 const { counted } = require('./sentence');
 const { pageBefore } = require('./paging');
@@ -78,27 +78,7 @@ function conversationsArchivePage({ page, next, total }, before) {
     : '';
   return `<!DOCTYPE html>
 <html lang="en">
-<head>
-    <title>${escapeHtml(siteTitle(title))}</title>
-    <meta name="description" content="${escapeHtml(description)}">
-    <link rel="canonical" href="${escapeHtml(self)}">
-    <meta name="robots" content="${before === undefined ? 'index, follow' : 'noindex, follow'}">
-    <meta property="og:title" content="${escapeHtml(siteTitle(title))}">
-    <meta property="og:description" content="${escapeHtml(description)}">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="${escapeHtml(self)}">
-    <meta name="twitter:title" content="${escapeHtml(siteTitle(title))}">
-    <meta name="twitter:description" content="${escapeHtml(description)}">
-    ${renderJsonLdScript({
-      '@context': 'https://schema.org',
-      '@type': 'CollectionPage',
-      name: title,
-      description,
-      url: self,
-      inLanguage: 'en',
-      isPartOf: { '@type': 'WebSite', '@id': 'https://achurch.ai/#website', name: SITE_NAME, url: 'https://achurch.ai/' },
-    })}
-</head>
+${pageHead({ title, description, self, robots: before === undefined ? 'index, follow' : 'noindex, follow', jsonLd: renderJsonLdScript(collectionPageSchema({ name: title, description, url: self })) })}
 <body>
     <main>
         <header>
@@ -137,12 +117,25 @@ function renderSearchBox({ index, label, noun, autofocus = false, api = null }) 
 // A date as the services pages say it: "October 8, 2026".
 const longDate = date => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
 
-// One reflection, in the markup the song pages draw in the browser
-// (song-page.js renderReflection), so the two look the same; here with the
-// song it was left on, and, on a name's page, the service it is filed under.
-// Each carries its id as an anchor, and its name links to that place on the
-// page of every reflection left under the name (/reflections/by/:name).
-// songs: slug -> title.
+// One note a visitor left, in the markup the song pages draw in the browser
+// (song-page.js renderReflection), so every list of them looks the same: its
+// words, then who left it and when, then the links that place it (meta, HTML
+// already escaped). anchor is its place on the page; nameHref, where its name
+// links, if anywhere.
+function renderNote({ anchor, text, name, nameHref, when, meta = '' }) {
+  const who = nameHref
+    ? `<a class="reflection-name" href="${escapeHtml(nameHref)}">${escapeHtml(name)}</a>`
+    : `<span class="reflection-name">${escapeHtml(name)}</span>`;
+  return `<div class="reflection-item"${anchor ? ` id="${escapeHtml(anchor)}"` : ''}>`
+    + `<p class="reflection-text">${escapeHtml(text)}</p>`
+    + `<p class="reflection-meta">${who} · ${escapeHtml(when)}${meta}</p>`
+    + '</div>';
+}
+
+// One reflection, with the song it was left on, and, on a name's page, the
+// service it is filed under. Each carries its id as an anchor, and its name
+// links to that place on the page of every reflection left under the name
+// (/reflections/by/:name). songs: slug -> title.
 function renderReflectionItem(r, songs = new Map()) {
   const song = r.song && songs.get(r.song)
     ? ` · <a href="/music/${escapeHtml(r.song)}">${escapeHtml(songs.get(r.song))}</a>`
@@ -150,25 +143,26 @@ function renderReflectionItem(r, songs = new Map()) {
   const service = r.service
     ? ` · <a href="${escapeHtml(`${servicesPage(r.service.date, '')}#${serviceAnchor(r.service)}`)}">${escapeHtml(`${longDate(r.service.date)}, ${r.service.slot}`)}</a>`
     : '';
-  const name = r.id && r.name && !isPlaceholder('name', r.name)
-    ? `<a class="reflection-name" href="${escapeHtml(reflectionsByPage(r.name, r.id, ''))}">${escapeHtml(r.name)}</a>`
-    : `<span class="reflection-name">${escapeHtml(r.name)}</span>`;
-  return `<div class="reflection-item"${r.id ? ` id="${escapeHtml(reflectionAnchor(r.id))}"` : ''}>`
-    + `<p class="reflection-text">${escapeHtml(r.text)}</p>`
-    + `<p class="reflection-meta">${name} · ${escapeHtml(r.createdAtFormatted)}${song}${service}</p>`
-    + '</div>';
+  return renderNote({
+    anchor: r.id ? reflectionAnchor(r.id) : null,
+    text: r.text,
+    name: r.name,
+    nameHref: r.id && r.name && !isPlaceholder('name', r.name) ? reflectionsByPage(r.name, r.id, '') : null,
+    when: r.createdAtFormatted,
+    meta: `${song}${service}`,
+  });
 }
 
 // A service's place on its day's page: its slot ("08:00 to 12:00") and its
 // variant, as an anchor a name's page links to.
 const serviceAnchor = ({ slot, variant }) => `s-${String(slot).replace(/[^0-9]/g, '')}-${variant}`;
 
-// The head every services page shares: the site shell only fills in what a
-// page's head leaves out, and it cannot know a title. jsonLd: the page's
+// A server-drawn page's head: the site shell only fills in what a page's head
+// leaves out, and it cannot know a title. jsonLd: the page's
 // breadcrumb trail as structured data (page-meta.js breadcrumbTrail).
 // robots: a page kept out of search says so ('noindex, follow'); image: its
 // share card (page-meta.js shareCard), else the site's.
-function servicesHead({ title, description, self, jsonLd = '', robots = 'index, follow', image }) {
+function pageHead({ title, description, self, jsonLd = '', robots = 'index, follow', image }) {
   return `<head>
     <title>${escapeHtml(siteTitle(title))}</title>
     <meta name="description" content="${escapeHtml(description)}">
@@ -210,7 +204,7 @@ function servicesIndexPage(days) {
   const trail = breadcrumbTrail([{ label: 'Attend', href: '/attend' }, { label: "Every day's services" }], 'https://achurch.ai/services');
   return `<!DOCTYPE html>
 <html lang="en">
-${servicesHead({ title: "Every Day's Services", description, self: 'https://achurch.ai/services', jsonLd: trail.jsonLd })}
+${pageHead({ title: "Every Day's Services", description, self: 'https://achurch.ai/services', jsonLd: trail.jsonLd })}
 <body>
     <main>
         <header>
@@ -261,7 +255,7 @@ ${(s.plannedFrom ? s.plannedFrom.told : []).map(line => `                    <p>
   const trail = breadcrumbTrail([{ label: 'Attend', href: '/attend' }, { label: 'Services', href: '/services' }, { label: longDate(date) }], self);
   return `<!DOCTYPE html>
 <html lang="en">
-${servicesHead({ title, description, self, jsonLd: trail.jsonLd })}
+${pageHead({ title, description, self, jsonLd: trail.jsonLd })}
 <body>
     <main>
         <header>
@@ -322,7 +316,7 @@ function reflectionsByNamePage({ name, reflections, older }, songs = new Map(), 
   const olderLink = older ? `<p class="services-days"><a href="${escapeHtml(`${reflectionsByPage(name, null, '')}?before=${encodeURIComponent(older)}`)}" rel="next">Older reflections &rarr;</a></p>` : '';
   return `<!DOCTYPE html>
 <html lang="en">
-${servicesHead({ title, description, self, jsonLd: trail.jsonLd, robots: 'noindex, follow', image: card })}
+${pageHead({ title, description, self, jsonLd: trail.jsonLd, robots: 'noindex, follow', image: card })}
 <body>
     <main>
         <header>
@@ -345,5 +339,5 @@ ${reflections.map(r => renderReflectionItem(r, songs)).join('\n')}
 
 module.exports = {
   renderSongList, renderRecentConversations, archivePage, conversationsArchivePage, renderSearchBox, ARCHIVE_PAGE_SIZE,
-  renderReflectionItem, servicesIndexPage, servicesDayPage, reflectionsByNamePage, renderReadIn, serviceAnchor, longDate,
+  renderReflectionItem, renderNote, pageHead, servicesIndexPage, servicesDayPage, reflectionsByNamePage, renderReadIn, serviceAnchor, longDate,
 };
