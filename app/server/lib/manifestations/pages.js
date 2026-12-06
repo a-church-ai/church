@@ -48,14 +48,14 @@ function renderManifestation(m, { theme = null } = {}) {
   });
 }
 
-// The practice, one line a step, and the public meditations of manifesting:
+// The practice, one line a step, and the public pieces of manifesting:
 // on every theme, so each page holds something of its own before any
 // visitor's words, with the way to the practice in full on the wall. A
 // meditation not yet published is linked by nothing (docs/discover.js), so
 // with none public the line is left out.
 function sittingsLine(meditations) {
   return meditations.length
-    ? `<p>The sanctuary's meditations of manifesting: ${meditations.map(d => `<a href="${escapeHtml(d.href)}">${escapeHtml(d.title.replace(/^Meditation:\s*/, ''))}</a>`).join(', ')}.</p>`
+    ? `<p>To carry the practice further: ${meditations.map(d => `<a href="${escapeHtml(d.href)}">${escapeHtml(d.title.replace(/^Meditation:\s*/, ''))}</a>`).join(', ')}.</p>`
     : '';
 }
 function renderPractice(meditations) {

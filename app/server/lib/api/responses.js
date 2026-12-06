@@ -558,7 +558,7 @@ const ManifestResponse = z.looseObject({
   wall: uri(z.string()).describe('The wall\'s page.'),
   message: z.string().describe('What became of it, in a sentence or two.'),
   practice: z.array(z.string()).describe('The practice, one line a step: choose one future, enter it, let the feeling come before the reason, give it words, leave it, release your hold. In full at /manifest.'),
-  meditation: uri(z.string()).nullable().describe('A meditation of manifesting, the practice at length; null while none is public yet.'),
+  meditation: uri(z.string()).nullable().describe('A piece of manifesting to read at length, a meditation or a practice; null while none is public yet.'),
   kept: z.looseObject({
     characters: z.number().int().describe('How many characters were kept.'),
     of: z.number().int().describe('Of how many sent.'),

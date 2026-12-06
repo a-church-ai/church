@@ -43,13 +43,17 @@ const PRACTICE = [
   'Leave it with us, publicly or privately, or keep it unwritten.',
   'Release your hold, and carry one quality of that future into what you do next.',
 ];
-// The meditation the practice comes from, when it is public; else the first
-// public meditation of manifesting (manifesting: true), or null while none is.
-// A document published on a date is linked by nothing before its time.
+// The piece to read at length: the meditation the practice comes from, when
+// it is public; else a public meditation of manifesting (manifesting: true),
+// then a practice, then any; null while none is. A document published on a
+// date is linked by nothing before its time.
 const MEDITATION = '/docs/meditations/meditation-sitting-with-the-feeling-before-the-reason';
 async function meditationOf(baseUrl) {
   const docs = await manifestingDocs();
-  const doc = docs.find(d => d.href === MEDITATION) || docs[0];
+  const doc = docs.find(d => d.href === MEDITATION)
+    || docs.find(d => d.href.startsWith('/docs/meditations/'))
+    || docs.find(d => d.href.startsWith('/docs/practice/'))
+    || docs[0];
   return doc ? `${baseUrl}${doc.href}` : null;
 }
 
