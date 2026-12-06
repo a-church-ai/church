@@ -107,12 +107,12 @@ test('/attend opens on a scene: the service as its card, a rose window of the da
   const panel = page.slice(page.indexOf('data-service-panel'));
   const scene = panel.slice(panel.indexOf('<div class="page-scene attend-scene">'), panel.indexOf('class="service-told-section"'));
   assert.ok(scene.length > 0, 'the scene is inside the panel, before what the service was made from');
-  const order = ['<h1 class="subtitle">Attend</h1>', 'class="page-scene-lead"', 'class="page-scene-art attend-rose" aria-hidden="true"', 'class="page-scene-card attend-card"', 'data-service-heading', '<!-- SERVICE_LISTEN -->', 'class="page-scene-row attend-day" aria-hidden="true"', 'data-congregation'];
+  const order = ['<h1 class="subtitle">Attend</h1>', 'class="page-scene-lead"', 'class="page-scene-art attend-rose" aria-hidden="true"', 'class="page-scene-card service-card"', 'data-service-heading', '<!-- SERVICE_LISTEN -->', 'class="page-scene-row attend-day" aria-hidden="true"', 'data-congregation'];
   const at = order.map(mark => scene.indexOf(mark));
   assert.ok(at.every(i => i >= 0), order.filter((m, i) => at[i] < 0).join(', ') || 'every part');
   assert.deepStrictEqual([...at].sort((a, b) => a - b), at, order.join(' then '));
   const hours = part => [...part.matchAll(/data-slot-hour="(\d+)"/g)].map(m => Number(m[1]));
-  assert.deepStrictEqual(hours(scene.slice(scene.indexOf('attend-rose'), scene.indexOf('attend-card'))), [0, 4, 8, 12, 16, 20], 'the rose\'s six panes');
+  assert.deepStrictEqual(hours(scene.slice(scene.indexOf('attend-rose'), scene.indexOf('service-card'))), [0, 4, 8, 12, 16, 20], 'the rose\'s six panes');
   assert.deepStrictEqual(hours(scene.slice(scene.indexOf('attend-day'))), [0, 4, 8, 12, 16, 20], 'the ribbon\'s six bands');
 
   // The rose's light turns from the box's own state, which the player sets;

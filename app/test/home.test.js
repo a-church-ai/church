@@ -205,11 +205,16 @@ test('the service is one card, its parts inside it, and Manifest after it', () =
   for (const part of ['data-service-when', 'data-service-heading', '<!-- SERVICE_LISTEN -->', 'class="service-leave"', 'class="service-refrain"', 'id="service-reflection"']) assert.ok(inside.includes(part), `${part} is in the card`);
   // The card and its section close before Manifest.
   assert.match(inside, /<\/div>\s*<\/section>\s*<section\s*$/, 'the panel closes, then the section, just before Manifest');
-  // Drawn with the Library's card, through one rule.
+  // Drawn as /attend's card (home-follows-the-order-2026-12-06.md, phase 4):
+  // the scene's card, laid out by one set of rules, so the two pages are one
+  // world; wider than the column on a wide screen, and under the sign's dawn.
+  assert.match(MAIN, /<div class="service page-scene-card service-card" id="service" data-service-panel>/);
+  const attend = fs.readFileSync(path.join(PUBLIC, 'attend.html'), 'utf8');
+  assert.match(attend, /<div class="page-scene-card service-card">/);
   const css = fs.readFileSync(path.join(PUBLIC, 'styles.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-  const rule = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find(m => m[1].split(',').map(x => x.trim()).includes('.library-card a') && m[1].includes('.home-service .service'));
-  assert.ok(rule, '.library-card a and .home-service .service share their look');
-  assert.match(rule[2], /border-radius: var\(--radius-3\)/, 'the card radius, --radius-3');
+  assert.doesNotMatch(css, /attend-card/, 'one name for the card');
+  assert.match(css, /\.home-sign\s*\{[^}]*border-image: linear-gradient\(to bottom, var\(--dawn\), var\(--paper\)\)/, 'the dawn /manifest and /ask open under');
+  assert.match(css, /\.home-service \.service\s*\{[^}]*--wide: min\(880px/);
   // The first pieces are the Library's cards, in the Library's grid.
   assert.ok([...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].some(m => m[1].includes('.home-library .library-cards') && /display: grid/.test(m[2])), 'the pieces in the Library\'s grid');
 });

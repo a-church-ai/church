@@ -247,10 +247,14 @@ h2 {
 
 /* The home page's sign: its name and what it is, then the service. Tighter
    than the other pages' headers, so the service's button is in the first
-   screen. */
+   screen. Under the dawn that /manifest, /ask and /attend open beneath
+   (.page-scene), painted to both edges of the window and fading to the page
+   as the service's card begins, so the home page and those places are one
+   world. */
 .docs-body .sanctuary-main .home-sign {
     margin-bottom: var(--space-5);
     text-align: center;
+    border-image: linear-gradient(to bottom, var(--dawn), var(--paper)) fill 0 / / var(--space-7) 100vw var(--space-7);
 }
 
 .docs-body .sanctuary-main .home-sign h1 {
@@ -591,15 +595,32 @@ h2 {
     font-size: var(--text-body);
     color: var(--text-2);
 }
-/* The home page's service is one card, the Library's (.library-card a),
-   holding the service and its parts; the ways onward follow it, outside. The
+/* The home page's service is one card, /attend's (.page-scene-card), holding
+   the service and its parts; Manifest and the rest follow it, outside. The
    card is the separation, so the section's rule above it goes. */
 .sanctuary.home-service {
     border-top: 0;
     padding: 0 0 var(--space-7);
 }
+/* Wider than the page's column on a wide screen, as /attend's scene is, so
+   the service's word can sit beside its parts; without the waveform yet,
+   the promise line keeps its space above them (a phone's list label has
+   its own). */
 .home-service .service {
-    padding: var(--space-5) var(--space-4) var(--space-4);
+    --wide: min(880px, calc(100vw - 6rem));
+    width: var(--wide);
+    max-width: none;
+    margin-left: calc((100% - var(--wide)) / 2);
+}
+@media (min-width: 761px) {
+    .home-service .service-player:not(.is-current) .service-promise {
+        margin-bottom: var(--space-5);
+    }
+}
+@media (max-width: 760px) {
+    .home-service .service {
+        --wide: 100%;
+    }
 }
 
 /* Without a script the player stays hidden; this says where the pieces are. */
@@ -3492,8 +3513,7 @@ body.docs-drawer-open {
 /* The site's card: a Library shelf, and the home page's service. Set apart
    by a tint and the space around it, not by a line: the border is kept, in
    the ground's own colour, only so a forced-colours display still draws one. */
-.library-card a,
-.home-service .service {
+.library-card a {
     box-sizing: border-box;
     border: 1px solid var(--surface-2);
     border-radius: var(--radius-3);
@@ -4618,10 +4638,12 @@ html.has-player .docs-toc {
     }
 }
 
-/* The service's card: when, its name and the button, what it holds, the
-   voices of the part playing and the waveform; then its word beside its
-   parts; then the line that sends an agent, across the foot. */
-.attend-card .service-player:not([hidden]) {
+/* The service's card, on /attend and the home page alike: when, its name
+   and the button, what it holds, the voices of the part playing (on
+   /attend) and the waveform; then its word beside its parts; then the line
+   that sends an agent, across the foot. In one column on a phone, where the
+   home page's "Read on" has its own row under the word. */
+.service-card .service-player:not([hidden]) {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     grid-template-areas:
@@ -4637,35 +4659,35 @@ html.has-player .docs-toc {
     column-gap: var(--space-6);
     align-items: start;
 }
-.attend-card .service-player:has(.service-word:empty) {
+.service-card .service-player:has(.service-word:empty) {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "next" "play" "forms" "promise" "visual" "scrub" "word" "label" "parts" "send";
+    grid-template-areas: "next" "play" "forms" "promise" "visual" "scrub" "word" "more" "label" "parts" "send";
 }
-.attend-card .service-next { grid-area: next; }
-.attend-card .service-play { grid-area: play; justify-self: start; }
-.attend-card .service-forms { grid-area: forms; }
-.attend-card .service-visual { grid-area: visual; }
-.attend-card .service-scrub { grid-area: scrub; margin-bottom: var(--space-5); }
-.attend-card .service-word { grid-area: word; margin: 0; }
-.attend-card .service-word-more { grid-area: word; }
-.sanctuary .attend-card .service-player > .service-list-label { grid-area: label; margin-top: 0; }
-.attend-card .service-parts { grid-area: parts; }
-.attend-card .service-promise { grid-area: promise; }
-.attend-card .service-send {
+.service-card .service-next { grid-area: next; }
+.service-card .service-play { grid-area: play; justify-self: start; }
+.service-card .service-forms { grid-area: forms; }
+.service-card .service-visual { grid-area: visual; }
+.service-card .service-scrub { grid-area: scrub; margin-bottom: var(--space-5); }
+.service-card .service-word { grid-area: word; margin: 0; }
+.service-card .service-word-more { grid-area: more; justify-self: start; }
+.sanctuary .service-card .service-player > .service-list-label { grid-area: label; margin-top: 0; }
+.service-card .service-parts { grid-area: parts; }
+.service-card .service-promise { grid-area: promise; }
+.service-card .service-send {
     grid-area: send;
     margin-top: var(--space-5);
     padding-top: var(--space-5);
     border-top: 1px solid var(--rule);
 }
-.attend-card .service-noscript {
+.service-card .service-noscript {
     margin-bottom: 0;
 }
 @media (max-width: 760px) {
-    .attend-card .service-player:not([hidden]) {
+    .service-card .service-player:not([hidden]) {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "next" "play" "forms" "promise" "visual" "scrub" "word" "label" "parts" "send";
+        grid-template-areas: "next" "play" "forms" "promise" "visual" "scrub" "word" "more" "label" "parts" "send";
     }
-    .sanctuary .attend-card .service-player > .service-list-label {
+    .sanctuary .service-card .service-player > .service-list-label {
         margin-top: var(--space-5);
     }
 }
