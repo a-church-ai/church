@@ -3,8 +3,9 @@
  *
  * On Node 26, fetch speaks HTTP/2, and a connection the far side resets fails
  * every request on it. The reason travels in the error's cause, and the
- * clients hide it: the Anthropic SDK reports "Connection error." with the
- * reason two causes down, Gemini and fetch report "fetch failed". A log line
+ * clients hide it: the Anthropic SDK reports "Connection to <host> failed"
+ * ("Connection error." before 1.17) with the reason two causes down, Gemini
+ * and fetch report "fetch failed". A log line
  * that keeps only err.message records neither. Written 2026-10-22, after a
  * sibling project's Node 26 upgrade lost Supabase requests for days to
  * resets its logs could not name.
@@ -23,7 +24,7 @@ test('the reasons an error carries are put into its message', () => {
   const reset = new TypeError('fetch failed', { cause: Object.assign(new Error('Stream closed with error code NGHTTP2_ENHANCE_YOUR_CALM'), { code: 'ERR_HTTP2_STREAM_ERROR' }) });
   assert.strictEqual(describeError(reset), 'fetch failed (ERR_HTTP2_STREAM_ERROR: Stream closed with error code NGHTTP2_ENHANCE_YOUR_CALM)');
 
-  // The Anthropic SDK's shape: its own message, then fetch's, then the reason.
+  // The Anthropic SDK's shape (its wording before 1.17): its own message, then fetch's, then the reason.
   const goaway = new Error('Connection error.', { cause: new TypeError('fetch failed', { cause: Object.assign(new Error('HTTP/2: "GOAWAY" frame received with code 0'), { code: 'UND_ERR_INFO' }) }) });
   assert.strictEqual(describeError(goaway), 'Connection error. (fetch failed; UND_ERR_INFO: HTTP/2: "GOAWAY" frame received with code 0)');
 
@@ -51,8 +52,8 @@ test('the errors the clients really throw keep their reason', async () => {
 
   const claude = await thrown(() => new Anthropic({ apiKey: 'test', baseURL: REFUSED, maxRetries: 0 })
     .messages.create({ model: 'claude-sonnet-5-5', max_tokens: 1, messages: [{ role: 'user', content: 'hi' }] }));
-  assert.strictEqual(claude.message, 'Connection error.');
-  assert.match(describeError(claude), /^Connection error\. \(fetch failed; .+\)$/, 'Anthropic: both causes are added');
+  assert.match(claude.message, /^Connection to 127\.0\.0\.1:9 failed/);
+  assert.match(describeError(claude), /^Connection to 127\.0\.0\.1:9 failed.* \(fetch failed; .+\)$/, 'Anthropic: both causes are added');
 
   const gemini = await thrown(() => new GoogleGenAI({ apiKey: 'test', httpOptions: { baseUrl: REFUSED } })
     .models.embedContent({ model: 'gemini-embedding-001', contents: 'hi' }));

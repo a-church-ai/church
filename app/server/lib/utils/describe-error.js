@@ -5,8 +5,8 @@
  * every request on it fails with "fetch failed". The reason (a code such as
  * ERR_HTTP2_STREAM_ERROR or UND_ERR_INFO, and what it says) is in the error's
  * cause, and the clients wrap it further: the Anthropic SDK's own message is
- * "Connection error.", with fetch's error as its cause and the reason below
- * that. Logging err.message records none of it. This follows the causes a
+ * "Connection to <host> failed" ("Connection error." before 1.17), with
+ * fetch's error as its cause and the reason below that. Logging err.message records none of it. This follows the causes a
  * few levels down and puts each one's code and message after the error's
  * own, skipping any the message already says:
  *

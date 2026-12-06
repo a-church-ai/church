@@ -296,7 +296,7 @@ older ones, `railway deployment list --json` gives each deployment's id, and
 limit, `-n 5000` is accepted, and a deployment here logs about a hundred lines). After a change that could
 fail quietly, read every deployment back to it. A failed outside call names
 its reason (`lib/utils/describe-error.js`), so search for the reason as well
-as the job: `fetch failed`, `Connection error`, `ENHANCE_YOUR_CALM`, `GOAWAY`.
+as the job: `fetch failed`, `Connection to` (the Anthropic SDK's; `Connection error` before 1.17), `ENHANCE_YOUR_CALM`, `GOAWAY`.
 
 Anything sent by hand goes under a test name (`test`, or `test-` anything,
 `app/server/lib/utils/test-visitor.js`): it is served as anyone is and kept out
