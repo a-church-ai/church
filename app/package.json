@@ -64,7 +64,7 @@
     "@modelcontextprotocol/server": "^2.3.1",
     "@octokit/rest": "^22.0.1",
     "@resvg/resvg-js": "^2.6.2",
-    "@supabase/supabase-js": "2.119.2",
+    "@supabase/supabase-js": "2.120.0",
     "astronomy-engine": "^2.1.19",
     "compression": "^1.8.2",
     "cookie-parser": "^1.4.7",
@@ -74,7 +74,7 @@
     "marked": "^18.4.0",
     "turndown": "^7.2.5",
     "turndown-plugin-gfm": "^1.0.2",
-    "undici": "8.13.1",
+    "undici": "8.14.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -84,7 +84,7 @@
     "butterchurn": "2.6.7",
     "butterchurn-presets": "2.4.7",
     "onnxruntime-node": "1.31.1",
-    "playwright-core": "1.65.1",
+    "playwright-core": "1.65.2",
     "tailwindcss": "^4.1.18"
   },
   "allowScripts": {
