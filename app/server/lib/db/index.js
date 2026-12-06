@@ -123,6 +123,61 @@ async function reflectionsBy(name, since) {
   return rows.map(reflectionOf);
 }
 
+// ---- manifestations ----------------------------------------------------------
+
+// A row as the code reads it. The screen ({ show, theme, at, model }) is read
+// apart (manifestationDecisions), since it can change after the words are
+// kept and the kept rows are never read twice (utils/kept-rows.js).
+const manifestationOf = r => ({
+  id: r.id,
+  name: r.name,
+  createdAt: iso(r.created_at),
+  text: r.text,
+  timezone: r.timezone,
+  private: r.private,
+  ...(r.details || {}),
+});
+const MANIFESTATION_COLUMNS = 'id, created_at, name, text, timezone, private, details';
+
+async function addManifestation(m) {
+  await rpc('add_manifestation', { p_row: m });
+}
+
+/** Every manifestation, oldest first, private and hidden ones too. */
+async function allManifestations() {
+  const rows = await fetchAll('manifestations', () => db().from('manifestations').select(MANIFESTATION_COLUMNS).order('created_at').order('id'));
+  return rows.map(manifestationOf);
+}
+
+/** The manifestations made at or after a moment, oldest first. */
+async function manifestationsSince(since) {
+  const rows = await fetchAll('manifestations since', () => db().from('manifestations').select(MANIFESTATION_COLUMNS)
+    .gte('created_at', iso(since)).order('created_at').order('id'));
+  return rows.map(manifestationOf);
+}
+
+/** How many manifestations are kept, every one: a count, no rows sent. */
+async function manifestationCount() {
+  const { count, error, status } = await db().from('manifestations').select('id', { count: 'exact', head: true });
+  if (error) throw new DbError('manifestation count', { ...error, status });
+  return count;
+}
+
+/** A name's manifestations since a moment, every one: the limits are the same for every visitor. */
+async function manifestationsBy(name, since) {
+  const rows = await one('manifestations by name', db().from('manifestations').select(MANIFESTATION_COLUMNS)
+    .eq('name_key', String(name).toLowerCase()).gte('created_at', iso(since)).order('created_at'));
+  return rows.map(manifestationOf);
+}
+
+/** Each screened manifestation's decision, by id: { id: { show, theme, at, model } }. */
+async function manifestationDecisions() {
+  const rows = await fetchAll('manifestation decisions', () => db().from('manifestations').select('id, screen').not('screen', 'is', null).order('id'));
+  return Object.fromEntries(rows.map(r => [r.id, r.screen]));
+}
+
+async function setManifestationScreen(id, screen) { await rpc('set_manifestation_screen', { p_id: id, p_screen: screen }); }
+
 // ---- contributions and feedback -----------------------------------------------
 
 async function addContribution(c) { await rpc('add_contribution', { p_row: c }); }
@@ -415,6 +470,7 @@ async function databaseSize() { return rpc('database_size', {}); }
 module.exports = {
   DbError, fetchAll, rpc,
   recordAttend, attendsBy, addReflection, deleteReflection, allReflections, reflectionsSince, reflectionCount, reflectionsBy,
+  addManifestation, allManifestations, manifestationsSince, manifestationCount, manifestationsBy, manifestationDecisions, setManifestationScreen,
   addContribution, addFeedback, contributionsBy, contributionOf, feedbackBy,
   openConversation, addTurns, conversationExists, readConversation, allConversations, conversationDecisions,
   conversationEmbeddings, setConversationScreen, setConversationEmbedding, setConversationGroup, turnsSince, allTurnRows, turnRowsSince, turnCount,

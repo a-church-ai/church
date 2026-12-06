@@ -12,7 +12,7 @@ security definer
 set search_path = ''
 as $$
 begin
-  truncate public.attends, public.reflections, public.contributions, public.feedback,
+  truncate public.attends, public.reflections, public.manifestations, public.contributions, public.feedback,
     public.conversation_turns, public.conversations, public.services, public.presence,
     public.study_weeks, public.study_latest, public.api_requests, public.page_visits,
     public.entry_points, public.api_hourly, public.api_daily_addresses, public.visits_hourly,
