@@ -2960,8 +2960,10 @@ body.docs-drawer-open {
   }
 }
 
-/* The bar carries the places down to 540px, the widest first to leave. All seven
-   need 792px. A place that leaves stays in the drawer and at the foot of every page. */
+/* The bar carries the places down to 540px, the widest first to leave. All eight
+   need 911px in the system font on macOS, the brand on one line: each fold below
+   is where the places still shown stop fitting. A place that leaves stays in the
+   drawer and at the foot of every page. */
 @media (min-width: 540px) and (max-width: 767px) {
   .docs-topbar {
     display: flex;
@@ -2976,18 +2978,23 @@ body.docs-drawer-open {
     display: flex;
   }
 }
-@media (max-width: 807px) {
+@media (max-width: 911px) {
   .docs-topbar .topbar-fold-1 {
     display: none;
   }
 }
-@media (max-width: 695px) {
+@media (max-width: 797px) {
   .docs-topbar .topbar-fold-2 {
     display: none;
   }
 }
-@media (max-width: 631px) {
+@media (max-width: 730px) {
   .docs-topbar .topbar-fold-3 {
+    display: none;
+  }
+}
+@media (max-width: 651px) {
+  .docs-topbar .topbar-fold-4 {
     display: none;
   }
 }
@@ -4197,6 +4204,12 @@ html.has-player .docs-toc {
     max-width: 720px;
     margin: 0 auto;
     line-height: 1.7;
+}
+/* The page's own words, a paragraph apart, in the voice of /attend's. */
+.manifest-wall > p {
+    margin: 0 0 var(--space-4);
+    font-weight: 300;
+    color: var(--text-2);
 }
 .manifest-count {
     margin-top: var(--space-6);

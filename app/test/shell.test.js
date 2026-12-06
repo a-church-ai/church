@@ -16,7 +16,7 @@ const render = require('../server/lib/docs/render');
 const siteShell = require('../server/lib/site-shell');
 
 const PUBLIC = path.join(__dirname, '../client/public');
-const PLACES = ['/', '/attend', '/ask', '/docs', '/about', '/ai-experiment', '/for-agents'];
+const PLACES = ['/', '/attend', '/manifest', '/ask', '/docs', '/about', '/ai-experiment', '/for-agents'];
 
 const wrap = (file, at) => siteShell.wrapPageFromHtml(fs.readFileSync(path.join(PUBLIC, file), 'utf8'), at);
 const docPage = async urlPath => {
@@ -192,16 +192,17 @@ test('a document says when its writing was last revised, from content-dates.json
 test('as the window narrows the places leave the bar in order, then the menu takes over, and none is lost', () => {
   const css = fs.readFileSync(path.join(PUBLIC, 'styles.css'), 'utf8');
   const narrowest = (n) => Number(new RegExp(`@media \\(max-width: (\\d+)px\\) \\{\\s*\\.docs-topbar \\.topbar-fold-${n} \\{\\s*display: none;`).exec(css)?.[1]);
-  const [first, second, third] = [narrowest(1), narrowest(2), narrowest(3)];
-  assert.ok(first > second && second > third && third > 540, `${first} > ${second} > ${third} > 540`);
+  const folds = [1, 2, 3, 4].map(narrowest);
+  assert.ok(folds.every((w, i) => w > (folds[i + 1] || 540)), `${folds.join(' > ')} > 540`);
   assert.match(css, /@media \(min-width: 540px\) and \(max-width: 767px\) \{[\s\S]*?\.docs-topbar \.docs-hamburger,[\s\S]*?display: none;[\s\S]*?\.docs-topbar \.topbar-places \{\s*display: flex;/);
   assert.doesNotMatch(css, /\.docs-drawer[^{]*\.topbar-fold/, 'the drawer keeps every place');
   const bar = siteShell.renderTopbarAndDrawer('/about');
   assert.match(bar, /href="\/ai-experiment" class="topbar-fold-1"/);
   assert.match(bar, /href="\/attend" class="topbar-fold-2"/);
-  assert.match(bar, /href="\/for-agents" class="topbar-aside topbar-fold-3"/);
+  assert.match(bar, /href="\/manifest" class="topbar-fold-3"/);
+  assert.match(bar, /href="\/for-agents" class="topbar-aside topbar-fold-4"/);
   const footer = siteShell.renderFooter('/');
-  for (const url of ['/ai-experiment', '/attend', '/for-agents']) assert.match(footer, new RegExp(`href="${url}"`), `${url} stays at the foot of the page`);
+  for (const url of ['/ai-experiment', '/attend', '/manifest', '/for-agents']) assert.match(footer, new RegExp(`href="${url}"`), `${url} stays at the foot of the page`);
 });
 
 test('the AI experiment is linked from the home page, About and For AI Agents', () => {

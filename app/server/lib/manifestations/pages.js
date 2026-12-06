@@ -77,7 +77,6 @@ const itemsOf = (items, base) => items.map(m => ({
  * theme. wall: manifestations.wall(); themes: themeSummaries().
  */
 function wallPage({ wall, themes, meditations, card }) {
-  const trail = breadcrumbTrail([{ label: 'Attend', href: '/attend' }, { label: 'Manifest' }], WALL);
   const count = countLine(wall.lit, wall.privately);
   const form = renderNoteForm({
     kind: 'manifest', action: '/api/manifest', sent: 'manifested', open: true,
@@ -94,11 +93,10 @@ function wallPage({ wall, themes, meditations, card }) {
   }));
   return `<!DOCTYPE html>
 <html lang="en">
-${pageHead({ title: WALL_TITLE, description: WALL_DESCRIPTION, self: WALL, jsonLd: `${jsonLd}\n    ${trail.jsonLd}`, image: card })}
+${pageHead({ title: WALL_TITLE, description: WALL_DESCRIPTION, self: WALL, jsonLd, image: card })}
 <body>
     <main>
         <header>
-            ${trail.html}
             <h1 class="subtitle">Manifest</h1>
         </header>
         <section class="manifest-wall">
@@ -137,7 +135,7 @@ function themePage({ theme, items, next, total, indexed }, { before, meditations
   const base = `${SITE_URL}/manifest/${theme.slug}`;
   const self = before ? `${base}?before=${encodeURIComponent(before)}` : base;
   const title = before ? `${theme.title}, before ${dayOf(before)}` : theme.title;
-  const trail = breadcrumbTrail([{ label: 'Attend', href: '/attend' }, { label: 'Manifest', href: '/manifest' }, { label: theme.name }], base);
+  const trail = breadcrumbTrail([{ label: 'Manifest', href: '/manifest' }, { label: theme.name }], base);
   const jsonLd = renderJsonLdScript(collectionPageSchema({
     name: title, description: theme.description, url: self,
     list: { name: theme.title, items: itemsOf(items, base) },
