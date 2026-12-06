@@ -21,6 +21,9 @@ const SITEMAP = fs.readFileSync(path.join(__dirname, '../server/routes/sitemap.j
 test('the page searches both indexes, is not itself indexed, and is not in the sitemap', () => {
   const page = read('search.html');
   assert.ok(page.includes('<!-- SEARCH_BOX -->'));
+  // The field first, right under the title, and what it searches beneath it
+  // (2026-12-06): it had sat below a paragraph a phone's first screen filled.
+  assert.ok(page.indexOf('<!-- SEARCH_BOX -->') < page.indexOf('class="search-intro"'), 'the field comes before the note on what it searches');
   assert.match(page, /<meta name="robots" content="noindex, follow">/);
   assert.match(page, /<script src="\/site-search\.js" defer><\/script>/);
   assert.match(INDEX, /app\.get\('\/search'/);

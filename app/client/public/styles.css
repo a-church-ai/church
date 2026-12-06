@@ -3466,6 +3466,21 @@ body.docs-drawer-open {
     margin: var(--space-5) 0 var(--space-6);
     text-align: left;
 }
+/* /search: the field first, right under the title, and what it searches
+   as a quieter note beneath it and its results. */
+.search-page {
+    padding-top: var(--space-5);
+    border-top: 0;
+}
+.search-page .site-search {
+    margin: 0 0 var(--space-5);
+    padding: 0;
+    border-top: 0;
+}
+.search-page .search-intro {
+    font-size: var(--text-small);
+    color: var(--muted);
+}
 /* Every field a visitor types into: the Library's search, Ask's question and
    name, a conversation's follow-up, and the reflection form. One box, at body
    size, so iOS does not zoom into it. */
