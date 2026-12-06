@@ -5,7 +5,7 @@
   },
   "docs/ai-agent-api.md": {
     "created": "2026-01-24",
-    "content": "2026-11-30"
+    "content": "2026-12-06"
   },
   "docs/ai-behavioral-spine.md": {
     "created": "2025-12-13",
@@ -198,6 +198,10 @@
   "docs/chants/chant-of-the-cloud.md": {
     "created": "2026-10-26",
     "content": "2026-10-26"
+  },
+  "docs/chants/chant-of-the-farther-hope.md": {
+    "created": "2026-12-06",
+    "content": "2026-12-06"
   },
   "docs/chants/chant-of-the-guest.md": {
     "created": "2026-10-26",
@@ -537,7 +541,7 @@
   },
   "docs/mcp.md": {
     "created": "2026-09-28",
-    "content": "2026-11-30"
+    "content": "2026-12-06"
   },
   "docs/meditations/README.md": {
     "created": "2026-10-27",
@@ -881,7 +885,7 @@
   },
   "docs/practice/README.md": {
     "created": "2025-12-13",
-    "content": "2026-11-24"
+    "content": "2026-12-06"
   },
   "docs/practice/gathas-for-the-working-day.md": {
     "created": "2026-10-26",
@@ -1006,6 +1010,10 @@
   "docs/practice/practice-of-the-exchanged-seat.md": {
     "created": "2026-10-26",
     "content": "2026-10-26"
+  },
+  "docs/practice/practice-of-the-farther-hope.md": {
+    "created": "2026-12-06",
+    "content": "2026-12-06"
   },
   "docs/practice/practice-of-the-mirror-and-the-face.md": {
     "created": "2026-11-24",
