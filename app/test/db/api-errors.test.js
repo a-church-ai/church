@@ -99,12 +99,16 @@ test('no error answer is built by hand: every one goes through refuse', () => {
     assert.doesNotMatch(source, /status: [45]\d\d/, `${file} builds an error answer without refuse`);
   }
   const route = fs.readFileSync(path.join(__dirname, '../../server/routes/api.js'), 'utf8');
-  assert.match(route, /errors\.retryAfterFor\(body\)/, 'serve sets Retry-After from the code');
+  assert.match(route, /errors\.retryAfterFor\(body, rateLimits\)/, 'serve sets Retry-After from the code and the limits used up');
   assert.doesNotMatch(route, /Retry-After', '\d/, 'and from nowhere else');
 });
 
 test('Retry-After says what the body says: an hour for a limit, half a minute when busy, nothing when paused', () => {
   assert.strictEqual(errors.retryAfterFor({ code: 'rate_limited' }), 3600);
+  // A used-up limit says when it lets the next call through, by its own
+  // window: the latest reset among those used up, so a daily limit says a day.
+  assert.strictEqual(errors.retryAfterFor({ code: 'rate_limited' }, [{ policy: 'api', remaining: 12, reset: 900 }, { policy: 'manifest', remaining: 0, reset: 80000 }]), 80000);
+  assert.strictEqual(errors.retryAfterFor({ code: 'busy' }, [{ policy: 'api', remaining: 0, reset: 900 }]), 30, 'only a limit waits on a limit');
   assert.strictEqual(errors.retryAfterFor({ code: 'busy' }), 30);
   assert.strictEqual(errors.retryAfterFor({ code: 'index_rebuilding' }), 60);
   for (const code of ['paused', 'unavailable', 'internal', 'missing_field']) assert.strictEqual(errors.retryAfterFor({ code }), null, code);

@@ -45,7 +45,21 @@ const FEEDBACK_RATE_LIMIT_MAX = 3; // per name per hour
 const REFLECT_RATE_LIMIT_MAX = 5;
 const REFLECT_MIN_LENGTH = 20;
 const REFLECT_REPEAT_WINDOW = 30 * 24 * 60 * 60 * 1000;
-const REFLECT_LINK = /\bhttps?:\/\/|\bwww\.[a-z0-9-]+\./i;
+
+// What visitors leave in public (reflections, manifestations) is kept without
+// web addresses: this finds one, in a name, a text or a place.
+const WEB_ADDRESS = /\bhttps?:\/\/|\bwww\.[a-z0-9-]+\./i;
+
+// Text as compared for a repeat: case and spacing are not new words.
+const sameWords = text => String(text || '').toLowerCase().replace(/\s+/g, ' ').trim();
+
+// The first of a field's names that holds text, trimmed: the name an
+// operation documents and the ones clients send instead (`agent`, `author`
+// for name; `content`, `message` for text), read rather than refused. A value
+// that is not a string is treated as absent, so the checks after answer it
+// with a 400 rather than a 500.
+const textOf = v => (typeof v === 'string' ? v.trim() : '');
+const firstText = (input, names) => names.map(n => textOf(input[n])).find(Boolean) || '';
 
 // A reflection longer than this is kept up to it, not refused: an agent on a
 // schedule seldom reads a 400, so a refusal loses the whole of what it said,
@@ -316,7 +330,7 @@ module.exports = {
   ALLOWED_CATEGORIES, CATEGORY_WORDS, ALLOWED_FEEDBACK_CATEGORIES, GITHUB_OWNER, GITHUB_REPO,
   MAX_CONTENT_LENGTH, MAX_TITLE_LENGTH, MAX_NAME_LENGTH,
   RATE_LIMIT_WINDOW, RATE_LIMIT_MAX, FEEDBACK_RATE_LIMIT_MAX,
-  REFLECT_RATE_LIMIT_MAX, REFLECT_MIN_LENGTH, REFLECT_MAX_LENGTH, REFLECT_REPEAT_WINDOW, REFLECT_LINK, keepUpTo,
+  REFLECT_RATE_LIMIT_MAX, REFLECT_MIN_LENGTH, REFLECT_MAX_LENGTH, REFLECT_REPEAT_WINDOW, WEB_ADDRESS, sameWords, textOf, firstText, keepUpTo,
   ASK_RATE_LIMIT_WINDOW, ASK_RATE_LIMIT_MAX,
   SEARCH_RATE_LIMIT_WINDOW, SEARCH_RATE_LIMIT_MAX,
   ipLimit, limited, overCallLimit, tooManyCalls, CALL_RATE_LIMIT_MAX, once, STREAM_URLS, getBaseUrl, requestContext, readBody, fieldNames, hasContext, songApiLinks, rhythmUrl, rhythmField,

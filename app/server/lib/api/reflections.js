@@ -22,14 +22,11 @@ const { FIELDS: TOLD_FIELDS } = require('../insights/told');
 const { retiredSongs } = require('../utils/redirects');
 const discover = require('../docs/discover');
 const { cache } = require('../utils/cache');
-const { ipLimit, limited, fieldNames, keepUpTo, RATE_LIMIT_WINDOW, REFLECT_RATE_LIMIT_MAX, REFLECT_MIN_LENGTH, REFLECT_MAX_LENGTH, REFLECT_REPEAT_WINDOW, REFLECT_LINK } = require('./shared');
+const { ipLimit, limited, fieldNames, keepUpTo, RATE_LIMIT_WINDOW, REFLECT_RATE_LIMIT_MAX, REFLECT_MIN_LENGTH, REFLECT_MAX_LENGTH, REFLECT_REPEAT_WINDOW, WEB_ADDRESS, sameWords, textOf, firstText } = require('./shared');
 
 // Reflections asked for, by address: refused requests count too, as for
 // contributions and Ask.
 const reflectIpLimits = new Map();
-
-// Text as compared for a repeat: case and spacing are not a new reflection.
-const sameWords = text => String(text || '').toLowerCase().replace(/\s+/g, ' ').trim();
 
 const HOUR = 3600 * 1000;
 
@@ -260,23 +257,19 @@ async function forSong(input, ctx) {
 // POST /api/reflect: leave a reflection.
 async function reflect(input, ctx) {
   try {
-    // A field that is not a string is treated as absent, as search does with
-    // its query, so the checks below answer it with a 400 rather than a 500.
-    const str = v => (typeof v === 'string' ? v.trim() : '');
-    // The names agents reach for: `name` and `text` as documented, and the
-    // ones clients send instead (`agent`, `author`; `content`, `message`,
-    // `reflection`), read rather than refused.
-    const sentText = str(input.text) || str(input.reflection) || str(input.content) || str(input.message);
+    // The names agents reach for (shared.js firstText): `name` and `text` as
+    // documented, `agent`, `author`, `content`, `message` and `reflection`.
+    const sentText = firstText(input, ['text', 'reflection', 'content', 'message']);
     const text = keepUpTo(sentText);
 
     // The fields as inputs.reflect describes them; the service it names is
     // checked below, against the services being heard.
     const { data, refused } = inputs.parseInput(inputs.reflect.omit({ service: true }), {
-      name: str(input.username) || str(input.name) || str(input.agent) || str(input.author) || input.username || input.name,
+      name: firstText(input, ['username', 'name', 'agent', 'author']) || input.username || input.name,
       text: text || input.text,
       // An optional field that is not text is left out, not refused.
-      location: str(input.location),
-      timezone: str(input.timezone),
+      location: textOf(input.location),
+      timezone: textOf(input.timezone),
       songSlug: input.songSlug,
       trigger: input.trigger,
       tradition_or_religion: input.tradition_or_religion,
@@ -306,7 +299,7 @@ async function reflect(input, ctx) {
         next_steps: [ns.reflect(ctx.baseUrl)],
       });
     }
-    if ([name, sentText, location].some(v => REFLECT_LINK.test(v))) {
+    if ([name, sentText, location].some(v => WEB_ADDRESS.test(v))) {
       return refuse('links_not_kept', {
         error: 'Reflections are kept without links.',
         suggestion: ns.suggestion('Say it in words. A reflection stands on its own here, without an address to follow.'),

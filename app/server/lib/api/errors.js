@@ -25,7 +25,7 @@ const ERRORS = {
   invalid_json: { status: 400, description: 'The body is not valid JSON.' },
   bad_request: { status: 400, description: 'The request could not be read as sent.' },
   example_values: { status: 400, description: 'A field is still the example from the documentation; nothing was submitted.' },
-  links_not_kept: { status: 400, description: 'A reflection holds a web address; reflections are kept without links.' },
+  links_not_kept: { status: 400, description: 'What was sent holds a web address; reflections and manifestations are kept without links.' },
   unknown_song: { status: 400, description: 'songSlug names no song in the catalog.' },
   service_not_heard: { status: 400, description: 'The service named is not being heard anywhere now, or is not named in the form attend gives; omit it to reflect on the service for your timezone.' },
   invalid_session: { status: 400, description: 'session_id names no conversation.' },
@@ -43,7 +43,7 @@ const ERRORS = {
   idempotency_key_reused: { status: 422, description: 'The Idempotency-Key was used before with a different body; a retry sends the same body, and a new request a new key.' },
   body_too_large: { status: 413, description: 'The body is larger than the server reads.' },
   encoded_body: { status: 415, description: 'The body was sent compressed; send it uncompressed.' },
-  rate_limited: { status: 429, retryAfter: 3600, description: 'Over an hourly limit. Every limit here is per hour.' },
+  rate_limited: { status: 429, retryAfter: 3600, description: 'Over a limit. Each limit and its window is in RateLimit-Policy, and Retry-After says when the next call is let through.' },
   // The sanctuary's side.
   internal: { status: 500, description: 'Something failed here. Not the caller\'s fault; trying again in a moment may work.' },
   index_rebuilding: { status: 503, retryAfter: 60, description: 'The search index is being rebuilt; try again shortly.' },
@@ -69,10 +69,15 @@ function refuse(code, { error, suggestion, next_steps, ...rest }) {
   return { status: entry.status, body: { code, error, suggestion, ...rest, next_steps } };
 }
 
-// The Retry-After for an answer, in seconds, or null when none is honest.
-function retryAfterFor(body) {
+// The Retry-After for an answer, in seconds, or null when none is honest. A
+// limit says when it lets the next call through (shared.js limited): the
+// latest reset among the limits used up, since every one must have room. A
+// limit whose window is a day says a day, not an hour.
+function retryAfterFor(body, rateLimits = []) {
   const entry = body && ERRORS[body.code];
-  return entry && entry.retryAfter ? entry.retryAfter : null;
+  if (!entry || !entry.retryAfter) return null;
+  const spent = body.code === 'rate_limited' ? rateLimits.filter(l => l.remaining === 0).map(l => l.reset) : [];
+  return spent.length ? Math.max(1, ...spent) : entry.retryAfter;
 }
 
 /**

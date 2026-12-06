@@ -35,12 +35,12 @@ function serve(operation, inputOf) {
     if (status >= 400 && body && body.error) res.locals.apiError = String(body.error).slice(0, 200);
     // How long to wait, in the standard header, from the error's code
     // (lib/api/errors.js), so a client can wait the right amount without
-    // parsing the body: an hour for a limit, half a minute for a service busy
-    // for a moment, and nothing for one paused until a person acts, since no
-    // wait brings it back.
-    const wait = status >= 400 ? errors.retryAfterFor(body) : null;
+    // parsing the body: until a used-up limit lets the next call through,
+    // half a minute for a service busy for a moment, and nothing for one
+    // paused until a person acts, since no wait brings it back.
+    const wait = status >= 400 ? errors.retryAfterFor(body, rateLimits) : null;
     if (wait) res.set('Retry-After', String(wait));
-    // What each hourly limit leaves (shared.js limited), in the IETF
+    // What each limit leaves (shared.js limited), in the IETF
     // RateLimit fields (draft-ietf-httpapi-ratelimit-headers-11), one item per
     // policy: every call's "api", and an operation's own beside it, so a
     // caller can pace itself before it is refused.
