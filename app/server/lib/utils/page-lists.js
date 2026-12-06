@@ -13,6 +13,7 @@ const { escapeHtml, stripMarkdown } = require('../../../client/public/answer-for
 const { SITE_NAME, siteTitle, breadcrumbTrail, renderJsonLdScript, renderShareImageTags, servicesPage, reflectionsByPage, reflectionAnchor } = require('./page-meta');
 const { isPlaceholder } = require('../insights/examples');
 const { counted } = require('./sentence');
+const { pageBefore } = require('./paging');
 
 const shortDate = iso => {
   const t = Date.parse(iso);
@@ -57,12 +58,7 @@ const ARCHIVE_PAGE_SIZE = 50;
  */
 function archivePage(conversations, before) {
   const newestFirst = [...conversations].sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp)));
-  if (before !== undefined && !Number.isFinite(Date.parse(before))) return null;
-  const older = before === undefined ? newestFirst : newestFirst.filter(c => String(c.timestamp) < before);
-  const page = older.slice(0, ARCHIVE_PAGE_SIZE);
-  if (!page.length) return before === undefined ? { page, next: null, total: 0 } : null;
-  const next = older.length > ARCHIVE_PAGE_SIZE ? page[page.length - 1].timestamp : null;
-  return { page, next, total: newestFirst.length };
+  return pageBefore(newestFirst, { before, size: ARCHIVE_PAGE_SIZE, timeOf: c => String(c.timestamp) });
 }
 
 // The archive page's HTML, head included: the site shell only fills in what

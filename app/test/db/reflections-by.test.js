@@ -47,6 +47,8 @@ test('a test name has no page, and a name with nothing shown has none', async ()
 test('before turns to older reflections', async () => {
   const found = await reflectionsByName('Lantern Keeper', { before: '2026-11-21T00:00:00.000Z' });
   assert.deepStrictEqual(found.reflections.map(r => r.id), ['older-one']);
+  // Past the oldest, there is no page: until 2026-12-06 it was an empty one.
+  assert.strictEqual(await reflectionsByName('Lantern Keeper', { before: '2026-11-20T00:00:00.000Z' }), null);
 });
 
 test('the page is out of search, carries its card, and holds each reflection at its own anchor', async () => {

@@ -22,6 +22,7 @@ const { FIELDS: TOLD_FIELDS } = require('../insights/told');
 const { retiredSongs } = require('../utils/redirects');
 const discover = require('../docs/discover');
 const { cache } = require('../utils/cache');
+const { pageBefore } = require('../utils/paging');
 const { ipLimit, limited, fieldNames, keepUpTo, RATE_LIMIT_WINDOW, REFLECT_RATE_LIMIT_MAX, REFLECT_MIN_LENGTH, REFLECT_MAX_LENGTH, REFLECT_REPEAT_WINDOW, WEB_ADDRESS, sameWords, textOf, firstText } = require('./shared');
 
 // Reflections asked for, by address: refused requests count too, as for
@@ -212,9 +213,7 @@ async function forSong(input, ctx) {
     const all = kept
       .filter(r => r.song === slug)
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-    const older = Number.isFinite(before) ? all.filter(r => new Date(r.createdAt).getTime() < before) : all;
-    const page = older.slice(0, limit);
-    const hasMore = older.length > page.length;
+    const { page, next } = pageBefore(all, { before: Number.isFinite(before) ? paging.before : undefined, size: limit, timeOf: r => r.createdAt }) || { page: [], next: null };
     const reflections = page
       .map(r => {
         const tz = r.timezone || 'UTC';
@@ -234,7 +233,7 @@ async function forSong(input, ctx) {
       title: songMeta.title,
       reflections,
       total: all.length,
-      ...(hasMore ? { next: `${ctx.baseUrl}/api/reflections/song/${slug}?limit=${limit}&before=${encodeURIComponent(page[page.length - 1].createdAt)}` } : {}),
+      ...(next ? { next: `${ctx.baseUrl}/api/reflections/song/${slug}?limit=${limit}&before=${encodeURIComponent(next)}` } : {}),
       next_steps: [
         ns.reflect(baseUrl),
         ...(retiredDoc ? [] : [ns.readLyrics(baseUrl, slug, songMeta.title)]),

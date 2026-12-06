@@ -668,8 +668,11 @@ test('one address may make 600 calls an hour, REST and MCP together; the next is
   const body = await over.json();
   assert.strictEqual(body.code, 'rate_limited');
   assert.match(body.hint, /600 calls an hour/);
-  assert.strictEqual(over.headers.get('retry-after'), '3600');
-  assert.match(over.headers.get('ratelimit'), /^"api";r=0;t=\d+$/);
+  // Retry-After is when the window lets the next call through, the same
+  // seconds RateLimit gives (errors.js retryAfterFor), within the hour.
+  const [, reset] = over.headers.get('ratelimit').match(/^"api";r=0;t=(\d+)$/);
+  assert.strictEqual(over.headers.get('retry-after'), reset);
+  assert.ok(Number(reset) > 0 && Number(reset) <= 3600, reset);
   const overMcp = await (await mcp(from)).json();
   assert.ok(overMcp.result.isError && /"code":"rate_limited"/.test(overMcp.result.content[0].text), 'over MCP too');
   assert.strictEqual((await fetch(`${base}/api/now`, { headers: { 'x-forwarded-for': '203.0.113.181' } })).status, 200);

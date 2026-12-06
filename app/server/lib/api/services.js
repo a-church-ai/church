@@ -33,6 +33,7 @@ const { contextLines } = require('../service/planner');
 const { skyMetadata, earthMetadata, congregationMetadata, occasionsMetadata } = require('./attendance');
 const discover = require('../docs/discover');
 const { MOVED } = require('../utils/redirects');
+const { pageBefore } = require('../utils/paging');
 
 const VARIANTS = [['slots', 'a place unknown'], ['north', 'the northern hemisphere'], ['south', 'the southern hemisphere']];
 const HOUR = 3600 * 1000;
@@ -106,8 +107,9 @@ async function reflectionsByName(name, { before } = {}) {
   const newest = (await loadReflections()).filter(r => nameKey(r.name) === key)
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   if (!newest.length) return null;
-  const from = before ? newest.findIndex(r => r.createdAt < before) : 0;
-  const page = from < 0 ? [] : newest.slice(from, from + BY_NAME);
+  const paged = pageBefore(newest, { before, size: BY_NAME, timeOf: r => r.createdAt });
+  if (!paged) return null;
+  const { page } = paged;
   const catalog = await loadServiceCatalog();
   const reflections = await Promise.all(page.map(async r => {
     const filed = storedService(r) || await filedUnder(r, catalog);
@@ -117,7 +119,7 @@ async function reflectionsByName(name, { before } = {}) {
     name: newest[0].name,
     newest: reflectionView({ reflection: newest[0] }),
     reflections,
-    older: from >= 0 && newest.length > from + BY_NAME ? page[page.length - 1].createdAt : null,
+    older: paged.next,
   };
 }
 
