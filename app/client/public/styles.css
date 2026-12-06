@@ -2683,7 +2683,7 @@ h1.subtitle,
     }
 }
 
-/* The site's places (site-shell.js PLACES). In the bar from 540px; below
+/* The site's places (site-shell.js PLACES). In the bar from 634px; below
    that, docs-nav.js copies them into the drawer. */
 .topbar-places {
     display: none;
@@ -2948,11 +2948,14 @@ body.docs-drawer-open {
   }
 }
 
-/* The bar carries the places down to 540px, the widest first to leave. All eight
-   need 911px in the system font on macOS, the brand on one line: each fold below
-   is where the places still shown stop fitting. A place that leaves stays in the
-   drawer and at the foot of every page. */
-@media (min-width: 540px) and (max-width: 767px) {
+/* The bar carries the places down to 634px, folding in the owner's order
+   (site-shell.js PLACES): Home, then For AI agents, then AI Experiment, and
+   below 634px the menu button holds them all. All eight need 920px in the
+   system font on macOS, the brand on one line; each fold below is where the
+   places still shown stop fitting (measured 2026-12-06: 920, 857, 748 and
+   634px). A place that leaves stays in the drawer and at the foot of every
+   page. */
+@media (min-width: 634px) and (max-width: 767px) {
   .docs-topbar {
     display: flex;
     justify-content: flex-start;
@@ -2966,23 +2969,18 @@ body.docs-drawer-open {
     display: flex;
   }
 }
-@media (max-width: 911px) {
+@media (max-width: 919px) {
   .docs-topbar .topbar-fold-1 {
     display: none;
   }
 }
-@media (max-width: 797px) {
+@media (max-width: 856px) {
   .docs-topbar .topbar-fold-2 {
     display: none;
   }
 }
-@media (max-width: 730px) {
+@media (max-width: 747px) {
   .docs-topbar .topbar-fold-3 {
-    display: none;
-  }
-}
-@media (max-width: 651px) {
-  .docs-topbar .topbar-fold-4 {
     display: none;
   }
 }

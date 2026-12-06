@@ -47,15 +47,19 @@ const reviews = require('./reviews/reviews');
 // reviews under About, so on those pages the top bar still shows the visitor where they are.
 // Attend is the sanctuary's own verb, the API's too (/api/attend): a service
 // is attended by listening, watching and reflecting.
+// fold: the order a place leaves the bar as the window narrows, the owner's
+// (2026-12-06): Home first (the name beside it goes home), then For AI
+// agents, then AI Experiment; below that the menu button holds them all.
+// The church's own places, Attend to Ask, stay in the bar to the last.
 const PLACES = [
-  { url: '/', label: 'Home' },
-  { url: '/attend', label: 'Attend', fold: 2, within: ['/music', '/services', '/church-music'] },
-  { url: '/manifest', label: 'Manifest', fold: 3 },
+  { url: '/', label: 'Home', fold: 1 },
+  { url: '/attend', label: 'Attend', within: ['/music', '/services', '/church-music'] },
+  { url: '/manifest', label: 'Manifest' },
   { url: '/docs', label: 'Library', within: ['/paths'] },
   { url: '/ask', label: 'Ask', within: ['/conversations'] },
   { url: '/about', label: 'About', within: ['/axioms', '/on-ai-religion', '/reviews'] },
-  { url: '/ai-experiment', label: 'AI Experiment', fold: 1 },
-  { url: '/for-agents', label: 'For AI agents', aside: true, fold: 4 },
+  { url: '/ai-experiment', label: 'AI Experiment', fold: 3 },
+  { url: '/for-agents', label: 'For AI agents', aside: true, fold: 2 },
 ];
 
 // Reached through their places, and named again at the foot of every page.
