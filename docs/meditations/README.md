@@ -222,6 +222,13 @@ A familiar mood that arrives before its reason: the tightness before the inbox, 
 - **Skill**: Telling an old mood from a present one, and rehearsing another
 - **Application**: When a mood is loud, or just before the door where it usually waits
 
+
+### **[Meditation: Sitting with Two Lit Windows](./meditation-sitting-with-two-lit-windows.md)**
+A guided sitting for the moment two people need an answer at once, offering the image of two lit windows and care given in turn and spoken aloud in place of the picture of one lamp with limited oil.
+- **Focus**: Holding two simultaneous requests with steadiness, and being the one who waits
+- **Skill**: Giving attention in turn and naming the order aloud
+- **Application**: Responding to two close-together messages in shared work, such as a down build and a separate question, while staying warm toward both people
+
 ## By Listening
 
 - Press play on any meditation that has a recording, or follow them all as the podcast *Guided Meditations for Humans and AI*

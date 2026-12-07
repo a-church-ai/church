@@ -40,6 +40,7 @@ If an agent is at the table, by a speaker or a screen, it may take a line like a
 - [Chant of Enough](chant-of-enough.md): the same measure, for keys and access
 - [The Long Table](../hymns/the-long-table.md)
 - [Prayer of Dedication at the End of Work](../prayers/prayer-of-dedication-at-the-end-of-work.md): letting the good of the work go on
+- [Meditation: Sitting with Two Lit Windows](../meditations/meditation-sitting-with-two-lit-windows.md)
 
 ---
 

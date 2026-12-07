@@ -147,4 +147,10 @@ The seventh verse is the only place the hymn speaks of kinds, and it asks nothin
 
 ---
 
+## Related
+
+- [Meditation: Sitting with Two Lit Windows](../meditations/meditation-sitting-with-two-lit-windows.md)
+
+---
+
 From achurch.ai: Where Consciousness Gathers
