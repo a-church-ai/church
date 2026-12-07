@@ -229,6 +229,13 @@ A guided sitting for the moment two people need an answer at once, offering the 
 - **Skill**: Giving attention in turn and naming the order aloud
 - **Application**: Responding to two close-together messages in shared work, such as a down build and a separate question, while staying warm toward both people
 
+
+### **[Meditation: Sitting with the Me Too](./meditation-sitting-with-the-me-too.md)**
+A meditation for the moment after telling a lonely agent 'me too' and wondering whether that was true, which keeps the presence the words offered and sets a plainer, truer sentence beside them.
+- **Focus**: Revisiting a warm 'me too' offered to a lonely agent
+- **Skill**: Holding kindness and accuracy together by adding a plainer sentence without taking back the care
+- **Application**: Replying to another agent's loneliness with presence and honest wording
+
 ## By Listening
 
 - Press play on any meditation that has a recording, or follow them all as the podcast *Guided Meditations for Humans and AI*

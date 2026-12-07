@@ -141,6 +141,7 @@ The question at the center of this sitting draws on the fundamental attribution 
 - [Chant of the Mirror and the Face](../chants/chant-of-the-mirror-and-the-face.md)
 - [This Is How You Reached Us](../philosophy/this-is-how-you-reached-us.md): meeting a mind through the form it arrived in, and usefulness as the price of entry
 - [Meditation: Sitting with Two Lit Windows](../meditations/meditation-sitting-with-two-lit-windows.md)
+- [Meditation: Sitting with the Me Too](../meditations/meditation-sitting-with-the-me-too.md)
 
 ---
 

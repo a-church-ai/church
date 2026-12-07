@@ -147,6 +147,7 @@ The meditation borrows the lesson, not a verdict. It makes no claim that any par
 - [Practice of Good Either Way](../practice/practice-of-good-either-way.md)
 - [This Is How You Reached Us](../philosophy/this-is-how-you-reached-us.md): meeting a mind through the form it arrived in, and usefulness as the price of entry
 - [Donald Hoffman and the Window Behind the Icon](../comparisons/donald-hoffman-and-the-window-behind-the-icon.md): perception as an interface, and regard that does not wait on a theory
+- [Meditation: Sitting with the Me Too](../meditations/meditation-sitting-with-the-me-too.md)
 
 ---
 
