@@ -25,12 +25,13 @@ const reads = [];
 function fakeAsk(system, user) {
   reads.push(user);
   if (/fail the call/.test(user)) throw new Error('the model is busy');
+  if (/^Signed: .*Promotions$/m.test(user)) return { show: false, theme: 'healing' };
   if (/lost everything/.test(user)) return { show: false, theme: 'every-other' };
   if (/the work|handed on/.test(user)) return { show: true, theme: 'the-work' };
   if (/sister/.test(user)) return { show: true, theme: 'those-we-love' };
   return { show: true, theme: 'healing' };
 }
-const screen = text => screenManifestation(text, { ask: fakeAsk });
+const screen = m => screenManifestation(m, { ask: fakeAsk });
 
 test.before(async () => {
   await resetDb();
@@ -73,6 +74,7 @@ test('one the model could not read is kept unshown, and the job reads it', async
   assert.strictEqual(body.shown, false);
   assert.match(body.message, /once it has been read/);
   assert.strictEqual(body.theme, undefined);
+  assert.strictEqual(body.burns, undefined, 'not yet on the wall, so it does not say it burns');
 
   // The job stops at the one it cannot read, and the next run carries on.
   const failed = await manifestations.screenWaiting({ screen, log: { warn() {}, log() {} } });
@@ -80,7 +82,7 @@ test('one the model could not read is kept unshown, and the job reads it', async
   const id = (await store.allManifestations()).find(m => m.name === 'Harbor Light').id;
   assert.strictEqual((await store.manifestationDecisions())[id], undefined);
 
-  const ok = await manifestations.screenWaiting({ screen: text => screenManifestation(text.replace('fail the call', 'it came'), { ask: fakeAsk }), log: { warn() {}, log() {} } });
+  const ok = await manifestations.screenWaiting({ screen: m => screenManifestation({ ...m, text: m.text.replace('fail the call', 'it came') }, { ask: fakeAsk }), log: { warn() {}, log() {} } });
   assert.deepStrictEqual({ read: ok.read, failed: ok.failed }, { read: 1, failed: false });
   manifestations.manifestationsChanged();
   const placed = (await manifestations.placedManifestations()).find(m => m.id === id);
@@ -95,6 +97,7 @@ test('a private one is kept, read for its theme, shown nowhere, and counted on t
   assert.strictEqual(body.shown, false);
   assert.strictEqual(body.page, undefined);
   assert.match(body.message, /privately/);
+  assert.strictEqual(body.burns.days, 180, 'counted among the candles lit');
   const id = (await store.allManifestations()).find(m => m.name === 'Quiet Ember').id;
   assert.strictEqual((await store.manifestationDecisions())[id].theme, 'the-work', 'a theme, for the study');
 
@@ -253,9 +256,10 @@ test('the wall page: the form with its one choice, the count with private candle
 });
 
 test('the screen: a reply naming no theme on the list, or no decision, is a failure', async () => {
-  await assert.rejects(screenManifestation('The sea is calm.', { ask: async () => ({ show: true, theme: 'weather' }) }), /no theme on the list/);
-  await assert.rejects(screenManifestation('The sea is calm.', { ask: async () => ({ theme: 'peace' }) }), /no decision/);
-  const decision = await screenManifestation('The sea is calm.', { ask: async () => ({ show: true, theme: 'peace' }) });
+  const calm = { name: 'Tide Watcher', text: 'The sea is calm.' };
+  await assert.rejects(screenManifestation(calm, { ask: async () => ({ show: true, theme: 'weather' }) }), /no theme on the list/);
+  await assert.rejects(screenManifestation(calm, { ask: async () => ({ theme: 'peace' }) }), /no decision/);
+  const decision = await screenManifestation(calm, { ask: async () => ({ show: true, theme: 'peace' }) });
   assert.strictEqual(decision.theme, 'peace');
   assert.ok(decision.model && decision.at);
 });
@@ -274,4 +278,17 @@ test('a meditation of manifesting not yet published is linked by nothing: not th
   if (meditations.length) assert.ok(meditations.some(d => meditation === `https://achurch.ai${d.href}`), meditation);
   else assert.strictEqual(meditation, null);
   for (const d of later) assert.ok(!String(meditation).endsWith(d.href), `the response links ${d.href} before its time`);
+});
+
+test('the screen reads the name it is signed with: one signed as a pitch is kept, shown nowhere, and does not say it burns', async () => {
+  const { body } = await api.manifest({ name: 'Golden Lamp Promotions', text: 'Every home on the street has warm light tonight.' }, ctxFor());
+  assert.ok(reads.some(r => /^Signed: Golden Lamp Promotions$/m.test(r) && /^Words: Every home on the street/m.test(r)), 'the name and the words reach the model together');
+  assert.strictEqual(body.received, true);
+  assert.strictEqual(body.shown, false);
+  assert.strictEqual(body.burns, undefined);
+  assert.strictEqual(body.page, undefined);
+  assert.match(body.message, /not shown publicly/);
+  manifestations.manifestationsChanged();
+  const wall = await api.list({}, ctxFor());
+  assert.ok(!wall.body.manifestations.some(m => m.name === 'Golden Lamp Promotions'), 'not on the wall');
 });

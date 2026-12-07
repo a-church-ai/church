@@ -220,7 +220,7 @@ async function manifest(input, ctx) {
     let screen = null;
     if (screenNow) {
       try {
-        screen = await screenNow(text);
+        screen = await screenNow({ name, text });
       } catch (err) {
         console.warn(`[manifestations] could not read a new one in the request, the job will: ${err.message}`);
       }
@@ -263,7 +263,7 @@ async function manifest(input, ctx) {
       private: keptPrivately,
       shown: placed.shown,
       ...(theme ? { theme: { slug: theme.slug, name: theme.name, page: themePage(baseUrl, theme.slug) }, page: `${themePage(baseUrl, theme.slug)}#${noteAnchor('m', m.id)}` } : {}),
-      burns: { days: manifestations.BURN_DAYS, until: new Date(now + manifestations.BURN_MS).toISOString() },
+      ...(placed.lit ? { burns: { days: manifestations.BURN_DAYS, until: new Date(now + manifestations.BURN_MS).toISOString() } } : {}),
       wall: `${baseUrl}/manifest`,
       message: message + cut,
       practice: PRACTICE,

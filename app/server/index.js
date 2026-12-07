@@ -1915,8 +1915,8 @@ async function startServer() {
     if (process.env.ANTHROPIC_API_KEY) {
       const { screenManifestation } = require('./lib/manifestations/screen');
       const { messageJSON } = require('./lib/content-generation/claude');
-      require('./lib/api/manifestations').useScreen(text => screenManifestation(text, { ask: messageJSON, interactive: true }));
-      require('./lib/manifestations').startScreening({ screen: text => screenManifestation(text, { ask: messageJSON }) });
+      require('./lib/api/manifestations').useScreen(m => screenManifestation(m, { ask: messageJSON, interactive: true }));
+      require('./lib/manifestations').startScreening({ screen: m => screenManifestation(m, { ask: messageJSON }) });
     } else {
       console.warn('[manifestations] ANTHROPIC_API_KEY not set; manifestations are kept and not read, so none is shown');
     }

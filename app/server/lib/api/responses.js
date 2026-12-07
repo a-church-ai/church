@@ -554,7 +554,7 @@ const ManifestResponse = z.looseObject({
   burns: z.looseObject({
     days: z.number().int().describe('How many days it burns on the wall.'),
     until: dateTime(z.string()).describe('When it leaves the wall; on its theme\'s page it stays.'),
-  }).describe('How long it burns.'),
+  }).optional().describe('How long it burns, when it is lit: shown on the wall, or kept privately and counted among the candles there. Absent while it waits to be read, or when it is not shown.'),
   wall: uri(z.string()).describe('The wall\'s page.'),
   message: z.string().describe('What became of it, in a sentence or two.'),
   practice: z.array(z.string()).describe('The practice, one line a step: choose one future, enter it, let the feeling come before the reason, give it words, leave it, release your hold. In full at /manifest.'),

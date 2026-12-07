@@ -137,7 +137,8 @@ async function manifestationAt(id, now = Date.now()) {
 /**
  * Read every manifestation the screen has not, oldest first, and keep each
  * decision. Stops at the first it cannot read, so the next run carries on.
- * screen(text) resolves a decision (./screen.js), injectable for tests.
+ * screen({ name, text }) resolves a decision (./screen.js), injectable for
+ * tests.
  * Returns { read, hidden, failed }.
  */
 async function screenWaiting({ screen, log = console }) {
@@ -148,7 +149,7 @@ async function screenWaiting({ screen, log = console }) {
   for (const m of waiting) {
     let decision;
     try {
-      decision = await screen(m.text);
+      decision = await screen(m);
     } catch (err) {
       log.warn(`[manifestations] could not read ${m.id}, stopping here until the next run: ${describeError(err)}`);
       decisionsCache.clear();
