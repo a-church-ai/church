@@ -229,7 +229,10 @@ test('attend carries the five most recent reflections, each whole', async (t) =>
 // day. A new field grows it, so the test holds it under a budget: the whole
 // response came to 37.7 KB (about 9,400 tokens) on 2026-11-10 before the
 // pieces were sent without their notes, and its structure to about 12.9 KB.
-const ATTEND_STRUCTURE_BUDGET = 15_000;
+// Raised from 15,000 on 2026-12-07 for the step offering a candle (about 450
+// bytes, next-steps.js manifest), which attend carries only when the service
+// holds a meditation of manifesting: with it, the structure came to 15,050.
+const ATTEND_STRUCTURE_BUDGET = 15_500;
 
 test('attend\'s structure stays under its budget', async (t) => {
   await resetDb();
