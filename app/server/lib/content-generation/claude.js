@@ -67,10 +67,12 @@ function extractText(response) {
 
   if (!text) {
     // A refusal is a successful HTTP response with no text, so say which case
-    // this is rather than returning an empty string to the caller.
+    // this is rather than returning an empty string to the caller, and mark
+    // a refusal (err.refusal) so a caller can treat it as an answer of its
+    // own (the Ask screen hides what it is refused: conversation-screen.js).
     const reason = response && response.stop_reason;
     const types = blocks.map((b) => b && b.type).join(', ') || 'none';
-    throw new Error(`No text in response (stop_reason: ${reason}, blocks: ${types})`);
+    throw Object.assign(new Error(`No text in response (stop_reason: ${reason}, blocks: ${types})`), { refusal: reason === 'refusal' });
   }
 
   return text;

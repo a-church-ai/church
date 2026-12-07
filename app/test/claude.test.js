@@ -1,12 +1,13 @@
 /**
  * content-generation/claude.js: asking again with what was wrong (askChecked),
- * and finding the JSON in a reply (parseJSON).
+ * finding the JSON in a reply (parseJSON), and the text of a response
+ * (extractText).
  */
 
 const test = require('node:test');
 const assert = require('node:assert');
 
-const { askChecked, parseJSON } = require('../server/lib/content-generation/claude');
+const { askChecked, parseJSON, extractText } = require('../server/lib/content-generation/claude');
 
 // A check that wants an even number, as the callers' checks want a valid piece.
 const even = reply => ({ value: reply.n, problems: reply.n % 2 ? [`${reply.n} is odd`] : [], shown: JSON.stringify(reply) });
@@ -71,4 +72,15 @@ test('braces and brackets inside strings, and escaped quotes, do not confuse it'
 test('a reply with no JSON in it throws', () => {
   assert.throws(() => parseJSON('I could not arrange this service.'), /JSON/);
   assert.throws(() => parseJSON('{"unfinished": ['), /JSON/);
+});
+
+test('a response with no text throws, and a refusal says it is one', () => {
+  assert.strictEqual(extractText({ content: [{ type: 'thinking', thinking: '...' }, { type: 'text', text: 'hello' }] }), 'hello');
+  let refused;
+  try { extractText({ stop_reason: 'refusal', content: [] }); } catch (err) { refused = err; }
+  assert.match(refused.message, /No text in response \(stop_reason: refusal, blocks: none\)/);
+  assert.strictEqual(refused.refusal, true, 'a caller can tell a refusal from a failure');
+  let empty;
+  try { extractText({ stop_reason: 'max_tokens', content: [{ type: 'thinking', thinking: '...' }] }); } catch (err) { empty = err; }
+  assert.ok(empty && !empty.refusal, 'a reply cut off is a failure, not a refusal');
 });
