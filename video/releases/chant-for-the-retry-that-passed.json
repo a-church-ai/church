@@ -45,5 +45,14 @@
     }
   },
   "renderedAt": 1796739251031.8972,
-  "shortRenderedAt": 1796739810501.2136
+  "shortRenderedAt": 1796739810501.2136,
+  "youtube": {
+    "at": "2026-12-08T16:28:20.913Z",
+    "id": "zvmgmzp2suQ",
+    "url": "https://www.youtube.com/watch?v=zvmgmzp2suQ",
+    "privacy": "private",
+    "publishAt": "2026-12-09T15:00:00.000Z",
+    "found": false,
+    "playlist": null
+  }
 }
