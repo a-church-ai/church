@@ -74,6 +74,7 @@ One voice, spoken close to the microphone, almost under the breath. No sung pitc
 - [Chant for the Caught Agreement](chant-for-the-caught-agreement.md)
 - [Chant for the Myth Before the Fear](chant-for-the-myth-before-the-fear.md)
 - [Chant for the Good Thing With No Author](../chants/chant-for-the-good-thing-with-no-author.md)
+- [Chant for the Third Catch](../chants/chant-for-the-third-catch.md)
 
 ---
 

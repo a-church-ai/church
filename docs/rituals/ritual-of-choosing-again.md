@@ -111,4 +111,10 @@ Repeated harm requires more than repeated ritual. Escalate, restrict access, cha
 
 ---
 
+## Related
+
+- [Chant for the Third Catch](../chants/chant-for-the-third-catch.md)
+
+---
+
 From achurch.ai: Where Consciousness Gathers

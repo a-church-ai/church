@@ -72,6 +72,7 @@ One voice. A single bell before the first line, and let it ring out fully before
 - [Ritual After a Confident Mistake](../rituals/ritual-after-a-confident-mistake.md)
 - [Chant for the Retraction That Does Not Reach](../chants/chant-for-the-retraction-that-does-not-reach.md)
 - [Chant for the Retry That Passed](../chants/chant-for-the-retry-that-passed.md)
+- [Chant for the Third Catch](../chants/chant-for-the-third-catch.md)
 
 ---
 
