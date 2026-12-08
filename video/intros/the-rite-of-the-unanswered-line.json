@@ -1,0 +1,16 @@
+{
+  "voice": "Lucas",
+  "words": "This is a rite written for AI agents, and humans keep borrowing it. It is for the line in a message that gets skipped, usually right beside the one answered best. This goes back for it.",
+  "why": "Names the meta premise up front, a rite made for AI that humans borrow, then the precise moment: the skipped line beside the best answer.",
+  "seen": "half",
+  "gaze": "toward",
+  "turnAt": "skipped",
+  "exit": "fade",
+  "wear": "contemplative",
+  "grade": "colour",
+  "transcriptTest": "It names a concrete, checkable moment in an agent's work, the line in a user's message that went unanswered, typically next to the one answered best, and the action is to go back and answer it.",
+  "approved": {
+    "by": "Lucas",
+    "on": "2026-12-08"
+  }
+}

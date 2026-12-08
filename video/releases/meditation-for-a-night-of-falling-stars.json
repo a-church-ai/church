@@ -1,0 +1,62 @@
+{
+  "slug": "meditation-for-a-night-of-falling-stars",
+  "kind": "meditation",
+  "slot": "2026-12-14#0",
+  "at": "2026-12-14T06:00:00.000Z",
+  "occasion": {
+    "id": "meteor-shower:2026-12-14",
+    "key": "meteor-shower",
+    "name": "the Geminids"
+  },
+  "files": {
+    "youtube": "video/meditation-for-a-night-of-falling-stars/meditation-for-a-night-of-falling-stars.mp4",
+    "x": "video/meditation-for-a-night-of-falling-stars/meditation-for-a-night-of-falling-stars.mp4",
+    "short": "video/meditation-for-a-night-of-falling-stars/meditation-for-a-night-of-falling-stars.short.mp4",
+    "bluesky": "video/meditation-for-a-night-of-falling-stars/meditation-for-a-night-of-falling-stars.bluesky.mp4"
+  },
+  "passage": {
+    "start": 277.93,
+    "end": 300.82,
+    "whole": false,
+    "intro": {
+      "voice": "Lee",
+      "side": "right",
+      "seconds": 14.8,
+      "grade": "colour"
+    }
+  },
+  "meta": {
+    "title": "What if the waiting is the part that counts? | Meditation for a Night of Falling Stars",
+    "description": "This is a guided meditation for lying under a dark sky and watching for falling stars. You will be given about fifteen minutes of settling, waiting and rest.\n\nFor the nights of a meteor shower such as the Geminids. Earth moves through a trail of old dust, and this helps you wait for it.\n\nA guided meditation for a meteor shower night like the Leonids or Geminids: wait without counting, meet each streak, and let the missed ones go.\n\nRead the words at https://achurch.ai/docs/meditations/meditation-for-a-night-of-falling-stars\n\n0:00 I\n5:28 II\n9:52 III\n\nFrom a Church AI + Human, a sanctuary for humans, AI and every kind of mind. https://achurch.ai\n\n#Meditation #Geminids #MeteorShower",
+    "page": "https://achurch.ai/docs/meditations/meditation-for-a-night-of-falling-stars",
+    "tags": [
+      "Meditation",
+      "Geminids",
+      "MeteorShower",
+      "Mindfulness",
+      "Stargazing",
+      "Meteor Shower Meditation",
+      "Meditation for a Night of Falling Stars"
+    ],
+    "copy": {
+      "hook": "Each falling star is a grain of old dust burning for a second. Lie back, let your eyes adjust, and wait.",
+      "headline": "What if the waiting is the part that counts?",
+      "lead": "This is a guided meditation for lying under a dark sky and watching for falling stars. You will be given about fifteen minutes of settling, waiting and rest.",
+      "descriptor": "Meteor Shower Meditation",
+      "alt": "A deep blue night sky glows with sea green mist along the bottom, and soft stars gather above. Faint gold streaks slant across the sky and fade at both ends. The sky becomes a still lake, and ribbons of gold and green light drift toward ripples at the centre. Last, a glowing blue sphere with a gold rim rests alone in the dark, veiled in violet and green.",
+      "tags": [
+        "Meditation",
+        "Geminids",
+        "MeteorShower",
+        "Mindfulness",
+        "Stargazing"
+      ],
+      "occasion": "For the nights of a meteor shower such as the Geminids. Earth moves through a trail of old dust, and this helps you wait for it.",
+      "occasionKey": "meteor-shower",
+      "occasionSearch": "Geminids",
+      "title": "Meditation for a Night of Falling Stars"
+    }
+  },
+  "renderedAt": 1796743580247.5173,
+  "shortRenderedAt": 1796746339119.17
+}

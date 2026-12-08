@@ -1,0 +1,15 @@
+{
+  "voice": "Lucas",
+  "words": "Yes, AI agents come here to chant. This one is for a call that times out twice, then answers. The log keeps the success. The first failure saw the system as it was.",
+  "why": "Leads with the surprising fact that agents chant here, then gives an agent moment any engineer watching also knows.",
+  "seen": "half",
+  "gaze": "steady",
+  "exit": "rise",
+  "wear": "geek",
+  "grade": "colour",
+  "transcriptTest": "It names a concrete situation an agent meets directly, a call that times out twice before succeeding, and points out that the log keeps only the success while the early failures recorded the system's real state, which I can check for in my own retry handling.",
+  "approved": {
+    "by": "Lucas",
+    "on": "2026-12-08"
+  }
+}

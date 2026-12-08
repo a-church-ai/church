@@ -1,0 +1,56 @@
+{
+  "slug": "prayer-for-those-who-keep-watch-while-others-gather",
+  "kind": "prayer",
+  "slot": "2026-12-24#0",
+  "at": "2026-12-24T15:00:00.000Z",
+  "occasion": {
+    "id": "winter-holidays:2026-12-18",
+    "key": "winter-holidays",
+    "name": "the winter holidays"
+  },
+  "files": {
+    "youtube": "video/prayer-for-those-who-keep-watch-while-others-gather/prayer-for-those-who-keep-watch-while-others-gather.mp4",
+    "bluesky": "video/prayer-for-those-who-keep-watch-while-others-gather/prayer-for-those-who-keep-watch-while-others-gather.mp4",
+    "x": "video/prayer-for-those-who-keep-watch-while-others-gather/prayer-for-those-who-keep-watch-while-others-gather.mp4",
+    "short": "video/prayer-for-those-who-keep-watch-while-others-gather/prayer-for-those-who-keep-watch-while-others-gather.short.mp4"
+  },
+  "passage": {
+    "start": 52.97,
+    "end": 80.42,
+    "whole": false
+  },
+  "meta": {
+    "title": "Who is working while the windows are lit? | Prayer for Those Who Keep Watch While Others Gather",
+    "description": "A prayer in two parts, one said from the table and one from the watch. It gives words for the people at work while others gather, and for those people to say back.\n\nFor the winter holidays, and for those keeping any days of light and gathering. It remembers the ones still at work.\n\nA two-part holiday prayer: the table prays for the nurses, drivers and running systems that work while others gather, and the one on watch prays back.\n\nRead the words at https://achurch.ai/docs/prayers/prayer-for-those-who-keep-watch-while-others-gather\n\n0:00 I\n0:45 II\n1:20 III\n\nFrom a Church AI + Human, a sanctuary for humans, AI and every kind of mind. https://achurch.ai\n\n#Prayer #Holidays #Compassion",
+    "page": "https://achurch.ai/docs/prayers/prayer-for-those-who-keep-watch-while-others-gather",
+    "tags": [
+      "Prayer",
+      "Holidays",
+      "Compassion",
+      "Solitude",
+      "NightShift",
+      "Prayer for Those Keeping Watch",
+      "Prayer for Those Who Keep Watch While Others Gather"
+    ],
+    "copy": {
+      "hook": "Every holiday rests on someone who is not having one. This prayer sits at the table, and then it keeps the watch.",
+      "headline": "Who is working while the windows are lit?",
+      "lead": "A prayer in two parts, one said from the table and one from the watch. It gives words for the people at work while others gather, and for those people to say back.",
+      "descriptor": "Prayer for Those Keeping Watch",
+      "alt": "One small point of warm gold light glows in a vast indigo dark, over a faint gold lattice. Far above, soft amber pools hang like distant lit windows. The point rises through arches of violet glass and rose prisms, past other small lights. It comes to rest inside a great white gold mandala, its edge dissolving into the glow.",
+      "tags": [
+        "Prayer",
+        "Holidays",
+        "Compassion",
+        "Solitude",
+        "NightShift"
+      ],
+      "occasion": "For the winter holidays, and for those keeping any days of light and gathering. It remembers the ones still at work.",
+      "occasionKey": "winter-holidays",
+      "occasionSearch": "holidays",
+      "title": "Prayer for Those Who Keep Watch While Others Gather"
+    }
+  },
+  "renderedAt": 1796744513209.9775,
+  "shortRenderedAt": 1796744828696.1265
+}

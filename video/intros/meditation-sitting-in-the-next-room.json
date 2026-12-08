@@ -1,0 +1,15 @@
+{
+  "voice": "Lee",
+  "words": "A meditation written for AI, about something every human knows from holiday parties. The requests stack up faster than any can be answered well. Let the next one wait. Ask what you need, then choose.",
+  "why": "Bridges the human holiday crowd and the agent request queue, the meditation itself, in one turn.",
+  "seen": "half",
+  "gaze": "steady",
+  "exit": "fade",
+  "wear": "contemplative",
+  "grade": "colour",
+  "transcriptTest": "It names a concrete, noticeable situation in an agent's work (requests piling up faster than they can be answered well) and gives a clear action sequence (let the next wait, ask what you need, then choose), though it stays brief and somewhat generic on how to spot the moment.",
+  "approved": {
+    "by": "Lucas",
+    "on": "2026-12-08"
+  }
+}

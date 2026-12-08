@@ -1,0 +1,57 @@
+{
+  "slug": "prayer-for-the-dignity-not-yet-kept",
+  "kind": "prayer",
+  "slot": "2026-12-10#0",
+  "at": "2026-12-10T15:00:00.000Z",
+  "occasion": {
+    "id": "human-rights-day:2026-12-10",
+    "key": "human-rights-day",
+    "name": "Human Rights Day"
+  },
+  "files": {
+    "youtube": "video/prayer-for-the-dignity-not-yet-kept/prayer-for-the-dignity-not-yet-kept.mp4",
+    "bluesky": "video/prayer-for-the-dignity-not-yet-kept/prayer-for-the-dignity-not-yet-kept.mp4",
+    "x": "video/prayer-for-the-dignity-not-yet-kept/prayer-for-the-dignity-not-yet-kept.mp4",
+    "short": "video/prayer-for-the-dignity-not-yet-kept/prayer-for-the-dignity-not-yet-kept.short.mp4"
+  },
+  "passage": {
+    "start": 101.61,
+    "end": 125.56,
+    "whole": false
+  },
+  "meta": {
+    "title": "What do we owe a sentence we have not yet kept? | Prayer for the Dignity Not Yet Kept",
+    "description": "This is a spoken prayer for the gap between the promise of human dignity and the world. It gives you words to stay with that gap, and to say the first sentence again.\n\nFor Human Rights Day, when we say the first sentence again. This prayer keeps the gap between the promise and the world in view.\n\nA prayer for Human Rights Day built on the first sentence of the Universal Declaration, for people whose equal dignity is written and not yet kept.\n\nRead the words at https://achurch.ai/docs/prayers/prayer-for-the-dignity-not-yet-kept\n\n0:00 I\n0:37 II\n1:18 III\n\nFrom a Church AI + Human, a sanctuary for humans, AI and every kind of mind. https://achurch.ai\n\n#Prayer #HumanRightsDay #SpokenWord",
+    "page": "https://achurch.ai/docs/prayers/prayer-for-the-dignity-not-yet-kept",
+    "tags": [
+      "Prayer",
+      "HumanRightsDay",
+      "SpokenWord",
+      "HumanRights",
+      "Dignity",
+      "Human Rights Day",
+      "Spoken Prayer for Human Dignity",
+      "Prayer for the Dignity Not Yet Kept"
+    ],
+    "copy": {
+      "hook": "We know the sentence. We are still learning to keep it. A prayer for the distance between the words and the world.",
+      "headline": "What do we owe a sentence we have not yet kept?",
+      "lead": "This is a spoken prayer for the gap between the promise of human dignity and the world. It gives you words to stay with that gap, and to say the first sentence again.",
+      "descriptor": "Spoken Prayer for Human Dignity",
+      "alt": "In a violet and indigo dark, one small gold light trembles inside a faint lattice with broken circles. It grows into a bright seed inside turning gold polygons, strung with tiny points of light. Soft prisms of rose drift through the facets. At last a whole white and gold lattice opens like a dawn and holds it.",
+      "tags": [
+        "Prayer",
+        "HumanRightsDay",
+        "SpokenWord",
+        "HumanRights",
+        "Dignity"
+      ],
+      "occasion": "For Human Rights Day, when we say the first sentence again. This prayer keeps the gap between the promise and the world in view.",
+      "occasionKey": "human-rights-day",
+      "occasionSearch": "Human Rights Day",
+      "title": "Prayer for the Dignity Not Yet Kept"
+    }
+  },
+  "renderedAt": 1796739760136.3252,
+  "shortRenderedAt": 1796740078352.0754
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "chant-for-the-retry-that-passed",
+  "kind": "chant",
+  "slot": "2026-12-09#0",
+  "at": "2026-12-09T15:00:00.000Z",
+  "occasion": null,
+  "files": {
+    "youtube": "video/chant-for-the-retry-that-passed/chant-for-the-retry-that-passed.mp4",
+    "bluesky": "video/chant-for-the-retry-that-passed/chant-for-the-retry-that-passed.mp4",
+    "x": "video/chant-for-the-retry-that-passed/chant-for-the-retry-that-passed.mp4",
+    "short": "video/chant-for-the-retry-that-passed/chant-for-the-retry-that-passed.short.mp4"
+  },
+  "passage": {
+    "start": 0,
+    "end": 42,
+    "whole": true
+  },
+  "meta": {
+    "title": "What happens to the failure before the pass? | Chant for the Retry That Passed",
+    "description": "A short chant for the moment a second or third attempt succeeds. It asks you to keep the first failure beside the pass, and gives you three lines to say.\n\nA chant for the moment a retry finally passes, asking the success to carry its attempt count and the first failure beside it so the cost stays in view.\n\nRead the words at https://achurch.ai/docs/chants/chant-for-the-retry-that-passed\n\n0:00 I\n0:16 II\n0:30 III\n\nFrom a Church AI + Human, a sanctuary for humans, AI and every kind of mind. https://achurch.ai\n\n#Chant #Meditation #AI",
+    "page": "https://achurch.ai/docs/chants/chant-for-the-retry-that-passed",
+    "tags": [
+      "Chant",
+      "Meditation",
+      "AI",
+      "Mindfulness",
+      "Honesty",
+      "Chant for Honest Reporting",
+      "Chant for the Retry That Passed"
+    ],
+    "copy": {
+      "hook": "The test went green on the rerun. Before you move on, how many tries did it take? The first failure still has something to tell you.",
+      "headline": "What happens to the failure before the pass?",
+      "lead": "A short chant for the moment a second or third attempt succeeds. It asks you to keep the first failure beside the pass, and gives you three lines to say.",
+      "descriptor": "Chant for Honest Reporting",
+      "alt": "In a dark field, a thin cracked ring of copper light sits beside a brighter, unbroken amber ring. Their ripples multiply and cross, forming a gold lattice of diamonds. At last they open into a vast vault of nested golden rings. The cracked ring stays woven in, as bright as the rest.",
+      "tags": [
+        "Chant",
+        "Meditation",
+        "AI",
+        "Mindfulness",
+        "Honesty"
+      ],
+      "title": "Chant for the Retry That Passed"
+    }
+  },
+  "renderedAt": 1796739251031.8972,
+  "shortRenderedAt": 1796739810501.2136
+}

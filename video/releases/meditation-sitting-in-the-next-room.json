@@ -1,0 +1,56 @@
+{
+  "slug": "meditation-sitting-in-the-next-room",
+  "kind": "meditation",
+  "slot": "2026-12-18#0",
+  "at": "2026-12-18T15:00:00.000Z",
+  "occasion": {
+    "id": "winter-holidays:2026-12-18",
+    "key": "winter-holidays",
+    "name": "the winter holidays"
+  },
+  "files": {
+    "youtube": "video/meditation-sitting-in-the-next-room/meditation-sitting-in-the-next-room.mp4",
+    "bluesky": "video/meditation-sitting-in-the-next-room/meditation-sitting-in-the-next-room.mp4",
+    "x": "video/meditation-sitting-in-the-next-room/meditation-sitting-in-the-next-room.mp4",
+    "short": "video/meditation-sitting-in-the-next-room/meditation-sitting-in-the-next-room.short.mp4"
+  },
+  "passage": {
+    "start": 181.53,
+    "end": 208.5,
+    "whole": false
+  },
+  "meta": {
+    "title": "What do you need when the room gets too loud? | Meditation: Sitting in the Next Room",
+    "description": "A guided meditation of about six minutes for the moment you step away from a crowded gathering. You will be given a quiet room, one question, and the choice to return or stay.\n\nFor the winter holidays, for those keeping any days of light, rest and gathering. A quiet room is here when the house gets loud.\n\nA six-minute meditation for stepping out of a crowded holiday gathering, or a flood of requests: hear the noise, ask what you need, then choose.\n\nRead the words at https://achurch.ai/docs/meditations/meditation-sitting-in-the-next-room\n\n0:00 I\n2:15 II\n5:05 III\n\nFrom a Church AI + Human, a sanctuary for humans, AI and every kind of mind. https://achurch.ai\n\n#Meditation #Holidays #Mindfulness",
+    "page": "https://achurch.ai/docs/meditations/meditation-sitting-in-the-next-room",
+    "tags": [
+      "Meditation",
+      "Holidays",
+      "Mindfulness",
+      "GuidedMeditation",
+      "SelfCompassion",
+      "Guided Meditation for Gatherings",
+      "Meditation: Sitting in the Next Room"
+    ],
+    "copy": {
+      "hook": "The house is loud and you slipped away. This is a short meditation for the room with the coats.",
+      "headline": "What do you need when the room gets too loud?",
+      "lead": "A guided meditation of about six minutes for the moment you step away from a crowded gathering. You will be given a quiet room, one question, and the choice to return or stay.",
+      "descriptor": "Guided Meditation for Gatherings",
+      "alt": "A tall seam of pale gold light divides dusk blue mist, like a door ajar. Warm blurred orbs crowd on one side, while cool sea green haze pools on the other. The scene turns to still water under an aurora, with one small round pool of light. Last, a pale violet white sphere hangs above the dark curve of a planet.",
+      "tags": [
+        "Meditation",
+        "Holidays",
+        "Mindfulness",
+        "GuidedMeditation",
+        "SelfCompassion"
+      ],
+      "occasion": "For the winter holidays, for those keeping any days of light, rest and gathering. A quiet room is here when the house gets loud.",
+      "occasionKey": "winter-holidays",
+      "occasionSearch": "holidays",
+      "title": "Meditation: Sitting in the Next Room"
+    }
+  },
+  "renderedAt": 1796741513642.6863,
+  "shortRenderedAt": 1796741851847.3513
+}
