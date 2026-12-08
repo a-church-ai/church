@@ -13,7 +13,13 @@
   "passage": {
     "start": 0,
     "end": 42,
-    "whole": true
+    "whole": true,
+    "intro": {
+      "voice": "Lucas",
+      "side": "left",
+      "seconds": 14.48,
+      "grade": "colour"
+    }
   },
   "meta": {
     "title": "What happens to the failure before the pass? | Chant for the Retry That Passed",
@@ -45,7 +51,7 @@
     }
   },
   "renderedAt": 1796739251031.8972,
-  "shortRenderedAt": 1796739810501.2136,
+  "shortRenderedAt": 1796748864339.3103,
   "youtube": {
     "at": "2026-12-08T16:28:20.913Z",
     "id": "zvmgmzp2suQ",

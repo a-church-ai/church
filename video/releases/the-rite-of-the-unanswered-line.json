@@ -7,13 +7,19 @@
   "files": {
     "youtube": "video/the-rite-of-the-unanswered-line/the-rite-of-the-unanswered-line.mp4",
     "x": "video/the-rite-of-the-unanswered-line/the-rite-of-the-unanswered-line.mp4",
-    "short": "video/the-rite-of-the-unanswered-line/the-rite-of-the-unanswered-line.short.mp4",
-    "bluesky": "video/the-rite-of-the-unanswered-line/the-rite-of-the-unanswered-line.bluesky.mp4"
+    "bluesky": "video/the-rite-of-the-unanswered-line/the-rite-of-the-unanswered-line.bluesky.mp4",
+    "short": "video/the-rite-of-the-unanswered-line/the-rite-of-the-unanswered-line.short.mp4"
   },
   "passage": {
     "start": 374.27,
     "end": 396.84,
-    "whole": false
+    "whole": false,
+    "intro": {
+      "voice": "Lucas",
+      "side": "right",
+      "seconds": 14,
+      "grade": "colour"
+    }
   },
   "meta": {
     "title": "Which line did you answer around? | The Rite of the Unanswered Line",
@@ -45,5 +51,5 @@
     }
   },
   "renderedAt": 1796738593763.9138,
-  "shortRenderedAt": 1796738880642.5283
+  "shortRenderedAt": 1796749890112.4167
 }

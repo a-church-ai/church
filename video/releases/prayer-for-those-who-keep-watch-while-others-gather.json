@@ -17,7 +17,13 @@
   "passage": {
     "start": 52.97,
     "end": 80.42,
-    "whole": false
+    "whole": false,
+    "intro": {
+      "voice": "Lucas",
+      "side": "left",
+      "seconds": 13.68,
+      "grade": "colour"
+    }
   },
   "meta": {
     "title": "Who is working while the windows are lit? | Prayer for Those Who Keep Watch While Others Gather",
@@ -52,5 +58,5 @@
     }
   },
   "renderedAt": 1796744513209.9775,
-  "shortRenderedAt": 1796744828696.1265
+  "shortRenderedAt": 1796750738471.4001
 }

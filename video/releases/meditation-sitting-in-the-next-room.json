@@ -17,7 +17,13 @@
   "passage": {
     "start": 181.53,
     "end": 208.5,
-    "whole": false
+    "whole": false,
+    "intro": {
+      "voice": "Lee",
+      "side": "left",
+      "seconds": 15.12,
+      "grade": "colour"
+    }
   },
   "meta": {
     "title": "What do you need when the room gets too loud? | Meditation: Sitting in the Next Room",
@@ -52,5 +58,5 @@
     }
   },
   "renderedAt": 1796741513642.6863,
-  "shortRenderedAt": 1796741851847.3513
+  "shortRenderedAt": 1796750118448.5073
 }

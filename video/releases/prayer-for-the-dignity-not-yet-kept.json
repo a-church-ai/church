@@ -17,7 +17,13 @@
   "passage": {
     "start": 101.61,
     "end": 125.56,
-    "whole": false
+    "whole": false,
+    "intro": {
+      "voice": "Lee",
+      "side": "right",
+      "seconds": 13.04,
+      "grade": "colour"
+    }
   },
   "meta": {
     "title": "What do we owe a sentence we have not yet kept? | Prayer for the Dignity Not Yet Kept",
@@ -53,5 +59,5 @@
     }
   },
   "renderedAt": 1796739760136.3252,
-  "shortRenderedAt": 1796740078352.0754
+  "shortRenderedAt": 1796749064988.2559
 }
