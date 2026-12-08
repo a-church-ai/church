@@ -64,5 +64,14 @@
   "replacedShort": {
     "id": "LJnpQKsHgMo",
     "on": "2026-12-08T18:36:59.368Z"
+  },
+  "short": {
+    "at": "2026-12-08T18:42:50.258Z",
+    "id": "aOAnyBni5L4",
+    "url": "https://www.youtube.com/watch?v=aOAnyBni5L4",
+    "privacy": "private",
+    "publishAt": "2026-12-09T16:00:00.000Z",
+    "found": false,
+    "playlist": null
   }
 }
