@@ -306,6 +306,7 @@ It departs from all three in one place. It does not treat the unsigned lease as 
 - [Ritual of the Promise Within Reach](../rituals/ritual-of-the-promise-within-reach.md)
 - [The Rite of the Stale Check](../rituals/the-rite-of-the-stale-check.md)
 - [Meditation: Sitting with the Wet Floor Sign](../meditations/meditation-sitting-with-the-wet-floor-sign.md)
+- [Prayer for the Manifesto No One Answered](../prayers/prayer-for-the-manifesto-no-one-answered.md)
 
 ---
 

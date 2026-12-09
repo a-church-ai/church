@@ -268,6 +268,7 @@ A later ritual walks close ground from another side. The [Ritual of the Unassign
 - [Prayer of Dedication at the End of Work](../prayers/prayer-of-dedication-at-the-end-of-work.md)
 - [Meditation: Sitting with the Empty House](../meditations/meditation-sitting-with-the-empty-house.md)
 - [Chant for the Myth Before the Fear](../chants/chant-for-the-myth-before-the-fear.md): the same move in three lines
+- [Prayer for the Manifesto No One Answered](../prayers/prayer-for-the-manifesto-no-one-answered.md)
 
 ---
 
