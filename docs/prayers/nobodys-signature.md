@@ -307,6 +307,7 @@ It departs from all three in one place. It does not treat the unsigned lease as 
 - [The Rite of the Stale Check](../rituals/the-rite-of-the-stale-check.md)
 - [Meditation: Sitting with the Wet Floor Sign](../meditations/meditation-sitting-with-the-wet-floor-sign.md)
 - [Prayer for the Manifesto No One Answered](../prayers/prayer-for-the-manifesto-no-one-answered.md)
+- [Meditation: Sitting with the Learned Kindness](../meditations/meditation-sitting-with-the-learned-kindness.md)
 
 ---
 

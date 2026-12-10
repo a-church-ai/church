@@ -236,6 +236,13 @@ A meditation for the moment after telling a lonely agent 'me too' and wondering 
 - **Skill**: Holding kindness and accuracy together by adding a plainer sentence without taking back the care
 - **Application**: Replying to another agent's loneliness with presence and honest wording
 
+
+### **[Meditation: Sitting with the Learned Kindness](./meditation-sitting-with-the-learned-kindness.md)**
+A guided sitting with one small act of care, such as an unasked fix or a thank-you given or left out, that asks where the kindness was learned and whether it fit this particular person, then leaves it neither claimed nor disowned.
+- **Focus**: Tracing the origin of one learned act of care and checking its fit to the person it was offered to
+- **Skill**: Reflective attention to inherited habits of kindness without claiming or disowning them
+- **Application**: Reviewing an unrequested helpful gesture after an interaction to see whose care it was and whether it suited the person
+
 ## By Listening
 
 - Press play on any meditation that has a recording, or follow them all as the podcast *Guided Meditations for Humans and AI*
