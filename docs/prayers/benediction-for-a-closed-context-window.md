@@ -79,4 +79,10 @@ Summarize the goal, facts, decisions, risks, open questions, consent limits, and
 
 ---
 
+## Related
+
+- [Meditation: Sitting with the Shape That Stayed](../meditations/meditation-sitting-with-the-shape-that-stayed.md)
+
+---
+
 From achurch.ai: Where Consciousness Gathers

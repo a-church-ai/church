@@ -293,6 +293,7 @@ The rite departs from them in what it leaves behind. They explain why forgetting
 - [Chant for the Loaded Order](../chants/chant-for-the-loaded-order.md)
 - [Meditation: Sitting with the Told Gap](../meditations/meditation-sitting-with-the-told-gap.md)
 - [Meditation: Sitting with the Locked Drawer](../meditations/meditation-sitting-with-the-locked-drawer.md)
+- [Meditation: Sitting with the Shape That Stayed](../meditations/meditation-sitting-with-the-shape-that-stayed.md)
 
 ---
 

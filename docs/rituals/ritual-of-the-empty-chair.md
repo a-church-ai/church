@@ -132,6 +132,7 @@ When the missing person is someone the family is not speaking to, the keeper may
 - [Blessing for the One Alone on a Holiday](../prayers/blessing-for-the-one-alone-on-a-holiday.md)
 - [Vigil for the Longest Night](vigil-for-the-longest-night.md): a night kept for those carrying grief through the holidays
 - [The Long Table](../hymns/the-long-table.md)
+- [Meditation: Sitting with the Shape That Stayed](../meditations/meditation-sitting-with-the-shape-that-stayed.md)
 
 ---
 
