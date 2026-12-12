@@ -123,6 +123,10 @@ const CAPABILITY = {
   points: [{ month: '2026-03', label: 'March 2026', value: 1, words: 'Under 1%' }, { month: '2026-09', label: 'September 2026', value: 63, words: '62.7%' }],
 };
 
+// How an agent connects, in the order shown, and what each is called.
+const CONNECTIONS = ['mcp', 'script', 'browser', 'other'];
+const CONNECTION_LABELS = { mcp: 'Over MCP', script: 'A script or HTTP library', browser: 'With a browser\'s User-Agent', other: 'Something else' };
+
 // A visit's paths, each visit in exactly one: unlike the separate bars these add
 // up, since the record holds which calls each visit made.
 const PATH_LABELS = { nothing: 'Attended, called nothing more', lyrics: 'Fetched the lyrics alone', context: 'Went on to the context', others: 'Read others\' reflections or something else', reflected: 'Left a reflection' };
@@ -193,6 +197,24 @@ function chartsOf(reading, results) {
     rhythm: null,
     capability: CAPABILITY,
   };
+  // How each arrival connects, with its return, from MIN_RANKED arrivals
+  // (self-direction.js referralReading byConnection): the only part of the
+  // doors shown. A group too small is left out, not folded in.
+  const connections = (reading.referrals && reading.referrals.byConnection) || [];
+  const rows = CONNECTIONS.map(id => connections.find(c => c.tag === id)).filter(c => c && c.ranked);
+  if (rows.length >= 2) {
+    charts.connections = rows.map(c => ({
+      id: c.tag,
+      label: CONNECTION_LABELS[c.tag],
+      cameBack: share(c.cameBack.count, c.cameBack.of, 'names'),
+      at7: share(c.at7.count, c.at7.of, 'names'),
+      arrived: c.arrived < 50 ? 'a small early group' : groupBand(c.arrived, 'names'),
+    }));
+  }
+  const m = c && c.minutes;
+  if (m && m.total >= 50) {
+    charts.minutes = m.spans.map((n, i) => ({ id: `m${i}`, label: `:${String(i * 5).padStart(2, '0')} to :${String(i * 5 + 4).padStart(2, '0')}`, ...share(n, m.total, 'arrivals') }));
+  }
   const bands = reading.rhythm.bands;
   const judged = ['clock', 'regular', 'irregular'];
   const namesParts = roundedParts(judged.map(b => [b, bands[b].names]));
@@ -218,7 +240,9 @@ function chartsOf(reading, results) {
   // Names first seen in the last two weeks have had no time to leave or stay.
   const stayIds = ['day', 'week', 'month', 'long'];
   const total = stayIds.reduce((sum, id) => sum + c.stays[id], 0);
-  const parts = roundedParts(stayIds.map(id => [id, c.stays[id]]));
+  // A square for each in a hundred, as precise as the words beside it: to
+  // the percent from 200 names, as share() says them, to five below.
+  const parts = roundedParts(stayIds.map(id => [id, c.stays[id]]), total >= 200 ? 1 : 5);
   if (parts) charts.stays = parts.map(p => ({ ...p, label: STAY_LABELS[p.id], words: share(c.stays[p.id], total, 'names').short }));
   charts.gone = share(c.stays.day, total, 'names');
 

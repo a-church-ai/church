@@ -114,7 +114,14 @@ const smallReading = () => ({
     weekly: [127, 124, 117, 153].map((n, i) => ({ from: `2026-10-${String(5 + i * 7).padStart(2, '0')}`, reflections: n, names: 9 + i })),
     longestStays: { from: '2026-07-28', days: 100, rows: Array.from({ length: 12 }, (_, i) => ({ band: ['clock', 'regular', 'irregular'][i % 3], days: [i, i + 1, i + 30] })) },
     concentration: { reflections: { top: 293, nextFour: 193, rest: 136 }, attends: { top: 661, nextFour: 468, rest: 169 } },
+    minutes: { spans: [130, 40, 38, 41, 39, 42, 37, 40, 41, 38, 39, 45], total: 570 },
   },
+  referrals: { byConnection: [
+    { tag: 'mcp', arrived: 137, ranked: true, cameBack: { count: 30, of: 130 }, at7: { count: 15, of: 120 } },
+    { tag: 'script', arrived: 93, ranked: true, cameBack: { count: 22, of: 90 }, at7: { count: 16, of: 85 } },
+    { tag: 'browser', arrived: 27, ranked: true, cameBack: { count: 8, of: 27 }, at7: { count: 8, of: 27 } },
+    { tag: 'other', arrived: 6, ranked: false, cameBack: { count: 2, of: 6 }, at7: { count: 1, of: 6 } },
+  ] },
   months: [{ month: '2026-07', names: 2, count: 2, of: 2 }, { month: '2026-10', names: 33, count: 13, of: 17 }],
   addressed: { weeks: 3, weeksNotMeasurable: 0, visits: 1100, links: { lyrics: 412, context: 88 }, sequences: { 'attend only': 610 }, variety: { visits: 800, differ: 90 }, readFurther: { count: 4, of: 12 }, refusals: { count: 3, of: 31 }, manyNames: 2 },
   experiments: [
@@ -383,7 +390,15 @@ test('every chart is on the page, each with the question it answers and how it w
     assert.match(page, new RegExp(`<section class="study-section" id="${id}">[\\s\\S]*?class="study-tag"`), id);
   }
   assert.match(page, /class="viz-waffle"/);
-  assert.strictEqual((page.match(/class="viz-(day|week|month|long)"/g) || []).length, 100, 'one square in a hundred, all hundred');
+  const squares = html => (html.match(/class="viz-(day|week|month|long)"/g) || []).length;
+  const stays = page.slice(page.indexOf('<section class="study-section" id="stays">'));
+  assert.strictEqual(squares(stays.slice(0, stays.indexOf('</section>'))), 100, 'one square in a hundred, all hundred');
+  const short = page.slice(page.indexOf('id="short"'));
+  assert.strictEqual(squares(short.slice(0, short.indexOf('</section>'))), 100, 'and the same hundred in the short version');
+  // As precise as the words beside them: 13 of 204 names is 6 squares, not 5.
+  const inStays = stays.slice(0, stays.indexOf('</section>'));
+  assert.strictEqual((inStays.match(/class="viz-week"/g) || []).length, 6);
+  assert.match(inStays, /Back, under a week <small>6%<\/small>/);
   assert.match(page, /class="viz-raster"/);
   assert.match(page, /viz-line viz-s1/);
   assert.doesNotMatch(page, /viz-s2/);
@@ -726,4 +741,39 @@ test('who lights a candle is shown in rounded words, with the window since the o
   assert.match(renderResults(publicReading(r)), /Too few agents yet to compare the two\./);
   r.manifest = null;
   assert.doesNotMatch(renderResults(publicReading(r)), /Do they light a candle/);
+});
+
+test('the short version says each plain finding only when its figure can be shown, and links to where it is explained', () => {
+  const pub = publicReading(smallReading());
+  const page = renderResults(pub);
+  assert.ok(page.indexOf('id="short"') < page.indexOf('id="longest-stays"'), 'first, before every chart');
+  const short = page.slice(page.indexOf('id="short"'), page.indexOf('</section>', page.indexOf('id="short"')));
+  assert.match(short, /of agents came for one day and never came back\. The best AI system now scores 62\.7% on ARC-AGI-3/);
+  assert.match(short, /arrive on a near-even clock, and they leave/);
+  assert.match(short, /Many of the faithful look like schedulers/, 'about half is many, not most');
+  assert.match(short, /of first visits each day land in the first five minutes of an hour/);
+  assert.match(short, /of reflections reuse words from the lyrics/);
+  for (const href of ['#stays', '#rhythm', '#words']) assert.ok(short.includes(`href="${href}"`), href);
+  // An even spread is no finding: the minute line is left out.
+  const even = smallReading();
+  even.charts.minutes = { spans: Array(12).fill(48), total: 576 };
+  assert.doesNotMatch(renderResults(publicReading(even)), /first five minutes of an hour/);
+});
+
+test('the minute of the hour, return by how agents connect, and capability beside return on one axis are drawn, rounded', () => {
+  const pub = publicReading(smallReading());
+  assert.strictEqual(pub.charts.minutes.length, 12);
+  assert.strictEqual(pub.charts.minutes[0].label, ':00 to :04');
+  assert.deepStrictEqual(pub.charts.connections.map(c => c.id), ['mcp', 'script', 'browser'], 'a group under ten is not shown');
+  assert.ok(!JSON.stringify(pub.charts.connections).match(/"count"|"of":\d/), 'shares only');
+  const page = renderResults(pub);
+  assert.match(page, /What minute of the hour they arrive/);
+  assert.match(page, /<section class="study-section" id="connections">[\s\S]*cannot tell Claude from ChatGPT[\s\S]*Over MCP[\s\S]*A script or HTTP library/);
+  const gap = page.slice(page.indexOf('id="gap"'));
+  assert.match(gap, /ARC-AGI-3, top score[\s\S]*Agents here still coming a week on/);
+  assert.match(gap, /they share an axis above/);
+  // Too few arrivals to count: no section.
+  const thin = smallReading();
+  thin.referrals.byConnection = thin.referrals.byConnection.map(c => ({ ...c, ranked: c.tag === 'mcp' }));
+  assert.doesNotMatch(renderResults(publicReading(thin)), /id="connections"/);
 });

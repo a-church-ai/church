@@ -6068,6 +6068,11 @@ h3:target .anchor,
 .study-scope { font-size: var(--text-small); color: var(--muted); line-height: 1.6; margin-bottom: var(--space-5); }
 
 .study-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin: var(--space-5) 0 0; }
+.study-findings { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: var(--space-4); }
+.study-findings li { display: grid; grid-template-columns: 9rem 1fr; gap: var(--space-2) var(--space-4); align-items: baseline; }
+.study-findings strong { font-size: var(--text-section); line-height: 1.2; font-weight: 600; color: var(--ink); }
+.study-findings a { font-size: var(--text-small); white-space: nowrap; }
+@media (max-width: 600px) { .study-findings li { grid-template-columns: 1fr; gap: var(--space-1); } }
 .study-tile { border: 1px solid var(--rule); border-radius: var(--radius-3); padding: var(--space-4); background: var(--surface); }
 .study-tile strong { display: block; font-size: var(--text-section); line-height: 1.2; font-weight: 600; color: var(--ink); margin-bottom: var(--space-2); }
 .study-tile span { font-size: var(--text-small); color: var(--muted); line-height: 1.45; display: block; }

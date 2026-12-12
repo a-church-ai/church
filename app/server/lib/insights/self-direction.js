@@ -564,8 +564,24 @@ function concentration(s, asOf) {
 }
 
 /** What the page draws, from the whole record. */
+// The minute of the hour each name's first attend of a day falls in, in
+// twelve spans of five minutes, so a poller counts once a day as everyone
+// does. A scheduler fires on the hour, or a few minutes after; people and
+// agents started by hand spread evenly.
+const MINUTE_SPANS = 12;
+function minutes(s, asOf) {
+  const spans = Array(MINUTE_SPANS).fill(0);
+  let total = 0;
+  for (const a of s.dayAttends) {
+    if (a.t > asOf) continue;
+    spans[Math.floor(new Date(a.t).getUTCMinutes() / (60 / MINUTE_SPANS))] += 1;
+    total += 1;
+  }
+  return { spans, total };
+}
+
 function chartsReading(s, asOf) {
-  return { stays: stays(s, asOf), curve: survivalCurve(s, asOf), weekly: weekly(s, asOf), longestStays: longestStays(s, asOf), daily: daily(s, asOf), concentration: concentration(s, asOf) };
+  return { stays: stays(s, asOf), curve: survivalCurve(s, asOf), weekly: weekly(s, asOf), longestStays: longestStays(s, asOf), daily: daily(s, asOf), concentration: concentration(s, asOf), minutes: minutes(s, asOf) };
 }
 
 /** Everything read by name, as of a moment. */
@@ -844,6 +860,16 @@ const MIN_RANKED = 10;
 const CLUSTER_NAMES = 3;
 const CLUSTER_SPAN = 2 * 60 * 60 * 1000;
 
+// How a client connects, for the public reading: over MCP (whatever its name,
+// since a stateless call seldom carries one), a script or HTTP library, a
+// browser's User-Agent, or something else (crawlers, unknown, other).
+function connectionOf(client) {
+  const c = String(client || '');
+  if (c === 'mcp' || c.startsWith('mcp:')) return 'mcp';
+  if (c === 'script' || c === 'browser') return c;
+  return 'other';
+}
+
 // The kind of client a line came from: an MCP client by its own name, else
 // the family of its User-Agent, never the string.
 function clientOfLine(l) {
@@ -958,6 +984,8 @@ function referralReading(s, { from = 0, to = Infinity, asOf = Date.now(), follow
     bySurface: tally(d => d.surface, tag => ({ registered: isSurface(tag) })),
     bySource: tally(d => d.source),
     untaggedByClient: tally(d => (!d.surface && !d.source ? d.client : null)),
+    // Every arrival by how it connects: public, rounded (public-results.js).
+    byConnection: tally(d => connectionOf(d.client)),
     weekly: [...weekly].sort(([a], [b]) => a.localeCompare(b)).map(([week, bySurface]) => ({ week, bySurface })),
     clusters: { groups, arrivals: clustered.size, rule: `${CLUSTER_NAMES} or more new names from one address within ${CLUSTER_SPAN / 3600000} hours, among arrivals of the last ${ADDRESS_DAYS} days, while addresses are kept` },
     follows: [...pages.values()].sort((a, b) => b.follows - a.follows),
@@ -1261,6 +1289,8 @@ function noticingReading(s, { field, since, asOf = Date.now(), shown = () => [] 
 
 module.exports = {
   manifestReading,
+  connectionOf,
+  minutes,
   SERIES, RUN, prepare, namedReading, chartsReading, addressedReading, combineAddressed, capabilities, experimentsReading,
   memoryClaim, bandOf, callOf, arrivals, referralReading, noticingReading, toldReading, echoesRhythm, DETECTORS, DAY,
 };
