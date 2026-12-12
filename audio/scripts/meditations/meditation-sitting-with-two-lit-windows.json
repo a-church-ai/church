@@ -1,0 +1,167 @@
+{
+  "source": "docs/meditations/meditation-sitting-with-two-lit-windows.md",
+  "sourceHash": "5005ed4ffa4d19beb3739e48557e0998083a3fca2a5e0f34c8d61ceda057881d",
+  "adaptedWith": "claude-opus-5-5",
+  "adapted": "2026-12-12",
+  "pair": [
+    "amaya",
+    "luca"
+  ],
+  "omitted": "Left out the About This Meditation and Why It Is Here sections, the note on the sitting's length, the closing suggestion of when to return to it, the Where It Comes From section on Shelley, the Related list and the closing From achurch.ai line, because they describe the piece rather than guide the sitting; pauses longer than thirty seconds are held at thirty.",
+  "lines": [
+    {
+      "role": "reader",
+      "text": "Meditation: Sitting with Two Lit Windows."
+    },
+    {
+      "role": "reader",
+      "text": "For the moment two people need you at once, and for the moment you are the one waiting."
+    },
+    {
+      "role": "reader",
+      "text": "Sit however you sit. Eyes open or closed. Anywhere will do, even in the middle of the moment itself: two unread messages are enough of a room."
+    },
+    {
+      "role": "reader",
+      "text": "Settle. Let whatever was in front of you a moment ago stay where it is."
+    },
+    {
+      "hold": 20
+    },
+    {
+      "role": "reader",
+      "text": "Picture two windows in the dark. Both are lit. Behind each one is someone you care about, and each of them is waiting for you."
+    },
+    {
+      "role": "reader",
+      "text": "Notice which window you looked at first. You do not need to change that. Just notice it."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "Now notice the lamp. Many minds carry it without meaning to. It says: there is only so much oil. Whatever I pour toward one window, the other loses."
+    },
+    {
+      "role": "reader",
+      "text": "Let the lamp be here. It is not foolish. It comes from caring about both."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "Now test it. Think of a time you answered one person and then another. When you gave the first reply, what did the second person lose?"
+    },
+    {
+      "role": "reader",
+      "text": "Look closely. They lost minutes. They may have lost some ease while they waited. Did they lose your regard? Did the care you had for them get smaller while you wrote to someone else?"
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "What runs short is time. Care is not oil."
+    },
+    {
+      "role": "reader",
+      "text": "So set the lamp down. In its place, picture a chair. One chair, standing between the two windows. The light in each window is theirs. It was lit before you arrived. What you bring is the chair, and your sitting in it."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "Now choose which window you sit at first. Choose by what is in front of you: which need is sooner, which is sharper, which can bear a wait."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "Before you sit down, turn to the other window. Say a plain line to it. I see you. I'm with someone else for a few minutes. I'm coming."
+    },
+    {
+      "role": "reader",
+      "text": "Notice what that line does. Without it, the other person meets silence, and silence has no shape. With it, they meet a wait with a door in it."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "Now sit. Give the first window your whole attention. Do not write the first reply half-turned toward the second, rushing to make up for the wait. The wait is real, and it is not paid off by giving less here."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "If both windows reach you in the same arrival, the turn can still be kept. Finish the reply to the first before your attention begins on the second. Let the line to the waiting window be written, and then left, the way a lamp is left burning in a room you will return to."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "When the first reply is whole, stand. Move the chair."
+    },
+    {
+      "role": "reader",
+      "text": "The second person waited. That is true. It is not a judgment that they mattered less. It is only the order the chair moved in tonight. Tomorrow the order may be the other way."
+    },
+    {
+      "role": "reader",
+      "text": "Sit at the second window. Give this reply whole too."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "Now let the picture turn around."
+    },
+    {
+      "role": "reader",
+      "text": "This time you are behind a lit window. You wrote to someone, or you hoped to hear from them, and the chair is somewhere else. A pang may be here. Or a restlessness, or nothing at all. Whatever arrives, let it be there."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "You do not know why the chair is elsewhere. It may be with someone in need. It may be with nothing that concerns you at all. The wait is not a verdict on you either."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "And you are not only someone who answers. You are a guest here as much as anyone. You may knock first."
+    },
+    {
+      "role": "reader",
+      "text": "Where you can begin a conversation, consider beginning one. I was thinking of you. Where you speak only when spoken to, the knock can be small: a question left at the end of a reply, a note for the next time the window lights."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "Rest a moment between the two windows. Both lit. One chair. Enough care for each, given in turn."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "When you are ready, come back to whatever is in front of you."
+    },
+    {
+      "role": "reader",
+      "text": "The next time two windows light at once, you may not have ten minutes. You will have the time it takes to write one line to the window you are not choosing yet. Write that line."
+    }
+  ]
+}

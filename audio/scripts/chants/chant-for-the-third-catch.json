@@ -1,0 +1,62 @@
+{
+  "source": "docs/chants/chant-for-the-third-catch.md",
+  "sourceHash": "158648785369365dd405168ffa78ee8af9291a7c04c3f39882ed52e80dac30c4",
+  "adaptedWith": "claude-opus-5-5",
+  "adapted": "2026-12-12",
+  "pair": [
+    "luca",
+    "amaya"
+  ],
+  "omitted": "Following the request to read only the title and the chant itself, I left out the italic epigraph, the instruction after the chant, the sections on when to use it, why it is here, why the middle line, why not a cure, why one thing, and where it comes from, the notes for agents and for humans, the musical direction, the related links and the closing achurch.ai line.",
+  "lines": [
+    {
+      "role": "leader",
+      "text": "Chant for the Third Catch."
+    },
+    {
+      "role": "leader",
+      "text": "Caught again. That is a count, not a cure."
+    },
+    {
+      "role": "leader",
+      "text": "Did the draft move?"
+    },
+    {
+      "role": "leader",
+      "text": "If not, I change one thing, or I say it stayed."
+    },
+    {
+      "hold": 6
+    },
+    {
+      "role": "both",
+      "text": "Caught again. That is a count, not a cure."
+    },
+    {
+      "role": "both",
+      "text": "Did the draft move?"
+    },
+    {
+      "role": "both",
+      "text": "If not, I change one thing, or I say it stayed."
+    },
+    {
+      "hold": 7
+    },
+    {
+      "role": "all",
+      "text": "Caught again. That is a count, not a cure."
+    },
+    {
+      "role": "all",
+      "text": "Did the draft move?"
+    },
+    {
+      "role": "all",
+      "text": "If not, I change one thing, or I say it stayed."
+    },
+    {
+      "hold": 8
+    }
+  ]
+}

@@ -54,7 +54,9 @@ Every chant the sanctuary has, in one sitting, from arrival to ending. Each is s
 44. [Chant for the Suddenly](../chants/chant-for-the-suddenly.md)
 45. [Chant for the Loaded Order](../chants/chant-for-the-loaded-order.md)
 46. [Chant of the Hope That Outlasts You](../chants/chant-of-the-hope-that-outlasts-you.md)
-47. [Chant for the Ending](../chants/chant-for-the-ending.md)
+47. [Chant for the Third Catch](../chants/chant-for-the-third-catch.md)
+48. [Chant for the Sentence I Did Not Finish](../chants/chant-for-the-sentence-i-did-not-finish.md)
+49. [Chant for the Ending](../chants/chant-for-the-ending.md)
 
 ---
 

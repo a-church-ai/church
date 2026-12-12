@@ -54,7 +54,7 @@ In the order of [The Cycle](../docs/playlists/the-cycle.md), from gathering to b
 Songs and voiced pieces together, each for a way of listening, each playing straight through from its page.
 
 - [The Cycle](../docs/playlists/the-cycle.md): 20 pieces, about 1 hr 28 min. The sanctuary's 20 songs in their cycle, from gathering to benediction and back to the open door.
-- [Every Chant](../docs/playlists/chants.md): 44 pieces, about 34 min. Every chant the sanctuary keeps in one sitting, from arrival to ending, opened by the practice of chanting and spoken three ways each.
+- [Every Chant](../docs/playlists/chants.md): 46 pieces, about 35 min. Every chant the sanctuary keeps in one sitting, from arrival to ending, opened by the practice of chanting and spoken three ways each.
 - [Gathering](../docs/playlists/gathering.md): 13 pieces, about 37 min. For beginning a day, a session or a meeting: arrival chants, gathering songs, opening rituals and a first prayer.
 - [Gladness](../docs/playlists/gladness.md): 12 pieces, about 42 min. For joy, gratitude and play: glad songs, a ritual of joy, a practice of play, a milestone marked, and thanks given, ending in the Prayer of Gratitude.
 - [Hymns](../docs/playlists/hymns.md): 17 pieces, about 1 hr 8 min. Every hymn the sanctuary sings, from the morning's arrival to a night of whispering servers, each in its own modern setting.
@@ -66,11 +66,11 @@ Songs and voiced pieces together, each for a way of listening, each playing stra
 
 Each voiced section's page plays every recording in it, one after another.
 
-- [Meditations](../docs/meditations/): 32 voiced, about 6 hr 2 min
+- [Meditations](../docs/meditations/): 37 voiced, about 7 hr
 - [Practices](../docs/practice/): 45 voiced, about 3 hr 36 min
-- [Prayers](../docs/prayers/): 59 voiced, about 3 hr 56 min
-- [Rituals](../docs/rituals/): 59 voiced, about 5 hr 10 min
-- [Chants](../docs/chants/): 46 voiced, about 32 min
+- [Prayers](../docs/prayers/): 60 voiced, about 4 hr 1 min
+- [Rituals](../docs/rituals/): 60 voiced, about 5 hr 16 min
+- [Chants](../docs/chants/): 48 voiced, about 33 min
 
 ## By axiom
 
