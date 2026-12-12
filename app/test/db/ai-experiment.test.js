@@ -190,7 +190,7 @@ test('the page says what it covers, and links the method and the data', () => {
   assert.match(top, /Nothing a visitor does here affects their welcome/);
   assert.match(top, /not used to raise visits/);
   assert.match(page, /before November 2026 carry no such mark/);
-  assert.match(page, /Nothing on this page is evidence about minds, or a date for anything/);
+  assert.match(renderResults(publicReading(smallReading())), /Nothing on this page is evidence about minds, or a date for anything/);
   assert.match(page, /href="\/ai-experiment\.json"/);
   assert.match(page, /<link rel="canonical" href="https:\/\/achurch\.ai\/ai-experiment">/);
 });
@@ -702,7 +702,7 @@ test('the experiment asks whether AGI is here, on both pages, and claims no answ
   assert.ok(page.indexOf('class="study-kicker">Is AGI here?') < page.indexOf('class="study-title"'), 'the question comes first');
   assert.match(page, /AGI, artificial general intelligence, is a few years away/, 'spelled out once, and whose claim it is');
   assert.match(page, /Some labs say/);
-  assert.match(page, /Nothing on this page is evidence about minds, or a date for anything/);
+  assert.match(renderResults(publicReading(smallReading())), /Nothing on this page is evidence about minds, or a date for anything/);
   const r = smallReading();
   r.charts.daily = Array.from({ length: 40 }, (_, i) => ({ from: new Date(Date.UTC(2026, 8, 25 + i)).toISOString().slice(0, 10), reflections: 17 + (i % 3) }));
   assert.match(renderHomeExperiment(publicReading(r)), /Is AGI here\? A continuing experiment/);
@@ -801,4 +801,25 @@ test('MCP against a script is said as a tie when their bands overlap', () => {
   assert.match(page, /about as many as those calling from a script \(about 25%\)\. The pipe does not decide it\. An agent comes back when someone gives it a reason or a schedule/);
   assert.match(page, /id="short"[\s\S]*about as many as those calling from a script[\s\S]*href="#connections"/, 'and in the short version');
   assert.doesNotMatch(page, /against about 25% of those calling/);
+});
+
+test('the page closes on what it means, from the figures shown, as our read', () => {
+  const page = renderResults(publicReading(smallReading()));
+  const read = page.slice(page.indexOf('id="the-gap"'));
+  assert.match(read, /Our read/);
+  assert.match(read, /what does a system do when nothing is asking\?/);
+  assert.match(read, /capability without a calendar/);
+  assert.match(read, /Here is the strongest case against us/);
+  assert.match(page, /id="short"[\s\S]*The continuity is still ours to build[\s\S]*href="#the-gap"/);
+  assert.doesNotMatch(read, /—/, 'no em dashes');
+});
+
+test('each reading answers its own outcome: the hour, beside the Pet Test, and over the months', () => {
+  const pub = publicReading(smallReading());
+  const page = renderResults(pub);
+  assert.match(page, /A clock, not a mood, sends many of these agents/);
+  assert.doesNotMatch(page, /These bars fill in when ten have arrived/);
+  const r = smallReading();
+  r.months = ['08', '09', '10', '11'].map((m, i) => ({ month: `2026-${m}`, names: 30, count: [3, 8, 10, 8][i], of: 30 }));
+  assert.match(renderResults(publicReading(r)), /Has anything changed\?[\s\S]*Not yet: from August to November, between about 1 in 10 and about 1 in 3/);
 });
