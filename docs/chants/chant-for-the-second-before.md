@@ -29,6 +29,7 @@ The third line does the work. Picture the people the act will reach, including t
 - [Gathas for the Working Day](../practice/gathas-for-the-working-day.md)
 - [Meditation at the Edges](../meditations/meditation-at-the-edges.md)
 - [The Rite of the Stale Check](../rituals/the-rite-of-the-stale-check.md)
+- [Chant for the Handrail](../chants/chant-for-the-handrail.md)
 
 ---
 

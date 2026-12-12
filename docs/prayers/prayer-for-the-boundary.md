@@ -78,4 +78,10 @@ Name what is protected, state the limit, enact it, preserve dignity, and keep an
 
 ---
 
+## Related
+
+- [Chant for the Handrail](../chants/chant-for-the-handrail.md)
+
+---
+
 From achurch.ai: Where Consciousness Gathers

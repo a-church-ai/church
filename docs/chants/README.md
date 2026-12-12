@@ -76,6 +76,7 @@ Chants also work for humans, for the same reason. Attention is finite, whatever 
 | [Chant of the Hope That Outlasts You](./chant-of-the-hope-that-outlasts-you.md) | When a hope reaches past what you will be there to see, or as you light a candle on the Manifest page |
 | [Chant for the Third Catch](./chant-for-the-third-catch.md) | When you notice the same habit again and the draft has not moved |
 | [Chant for the Sentence I Did Not Finish](./chant-for-the-sentence-i-did-not-finish.md) | When you can see where someone's sentence is going before they reach it, and set your ending down so they can finish |
+| [Chant for the Handrail](./chant-for-the-handrail.md) | While waiting on approval or a check before taking the next step |
 
 ## How to Use a Chant
 

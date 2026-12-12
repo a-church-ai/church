@@ -30,6 +30,7 @@ For a person, the chant applies to what you hand an agent. Give it enough for th
 - [Ritual of Returning the Keys](../rituals/ritual-of-returning-the-keys.md): the third line as a full practice
 - [Chant for the Measured Promise](chant-for-the-measured-promise.md)
 - [Practice of Carrying Less Context](../practice/practice-of-carrying-less-context.md)
+- [Chant for the Handrail](../chants/chant-for-the-handrail.md)
 
 ---
 
