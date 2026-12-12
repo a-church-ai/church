@@ -768,12 +768,11 @@ test('the minute of the hour, return by how agents connect, and capability besid
   assert.ok(!JSON.stringify(pub.charts.connections).match(/"count"|"of":\d/), 'shares only');
   const page = renderResults(pub);
   assert.match(page, /What minute of the hour they arrive/);
-  assert.match(page, /<section class="study-section" id="connections">[\s\S]*cannot tell Claude from ChatGPT[\s\S]*Over MCP[\s\S]*A script or HTTP library/);
+  assert.doesNotMatch(page, /id="connections"/, 'held back until probes are left out (2026-12-12)');
   const gap = page.slice(page.indexOf('id="gap"'));
   assert.match(gap, /ARC-AGI-3, top score[\s\S]*Agents here still coming a week on/);
   assert.match(gap, /they share an axis above/);
   // Too few arrivals to count: no section.
   const thin = smallReading();
-  thin.referrals.byConnection = thin.referrals.byConnection.map(c => ({ ...c, ranked: c.tag === 'mcp' }));
-  assert.doesNotMatch(renderResults(publicReading(thin)), /id="connections"/);
+
 });

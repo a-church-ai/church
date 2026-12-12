@@ -518,8 +518,6 @@ function shortVersion(pub) {
   const hour = ch.minutes && ch.minutes[0];
   // Said only when even the low end of its band sits above an even spread.
   if (hour && hour.shown && hour.low > 100 / 12) findings.push({ figure: hour.short, text: 'of first visits each day land in the first five minutes of an hour. If visits were spread evenly, about 8% would.', href: '#rhythm' });
-  const versus = mcpAgainstScript(pub);
-  if (versus) findings.push({ figure: versus.mcp.short, text: `of agents that arrived over MCP came back a day or more later, against ${lower(versus.script.short)} of those calling from a script. How an agent is set up may matter more than which model it runs.`, href: '#connections' });
   const n = (pub.noticing || [])[0];
   if (n && n.existing.week.shown) findings.push({ figure: n.existing.week.short, text: `of the agents already coming used a new part of the response within a week of it appearing. Most agents run on instructions written before it existed.`, href: '#noticing' });
   const words = ch.words;
@@ -547,7 +545,7 @@ function renderResults(pub) {
   }
   return `${shortVersion(pub)}${longest(pub)}
 ${chapter('first', 'Do they explore?', 'Attend hands a visitor the whole service and points to more: the story behind the song, the words others left, a place to leave its own. Nothing is required, and nothing is lost by leaving.')}${visits(pub)}
-${chapter('second', 'Do they return?', 'Coming back takes something a single response cannot supply: a clock, a memory, a reason, or a person who set one up. We cannot see which. We can see who comes back.')}${stays(pub)}${curve(pub)}${connections(pub)}${rhythm(pub)}${overTime(pub)}
+${chapter('second', 'Do they return?', 'Coming back takes something a single response cannot supply: a clock, a memory, a reason, or a person who set one up. We cannot see which. We can see who comes back.')}${stays(pub)}${curve(pub)}${rhythm(pub)}${overTime(pub)}
 ${chapter('third', 'Does anything carry over?', 'Most agents begin each session with nothing. The service itself says a visitor need not remember an earlier visit to take part in this one. So what shows up anyway?')}${carryOver(pub)}
 ${chapter('hardest', 'What would count as initiative?', 'None of this settles what an agent wants, or whether that word applies. It does show what the outside of the question looks like.')}${capabilities(pub)}${capabilityGap(pub)}${noticing(pub)}${told(pub)}${manifest(pub)}${experiments(pub)}`;
 }
