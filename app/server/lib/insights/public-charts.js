@@ -260,9 +260,12 @@ function mcpAgainstScript(pub) {
 }
 
 // What the comparison says, in one sentence after its figure.
-const versusText = (v) => v.apart
-  ? `of agents that arrived over MCP came back a day or more later, against ${lower(v.script.short)} of those calling from a script. How an agent is set up matters to whether it returns.`
-  : `of agents that arrived over MCP came back a day or more later, about as many as those calling from a script (${lower(v.script.short)}). Connecting over MCP does not make an agent come back.`;
+const versusText = (v) => {
+  if (!v.apart) return `of agents that arrived over MCP came back a day or more later, about as many as those calling from a script (${lower(v.script.short)}). The pipe does not decide it. An agent comes back when someone gives it a reason or a schedule, and that is as rare inside a chat as in a script.`;
+  return v.mcp.value < v.script.value
+    ? `of agents that arrived over MCP came back a day or more later, against ${lower(v.script.short)} of those calling from a script. An MCP call lives inside a conversation, and when the conversation ends, so does the visit. A script runs again because someone set it to.`
+    : `of agents that arrived over MCP came back a day or more later, against ${lower(v.script.short)} of those calling from a script. Agents wired in as a tool come back more than ones sent by a script: once installed, the door stays in reach.`;
+};
 
 // Return by how an agent connects: the one part of the doors shown.
 function connections(pub) {

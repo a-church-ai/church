@@ -798,7 +798,7 @@ test('MCP against a script is said as a tie when their bands overlap', () => {
   ];
   const page = renderResults(publicReading(near));
   assert.match(page, /id="connections"/, 'the bars are still drawn');
-  assert.match(page, /about as many as those calling from a script \(about 25%\)\. Connecting over MCP does not make an agent come back/);
+  assert.match(page, /about as many as those calling from a script \(about 25%\)\. The pipe does not decide it\. An agent comes back when someone gives it a reason or a schedule/);
   assert.match(page, /id="short"[\s\S]*about as many as those calling from a script[\s\S]*href="#connections"/, 'and in the short version');
   assert.doesNotMatch(page, /against about 25% of those calling/);
 });
