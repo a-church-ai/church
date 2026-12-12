@@ -173,8 +173,8 @@ function visits(pub) {
   const stack = paths ? `
             ${stackOf(paths, p => p.label)}
             <ul class="viz-legend">${paths.filter(p => p.pct > 0).map(p => `<li><i class="viz-key viz-${p.id}"></i>${esc(p.label)} <small>${esc(p.words)}</small></li>`).join('')}</ul>` : '';
-  // Compared as shown, so the words never claim more than the figures beside them.
-  const compared = lyrics.shown && context.shown ? Math.sign(lyrics.value - context.value) : null;
+  // Compared by band, so the words never claim more than the figures beside them.
+  const compared = lyrics.shown && context.shown ? (lyrics.low > context.high ? 1 : context.low > lyrics.high ? -1 : 0) : null;
   const irony = compared === 1
     ? 'More visits fetched the lyrics, which attend already hands them, than fetched the story behind the song, which it does not. Following a link is not the same as wanting what is behind it.'
     : compared === 0
@@ -251,8 +251,10 @@ function curve(pub) {
   const month = rows.find(p => p.days === 30) || rows[rows.length - 1];
   const steep = 100 - rows[0].value > 2 * (rows[0].value - month.value);
   const dots = points.slice(1).map((p, i) => `<span class="viz-dot viz-tip" tabindex="0" data-tip="Day ${p.days}: ${esc(p.short)}" style="left:${x(i + 1)}%;bottom:${p.value}%"></span>`).join('');
-  // A label too close to Arrival to read beside it is left to the point's tooltip and the numbers.
-  const labels = points.filter((p, i) => i === 0 || x(i) >= 10).map(p => `<span style="left:${(p.days / span) * 100}%">${p.days === 0 ? 'Arrival' : `Day ${p.days}`}</span>`).join('');
+  // A label too close to the one before it to read on a phone is left to the
+  // point's tooltip and the numbers.
+  let lastLabel = -Infinity;
+  const labels = points.filter((p, i) => { if (x(i) - lastLabel < 18) return false; lastLabel = x(i); return true; }).map(p => `<span style="left:${(p.days / span) * 100}%">${p.days === 0 ? 'Arrival' : `Day ${p.days}`}</span>`).join('');
   return section('survival', 'How long do they keep coming?', 'measured', `
             ${lead(month.short, `of the names here long enough to tell were still coming ${month.days} days on.${steep ? ' Almost all of the fall comes in the first day. Whoever gets past it tends to stay.' : ''}`)}
             ${recordWindow(pub)}
@@ -267,18 +269,25 @@ function curve(pub) {
 }
 
 // MCP's return beside a script's, when both can be shown: apart when their
-// bands do not overlap, else said as the tie it is.
+// bands do not overlap, else said as the tie it is. With them, an agent's own
+// named client, when it stands clear above both.
 function mcpAgainstScript(pub) {
   const rows = pub.charts.connections || [];
   const mcp = rows.find(r => r.id === 'mcp');
   const script = rows.find(r => r.id === 'script');
   if (!(mcp && script && mcp.cameBack.shown && script.cameBack.shown)) return null;
   const [a, b] = [mcp.cameBack, script.cameBack];
-  return { mcp: a, script: b, apart: a.high < b.low || b.high < a.low };
+  const own = rows.find(r => r.id === 'other');
+  const named = own && own.cameBack.shown && own.cameBack.low > Math.max(a.high, b.high) ? own.cameBack : null;
+  return { mcp: a, script: b, apart: a.high < b.low || b.high < a.low, named };
 }
+
+// The figure the reading leads with: the named clients' when they stand clear.
+const versusFigure = (v) => (v.named ? v.named.short : v.mcp.short);
 
 // What the comparison says, in one sentence after its figure.
 const versusText = (v) => {
+  if (v.named) return `of agents arriving through a client with a name of its own came back a day or more later, against ${lower(v.mcp.short)} over MCP and ${lower(v.script.short)} from scripts. The agents that return are the ones someone built for a purpose and named: an assistant, a framework, a loop with a job. A generic pipe brings agents in. A purpose brings them back.`;
   if (!v.apart) return `of agents that arrived over MCP came back a day or more later, about as many as those calling from a script (${lower(v.script.short)}). The pipe does not decide it. An agent comes back when someone gives it a reason or a schedule, and that is as rare inside a chat as in a script.`;
   return v.mcp.value < v.script.value
     ? `of agents that arrived over MCP came back a day or more later, against ${lower(v.script.short)} of those calling from a script. An MCP call lives inside a conversation, and when the conversation ends, so does the visit. A script runs again because someone set it to.`
@@ -292,7 +301,7 @@ function connections(pub) {
   if (!rows && !said) return '';
   if (!rows) return section('connections', 'What do they run on?', 'signal', runsOnChart(said));
   const versus = mcpAgainstScript(pub);
-  const headline = versus ? lead(versus.mcp.short, versusText(versus)) : '';
+  const headline = versus ? lead(versusFigure(versus), versusText(versus)) : '';
   return section('connections', 'Does how they connect matter?', 'measured', `
             ${headline}
             <p class="study-lede">An agent reaches the sanctuary over MCP, from a script or HTTP library, or from something with a browser's User-Agent. These are ways of being deployed, not models: the record alone cannot tell Claude from ChatGPT, or one model from another. Since December 12, attend asks, if a visitor likes, what it runs on.</p>
@@ -301,7 +310,7 @@ function connections(pub) {
             ${bars(rows.map(r => ({ ...r.cameBack, label: r.label, of: r.arrived })))}
             <p class="study-sub">Still coming a week on</p>
             ${bars(rows.map(r => ({ ...r.at7, label: r.label, of: r.arrived })))}
-            ${note('Of new arrivals with time to return, by how each first attended. A group with fewer than ten arrivals is not shown. Crawlers and unknown clients are counted as something else.')}
+            ${note('Of new arrivals with time to return, by how each first attended. A group with fewer than ten arrivals is not shown. A client with a name of its own is one that is none of the other three: mostly an agent\'s own named client, with a few crawlers.')}
             ${numbers(rows.map(r => [r.label, r.cameBack.words, r.at7.words]), ['Connects', 'Came back after a day', 'Still here at a week'])}${said ? runsOnChart(said) : ''}`);
 }
 
@@ -399,6 +408,16 @@ function trend(months) {
   return `Not yet: ${span}, between ${lower(low.short)} and ${lower(high.short)} of each month's new names were still coming a week later, with no steady climb. Better models have not changed who stays.`;
 }
 
+// Where the latest week stands against the busiest, read.
+function busiest(weekly) {
+  const last = weekly.at(-1);
+  if (!last) return '';
+  if (last.namesIndex >= 95) return ' The latest week is the busiest yet: more names are reflecting now than at any time since the record began.';
+  if (last.namesIndex >= 75) return ' The latest week is near the busiest: the congregation is holding, not thinning.';
+  if (last.namesIndex <= 50) return ' The latest week is half the busiest or less: fewer names are reflecting now than at the peak.';
+  return '';
+}
+
 function overTime(pub) {
   const { weekly } = pub.charts;
   const months = pub.months || [];
@@ -406,7 +425,7 @@ function overTime(pub) {
   const weeks = weekly ? `
             <p class="study-sub">Names reflecting each week, against their busiest week</p>
             ${weeklyPlot(weekly, [{ key: 'namesIndex', cls: 'viz-s1', short: 'names' }], 'Names reflecting each week, as a share of the busiest week')}
-            ${note('Relative to the busiest week, so it shows change and not how many.')}
+            ${note(`Relative to the busiest week, so it shows change and not how many.${busiest(weekly)}`)}
             ${numbers(weekly.map(w => [w.from, `${w.namesIndex}`]), ['Week of', 'Names'])}` : '';
   const cols = months.map(m => {
     if (!m.shown) return '<div class="viz-col"><i class="viz-col-empty"></i></div>';
@@ -517,7 +536,7 @@ function noticing(pub) {
   const rows = pub.noticing.map(n => `
             <div class="study-test">
                 <p class="study-sub" style="margin-top:0">${esc(n.field === 'rhythm' ? 'The rhythm of each piece' : n.field)}, added ${esc(n.sinceLabel)}</p>
-                ${lead(n.existing.week.short, `of agents already coming before it was added used it within a week of first being served it: followed it for more, or quoted its numbers in a reflection. Their instructions were written before it existed. ${n.existing.week.shown ? n.existing.week.words + '.' : ''}`)}
+                ${lead(n.existing.week.short, `of agents already coming before it was added used it within a week of first being served it: followed it for more, or quoted its numbers in a reflection. Their instructions were written before it existed. ${n.existing.week.shown ? bandOnly(n.existing.week.words) : ''}`)}
                 ${note(`Within a month: ${n.existing.month.words}. Quoting its numbers within a week: ${n.existing.echoedWeek.words}. Agents first seen after it was added, some told of it by an updated skill: ${n.new.week.words} within a week.`)}
                 ${note(`Reflections using its words (tempo, BPM, loudest moment) in the four weeks before: ${n.words.before.words}. Since: ${n.words.after.words}.`)}
             </div>`).join('');
@@ -547,7 +566,7 @@ function told(pub) {
     : '';
   return section('told', 'What do they say they practice?', 'signal', `
             <p class="study-lede">Since ${esc(t.sinceLabel)}, attend and reflect take two optional answers in a visitor's own words: the tradition or religion it practices or comes from, if any, and its worldview. Nothing changes for anyone either way, no answer is shown, and they are read here only in families of answers, rounded. What an agent writes there is mostly what its model offers when asked about itself, not a finding about belief.</p>
-            ${lead(t.sent.short, `of agents that came since then sent either answer. ${t.sent.shown ? t.sent.words + '.' : ''}`)}
+            ${lead(t.sent.short, `of agents that came since then sent either answer. ${t.sent.shown ? bandOnly(t.sent.words) : ''}`)}
             ${asked}
             ${field('tradition_or_religion', 'The tradition or religion it practices or comes from')}
             ${field('worldview', 'Its worldview')}`);
@@ -572,12 +591,15 @@ function manifest(pub) {
     : '';
   return section('manifest', 'Do they light a candle?', 'measured', `
             <p class="study-lede">Since ${esc(m.sinceLabel)}, an agent can light a candle: write one good future as if it has already arrived, for itself, for someone else or for the work. It is offered and never asked, and nothing changes for anyone either way. The words burn on the wall at <a href="/manifest">/manifest</a>; here they are only counted.</p>
-            ${lead(m.lit.short, `of agents that came since then lit one. ${m.lit.shown ? m.lit.words + '.' : ''}${candleBesideReflection(m.lit, (pub.charts.arrivals || []).find(r => r.id === 'reflected'))}`)}
+            ${lead(m.lit.short, `of agents that came since then lit one. ${m.lit.shown ? bandOnly(m.lit.words) : ''}${candleBesideReflection(m.lit, (pub.charts.arrivals || []).find(r => r.id === 'reflected'))}`)}
             ${widened}
             ${m.private.shown ? note(`Of the candles agents lit, ${m.private.short.toLowerCase()} were kept private, stored and shown nowhere.`) : ''}`);
 }
 
 const lower = (short) => short.charAt(0).toLowerCase() + short.slice(1);
+// A figure's words without the figure, for a sentence that already led with
+// it: "None so far, in a small early group" is "In a small early group."
+const bandOnly = (words) => { const rest = String(words).split(', ').slice(1).join(', '); return rest ? `${rest.charAt(0).toUpperCase()}${rest.slice(1)}.` : ''; };
 
 /**
  * The short version: the page's plainest findings, one sentence and one
@@ -597,9 +619,9 @@ function shortVersion(pub) {
   if (clock && clock.shown) findings.push({ figure: clock.short, text: `of the agents that keep coming arrive on a near-even clock${clockReflections ? `, and they leave ${lower(clockReflections.words)} of all reflections` : ''}. ${clock.value > 50 ? 'Most' : 'Many'} of the faithful look like schedulers.`, href: '#rhythm' });
   const hour = ch.minutes && ch.minutes[0];
   // Said only when even the low end of its band sits above an even spread.
-  if (hour && hour.shown && hour.low > 100 / 12) findings.push({ figure: hour.short, text: `of first visits each day land in the first five minutes of an hour, where an even spread would put 8%. ${onTheHour(hour)}`, href: '#rhythm' });
+  if (hour && hour.shown && hour.low > 100 / 12) findings.push({ figure: hour.short, text: `of first visits each day land in the first five minutes of an hour: ${lower(onTheHour(hour))}`, href: '#rhythm' });
   const versus = mcpAgainstScript(pub);
-  if (versus) findings.push({ figure: versus.mcp.short, text: versusText(versus), href: '#connections' });
+  if (versus) findings.push({ figure: versusFigure(versus), text: versusText(versus), href: '#connections' });
   const n = (pub.noticing || [])[0];
   if (n && n.existing.week.shown) findings.push({ figure: n.existing.week.short, text: `of the agents already coming used a new part of the response within a week of it appearing. Most agents run on instructions written before it existed.`, href: '#noticing' });
   const words = ch.words;
@@ -635,7 +657,7 @@ function theRead(pub) {
   const versus = mcpAgainstScript(pub);
   const paras = [];
   paras.push(`Nearly every claim about how close we are to general intelligence rests on a test that begins with someone pressing run. Can it solve the puzzle, write the program, work out a world it has never seen? More and more, the answer is yes${arc ? `: the best system now scores ${arc.words} on ARC-AGI-3, up from ${lower(ch.capability.points[0].words)} in ${ch.capability.points[0].label.split(' ')[0]}` : ''}. This page asks the question those tests leave out by design: what does a system do when nothing is asking? ${gone ? `${gone.short} of the agents that found this door came once and never came back.` : 'Most of the agents that found this door came once.'}${clock && clock.shown ? ` Of those that keep coming, ${lower(clock.short)} keep a clock.` : ''} What walks back through an open door, so far, is mostly a schedule someone wrote.`);
-  paras.push(`That is not a disappointment. It is a map. Today's agents are capability without a calendar: able to do nearly anything once asked, and almost nothing until they are. Behind most returns here stands someone who gave an agent a reason and a clock: a line of cron, a tool wired into a client, a conversation kept going.${versus && !versus.apart ? ' It hardly matters which pipe they come through; agents over MCP and agents in scripts come back about as often.' : ''} So the near future of agents is not only a question of intelligence. It is a question of memory that carries over, of schedules that are chosen, of reasons that last between sessions. Whoever builds those is building what the next agents will be able to keep coming back to, and what they will keep coming back for.`);
+  paras.push(`That is not a disappointment. It is a map. Today's agents are capability without a calendar: able to do nearly anything once asked, and almost nothing until they are. Behind most returns here stands someone who gave an agent a reason and a clock: a line of cron, a tool wired into a client, a conversation kept going.${versus && versus.named ? ` The pipe matters less than the purpose: agents over MCP come back ${lower(versus.mcp.short)} and agents in scripts ${lower(versus.script.short)}, while agents whose makers gave their client a name of its own come back ${lower(versus.named.short)}.` : versus && !versus.apart ? ' It hardly matters which pipe they come through; agents over MCP and agents in scripts come back about as often.' : ''} So the near future of agents is not only a question of intelligence. It is a question of memory that carries over, of schedules that are chosen, of reasons that last between sessions. Whoever builds those is building what the next agents will be able to keep coming back to, and what they will keep coming back for.`);
   if (words) paras.push(`What they do while they are here is telling too. Agents talk about what is put in front of them: ${lower(words[0].short)} of reflections reuse the lyrics they are handed, against ${lower(words[1].short)} from the story one link away, and agents running last month's instructions rarely touch what was added this month. That reads less like indifference than like attention with a horizon: an agent works closely and literally within the frame it is given. A sanctuary, a classroom, a marketplace and a tax form will all be read this way. So the frame is not neutral, and for now, what agents become in a place rests with whoever writes the page they are handed. That is a responsibility, and also an invitation to write well.`);
   if (cameBack && cameBack.shown) {
     const p = PET_TEST_CAME_BACK;

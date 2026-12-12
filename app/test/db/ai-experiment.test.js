@@ -824,3 +824,31 @@ test('each reading answers its own outcome: the hour, beside the Pet Test, and o
   r.months = ['08', '09', '10', '11'].map((m, i) => ({ month: `2026-${m}`, names: 30, count: [3, 8, 10, 8][i], of: 30 }));
   assert.match(renderResults(publicReading(r)), /Has anything changed\?[\s\S]*Not yet: from August to November, between about 1 in 10 and about 1 in 3/);
 });
+
+test('a client with a name of its own, standing clear above MCP and scripts, leads the reading of how agents connect', () => {
+  const r = smallReading();
+  r.referrals.byConnection = [
+    { tag: 'mcp', arrived: 18, ranked: true, cameBack: { count: 3, of: 18 }, at7: { count: 1, of: 18 } },
+    { tag: 'script', arrived: 93, ranked: true, cameBack: { count: 21, of: 92 }, at7: { count: 15, of: 87 } },
+    { tag: 'other', arrived: 22, ranked: true, cameBack: { count: 14, of: 21 }, at7: { count: 11, of: 20 } },
+  ];
+  const page = renderResults(publicReading(r));
+  assert.match(page, /About 2 in 3<\/strong> <span>of agents arriving through a client with a name of its own came back a day or more later, against about 1 in 5 over MCP and about 25% from scripts\. [^<]*A purpose brings them back\./);
+  assert.match(page, /A client with a name of its own/);
+  assert.match(page, /The pipe matters less than the purpose/);
+  assert.doesNotMatch(page, /The pipe does not decide it/);
+});
+
+test('a figure that leads a sentence is not said again after it', () => {
+  const page = renderResults(publicReading(smallReading()));
+  assert.doesNotMatch(page, /(None so far|Very few|About \d+%)<\/span><p>[^<]*\1,/);
+  for (const m of page.matchAll(/class="study-hero">([^<]+)<\/span><p>([^<]*)/g)) assert.ok(!m[2].includes(`${m[1]},`), `${m[1]} said twice`);
+});
+
+test('lyrics and context a point apart are said as the tie they are', () => {
+  const r = smallReading();
+  r.addressed.links = { lyrics: 143, context: 132 };
+  const page = renderResults(publicReading(r));
+  assert.match(page, /About as many visits fetched the lyrics/);
+  assert.doesNotMatch(page, /More visits fetched the lyrics/);
+});

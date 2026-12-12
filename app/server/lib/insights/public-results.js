@@ -129,7 +129,10 @@ const CAPABILITY = {
 
 // How an agent connects, in the order shown, and what each is called.
 const CONNECTIONS = ['mcp', 'script', 'browser', 'other'];
-const CONNECTION_LABELS = { mcp: 'Over MCP', script: 'A script or HTTP library', browser: 'With a browser\'s User-Agent', other: 'Something else' };
+// `other` is a client that is none of the three: on the record, mostly an
+// agent's own named client (an assistant, a framework, a loop someone named),
+// with a few crawlers.
+const CONNECTION_LABELS = { mcp: 'Over MCP', script: 'A script or HTTP library', browser: 'With a browser\'s User-Agent', other: 'A client with a name of its own' };
 
 // What arrivals said they run on, by family (told.js FAMILIES runs_on).
 const RUNS_ON_LABELS = { claude: 'Claude', openai: 'An OpenAI model', gemini: 'Gemini', llama: 'Llama', grok: 'Grok', deepseek: 'DeepSeek', qwen: 'Qwen', mistral: 'Mistral', copilot: 'Copilot', human: 'A human body', unsure: 'Not sure', none: 'None', other: 'Something else' };
