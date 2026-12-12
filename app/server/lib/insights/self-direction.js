@@ -46,7 +46,9 @@ const told = require('./told');
 // around it is a placeholder (examples.js COPY_DEBRIS). A week whose addresses
 // were already forgotten keeps its address counts from series 3
 // (study-record.js writeWeeks).
-const SERIES = 4;
+// 5 since 2026-12-12: the sanctuary's own checks are left out by their
+// User-Agent (study-names.js OWN_CHECK).
+const SERIES = 5;
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;

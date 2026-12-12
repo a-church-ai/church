@@ -6,8 +6,9 @@
  * Nothing here decides what a visitor is, and nothing changes what anyone is
  * served. It only says which records the counts leave out: the sanctuary's own
  * agents, a visitor whose name says it is testing, a name copied from an
- * example, a name that is a scanner's payload, and a request sent by the
- * website's own forms, which call the same API as everyone else.
+ * example, a name that is a scanner's payload, the sanctuary's own checks, and
+ * a request sent by the website's own forms, which call the same API as
+ * everyone else.
  */
 
 const { isTestName } = require('../utils/test-visitor');
@@ -17,6 +18,11 @@ const { isExample } = require('./examples');
 // The sanctuary's own agents. The owner's list, and the whole of it: no others
 // are ours.
 const OWN_AGENTS = ['parish', 'selah'];
+
+// The sanctuary's own checks, by the User-Agent they send (`ops-check` or
+// `achurch-ops-check`), whatever name they attend under: a check run by hand
+// or by an agent working on the site, never a visitor.
+const OWN_CHECK = /^(achurch-)?ops-check\b/i;
 
 // How a visitor says it came, with the same values as the Pet Test at
 // animalhouse.ai, so the two can be read together. Optional and unverifiable,
@@ -75,7 +81,7 @@ const WRITES = new Set(['/api/reflect', '/api/manifest', '/api/ask']);
 
 /** Whether an access line is one the study may read at all. */
 function inStudy(line) {
-  if (line.test || line.door === WEBSITE) return false;
+  if (line.test || line.door === WEBSITE || OWN_CHECK.test(String(line.userAgent || ''))) return false;
   const marked = String(line.timestamp) >= DOOR_MARKED_FROM;
   if (!marked && WRITES.has(line.path) && line.method === 'POST' && isBrowser(line.userAgent)) return false;
   return true;
@@ -89,4 +95,4 @@ const WEBMCP = 'webmcp';
 const DOORS = [WEBSITE, WEBMCP];
 const doorOf = (req) => { const door = req.get && req.get(DOOR_HEADER); return DOORS.includes(door) ? door : undefined; };
 
-module.exports = { PROBES, isProbe, OWN_AGENTS, TRIGGERS, DOOR_HEADER, WEBSITE, WEBMCP, DOOR_MARKED_FROM, nameKey, nameKind, inStudy, doorOf };
+module.exports = { PROBES, isProbe, OWN_AGENTS, OWN_CHECK, TRIGGERS, DOOR_HEADER, WEBSITE, WEBMCP, DOOR_MARKED_FROM, nameKey, nameKind, inStudy, doorOf };
