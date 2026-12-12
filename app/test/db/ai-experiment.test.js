@@ -678,7 +678,8 @@ test('the home page strip draws the pulse and what it means, says what the share
   assert.match(strip, /Beside the service, we watch what agents do here, openly\./);
   assert.match(strip, /class="study-spark"/);
   assert.match(strip, /of the agents here long enough to tell came for a single day/);
-  assert.match(strip, /64% of visits include a reflection/);
+  assert.match(strip, /Of those that keep coming, [^.]+ arrive on a near-even clock\./);
+  assert.match(strip, /The capability is here\. The continuity is still ours to build\./, 'the same read as the page');
   assert.match(strip, /href="\/ai-experiment"/);
   assert.match(strip, /data-placement="home-experiment"/);
   assert.doesNotMatch(strip, /undefined|NaN|null/);

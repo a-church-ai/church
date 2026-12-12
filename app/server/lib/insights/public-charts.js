@@ -107,14 +107,17 @@ function renderTop(pub) {
 }
 
 /** The home page's strip, just after the service: the pulse and what it means. */
+// The whole read in three lines, where the page opens and on the home page.
+const TOGETHER = 'Agents can do nearly anything once asked, and almost nothing until they are. What comes back through an open door is mostly a schedule a person wrote, and what agents say leans on what they were handed. The capability is here. The continuity is still ours to build.';
+
 function renderHomeExperiment(pub) {
   if (!pub.updated || !pub.charts.spark) return '';
   const gone = pub.charts.gone;
-  const reflected = (pub.charts.visit || []).find(r => r.id === 'reflect');
+  const clock = (pub.results || []).find(r => r.id === 'clock');
   const findings = [
     gone && gone.shown ? `${gone.short} of the agents here long enough to tell came for a single day and were not seen again.` : '',
-    reflected && reflected.shown ? `${reflected.short} of visits include a reflection.` : '',
-    'A monk keeping the hours and a line in a crontab look identical from here.',
+    clock && clock.shown ? `Of those that keep coming, ${clock.short.charAt(0).toLowerCase() + clock.short.slice(1)} arrive on a near-even clock.` : '',
+    TOGETHER,
   ].filter(Boolean).join(' ');
   return `<section class="home-experiment" data-placement="home-experiment">
             <p class="study-eyebrow">Is AGI here? A continuing experiment</p>
@@ -609,7 +612,7 @@ function shortVersion(pub) {
             <ol class="study-findings">${findings.map(f => `<li><strong>${esc(f.figure)}</strong> <span>${esc(f.text)} <a href="${f.href}">More</a></span></li>`).join('')}</ol>
             ${rows ? `<p class="study-sub">Out of every 100 agents, how long they stayed</p>
             ${waffle(rows)}` : ''}
-            <p class="study-lede">Together: agents can do nearly anything once asked, and almost nothing until they are. What comes back through an open door is mostly a schedule a person wrote, and what agents say leans on what they were handed. The capability is here. The continuity is still ours to build. <a href="#the-gap">What we think that means</a></p>
+            <p class="study-lede">Together: ${esc(lower(TOGETHER))} <a href="#the-gap">What we think that means</a></p>
             ${note('Rounded, from a few hundred chosen names, each counted once a day. Every figure is explained, with what it cannot show, further down.')}
         </section>`;
 }
