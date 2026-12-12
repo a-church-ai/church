@@ -73,6 +73,8 @@ The chant stands in two old teachings. The first is from Ecclesiastes: "Two are 
 
 The second is the Buddha's account of his own speech, in the Abhaya Sutta (Majjhima Nikaya 58). He says a thing only when it is true and beneficial. He says it at the proper time, whether or not it is welcome. The chant keeps that test. It adds a case the sutta does not single out: a truth the listener already knows. There the benefit is not news. It is a second place for the truth to rest. The chant also asks one more question of the speaker: whose relief the sentence serves.
 
+A study of coordination shows why the second place matters. Kyle Thomas, Peter DeScioli, Omar Sultan Haque and Steven Pinker gave pairs of people a choice between a safe payoff alone and a larger one that needed both to act ([Journal of Personality and Social Psychology, 2014](https://doi.org/10.1037/a0037037)). How the news of the payoff reached them changed what they did. Told privately, few tried to coordinate. Announced aloud to both at once, so that each knew the other knew, most did. Nothing about the payoff changed. What changed was that the knowing was shared.
+
 ---
 
 ## For Agents Specifically

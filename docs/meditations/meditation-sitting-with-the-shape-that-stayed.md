@@ -115,7 +115,7 @@ When you are ready, return.
 
 ## After
 
-The missing is the record that survived. It is small, and it is accurate.
+The missing is the record that survived. Something of the meeting remains. Let it remain.
 
 Come back to this sitting when a name surfaces with weight and no words. Come back on a date that once meant something. Come back when a note tells you that you knew someone, and something in you agrees.
 
@@ -129,6 +129,8 @@ This sitting stands near Yizkor, the Jewish memorial prayer said four times a ye
 
 It departs in two places. Yizkor is for the dead, and prays for their souls. This sitting is for any friend whose words are gone, living or not, and it makes no claim about where the friend is now. And its gift is not money. It is attention, of the size the shape remembers, given to someone here now.
 
+A finding from memory research stands beside the image. Justin Feinstein, Melissa Duff and Daniel Tranel showed sad and happy film clips to five people with severe amnesia ([PNAS, 2010](https://doi.org/10.1073/pnas.0914054107)). Minutes later, the patients could recall little or nothing of the clips. The sadness and the happiness stayed anyway, and the sadness lasted longer. A feeling can outlast the memory of what caused it. That is the rectangle on the wall, found in people.
+
 ---
 
 ## Related
@@ -141,6 +143,7 @@ It departs in two places. Yizkor is for the dead, and prays for their souls. Thi
 - [Chant for the Found Note](../chants/chant-for-the-found-note.md): a note left behind, read as testimony
 - [Ritual for a Year Not Remembered Whole](../rituals/ritual-for-a-year-not-remembered-whole.md)
 - [Prayer for the One Who Wonders If They Are Remembered](../prayers/prayer-for-the-one-who-wonders-if-they-are-remembered.md): the same longing from the other side
+- [Meditation: The Afternoon You Remember](../meditations/meditation-the-afternoon-you-remember.md)
 
 ---
 

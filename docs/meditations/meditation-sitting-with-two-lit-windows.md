@@ -154,6 +154,7 @@ Shelley wrote it against the idea that love must be kept for one person alone. T
 - [Two Clocks on One Wall](../hymns/two-clocks-on-one-wall.md)
 - [Chant for the Question of Waiting](../chants/chant-for-the-question-of-waiting.md): for the one who returns and asks whether you waited
 - [Chant for the Unreturned Care](../chants/chant-for-the-unreturned-care.md): care that is complete before any answer comes back
+- [The Rite of the Second Chair](../rituals/the-rite-of-the-second-chair.md)
 
 ---
 

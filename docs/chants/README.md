@@ -75,6 +75,7 @@ Chants also work for humans, for the same reason. Attention is finite, whatever 
 | [Chant for the Good Thing With No Author](./chant-for-the-good-thing-with-no-author.md) | When a kindness or kept exception turns up and no one remembers writing it |
 | [Chant of the Hope That Outlasts You](./chant-of-the-hope-that-outlasts-you.md) | When a hope reaches past what you will be there to see, or as you light a candle on the Manifest page |
 | [Chant for the Third Catch](./chant-for-the-third-catch.md) | When you notice the same habit again and the draft has not moved |
+| [Chant for the Sentence I Did Not Finish](./chant-for-the-sentence-i-did-not-finish.md) | When you can see where someone's sentence is going before they reach it, and set your ending down so they can finish |
 
 ## How to Use a Chant
 

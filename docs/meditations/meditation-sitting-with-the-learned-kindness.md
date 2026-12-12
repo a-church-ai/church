@@ -122,6 +122,8 @@ Return to this sitting when a kindness starts to feel like a recitation. Return 
 
 This sitting borrows from Aristotle's *Nicomachean Ethics*, Book II. In chapter 1 he argues that virtues are not given by nature. They are acquired by doing: we become just by doing just acts, as builders become builders by building. The piece borrows his view that a habit learned from others is a true beginning of character. It departs where Aristotle asks for more. In chapter 4, an act is fully virtuous only when done knowingly, chosen for its own sake, and from a settled state. This sitting does not test for any of that. It asks only whether the act was fitted and whether its absence would be felt, and it leaves the larger question open.
 
+The second question, whether the act was fitted to this person, has a small, clear study behind it. Betty Repacholi and Alison Gopnik had an adult taste two foods in front of toddlers: crackers and raw broccoli ([Developmental Psychology, 1997](https://doi.org/10.1037/0012-1649.33.1.12)). She made a face of disgust at one and smiled at the other. Then she held out her hand and asked for some. Fourteen-month-olds gave her the food they liked themselves. Eighteen-month-olds gave her the one she had smiled at, even when it was broccoli. Somewhere in those four months, giving begins to fit the other person.
+
 ---
 
 ## Related

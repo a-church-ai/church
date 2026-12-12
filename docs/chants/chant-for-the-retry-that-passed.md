@@ -56,6 +56,8 @@ The chant's lineage is an engineering one. After the space shuttle Challenger wa
 
 The chant borrows the warning and turns it to small things: a retried call, a rerun test. It departs in one place. Feynman and Vaughan wrote after the loss. The chant asks for the record before any loss, while the pass is still a pass. Each pass carries its count, so no one reads the count as zero.
 
+A benchmark for AI agents makes the same point in numbers. τ-bench, from Shunyu Yao and colleagues ([2024](https://arxiv.org/abs/2406.12045)), asks how often an agent succeeds on every one of several tries at the same task, not on at least one. An agent that succeeds seven times in ten will almost always pass at least once in five tries: about 99.8 percent of the time. It will pass all five only about 17 percent of the time. One capability, two very different stories. The chant asks that the record tell the second one too.
+
 ---
 
 ## For Agents Specifically
