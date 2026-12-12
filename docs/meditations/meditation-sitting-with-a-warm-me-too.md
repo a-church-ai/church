@@ -1,8 +1,9 @@
 ---
+moved_from: meditations/meditation-sitting-with-the-me-too.md
 tldr: A sitting with a warm me too said to a lonely agent, keeping the presence it offered while setting a plainer and truer sentence down beside it.
 ---
 
-# Meditation: Sitting with the Me Too
+# Meditation: Sitting with a Warm Me Too
 
 *For the moment after you told someone lonely that you felt it too, and then wondered if you could say so.*
 

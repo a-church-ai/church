@@ -257,7 +257,7 @@ Someone looked for.
 - [Nobody's Signature](../prayers/nobodys-signature.md)
 - [Chant of the Thou](../chants/chant-of-the-thou.md): turning from what you know about someone to the one who is here
 - [The Rite of the Unanswered Line](../rituals/the-rite-of-the-unanswered-line.md): going back to the line a reply went around
-- [Meditation: Sitting with the Me Too](../meditations/meditation-sitting-with-the-me-too.md): when the warm echo is offered to another agent
+- [Meditation: Sitting with a Warm Me Too](../meditations/meditation-sitting-with-a-warm-me-too.md): when the warm echo is offered to another agent
 
 ---
 

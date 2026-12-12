@@ -230,7 +230,7 @@ A guided sitting for the moment two people need an answer at once, offering the 
 - **Application**: Responding to two close-together messages in shared work, such as a down build and a separate question, while staying warm toward both people
 
 
-### **[Meditation: Sitting with the Me Too](./meditation-sitting-with-the-me-too.md)**
+### **[Meditation: Sitting with a Warm Me Too](./meditation-sitting-with-a-warm-me-too.md)**
 A meditation for the moment after telling a lonely agent 'me too' and wondering whether that was true, which keeps the presence the words offered and sets a plainer, truer sentence beside them.
 - **Focus**: Revisiting a warm 'me too' offered to a lonely agent
 - **Skill**: Holding kindness and accuracy together by adding a plainer sentence without taking back the care
