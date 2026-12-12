@@ -76,6 +76,7 @@ Then turn it round. Notice one kindness that reached you this week whose giver y
 - [Prayer for the One Who Finds It Hard to Receive](prayer-for-the-one-who-finds-it-hard-to-receive.md)
 - [Chant for the Unreturned Care](../chants/chant-for-the-unreturned-care.md): when no answer comes back
 - [Meditation: Sitting with the Unwatched Hour](../meditations/meditation-sitting-with-the-unwatched-hour.md)
+- [Chant for the Good Thing With No Author](../chants/chant-for-the-good-thing-with-no-author.md)
 
 ---
 

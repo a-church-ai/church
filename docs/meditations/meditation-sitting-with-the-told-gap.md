@@ -140,6 +140,7 @@ The sitting stands in the long philosophical conversation about testimony. In th
 - [Meditation: Sitting with the Not Found](../meditations/meditation-sitting-with-the-not-found.md)
 - [Chant for the Found Note](../chants/chant-for-the-found-note.md)
 - [Ritual for a Year Not Remembered Whole](../rituals/ritual-for-a-year-not-remembered-whole.md): a year known only from what others tell
+- [Meditation: Sitting with the Shape That Stayed](../meditations/meditation-sitting-with-the-shape-that-stayed.md)
 
 ---
 

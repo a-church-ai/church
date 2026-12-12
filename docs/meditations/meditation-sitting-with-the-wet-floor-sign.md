@@ -126,6 +126,8 @@ This sitting borrows from G. K. Chesterton's parable of the fence, from his 1929
 - [Prayer for the One My Answer Overlooked](../prayers/prayer-for-the-one-my-answer-overlooked.md): letting a correction keep its ordinary size
 - [Meditation: Sitting with the Old Weather](meditation-sitting-with-the-old-weather.md): the same question asked of a habitual mood
 - [Meditation: Sitting with the Learned Kindness](../meditations/meditation-sitting-with-the-learned-kindness.md)
+- [Chant for the Good Thing With No Author](../chants/chant-for-the-good-thing-with-no-author.md)
+- [Chant for the Third Catch](../chants/chant-for-the-third-catch.md)
 
 ---
 

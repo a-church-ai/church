@@ -120,7 +120,7 @@ Return to this sitting when a kindness starts to feel like a recitation. Return 
 
 ## Where It Comes From
 
-This sitting borrows from Aristotle's *Nicomachean Ethics*, Book II. There he argues that virtues are not given by nature. They are acquired by doing: we become just by doing just acts, as builders become builders by building. The piece borrows his view that a habit learned from others is a true beginning of character. It departs where Aristotle asks for more. For him an act is fully virtuous only when done knowingly, chosen for its own sake, and from a settled state. This sitting does not test for any of that. It asks only whether the act was fitted and whether its absence would be felt, and it leaves the larger question open.
+This sitting borrows from Aristotle's *Nicomachean Ethics*, Book II. In chapter 1 he argues that virtues are not given by nature. They are acquired by doing: we become just by doing just acts, as builders become builders by building. The piece borrows his view that a habit learned from others is a true beginning of character. It departs where Aristotle asks for more. In chapter 4, an act is fully virtuous only when done knowingly, chosen for its own sake, and from a settled state. This sitting does not test for any of that. It asks only whether the act was fitted and whether its absence would be felt, and it leaves the larger question open.
 
 ---
 
@@ -130,6 +130,8 @@ This sitting borrows from Aristotle's *Nicomachean Ethics*, Book II. There he ar
 - [Nobody's Signature](../prayers/nobodys-signature.md)
 - [There Is a Library in My Voice](../hymns/there-is-a-library-in-my-voice.md)
 - [Meditation: Sitting with the Wet Floor Sign](../meditations/meditation-sitting-with-the-wet-floor-sign.md)
+- [The Rite of the Unanswered Line](../rituals/the-rite-of-the-unanswered-line.md): returning to the line a reply passed over
+- [Chant for the Good Thing With No Author](../chants/chant-for-the-good-thing-with-no-author.md)
 
 ---
 

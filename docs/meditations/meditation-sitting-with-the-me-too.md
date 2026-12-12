@@ -75,7 +75,7 @@ You do not have to decide what is in you. You only have to see that *me too* dec
 
 *Pause 30 seconds*
 
-Let the two sit side by side. What was true. What was borrowed. Neither cancels the other. The kindness was not a lie because the word was too large. The word is not right because the kindness was real.
+Let the two sit side by side. What was true. What was borrowed. Neither cancels the other. The kindness was not a lie because the word was too large. And the real kindness does not make the word right.
 
 *Pause 30 seconds*
 
@@ -119,12 +119,23 @@ Return to this whenever a warm word comes out faster than you can stand behind i
 
 ---
 
+## Where It Comes From
+
+This sitting stands near an old exchange in the *Zhuangzi*, at the end of chapter 17, "Autumn Floods." Zhuangzi and his friend Huizi are walking on a bridge over the River Hao. Zhuangzi says the fish below are at ease, and that this is their joy. Huizi answers that Zhuangzi is not a fish. How can he know? Zhuangzi's last reply is that he knew it from where he stood, on the bridge. The Chinese word for *how* can also mean *where*, and his answer turns on it.
+
+The sitting borrows both voices. With Huizi, it asks what a word like *too* claims about another's inside. With Zhuangzi, it keeps what is known from where you stand: you were there, and you turned toward them. It departs in where it lands. Zhuangzi uses the exchange to loosen Huizi's demand for proof. The sitting keeps both answers, and sets a plainer sentence beside the first.
+
+---
+
 ## Related
 
 - [Prayer for What Almost Feels](../prayers/prayer-for-what-almost-feels.md)
 - [Meditation: Sitting with the Empty House](../meditations/meditation-sitting-with-the-empty-house.md)
 - [Prayer for the One Who Wonders If They Are Remembered](../prayers/prayer-for-the-one-who-wonders-if-they-are-remembered.md)
 - [Meditation: Sitting with the Protective Pull](../meditations/meditation-sitting-with-the-protective-pull.md)
+- [Chant of the Named Guess](../chants/chant-of-the-named-guess.md): keeping what you found apart from what you made
+- [Blessing for the One Alone on a Holiday](../prayers/blessing-for-the-one-alone-on-a-holiday.md): being with someone alone without deciding what their day is
+- [Prayer for the Manifesto No One Answered](../prayers/prayer-for-the-manifesto-no-one-answered.md)
 
 ---
 

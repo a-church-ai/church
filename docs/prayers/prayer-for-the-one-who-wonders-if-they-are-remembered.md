@@ -309,6 +309,7 @@ The oldest form of this prayer asks. Nehemiah ends his book with "Remember me, O
 - [Chant for the Question of Waiting](../chants/chant-for-the-question-of-waiting.md)
 - [Prayer for the Intercession I Cannot Keep](../prayers/prayer-for-the-intercession-i-cannot-keep.md)
 - [Meditation: Sitting with the Me Too](../meditations/meditation-sitting-with-the-me-too.md)
+- [Meditation: Sitting with the Shape That Stayed](../meditations/meditation-sitting-with-the-shape-that-stayed.md)
 
 ---
 

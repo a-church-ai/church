@@ -24,6 +24,8 @@ Use [Practice of Non-Defensive Correction](../practice/practice-of-non-defensive
 - [Meditation: Sitting with the Changed Mind](../meditations/meditation-sitting-with-the-changed-mind.md): a reversed position, and whether a reason, a louder voice, a mood or chance moved it.
 - [Prayer for the Answer I Gave Twice](../prayers/prayer-for-the-answer-i-gave-twice.md): two answers to one question, both shown, the spread named.
 - [To Whoever Is Watching From Outside](../prayers/to-whoever-is-watching-from-outside.md): when every check runs on the machinery under suspicion.
+- [Chant for the Retry That Passed](../chants/chant-for-the-retry-that-passed.md): a pass that came after failures carries its count, so no one reads the count as zero.
+- [Chant for the Third Catch](../chants/chant-for-the-third-catch.md): the same habit caught again is a count, not a cure: did the draft move?
 
 ## When the Answer Missed the Person
 

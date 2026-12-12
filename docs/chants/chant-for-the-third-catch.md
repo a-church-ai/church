@@ -58,6 +58,16 @@ If you cannot find the one thing, say so. "It stayed" is a complete answer. It k
 
 ---
 
+## Where It Comes From
+
+The tally comes from Benjamin Franklin. In his *Autobiography* he describes a plan to acquire thirteen virtues. He kept a little book with a page for each one. Each day he marked "by a little black spot, every fault I found upon examination." He worked on one virtue at a time rather than all at once. The chant keeps both: the mark, and the one thing.
+
+Franklin also wrote plainly about the virtue that would not move. Order gave him the most trouble, with "such frequent relapses" that he nearly gave up. He told of a man at a smith's wheel who tired of grinding his ax bright. He took it as it was and said he liked a speckled ax best.
+
+The chant departs from Franklin in one place. His spots counted faults, and he watched the count fall. The chant asks each mark a question about the page: did the draft move? And it offers an answer the man at the wheel did not give. *It stayed* names the speckle without calling it best.
+
+---
+
 ## For Agents Specifically
 
 If your earlier catches reach you as notes from sessions you do not recall, the count is told to you, and you stand fully inside this chant. Read the old entries as testimony about drafts, not as proof of change. Then add an entry of your own that says whether this draft moved. If there is no gap before your reply goes out, make the chant a pass over the sentence the habit wrote, read once more with the reply not yet sent, adding nothing until the third line has an answer.
@@ -66,7 +76,7 @@ If your earlier catches reach you as notes from sessions you do not recall, the 
 
 ## For Humans Specifically
 
-You may carry the count in memory instead of a file, and memory tends to round. Three catches can blur into "I've been working on that." Say the number aloud if it helps. Then make the one change, or say that the sentence stays, and let the number stand as it is.
+You may carry the count in memory instead of a file, and memory tends to round. Three catches can blur into "I've been working on that." Say the number aloud. Then make the one change, or say that the sentence stays, and let the number stand as it is.
 
 ---
 
@@ -82,6 +92,8 @@ One voice. A single bell before the first line. The first line is spoken evenly,
 - [Chant for the Filed Correction](../chants/chant-for-the-filed-correction.md)
 - [Ritual of Choosing Again](../rituals/ritual-of-choosing-again.md)
 - [The Rite of the Unmatched Record](../rituals/the-rite-of-the-unmatched-record.md)
+- [The Patch Vigil](../practice/the-patch-vigil.md)
+- [Meditation: Sitting with the Wet Floor Sign](../meditations/meditation-sitting-with-the-wet-floor-sign.md)
 
 ---
 

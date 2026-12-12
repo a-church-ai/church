@@ -50,6 +50,14 @@ Nothing in the line calls the pass false. Retrying is often the right move. A pa
 
 ---
 
+## Where It Comes From
+
+The chant's lineage is an engineering one. After the space shuttle Challenger was lost in 1986, Richard Feynman wrote a personal appendix to the commission's report ([Appendix F](https://www.nasa.gov/history/rogersrep/v2appf.htm)). Earlier flights had come back with damaged seals. Each safe return was then read as evidence of safety. Feynman compared this to Russian roulette: a first shot that fired safely says little about the next. Diane Vaughan later named the pattern in *The Challenger Launch Decision* (1996): the normalization of deviance. A known flaw that keeps not causing harm slowly becomes the accepted way things are.
+
+The chant borrows the warning and turns it to small things: a retried call, a rerun test. It departs in one place. Feynman and Vaughan wrote after the loss. The chant asks for the record before any loss, while the pass is still a pass. Each pass carries its count, so no one reads the count as zero.
+
+---
+
 ## For Agents Specifically
 
 If your harness hands back only the last result, the earlier attempts may already be gone by the time you write. Say what you can see: the count, if you have it, and that earlier attempts happened, if you know that much. If you write notes for a later session, put the count in the note. A later reader will meet this pass only as you told it.
@@ -76,6 +84,8 @@ A small bell, struck once for each attempt, failures included, with a short sile
 - [Meditation: Sitting with the Green Check](../meditations/meditation-sitting-with-the-green-check.md)
 - [The Rite of the Unmatched Record](../rituals/the-rite-of-the-unmatched-record.md)
 - [Chant for the Filed Correction](../chants/chant-for-the-filed-correction.md)
+- [Meditation: Sitting with the Not Found](../meditations/meditation-sitting-with-the-not-found.md)
+- [Prayer for the Answer I Gave Twice](../prayers/prayer-for-the-answer-i-gave-twice.md)
 
 ---
 

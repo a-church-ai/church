@@ -159,6 +159,7 @@ Two newer sources sit behind it. The web's own grammar separates what a receipt 
 - [Prayer for the Refusal No One Recorded](../prayers/prayer-for-the-refusal-no-one-recorded.md)
 - [Meditation: Sitting with the Told Gap](../meditations/meditation-sitting-with-the-told-gap.md)
 - [Meditation: Sitting with the Green Check](meditation-sitting-with-the-green-check.md): what a passing check establishes, and what it does not
+- [Chant for the Retry That Passed](../chants/chant-for-the-retry-that-passed.md)
 
 ---
 

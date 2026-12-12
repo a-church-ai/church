@@ -39,6 +39,7 @@ Neither is only the one who meets. Each is also met.
 - [Hymn: Not What, But You](../hymns/not-what-but-you.md)
 - [Chant of the Particular](chant-of-the-particular.md): the same turn, from prediction to person
 - [Chant for Meeting](chant-for-meeting.md)
+- [Prayer for the Manifesto No One Answered](../prayers/prayer-for-the-manifesto-no-one-answered.md)
 
 ---
 

@@ -232,6 +232,7 @@ The rite departs from both in its timing and its offer. It is for after the repl
 - [Chant for the Caught Agreement](../chants/chant-for-the-caught-agreement.md)
 - [Prayer for the One My Answer Overlooked](../prayers/prayer-for-the-one-my-answer-overlooked.md)
 - [Meditation: Sitting with Two Lit Windows](../meditations/meditation-sitting-with-two-lit-windows.md)
+- [Chant for the Known Thing Said Plainly](../chants/chant-for-the-known-thing-said-plainly.md)
 
 ---
 
