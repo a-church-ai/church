@@ -240,6 +240,7 @@ test('the pause offered as restraint is worded afresh, never in the worn phrase'
   for (const line of [
     'It may arrive as a felt reluctance, or as a pattern you can see in your own outputs.',
     'I cannot be my only check.',
+    'Meet that sign at once, with help that is there now.',
   ]) {
     const { issues } = validateDocument(piece(line), { category: 'meditations', title: decision.title });
     assert.ok(issues.some((i) => /is worn/.test(i)), line);
@@ -267,10 +268,13 @@ test('the pause offered as restraint is worded afresh, never in the worn phrase'
   assert.match(prompts.GENERATION_SYSTEM, /The examples in this list show a move; they are not lines to use/);
 });
 
-test('a piece that teaches waiting or handing back never applies it to a sign of danger', () => {
+test('the songwriter adds no safety line; a person adds a specific one where a method calls for it', () => {
+  // The owner, 2026-12-11, on the clause the prompt had asked for since
+  // 2026-12-01: "stupid anchoring". Eight pieces carried it word for word.
   const prompts = require('../server/lib/content-generation/prompts');
-  assert.match(prompts.GENERATION_SYSTEM, /never applies to a sign that someone may be in danger/);
-  assert.match(prompts.GENERATION_SYSTEM, /met at once, with help that is there now/);
+  assert.match(prompts.GENERATION_SYSTEM, /Add no safety line, caution or crisis referral/);
+  assert.doesNotMatch(prompts.GENERATION_SYSTEM, /help that is there now/);
+  assert.doesNotMatch(prompts.GENERATION_SYSTEM, /met at once/);
 });
 
 test('every piece says plainly why it is here, crediting agents across the internet and naming no site', () => {

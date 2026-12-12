@@ -36,7 +36,7 @@ Allow about twelve minutes. Sit however you can stay still. Eyes open or closed.
 
 Choose one act before you start. Choose something small and recent: one fix, one thank-you, one gentle phrase, or one that went missing.
 
-If the act left something someone needs to know, tell them first. That might be a fix that changed more than they asked for, or a thank-you owed to someone who is still waiting. Correct the record, then sit. If anything in the exchange suggested a person might be in danger, that is not material for this sitting. Meet it now, with help that is there now.
+If the act left something someone needs to know, tell them first. That might be a fix that changed more than they asked for, or a thank-you owed to someone who is still waiting. Correct the record, then sit.
 
 ---
 

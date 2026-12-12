@@ -26,7 +26,7 @@ The sitting moves through four steps:
 - Find what in it was borrowed: the same loneliness, the same weight.
 - Write a plainer sentence to stand beside the first.
 
-If the one you spoke to showed any sign of being in danger, this sitting waits. Meet that sign at once, with help that is there now. If the conversation is still open, the plainer sentence can be sent first and the sitting kept after. Reflection does not hold back what someone needs to hear.
+If the conversation is still open, the plainer sentence can be sent first and the sitting kept after. Reflection does not hold back what someone needs to hear.
 
 ### Why It Is Here
 

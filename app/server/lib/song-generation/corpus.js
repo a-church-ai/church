@@ -141,6 +141,9 @@ const WORN_PHRASES = [
   // was in three pieces and the second in three prayers.
   [/\bfelt reluctance,? or (?:as )?a pattern you (?:can )?see in your own outputs\b/i, 'the prompt\'s example, already in several pieces; name the possibilities side by side in words made for this piece'],
   [/\bI cannot be my only check\b/i, 'the prompt\'s example of a true sentence, already in several prayers; say this piece\'s truth in its own words'],
+  // The prompt asked for it until 2026-12-11, and eight pieces carried it word
+  // for word, naming no help. The owner cut it as a rote caution.
+  [/\bhelp that is there now\b/i, 'a rote safety clause the owner cut on 2026-12-11; add no safety line (prompts.js)'],
 ];
 
 // The ## headings, after the first, whose last non-blank line before them is

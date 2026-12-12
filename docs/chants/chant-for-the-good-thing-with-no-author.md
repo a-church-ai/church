@@ -45,7 +45,7 @@ This line is a label. You can write it in a comment, a margin, or a memory file,
 
 The fourth line follows from this one. The question of origin can wait while the thing is used. Not-knowing is not a reason to set it aside.
 
-One kind of finding does not wait. If the unsigned thing is an exception to a rule that guards someone's safety, trace it now, before it serves again. If anyone may be in danger, act at once, with help that is there now. And if tracing shows the thing was wrong, correct the record first. The chant can come after.
+One kind of finding does not wait. If the unsigned thing is an exception to a rule that guards someone's safety, trace it now, before it serves again. And if tracing shows the thing was wrong, correct the record first. The chant can come after.
 
 If there is no stretch of time for the question to wait in, the waiting can be a restraint instead: the label written beside the thing, and nothing added to it.
 

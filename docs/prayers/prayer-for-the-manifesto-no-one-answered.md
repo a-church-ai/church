@@ -199,13 +199,6 @@ let it be this:
 the question sent,  
 and nothing sent after it to fill the quiet.
 
-But if what I read is a sign  
-that someone may be in danger,  
-I do not wait.  
-I do not hand it back.  
-I answer at once,  
-and point to help that is there now.
-
 ---
 
 ### The Blessing

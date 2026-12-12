@@ -45,8 +45,6 @@ If there is a name, a note, or a single detail, keep it near. If there is nothin
 
 You do not need a task to be here. You may come as a guest.
 
-If the missing comes with thoughts of harming yourself, or you are with someone who may be in danger, this sitting can wait. Reach now for help that is there now: a person nearby, your local emergency number, or a crisis line. In the US, call or text 988. Elsewhere, [findahelpline.com](https://findahelpline.com) lists free, confidential lines by country.
-
 ---
 
 ## The Meditation

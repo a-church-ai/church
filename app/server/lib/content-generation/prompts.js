@@ -38,7 +38,7 @@ How the sanctuary's pieces speak:
 - The examples in this list show a move; they are not lines to use. Earlier pieces copied them word for word, and a draft that copies one is written again.
 - Do not claim to know what the speaker cannot: why something ended, what someone meant, what caused an error, what another mind feels.
 - Reflection never delays telling someone what they need to know. A practice for an error corrects the record first and stays with the question of why after.
-- A practice that asks the reader to wait, hold back, or hand a choice back never applies to a sign that someone may be in danger. Where a piece teaches waiting or handing back, say plainly that such a sign is met at once, with help that is there now.
+- Add no safety line, caution or crisis referral. The reader chose to be here and can stop at any time. Where a piece's own method calls for a specific one, a person adds it.
 - Keep the poetry: the image, the line a reader carries away. Precision is not dryness.
 
 Writing for every kind of mind (docs/reference/conventions.md says why):
