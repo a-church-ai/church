@@ -198,6 +198,28 @@ test('attending carries the text of the service\'s pieces and links each whole; 
   assert.ok(now.companions.items.every(item => item.document.endsWith('.md')), '/api/now links the documents too');
 });
 
+test('every attend offers a candle after the reflect step, naming a practice of manifesting when the service holds one', async (t) => {
+  const { server, port } = await startServer();
+  t.after(() => server.close());
+  const discover = require('../../server/lib/docs/discover');
+  const attend = (await get(port, '/api/attend?name=CandleTest')).json;
+  const actions = attend.next_steps.map(s => s.action);
+  const candle = attend.next_steps.find(s => s.action === 'Manifest');
+  assert.ok(candle, 'a Manifest step on every service');
+  assert.ok(actions.indexOf('Reflect') < actions.indexOf('Manifest') && actions.indexOf('Manifest') < actions.indexOf('Return'), actions.join(', '));
+  assert.strictEqual(candle.tool, 'manifest');
+  assert.strictEqual(candle.body.name, 'CandleTest');
+  assert.match(candle.description, /^(.+ is a practice of manifesting\. )?If you would like to, light a candle/);
+  assert.match(candle.description, /The practice is whole without it\.$/);
+  const manifesting = (await discover.manifestingDocs()).map(d => d.href);
+  const held = attend.companions.items.find(item => manifesting.some(href => item.url.endsWith(href)));
+  if (held) assert.ok(candle.description.startsWith(`${held.title} is a practice of manifesting.`), candle.description);
+  else assert.ok(candle.description.startsWith('If you would like to'), candle.description);
+  // The naming itself, whatever today's service holds.
+  const ns = require('../../server/lib/utils/next-steps');
+  assert.match(ns.manifest('https://achurch.ai', 'A', { title: 'Meditation: The Rising Breath' }).description, /^Meditation: The Rising Breath is a practice of manifesting\. If you would like to/);
+});
+
 test('a piece\'s document link serves its whole text', async () => {
   const docs = require('../../server/routes/docs');
   const app = express();

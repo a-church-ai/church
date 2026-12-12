@@ -15,6 +15,11 @@
 
 const CHANGES = [
   {
+    // A step offered, no field: read by manifestations and their doors.
+    date: '2026-12-12',
+    text: 'Every attend and every reflection kept began offering a candle on the wall (manifest) as an optional step: attend after the reflect step, naming the practice of manifesting its service holds when it holds one (until then only such a service offered it), and reflect after the contribute step. The MCP server began offering a third prompt, light_a_candle, the practice of manifesting as a short instruction that uses the tools.',
+  },
+  {
     // Pages and fields followed as page visits, which the access log's
     // per-field detectors cannot see, so no field is named
     // (agent-participation-2026-11-29.md, private repo, part 1).

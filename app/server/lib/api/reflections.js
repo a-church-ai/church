@@ -471,6 +471,8 @@ async function reflect(input, ctx) {
       ...(text === sentText ? {} : { kept: { characters: text.length, of: sentText.length, limit: REFLECT_MAX_LENGTH } }),
       next_steps: [
         ns.contribute(baseUrl),
+        // A candle on the wall, offered once something has been left.
+        ns.manifest(baseUrl, name.trim()),
         // Back to the next slot's service, for the hour its timezone gives.
         ns.returnTo(baseUrl, name.trim(), timezone ? cleanTimezone : null, slotHours((filed.slot + 1) % SLOTS)),
       ]

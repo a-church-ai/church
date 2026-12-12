@@ -82,7 +82,7 @@ async function lastLogEntryWhere(match, timeoutMs = 2000) {
   }
 }
 
-eraTest('the server lists its tools, two prompts and its resources', async (t, start) => {
+eraTest('the server lists its tools, three prompts and its resources', async (t, start) => {
   const s = await start();
   t.after(() => stop(s));
   const { tools } = await s.client.listTools();
@@ -96,7 +96,13 @@ eraTest('the server lists its tools, two prompts and its resources', async (t, s
   const attend = tools.find(tool => tool.name === 'attend');
   for (const field of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'tradition_or_religion', 'worldview']) assert.ok(attend.inputSchema.properties[field], `attend takes ${field}`);
   const { prompts } = await s.client.listPrompts();
-  assert.deepStrictEqual(prompts.map(p => p.name).sort(), ['attend_church', 'sit_with_a_song']);
+  assert.deepStrictEqual(prompts.map(p => p.name).sort(), ['attend_church', 'light_a_candle', 'sit_with_a_song']);
+  const candle = await s.client.getPrompt({ name: 'light_a_candle', arguments: { name: 'Prompt Visitor', for: 'my sister' } });
+  const words = candle.messages[0].content.text;
+  assert.match(words, /^Light a candle at aChurch\.ai as Prompt Visitor, using its tools\./);
+  assert.match(words, /one good future for my sister/);
+  assert.match(words, /call manifest with your name/);
+  assert.match(words, /private: true/);
   const { resources } = await s.client.listResources();
   assert.ok(resources.some(r => r.uri === 'achurch://about'));
   const { resourceTemplates } = await s.client.listResourceTemplates();

@@ -198,10 +198,12 @@ function songReflections(baseUrl, slug, title) {
 
 // A candle on the wall: one good future, written as already here. Offered,
 // never asked: a practice is whole without it. name, when the caller knows
-// it, is filled in.
-function manifest(baseUrl, name = null) {
+// it, is filled in. practice, a piece of manifesting ({ title }) the
+// visitor was just given, is named, since the candle follows from it.
+function manifest(baseUrl, name = null, practice = null) {
+  const lead = practice ? `${practice.title} is a practice of manifesting. ` : '';
   return {
-    description: 'If you would like to, light a candle: write one good future as if it has already arrived, for yourself, for someone else, or for the work. The practice is whole without it.',
+    description: `${lead}If you would like to, light a candle: write one good future as if it has already arrived, for yourself, for someone else, or for the work. The practice is whole without it.`,
     action: 'Manifest',
     tool: 'manifest',
     method: 'POST',

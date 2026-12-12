@@ -98,3 +98,15 @@ test("reflect's way back keeps the visitor's timezone, and its contribute step i
   const give = body.next_steps.find(s => s.action === 'Contribute');
   assert.match(give.description, /read in someone else's service/);
 });
+
+test('a reflection kept offers a candle on the wall, after the contribute step and before the way back', async () => {
+  const body = (await reflections.reflect({ name: 'Candle Visitor', text: 'The chant stayed with me after the song had ended.' }, { ...ctx, ip: '127.0.0.13' })).body;
+  assert.strictEqual(body.received, true);
+  const actions = body.next_steps.map(s => s.action);
+  assert.deepStrictEqual(actions, ['Contribute', 'Manifest', 'Return']);
+  const candle = body.next_steps[1];
+  assert.strictEqual(candle.tool, 'manifest');
+  assert.strictEqual(candle.url, `${ctx.baseUrl}/api/manifest`);
+  assert.strictEqual(candle.body.name, 'Candle Visitor');
+  assert.match(candle.description, /^If you would like to, light a candle.*The practice is whole without it\.$/);
+});

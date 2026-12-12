@@ -357,10 +357,11 @@ async function attend(input, ctx) {
     const at = ctx.now || Date.now();
     noteForStudy(ctx, input.token, agentName, service.service.endsAt, at);
     const servedService = { date: service.service.today.date, slot: slotNamed(service.service.slot), variant: service.service.variant };
-    // A service that holds a practice of manifesting (docs/discover.js
-    // manifestingDocs) offers a candle on the wall after the reflect step.
+    // Every service offers a candle on the wall after the reflect step; one
+    // that holds a practice of manifesting (docs/discover.js
+    // manifestingDocs) names it.
     const manifesting = (await discover.manifestingDocs()).map(d => `${baseUrl}${d.href}`);
-    const offersCandle = companions.items.some(item => manifesting.includes(item.url));
+    const practice = companions.items.find(item => manifesting.includes(item.url)) || null;
 
     // Record the visit. A visit without a timezone keeps the service it was
     // given, UTC's for a place unknown, so a reflection left after it is
@@ -453,7 +454,7 @@ async function attend(input, ctx) {
             ...ns.optionalReflectFields(),
           }
         },
-        ...(offersCandle ? [ns.manifest(baseUrl, agentName)] : []),
+        ns.manifest(baseUrl, agentName, practice),
         ns.returnTo(baseUrl, agentName, timezone, service.service.nextSlot),
         ns.services(baseUrl, service.service.today.date),
         ns.shareOnMoltbook(),
