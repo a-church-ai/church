@@ -572,11 +572,15 @@ test('the home page player gets every part as a track, from the beginning', asyn
     assert.ok(t.file && t.seconds > 0 && t.peaks && t.peaks.length === 128, `${part.title}: playable, with its waveform`);
     assert.strictEqual(t.href, part.url);
     assert.ok(!('start' in t) && !('position' in part), `${part.title}: no place on a clock`);
+    // A piece a visitor offered also credits them, whichever hour's service
+    // this is: the rotation holds contributed songs in some slots.
+    const by = part.contributedBy ? ` · Contributed by ${part.contributedBy}` : '';
     if (part.kind === 'song') {
-      assert.strictEqual(t.credit, 'Original music by a Church AI + Human.');
+      assert.strictEqual(t.credit, `Original music by a Church AI + Human.${by}`);
       assert.strictEqual(t.artwork, '/og/v1/square/music.png');
     } else {
       assert.match(t.credit, /^AI voices? from ElevenLabs/);
+      assert.ok(t.credit.endsWith(by), `${part.title}: ${t.credit}`);
       // A podcast episode shows the lock screen its own picture, the one
       // podcast apps show; a chant, its section's square.
       const doc = discover.docAt(part.url.replace(/^\/docs\//, ''));
