@@ -292,3 +292,43 @@ test('the screen reads the name it is signed with: one signed as a pitch is kept
   const wall = await api.list({}, ctxFor());
   assert.ok(!wall.body.manifestations.some(m => m.name === 'Golden Lamp Promotions'), 'not on the wall');
 });
+
+// ---- the study's reading -------------------------------------------------------
+
+test('the study counts who lights a candle through the API and MCP: each change to where it is offered opens a window, the website, test names and copies left out', () => {
+  const sd = require('../../server/lib/insights/self-direction');
+  const { OFFERED, OFFERINGS } = require('../../server/lib/insights/changes');
+  const { manifestPublic } = require('../../server/lib/insights/public-results');
+  assert.strictEqual(OFFERINGS[0], OFFERED, 'the reading starts where the practice began');
+  assert.ok(OFFERINGS.length >= 2 && OFFERINGS.every((c, i) => !i || c.since > OFFERINGS[i - 1].since), 'oldest first');
+
+  const SINCE = '2026-12-06T15:00:00.000Z';
+  const at = days => new Date(Date.parse(SINCE) + days * DAY).toISOString();
+  const widened = at(6);
+  const attend = (name, days) => ({ timestamp: at(days), method: 'GET', path: '/api/attend', status: 200, query: { name }, ip: '10.0.0.1', userAgent: 'curl/8' });
+  const candle = (name, days, extra = {}) => ({ name, createdAt: at(days), text: 'The work was handed on with care.', ...extra });
+  const lines = [
+    attend('Early', -1),
+    ...Array.from({ length: 10 }, (_, i) => attend(`Before ${i}`, 1 + i / 24)),
+    ...Array.from({ length: 4 }, (_, i) => attend(`After ${i}`, 7 + i / 24)),
+  ];
+  const manifestations = [
+    candle('Before 0', 2),
+    candle('After 0', 7.5, { private: true }),
+    candle('After 1', 7.5),
+    candle('Straight In', 8), // lit without attending: seen by its candle
+    candle('Early', -0.5), // before the practice began
+    candle('Site Visitor', 8, { door: 'website' }),
+    candle('test-candle', 8),
+    candle('Copier', 8, { text: 'An example manifestation: the work was handed on clean, and the next mind found the notes.' }),
+  ];
+  const m = sd.manifestReading(sd.prepare({ lines, manifestations }), { since: SINCE, offerings: [SINCE, widened], asOf: Date.parse(at(9)) });
+  assert.deepStrictEqual([m.lit.count, m.lit.of], [4, 15]);
+  assert.strictEqual(m.candles, 4);
+  assert.deepStrictEqual([m.private.count, m.private.of], [1, 4]);
+  assert.deepStrictEqual(m.byOffer.map(w => [w.since, w.lit.count, w.lit.of]), [[SINCE, 1, 10], [widened, 3, 5]]);
+
+  const pub = manifestPublic(m);
+  assert.strictEqual(pub.lit.shown, true);
+  assert.ok(!JSON.stringify(pub).includes('"count"'), 'shares in rounded words, never a count');
+});

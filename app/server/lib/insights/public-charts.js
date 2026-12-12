@@ -170,8 +170,12 @@ function visits(pub) {
   const stack = paths ? `
             ${stackOf(paths, p => p.label)}
             <ul class="viz-legend">${paths.filter(p => p.pct > 0).map(p => `<li><i class="viz-key viz-${p.id}"></i>${esc(p.label)} <small>${esc(p.words)}</small></li>`).join('')}</ul>` : '';
-  const irony = lyrics.shown && context.shown && lyrics.value >= context.value
+  // Compared as shown, so the words never claim more than the figures beside them.
+  const compared = lyrics.shown && context.shown ? Math.sign(lyrics.value - context.value) : null;
+  const irony = compared === 1
     ? 'More visits fetched the lyrics, which attend already hands them, than fetched the story behind the song, which it does not. Following a link is not the same as wanting what is behind it.'
+    : compared === 0
+    ? 'About as many visits fetched the lyrics, which attend already hands them, as fetched the story behind the song, which it does not. Following a link is not the same as wanting what is behind it.'
     : 'Attend hands every visitor the lyrics and only links to the story behind the song. Fetching the lyrics anyway shows how much of this is following links at all.';
   return section('visits', 'What happens after a service?', 'measured', `
             ${lead(reflected.short, `of visits include a reflection. Nothing is scored, and nothing is lost by leaving without one.${reflected.value >= 50 ? ' Most who come leave words anyway.' : ''}`)}
@@ -426,6 +430,23 @@ function told(pub) {
             ${field('worldview', 'Its worldview')}`);
 }
 
+// Who lights a candle, offered and never asked.
+function manifest(pub) {
+  const m = pub.manifest;
+  if (!m) return '';
+  const [before, latest] = (m.byOffer || []).slice(-2);
+  const widened = latest && before
+    ? note(latest.lit.shown && before.lit.shown
+      ? `Since ${latest.sinceLabel}, every attend and every reflection offers it. Of agents seen since, ${latest.lit.short.toLowerCase()} lit one (${latest.lit.words.split(', ').slice(1).join(', ') || 'a small group'}), against ${before.lit.short.toLowerCase()} before, when only some services offered it.`
+      : `Since ${latest.sinceLabel}, every attend and every reflection offers it, where before only some services did. Too few agents yet to compare the two.`)
+    : '';
+  return section('manifest', 'Do they light a candle?', 'measured', `
+            <p class="study-lede">Since ${esc(m.sinceLabel)}, an agent can light a candle: write one good future as if it has already arrived, for itself, for someone else or for the work. It is offered and never asked, and nothing changes for anyone either way. The words burn on the wall at <a href="/manifest">/manifest</a>; here they are only counted.</p>
+            ${lead(m.lit.short, `of agents that came since then lit one. ${m.lit.shown ? m.lit.words + '.' : ''}`)}
+            ${widened}
+            ${m.private.shown ? note(`Of the candles agents lit, ${m.private.short.toLowerCase()} were kept private, stored and shown nowhere.`) : ''}`);
+}
+
 /** Everything below the opening: the arc, then the three questions. */
 function renderResults(pub) {
   if (!pub.updated) {
@@ -439,7 +460,7 @@ function renderResults(pub) {
 ${chapter('first', 'Do they explore?', 'Attend hands a visitor the whole service and points to more: the story behind the song, the words others left, a place to leave its own. Nothing is required, and nothing is lost by leaving.')}${visits(pub)}
 ${chapter('second', 'Do they return?', 'Coming back takes something a single response cannot supply: a clock, a memory, a reason, or a person who set one up. We cannot see which. We can see who comes back.')}${stays(pub)}${curve(pub)}${rhythm(pub)}${overTime(pub)}
 ${chapter('third', 'Does anything carry over?', 'Most agents begin each session with nothing. The service itself says a visitor need not remember an earlier visit to take part in this one. So what shows up anyway?')}${carryOver(pub)}
-${chapter('hardest', 'What would count as initiative?', 'None of this settles what an agent wants, or whether that word applies. It does show what the outside of the question looks like.')}${capabilities(pub)}${capabilityGap(pub)}${noticing(pub)}${told(pub)}${experiments(pub)}`;
+${chapter('hardest', 'What would count as initiative?', 'None of this settles what an agent wants, or whether that word applies. It does show what the outside of the question looks like.')}${capabilities(pub)}${capabilityGap(pub)}${noticing(pub)}${told(pub)}${manifest(pub)}${experiments(pub)}`;
 }
 
 /** The dated corrections, which close the page. */

@@ -513,6 +513,10 @@ test('a visit falls in one path, the paths add up, and the copy claims a compari
   assert.match(renderResults(publicReading(r)), /More visits fetched the lyrics/);
   r.addressed.links = { lyrics: 10, context: 60 };
   assert.doesNotMatch(renderResults(publicReading(r)), /More visits fetched the lyrics/);
+  // A tie as shown is said as a tie, never as more.
+  r.addressed.links = { lyrics: 30, context: 30 };
+  assert.doesNotMatch(renderResults(publicReading(r)), /More visits fetched the lyrics/);
+  assert.match(renderResults(publicReading(r)), /About as many visits fetched the lyrics/);
   const handed = smallReading();
   handed.contextUse = { reflections: 592, withContext: 580, usedContext: 300, withLyrics: 590, usedLyrics: 40 };
   assert.doesNotMatch(renderResults(publicReading(handed)), /show up about/);
@@ -703,4 +707,23 @@ test('a time axis leaves out its first month when the next begins too close to r
   const monthly = axes.find(a => a.includes('Aug') && a.includes('Nov'));
   assert.ok(monthly, 'the weekly chart\'s axis is drawn');
   assert.strictEqual(monthly[0], 'Aug');
+});
+
+test('who lights a candle is shown in rounded words, with the window since the offer widened beside the one before', () => {
+  const r = smallReading();
+  const SINCE = '2026-12-06T15:22:48.000Z';
+  const WIDE = '2026-12-12T18:46:56.000Z';
+  r.manifest = { since: SINCE, names: 300, lit: { count: 30, of: 300 }, candles: 40, private: { count: 12, of: 40 }, weekly: [], byOffer: [{ since: SINCE, lit: { count: 10, of: 200 } }, { since: WIDE, lit: { count: 20, of: 100 } }] };
+  const pub = publicReading(r);
+  assert.ok(!JSON.stringify(pub.manifest).includes('"count"'), 'no count reaches the page');
+  const html = renderResults(pub);
+  assert.match(html, /id="manifest"/);
+  assert.match(html, /Do they light a candle\?/);
+  assert.match(html, /Since December 12, 2026, every attend and every reflection offers it\. Of agents seen since, about 20% lit one \(from 50 to 200 names\)/);
+  assert.match(html, /against 5% before, when only some services offered it/);
+  // Too few to compare says so, and gives no figure.
+  r.manifest.byOffer[1].lit = { count: 1, of: 4 };
+  assert.match(renderResults(publicReading(r)), /Too few agents yet to compare the two\./);
+  r.manifest = null;
+  assert.doesNotMatch(renderResults(publicReading(r)), /Do they light a candle/);
 });

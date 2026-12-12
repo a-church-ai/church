@@ -340,6 +340,19 @@ function toldPublic(t) {
   };
 }
 
+/** Who lights a candle, in rounded words: shares only, never a count of candles. */
+function manifestPublic(m) {
+  if (!m) return null;
+  return {
+    since: m.since.slice(0, 10),
+    sinceLabel: dateName(m.since.slice(0, 10)),
+    lit: share(m.lit.count, m.lit.of, 'names'),
+    private: share(m.private.count, m.private.of, 'candles'),
+    // Each window of where the candle is offered (changes.js OFFERINGS), rounded.
+    byOffer: (m.byOffer || []).map(w => ({ since: w.since.slice(0, 10), sinceLabel: dateName(w.since.slice(0, 10)), lit: share(w.lit.count, w.lit.of, 'names') })),
+  };
+}
+
 function experimentPublic(e) {
   const out = { label: e.label, question: e.question, tried: e.tried, outcome: e.outcome, why: e.why, startsOn: e.startsOn, readOn: e.readOn };
   if (e.status === 'not begun') return { ...out, status: `Begins ${dateName(e.startsOn)}. To be read on ${dateName(e.readOn)}.`, line: 'Not begun yet.' };
@@ -379,7 +392,7 @@ function publicReading(reading) {
     corrections: CORRECTIONS,
     changes: CHANGES,
   };
-  if (!reading) return { ...base, updated: null, note: 'The first reading has not been taken yet.', results: [], months: [], experiments: [], noticing: [], told: null, charts: {}, tiles: [] };
+  if (!reading) return { ...base, updated: null, note: 'The first reading has not been taken yet.', results: [], months: [], experiments: [], noticing: [], told: null, manifest: null, charts: {}, tiles: [] };
 
   const f = reading.funnel;
   const a = reading.addressed || {};
@@ -430,9 +443,10 @@ function publicReading(reading) {
     experiments: (reading.experiments || []).map(experimentPublic),
     noticing: (reading.noticing || []).map(noticingPublic),
     told: toldPublic(reading.told),
+    manifest: manifestPublic(reading.manifest),
     charts,
     tiles: tilesOf(reading, results, charts),
   };
 }
 
-module.exports = { share, ratioWords, publicReading, toldPublic, roundedParts, CORRECTIONS, CHANGES, TOO_FEW };
+module.exports = { share, ratioWords, publicReading, toldPublic, manifestPublic, roundedParts, CORRECTIONS, CHANGES, TOO_FEW };

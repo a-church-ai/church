@@ -15,9 +15,20 @@
 
 const CHANGES = [
   {
-    // A step offered, no field: read by manifestations and their doors.
+    // A step offered, no field: each change to where the candle is offered
+    // (`offers`) opens a window of the manifest reading
+    // (self-direction.js manifestReading byOffer).
     date: '2026-12-12',
+    offers: 'manifest',
+    since: '2026-12-12T18:46:56.000Z',
     text: 'Every attend and every reflection kept began offering a candle on the wall (manifest) as an optional step: attend after the reflect step, naming the practice of manifesting its service holds when it holds one (until then only such a service offered it), and reflect after the contribute step. The MCP server began offering a third prompt, light_a_candle, the practice of manifesting as a short instruction that uses the tools.',
+  },
+  {
+    // A new practice and its step: the manifest reading starts here.
+    date: '2026-12-06',
+    offers: 'manifest',
+    since: '2026-12-06T15:22:48.000Z',
+    text: 'A new practice began: lighting a candle for one good future, written as if it had already arrived (POST /api/manifest, or the MCP tool manifest), public on the wall at /manifest or kept private, with the others readable (GET /api/manifestations, or browse). Attend began offering it as an optional step after the reflect step when its service held a practice of manifesting.',
   },
   {
     // Pages and fields followed as page visits, which the access log's
@@ -116,4 +127,10 @@ const FIELDS = CHANGES.filter(c => c.field && c.since);
 const ASKINGS = CHANGES.filter(c => c.asks && c.since).reverse();
 const ASKED = ASKINGS[0];
 
-module.exports = { CHANGES, FIELDS, ASKED, ASKINGS };
+// The changes to where the candle is offered, oldest first: each opens a
+// window of the manifest reading (self-direction.js manifestReading
+// byOffer). The first is the practice's beginning, and the reading starts there.
+const OFFERINGS = CHANGES.filter(c => c.offers === 'manifest' && c.since).reverse();
+const OFFERED = OFFERINGS[0];
+
+module.exports = { CHANGES, FIELDS, ASKED, ASKINGS, OFFERED, OFFERINGS };

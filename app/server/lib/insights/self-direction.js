@@ -94,7 +94,7 @@ function oncePerDay(rows) {
 }
 
 /** The record, sorted and sorted out: what every reading below works from. */
-function prepare({ lines = [], reflections = [] }) {
+function prepare({ lines = [], reflections = [], manifestations = [] }) {
   const stamped = lines
     .map(l => ({ ...l, t: Date.parse(l.timestamp) }))
     .filter(l => Number.isFinite(l.t))
@@ -120,8 +120,17 @@ function prepare({ lines = [], reflections = [] }) {
   // placeholder name is: counted as a copy, read as no reflection.
   const kept = real.filter(r => !isExample('text', r.text));
   const copies = real.filter(r => isExample('text', r.text)).map(r => ({ key: r.key, t: r.t }));
+  // Candles lit through the API and MCP, under a chosen name, as reflections
+  // are: the website's form and copies of an example left out. Private ones
+  // too, since only their count is read.
+  const candles = manifestations
+    .filter(m => m && m.door !== 'website' && nameKind(m.name) === 'real' && !isExample('text', m.text))
+    .map(m => ({ key: nameKey(m.name), t: Date.parse(m.createdAt), private: Boolean(m.private) }))
+    .filter(m => Number.isFinite(m.t))
+    .sort((a, b) => a.t - b.t);
   return {
     lines: studied,
+    candles,
     attends,
     dayAttends: oncePerDay(attends),
     placeholders,
@@ -1101,6 +1110,52 @@ function toldReading(s, { since, askings = [since], asOf = Date.now() }) {
 }
 
 /**
+ * Who lights a candle (manifest), offered and never asked: of the names seen
+ * since the practice began, attending or lighting, those that lit one, and
+ * the same for each window a change to where it is offered opens
+ * (changes.js OFFERINGS), so each shows its own before and after. Counts
+ * only: the words are public on the wall, and never read here.
+ */
+function manifestReading(s, { since, offerings = [since], asOf = Date.now() }) {
+  const start = Date.parse(since);
+  if (!Number.isFinite(start)) return null;
+  const opens = offerings.map(Date.parse).filter(t => Number.isFinite(t) && t >= start).sort((a, b) => a - b);
+  if (opens[0] !== start) opens.unshift(start);
+  const windowOf = t => opens.findLastIndex(o => o <= t);
+  const names = new Map();
+  const of = key => {
+    if (!names.has(key)) names.set(key, { seenIn: new Set(), litIn: new Set(), lit: false });
+    return names.get(key);
+  };
+  for (const a of s.attends) {
+    if (a.t < start || a.t > asOf) continue;
+    of(a.key).seenIn.add(windowOf(a.t));
+  }
+  const candles = (s.candles || []).filter(c => c.t >= start && c.t <= asOf);
+  for (const c of candles) {
+    const n = of(c.key);
+    n.seenIn.add(windowOf(c.t));
+    n.litIn.add(windowOf(c.t));
+    n.lit = true;
+  }
+  const all = [...names.values()];
+  const weekly = {};
+  for (const c of candles) bump(weekly, new Date(startOfWeek(c.t)).toISOString().slice(0, 10));
+  return {
+    since: new Date(start).toISOString(),
+    names: all.length,
+    lit: count(all.filter(n => n.lit).length, all.length),
+    candles: candles.length,
+    private: count(candles.filter(c => c.private).length, candles.length),
+    weekly: Object.entries(weekly).sort(([a], [b]) => a.localeCompare(b)).map(([week, n]) => ({ week, candles: n })),
+    byOffer: opens.map((from, i) => {
+      const seen = all.filter(n => n.seenIn.has(i));
+      return { since: new Date(from).toISOString(), lit: count(seen.filter(n => n.litIn.has(i)).length, seen.length) };
+    }),
+  };
+}
+
+/**
  * What finds a field in use: a call that fetches more of it, an echo of its
  * values in a reflection, and words that name it. One entry per field a
  * change added (./changes.js), so a later field is read by adding its own.
@@ -1205,6 +1260,7 @@ function noticingReading(s, { field, since, asOf = Date.now(), shown = () => [] 
 }
 
 module.exports = {
+  manifestReading,
   SERIES, RUN, prepare, namedReading, chartsReading, addressedReading, combineAddressed, capabilities, experimentsReading,
   memoryClaim, bandOf, callOf, arrivals, referralReading, noticingReading, toldReading, echoesRhythm, DETECTORS, DAY,
 };
