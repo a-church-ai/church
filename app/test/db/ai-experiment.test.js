@@ -790,7 +790,7 @@ test('what arrivals say they run on is shown by maker from ten answers, a family
   assert.strictEqual(publicReading(few).charts.runsOn, undefined);
 });
 
-test('MCP against a script is said only when their bands are apart', () => {
+test('MCP against a script is said as a tie when their bands overlap', () => {
   const near = smallReading();
   near.referrals.byConnection = [
     { tag: 'mcp', arrived: 18, ranked: true, cameBack: { count: 3, of: 18 }, at7: { count: 1, of: 18 } },
@@ -798,6 +798,7 @@ test('MCP against a script is said only when their bands are apart', () => {
   ];
   const page = renderResults(publicReading(near));
   assert.match(page, /id="connections"/, 'the bars are still drawn');
-  assert.doesNotMatch(page, /of agents that arrived over MCP came back/, 'no headline from overlapping bands');
-  assert.doesNotMatch(page, /href="#connections"/, 'and no line in the short version');
+  assert.match(page, /about as many as those calling from a script \(about 25%\)\. Connecting over MCP does not make an agent come back/);
+  assert.match(page, /id="short"[\s\S]*about as many as those calling from a script[\s\S]*href="#connections"/, 'and in the short version');
+  assert.doesNotMatch(page, /against about 25% of those calling/);
 });

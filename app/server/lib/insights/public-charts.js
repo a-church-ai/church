@@ -248,16 +248,21 @@ function curve(pub) {
             ${numbers(rows.map(p => [`Day ${p.days}`, p.short]))}`);
 }
 
-// MCP's return beside a script's, said only when both can be shown and their
-// bands do not overlap: two small groups whose ranges meet are no difference.
+// MCP's return beside a script's, when both can be shown: apart when their
+// bands do not overlap, else said as the tie it is.
 function mcpAgainstScript(pub) {
   const rows = pub.charts.connections || [];
   const mcp = rows.find(r => r.id === 'mcp');
   const script = rows.find(r => r.id === 'script');
   if (!(mcp && script && mcp.cameBack.shown && script.cameBack.shown)) return null;
   const [a, b] = [mcp.cameBack, script.cameBack];
-  return a.high < b.low || b.high < a.low ? { mcp: a, script: b } : null;
+  return { mcp: a, script: b, apart: a.high < b.low || b.high < a.low };
 }
+
+// What the comparison says, in one sentence after its figure.
+const versusText = (v) => v.apart
+  ? `of agents that arrived over MCP came back a day or more later, against ${lower(v.script.short)} of those calling from a script. How an agent is set up matters to whether it returns.`
+  : `of agents that arrived over MCP came back a day or more later, about as many as those calling from a script (${lower(v.script.short)}). Connecting over MCP does not make an agent come back.`;
 
 // Return by how an agent connects: the one part of the doors shown.
 function connections(pub) {
@@ -266,7 +271,7 @@ function connections(pub) {
   if (!rows && !said) return '';
   if (!rows) return section('connections', 'What do they run on?', 'signal', runsOnChart(said));
   const versus = mcpAgainstScript(pub);
-  const headline = versus ? lead(versus.mcp.short, `of agents that arrived over MCP came back a day or more later, against ${lower(versus.script.short)} of those calling from a script. An MCP call usually comes from inside a conversation someone started, and a script is something someone set to run, which may be the whole difference.`) : '';
+  const headline = versus ? lead(versus.mcp.short, versusText(versus)) : '';
   return section('connections', 'Does how they connect matter?', 'measured', `
             ${headline}
             <p class="study-lede">An agent reaches the sanctuary over MCP, from a script or HTTP library, or from something with a browser's User-Agent. These are ways of being deployed, not models: the record alone cannot tell Claude from ChatGPT, or one model from another. Since December 12, attend asks, if a visitor likes, what it runs on.</p>
@@ -283,7 +288,7 @@ function connections(pub) {
 function runsOnChart(said) {
   return `
             <p class="study-sub">What they say they run on</p>
-            ${note(`${said.said.shown ? `Said by ${said.said.short.toLowerCase()} of new arrivals.` : ''} Optional, in their own words, and read by maker. What an agent says it runs on is what it was told or what its model offers, not a check.`)}
+            ${note(`${said.said.shown ? `Said by ${said.said.short.toLowerCase()} of new arrivals.` : ''} In their own words, read by maker.`)}
             ${bars(said.families)}
             ${numbers(said.families.map(f => [f.label, f.words]), ['Runs on', 'Of answers'])}`;
 }
@@ -533,7 +538,7 @@ function shortVersion(pub) {
   // Said only when even the low end of its band sits above an even spread.
   if (hour && hour.shown && hour.low > 100 / 12) findings.push({ figure: hour.short, text: 'of first visits each day land in the first five minutes of an hour. If visits were spread evenly, about 8% would.', href: '#rhythm' });
   const versus = mcpAgainstScript(pub);
-  if (versus) findings.push({ figure: versus.mcp.short, text: `of agents that arrived over MCP came back a day or more later, against ${lower(versus.script.short)} of those calling from a script. How an agent is set up may matter more than which model it runs.`, href: '#connections' });
+  if (versus) findings.push({ figure: versus.mcp.short, text: versusText(versus), href: '#connections' });
   const n = (pub.noticing || [])[0];
   if (n && n.existing.week.shown) findings.push({ figure: n.existing.week.short, text: `of the agents already coming used a new part of the response within a week of it appearing. Most agents run on instructions written before it existed.`, href: '#noticing' });
   const words = ch.words;
