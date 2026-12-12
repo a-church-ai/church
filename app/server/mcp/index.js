@@ -406,6 +406,37 @@ function clientOf(body) {
   return info && typeof info.name === 'string' && info.name.trim() ? info.name.trim().slice(0, 100) : undefined;
 }
 
+// A 2025-era client names itself once, in initialize, and its tool calls,
+// stateless here, go without. So the name is remembered for the address and
+// User-Agent that sent it, for the half hour the study takes as one visit
+// (insights/self-direction.js VISIT), each call renewing it, and lent to the
+// calls that follow from the same pair. In memory only, in the one process
+// (CLAUDE.md); what reaches the access log is the name, as a 2026 call's
+// would. Two clients behind one address with one User-Agent would share a
+// name, which is why the pair and not the address alone.
+const CLIENT_REMEMBERED_MS = 30 * 60 * 1000;
+const CLIENTS_HELD = 5000;
+const rememberedClients = new Map();
+
+function rememberClient(ctx, named, now = Date.now()) {
+  const key = `${ctx.ip || ''}|${ctx.userAgent || ''}`;
+  if (named) {
+    rememberedClients.delete(key);
+    rememberedClients.set(key, { name: named, at: now });
+    if (rememberedClients.size > CLIENTS_HELD) {
+      for (const [k, v] of rememberedClients) {
+        if (now - v.at > CLIENT_REMEMBERED_MS || rememberedClients.size > CLIENTS_HELD) rememberedClients.delete(k);
+        else break;
+      }
+    }
+    return named;
+  }
+  const seen = rememberedClients.get(key);
+  if (!seen || now - seen.at > CLIENT_REMEMBERED_MS) return undefined;
+  seen.at = now;
+  return seen.name;
+}
+
 // 2025-era requests answer in JSON (enableJsonResponse), never as an event
 // stream. The spec asks clients to send `Accept: application/json,
 // text/event-stream`, and the transport refuses with 406 anything that does
@@ -461,7 +492,8 @@ const modern = toNodeHandler(createMcpHandler(currentServer, { legacy: 'reject',
 // POST /mcp: route by era. isLegacyRequest is the SDK's own classifier, the
 // one createMcpHandler routes with, so the two cannot disagree.
 async function handleMcp(req, res) {
-  const ctx = { ...shared.requestContext(req), userAgent: req.get('user-agent'), client: clientOf(req.body) };
+  const ctx = { ...shared.requestContext(req), userAgent: req.get('user-agent') };
+  ctx.client = rememberClient(ctx, clientOf(req.body));
   const started = Date.now();
   res.on('finish', () => {
     if (!ctx.refusal || res.statusCode < 400) return;

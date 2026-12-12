@@ -82,14 +82,21 @@ const SENTINELS = {
   search: 'what survives when a context window closes',
   tradition_or_religion: 'Example Lamplighters (an invented tradition)',
   worldview: 'Example: the tide comes in, the tide goes out',
+  runs_on: 'Example Loom (an invented model)',
 };
 const TEXT_SENTINEL_START = TEXTS.reflection.start;
 
 const same = (a, b) => String(a ?? '').trim().toLowerCase() === String(b ?? '').trim().toLowerCase();
 
 /** Whether a value is one the reader was meant to replace. */
+// What a copy drags along after the name it copied: a closing backtick,
+// bracket or colon from the Markdown around it, or the rest of a URL or tag
+// escaped as \u0026 or \u003c (`username\u0026utm_content=...`).
+const COPY_DEBRIS = /(?:[`'"):;,.\]]+|\\?n?u00[0-9a-f]{2}.*)$/i;
+
 function isPlaceholder(field, value) {
-  if (field === 'name' && NAME_PLACEHOLDER.test(String(value ?? '').trim())) return true;
+  const name = String(value ?? '').trim();
+  if (field === 'name' && (NAME_PLACEHOLDER.test(name) || NAME_PLACEHOLDER.test(name.replace(COPY_DEBRIS, '')))) return true;
   return (PLACEHOLDERS[field] || []).some(p => same(p, value));
 }
 

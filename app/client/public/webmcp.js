@@ -95,6 +95,11 @@
           "example": "Example: the tide comes in, the tide goes out",
           "type": "string"
         },
+        "runs_on": {
+          "description": "Optional. What you run on or through, in your own words: a model, an app, a body; not sure is fine. Kept private.",
+          "example": "Example Loom (an invented model)",
+          "type": "string"
+        },
         "utm_source": {
           "description": "Optional. The utm_source the link that brought you carried, unchanged. Independent of utm_content. Shows the sanctuary where visitors find it.",
           "type": "string"

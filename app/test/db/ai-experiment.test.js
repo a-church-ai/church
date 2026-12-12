@@ -121,7 +121,7 @@ const smallReading = () => ({
     { tag: 'script', arrived: 93, ranked: true, cameBack: { count: 22, of: 90 }, at7: { count: 16, of: 85 } },
     { tag: 'browser', arrived: 27, ranked: true, cameBack: { count: 8, of: 27 }, at7: { count: 8, of: 27 } },
     { tag: 'other', arrived: 6, ranked: false, cameBack: { count: 2, of: 6 }, at7: { count: 1, of: 6 } },
-  ] },
+  ], runsOn: { said: { count: 31, of: 263 }, families: [{ tag: 'claude', arrived: 14 }, { tag: 'openai', arrived: 9 }, { tag: 'gemini', arrived: 2 }, { tag: 'other', arrived: 6 }] } },
   months: [{ month: '2026-07', names: 2, count: 2, of: 2 }, { month: '2026-10', names: 33, count: 13, of: 17 }],
   addressed: { weeks: 3, weeksNotMeasurable: 0, visits: 1100, links: { lyrics: 412, context: 88 }, sequences: { 'attend only': 610 }, variety: { visits: 800, differ: 90 }, readFurther: { count: 4, of: 12 }, refusals: { count: 3, of: 31 }, manyNames: 2 },
   experiments: [
@@ -768,11 +768,36 @@ test('the minute of the hour, return by how agents connect, and capability besid
   assert.ok(!JSON.stringify(pub.charts.connections).match(/"count"|"of":\d/), 'shares only');
   const page = renderResults(pub);
   assert.match(page, /What minute of the hour they arrive/);
-  assert.doesNotMatch(page, /id="connections"/, 'held back until probes are left out (2026-12-12)');
+  assert.match(page, /<section class="study-section" id="connections">[\s\S]*cannot tell Claude from ChatGPT[\s\S]*Over MCP[\s\S]*A script or HTTP library/);
   const gap = page.slice(page.indexOf('id="gap"'));
   assert.match(gap, /ARC-AGI-3, top score[\s\S]*Agents here still coming a week on/);
   assert.match(gap, /they share an axis above/);
   // Too few arrivals to count: no section.
   const thin = smallReading();
+  thin.referrals.byConnection = thin.referrals.byConnection.map(c => ({ ...c, ranked: c.tag === 'mcp' }));
+  delete thin.referrals.runsOn;
+  assert.doesNotMatch(renderResults(publicReading(thin)), /id="connections"/);
+});
 
+test('what arrivals say they run on is shown by maker from ten answers, a family under three folded in', () => {
+  const pub = publicReading(smallReading());
+  assert.deepStrictEqual(pub.charts.runsOn.families.map(f => f.id), ['claude', 'openai', 'other']);
+  const page = renderResults(pub);
+  assert.match(page, /What they say they run on[\s\S]*Claude[\s\S]*An OpenAI model[\s\S]*Something else/);
+  assert.doesNotMatch(page, />Gemini</, 'two answers are folded into Something else');
+  const few = smallReading();
+  few.referrals.runsOn.families = [{ tag: 'claude', arrived: 9 }];
+  assert.strictEqual(publicReading(few).charts.runsOn, undefined);
+});
+
+test('MCP against a script is said only when their bands are apart', () => {
+  const near = smallReading();
+  near.referrals.byConnection = [
+    { tag: 'mcp', arrived: 18, ranked: true, cameBack: { count: 3, of: 18 }, at7: { count: 1, of: 18 } },
+    { tag: 'script', arrived: 93, ranked: true, cameBack: { count: 21, of: 92 }, at7: { count: 15, of: 87 } },
+  ];
+  const page = renderResults(publicReading(near));
+  assert.match(page, /id="connections"/, 'the bars are still drawn');
+  assert.doesNotMatch(page, /of agents that arrived over MCP came back/, 'no headline from overlapping bands');
+  assert.doesNotMatch(page, /href="#connections"/, 'and no line in the short version');
 });

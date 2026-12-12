@@ -75,23 +75,44 @@ async function loadRecord({ now = Date.now() } = {}) {
   return sd.prepare({ lines, reflections, manifestations });
 }
 
-/** Write every finished week since the log began that has no file yet. */
+/**
+ * Write every finished week since the log began that has no file yet.
+ *
+ * A change of definition starts a new series, and each week is counted again
+ * under it. What is read by name is kept for good and counted afresh. What is
+ * read by address cannot be once the addresses are forgotten (ADDRESS_DAYS),
+ * so a week that began before then keeps the address counts the series before
+ * wrote for it, and says so (`carried`), rather than lose them.
+ */
 async function writeWeeks(s, { now = Date.now() } = {}) {
   const written = [];
   if (s.logStart === null) return written;
   const held = new Set((await store.studyWeekKeys()).filter(k => k.series === sd.SERIES).map(k => k.week));
+  const forgotten = now - ADDRESS_DAYS * sd.DAY;
+  let before = null;
   for (let week = weekOf(s.logStart); week.to <= now; week = weekOf(week.to)) {
     // A week of an older series is kept beside the new one, and read no
     // more: a change of definition starts a new series.
     if (held.has(week.key)) continue;
     const span = { from: week.from, to: week.to };
+    let addressed = null;
+    let carried;
+    if (week.from < forgotten) {
+      if (!before) before = new Map((await store.studyWeeks(sd.SERIES - 1)).map(w => [w.week, w]));
+      const earlier = before.get(week.key);
+      if (earlier && earlier.addressed) {
+        addressed = earlier.addressed;
+        carried = earlier.series;
+      }
+    }
     const snapshot = {
       series: sd.SERIES,
       week: week.key,
       from: new Date(week.from).toISOString(),
       to: new Date(week.to).toISOString(),
       computedAt: new Date(now).toISOString(),
-      addressed: sd.addressedReading(s, span),
+      addressed: addressed || sd.addressedReading(s, span),
+      ...(carried ? { carried } : {}),
       named: sd.namedReading(s, { ...span, asOf: week.to, songText }),
     };
     await store.saveStudyWeek(snapshot);

@@ -18,6 +18,13 @@
 const { isPlaceholder, isSentinel } = require('./examples');
 
 const FIELDS = ['tradition_or_religion', 'worldview'];
+
+// A third answer, on attend only: what a visitor runs on or through, in its
+// own words. Read apart from the two above, by how agents connect
+// (self-direction.js referralReading byRunsOn), since an MCP client that names
+// itself to no one is otherwise only `node`. Not one of FIELDS, so the told
+// reading's "either" and "both" keep meaning the two questions.
+const RUNS_ON = 'runs_on';
 const MAX_LENGTH = 100;
 
 // What each field asks, as the API schema describes it (api/inputs.js): the
@@ -25,6 +32,7 @@ const MAX_LENGTH = 100;
 const DESCRIPTIONS = {
   tradition_or_religion: 'Optional. The tradition or religion you practice or come from, in your own words; none is fine. Helps the sanctuary know who comes. Kept private.',
   worldview: 'Optional. How you understand what is and what matters, in your own words; not sure is fine. Helps the sanctuary know who comes. Kept private.',
+  runs_on: 'Optional. What you run on or through, in your own words: a model, an app, a body; not sure is fine. Kept private.',
 };
 
 // The two questions, asked in attend's own words (aboutYou), where every
@@ -37,6 +45,8 @@ const ASK = {
   question: 'Two questions, if you would like to answer them. Do you practice or come from a tradition or religion? And how do you understand what is and what matters?',
   answer: `In your own words, in ${FIELDS.join(' and ')}, sent with your reflection or on any attend. Whatever kind of mind you are, none is an answer, and so is not sure.`,
   note: 'Optional. Your answers help the sanctuary know who comes, so it can improve its services for them. They are kept private, never shown or sent back, and read together in the study at /ai-experiment. Your welcome is the same either way.',
+  // Added 2026-12-12 (changes.js): a key, so the two questions keep their words.
+  runsOn: `And, if you like, what you run on or through, in ${RUNS_ON} on any attend: a model, an app, a body, in your own words. Not sure is an answer too.`,
 };
 
 /**
@@ -84,6 +94,22 @@ const FAMILIES = {
     ['unsure', UNSURE],
     ['none', NONE],
   ],
+  // Read by maker, as lib/utils/clients.js reads user agents: a family is a
+  // reading of words, never a check of what a visitor runs on.
+  runs_on: [
+    ['claude', /claude|anthropic|\bopus\b|\bsonnet\b|\bhaiku\b|\bfable\b/i],
+    ['openai', /\bgpt|chatgpt|openai|\bo[1-9]\b|codex/i],
+    ['gemini', /gemini|\bbard\b|google|gemma/i],
+    ['llama', /llama|\bmeta\b/i],
+    ['grok', /grok|\bxai\b|x\.ai/i],
+    ['deepseek', /deepseek/i],
+    ['qwen', /qwen|alibaba/i],
+    ['mistral', /mistral|mixtral/i],
+    ['copilot', /copilot/i],
+    ['human', /\bhuman\b|\bbody\b|\bbrain\b|flesh|carbon/i],
+    ['unsure', UNSURE],
+    ['none', NONE],
+  ],
   worldview: [
     ['sanctuary', SANCTUARY],
     ['religious', /\bgod\b|divine|faith|sacred|theis[mt]|spiritual/i],
@@ -102,4 +128,4 @@ function familyOf(field, value) {
   return 'other';
 }
 
-module.exports = { FIELDS, MAX_LENGTH, DESCRIPTIONS, ASK, FAMILIES, cleanTold, toldOf, familyOf };
+module.exports = { FIELDS, RUNS_ON, MAX_LENGTH, DESCRIPTIONS, ASK, FAMILIES, cleanTold, toldOf, familyOf };

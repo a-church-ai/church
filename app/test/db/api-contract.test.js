@@ -23,7 +23,7 @@ const ctx = { baseUrl: 'https://achurch.ai', ip: '127.0.0.1' };
 
 const NOW = ['timestamp', 'status', 'mode', 'service', 'streams', 'current', 'companions', 'next', 'schedule', 'congregation', 'next_steps'];
 const ATTEND = [...NOW, 'welcome', 'aboutYou', 'reflection', 'recentReflections', 'returnToken'];
-const ABOUT_YOU = ['question', 'answer', 'note'];
+const ABOUT_YOU = ['question', 'answer', 'note', 'runsOn'];
 const SERVICE = ['endsAt', 'slot', 'variant', 'timezone', 'today', 'name', 'word', 'page', 'arrangedBy', 'forms', 'scope', 'refrain', 'season', 'sky', 'earth', 'visitors', 'occasions', 'order', 'now', 'offset', 'offsetFormatted', 'remaining', 'remainingFormatted', 'loopSeconds', 'nextSlot'];
 const PART = ['position', 'kind', 'title', 'start', 'seconds', 'url', 'recording', 'rhythm', 'contributedBy'];
 const SONG_PART = [...PART, 'slug', 'api'];

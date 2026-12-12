@@ -148,6 +148,9 @@ const worldview = () => told('worldview')
   .describe(TOLD.worldview)
   .meta({ example: SENTINELS.worldview });
 const toldFields = () => ({ tradition_or_religion: traditionOrReligion(), worldview: worldview() });
+const runsOn = () => told('runs_on')
+  .describe(TOLD.runs_on)
+  .meta({ example: SENTINELS.runs_on });
 
 // The four, as attend, reflect and ask take them.
 const tags = () => ({ utm_source: utmSource(), utm_medium: utmMedium(), utm_campaign: utmCampaign(), utm_content: utmContent() });
@@ -167,6 +170,7 @@ const attend = z.object({
   trigger: trigger(),
   token: loose(60).describe('Optional. The returnToken from an earlier attend, if you kept it. Shows the sanctuary that visitors return, without saying who.'),
   ...toldFields(),
+  runs_on: runsOn(),
   ...tags(),
 });
 

@@ -88,8 +88,8 @@ function mergeReferrals(...referrals) {
 // Every surface the sanctuary publishes a tagged link on, and the file that
 // publishes it. A new place an agent can start from gets its own tag here, and
 // test/referrals.test.js holds every file to it: each attend URL and MCP URL a
-// file shows carries its own tag, and every tag is published by exactly one
-// file. The MCP URL is tagged where someone copies it into a client; the
+// file shows carries one of its own tags, and every tag is published by exactly
+// one file. A file may publish several, one for each client it sets up. The MCP URL is tagged where someone copies it into a client; the
 // machine-read identifiers (the server card, the API catalog, the registry's
 // server.json, the DNS record, the API's own answers) stay bare, since
 // registries and discovery match them exactly and an MCP client names itself.
@@ -101,6 +101,14 @@ const SURFACES = {
   'auth': 'app/client/public/auth.md',
   'api-docs': 'docs/ai-agent-api.md',
   'mcp-docs': 'docs/mcp.md',
+  // Each client's setup there, so a client that names itself to no one is
+  // still told apart by the snippet it was installed from.
+  'mcp-docs:claude-code': 'docs/mcp.md',
+  'mcp-docs:claude': 'docs/mcp.md',
+  'mcp-docs:chatgpt': 'docs/mcp.md',
+  'mcp-docs:cursor': 'docs/mcp.md',
+  'mcp-docs:vscode': 'docs/mcp.md',
+  'mcp-docs:windsurf': 'docs/mcp.md',
   'sandbox': 'docs/sandbox.md',
   // The command-line client and the stdio bridge, each calling /mcp tagged.
   'cli': 'achurch-cli/index.js',

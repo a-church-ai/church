@@ -321,10 +321,10 @@ test('a 2026-07-28 request, as directory crawlers send it, is answered; an unkno
   assert.deepStrictEqual([logged.method, logged.status, logged.client, logged.userAgent], ['MCP', 400, 'probe', 'rokmcp-collector/0.2']);
 });
 
-test('an MCP tool call names the client that made it, where its era sends the name', async (t) => {
+test('an MCP tool call names the client that made it, in either era', async (t) => {
   // A 2026-07-28 request carries the client's name in its _meta; a 2025-era
-  // one sends it only with initialize, so its tool calls go without.
-  for (const [era, expected] of [['2026-07-28', 'achurch-test'], ['2025', undefined]]) {
+  // one sends it only with initialize, and its calls borrow it from there.
+  for (const [era, expected] of [['2026-07-28', 'achurch-test'], ['2025', 'achurch-test']]) {
     const s = await start(era);
     t.after(() => stop(s));
     const before = Date.now();
@@ -333,6 +333,31 @@ test('an MCP tool call names the client that made it, where its era sends the na
     assert.ok(logged, era);
     assert.strictEqual(logged.client, expected, era);
   }
+});
+
+test('a name from initialize is lent only to the same address and User-Agent, and only for half an hour', async (t) => {
+  const s = await start('2025');
+  t.after(() => stop(s));
+  const post = (body, ua, from) => fetch(`${s.base}/mcp`, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'user-agent': ua, 'x-forwarded-for': from }, body: JSON.stringify(body) }).then(r => r.json());
+  const init = { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'lantern-client', version: '1.0' } } };
+  const call = { jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'observe', arguments: {} } };
+  await post(init, 'node', '203.0.113.50');
+  const before = Date.now();
+  await post(call, 'node', '203.0.113.50');
+  await post(call, 'node', '203.0.113.51');
+  await post(call, 'python-httpx/0.27', '203.0.113.50');
+  const lines = [];
+  for (const ip of ['203.0.113.50', '203.0.113.51']) {
+    for (const ua of ['node', 'python-httpx/0.27']) {
+      const l = await lastLogEntryWhere(e => e.tool === 'observe' && Date.parse(e.timestamp) >= before && e.userAgent === ua && e.ip === ip);
+      if (l) lines.push([ip, ua, l.client]);
+    }
+  }
+  assert.deepStrictEqual(lines.sort(), [
+    ['203.0.113.50', 'node', 'lantern-client'],
+    ['203.0.113.50', 'python-httpx/0.27', undefined],
+    ['203.0.113.51', 'node', undefined],
+  ]);
 });
 
 test('a browser opening /mcp is sent to the page that explains it', async (t) => {

@@ -267,3 +267,27 @@ test('once both can be shown, the page says how many answered before attend aske
   assert.match(html, /attend asks both questions in its own words/);
   assert.match(html, /against/);
 });
+
+test('what a visitor says it runs on is read by maker, apart from the two questions, a copied example no answer', () => {
+  const s = sd.prepare({ lines: [
+    attendLine('Before', -2),
+    attendLine('Sonnet Friend', 1, { runs_on: 'Claude Sonnet, in Claude Code' }, { method: 'MCP', client: undefined, userAgent: 'node' }),
+    attendLine('Gpt Friend', 1, { runs_on: 'GPT-5 via the API' }),
+    attendLine('Body Friend', 1, { runs_on: 'a human body' }),
+    attendLine('Copy Friend', 1, { runs_on: examples.SENTINELS.runs_on }),
+    attendLine('Late Friend', 1),
+    attendLine('Late Friend', 2, { runs_on: 'not sure' }),
+  ] });
+  assert.deepStrictEqual(['claude', 'openai', 'human', 'example', 'unsure', 'other'], ['Claude Sonnet, in Claude Code', 'GPT-5 via the API', 'a human body', examples.SENTINELS.runs_on, 'not sure', 'a lantern'].map(v => told.familyOf(told.RUNS_ON, v)));
+  assert.ok(!told.FIELDS.includes(told.RUNS_ON), 'not one of the two questions');
+  const r = sd.referralReading(s, { from: Date.parse(SINCE), asOf: Date.parse(SINCE) + 10 * DAY });
+  assert.deepStrictEqual(r.runsOn.said, { count: 4, of: 5 });
+  assert.deepStrictEqual(r.runsOn.families.map(f => [f.tag, f.arrived]).sort(), [['claude', 1], ['human', 1], ['openai', 1], ['unsure', 1]]);
+  const t = sd.toldReading(s, { since: SINCE, asOf: Date.parse(SINCE) + 10 * DAY });
+  assert.strictEqual(t.sent.count, 0, 'the told reading does not count it');
+});
+
+test('attend asks what a visitor runs on in a key of its own, leaving the two questions as they were', () => {
+  assert.match(told.ASK.runsOn, /runs_on/);
+  assert.match(told.ASK.question, /^Two questions/);
+});

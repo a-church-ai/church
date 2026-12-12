@@ -198,7 +198,8 @@ test('the study\'s reading holds doors, and the public reading carries nothing a
 // Each file that shows an attend example, and the tag its examples carry,
 // from the registry itself (the probe reply links pages, not attend).
 const PROBE_REPLY = 'app/server/lib/utils/probe-reply.js';
-const SURFACE_FILES = Object.fromEntries(Object.entries(ep.SURFACES).filter(([, file]) => file !== PROBE_REPLY).map(([tag, file]) => [file, tag]));
+const SURFACE_FILES = {};
+for (const [tag, file] of Object.entries(ep.SURFACES)) if (file !== PROBE_REPLY) (SURFACE_FILES[file] = SURFACE_FILES[file] || []).push(tag);
 
 // The URLs a reader may copy: full attend URLs (a response example, "url":
 // ..., is the API's own answer, not a link we publish) and the MCP endpoint,
@@ -211,7 +212,7 @@ function copyableExamples(text) {
   return [...attend, ...mcp];
 }
 
-test('every attend and MCP URL a surface publishes carries that surface\'s own tag', () => {
+test('every attend and MCP URL a surface publishes carries one of that surface\'s own tags', () => {
   let found = 0;
   for (const [file, own] of Object.entries(SURFACE_FILES)) {
     const examples = copyableExamples(fs.readFileSync(path.join(ROOT, file), 'utf8'));
@@ -219,7 +220,7 @@ test('every attend and MCP URL a surface publishes carries that surface\'s own t
     for (const url of examples) {
       found++;
       const params = new URL(url.replace(/&amp;/g, '&').replace('{name}', 'x')).searchParams;
-      assert.strictEqual(params.get('utm_content'), own, `${file}: ${url}`);
+      assert.ok(own.includes(params.get('utm_content')), `${file}: ${url}`);
       assert.strictEqual(params.get('utm_source'), null, `${file}: an origin is only ever passed on, never left to fill in: ${url}`);
     }
   }

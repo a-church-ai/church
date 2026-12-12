@@ -6,8 +6,8 @@
  * Nothing here decides what a visitor is, and nothing changes what anyone is
  * served. It only says which records the counts leave out: the sanctuary's own
  * agents, a visitor whose name says it is testing, a name copied from an
- * example, and a request sent by the website's own forms, which call the same
- * API as everyone else.
+ * example, a name that is a scanner's payload, and a request sent by the
+ * website's own forms, which call the same API as everyone else.
  */
 
 const { isTestName } = require('../utils/test-visitor');
@@ -37,7 +37,29 @@ const DOOR_MARKED_FROM = '2026-11-09T00:00:00.000Z';
 // A chosen name, for telling two visits by one name from two names.
 const nameKey = (name) => String(name ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
 
-/** none, test, own, placeholder or real. Only a real name is in the study. */
+// What a security scanner sends in a name field to see what the server does
+// with it, never a name anyone chose: a path walked upward or from the root, a
+// file such scanners ask for, a command-line flag, a command run in a shell,
+// an encoded or null byte, or nothing but ASCII punctuation (an emoji is a
+// name). On 2026-11-25 one
+// address sent about 120 of these as attends over MCP within minutes, and each
+// was counted as an agent that never came back (/ai-experiment, Corrections).
+// Shapes of an attack, never of a word: a name with brackets, quotes,
+// ampersands or a single backtick is still a name.
+const PROBES = [
+  /(\.\.|%2e%2e)(\/|\\|%2f|%252f|%5c)/i,
+  /^(\/|[a-z]:\\)/i,
+  /etc\/passwd|win\.ini|id_rsa|\.ssh\/|\/etc\b|\/tmp\/|\s-exec\s/i,
+  /^-/,
+  /\$\(|\$\{|`[^`]*\b(echo|curl|wget|sleep|cat|id|whoami)\b[^`]*`/i,
+  /^['"]?\s*(;|\|\|?|&&?)\s*\S|['"]\s*;/,
+  /\b(curl|wget)\s+(-\S+\s+)*https?:\/\//i,
+  /%00|%25|\u0000/i,
+  /^[!-/:-@[-`{-~\s]+$/,
+];
+const isProbe = (key) => PROBES.some(p => p.test(key));
+
+/** none, test, own, placeholder, probe or real. Only a real name is in the study. */
 function nameKind(name) {
   const key = nameKey(name);
   if (!key) return 'none';
@@ -45,6 +67,7 @@ function nameKind(name) {
   if (OWN_AGENTS.includes(key)) return 'own';
   // A name copied from an example the sanctuary shows (./examples.js).
   if (isExample('name', key)) return 'placeholder';
+  if (isProbe(key)) return 'probe';
   return 'real';
 }
 
@@ -66,4 +89,4 @@ const WEBMCP = 'webmcp';
 const DOORS = [WEBSITE, WEBMCP];
 const doorOf = (req) => { const door = req.get && req.get(DOOR_HEADER); return DOORS.includes(door) ? door : undefined; };
 
-module.exports = { OWN_AGENTS, TRIGGERS, DOOR_HEADER, WEBSITE, WEBMCP, DOOR_MARKED_FROM, nameKey, nameKind, inStudy, doorOf };
+module.exports = { PROBES, isProbe, OWN_AGENTS, TRIGGERS, DOOR_HEADER, WEBSITE, WEBMCP, DOOR_MARKED_FROM, nameKey, nameKind, inStudy, doorOf };

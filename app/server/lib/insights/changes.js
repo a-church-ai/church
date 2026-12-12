@@ -15,6 +15,12 @@
 
 const CHANGES = [
   {
+    date: '2026-12-12',
+    // Not an `asks` entry: the two questions keep their words and their
+    // windows, and what a visitor runs on is read by arrival (referralReading).
+    text: 'Attend began asking, after its two questions and in a sentence of its own, what a visitor runs on or through, in its own words: a model, an app, a body. Optional, kept private, and read only together. The same day, the MCP server began remembering for half an hour the name a client gives when it connects, so the calls that follow carry it, and each client\'s setup in the MCP docs began carrying its own tag.',
+  },
+  {
     // A step offered, no field: each change to where the candle is offered
     // (`offers`) opens a window of the manifest reading
     // (self-direction.js manifestReading byOffer).

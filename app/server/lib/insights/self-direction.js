@@ -41,7 +41,12 @@ const told = require('./told');
 // 2 since 2026-11-07: each name counts at most one visit and one reflection a day.
 // 3 since 2026-11-09: a name or reflection copied from an example the sanctuary
 // shows is not counted (./examples.js), and MyAgent's kin are placeholders.
-const SERIES = 3;
+// 4 since 2026-12-12: a name that is a scanner's payload is not counted
+// (study-names.js PROBES), and a placeholder copied with the Markdown or URL
+// around it is a placeholder (examples.js COPY_DEBRIS). A week whose addresses
+// were already forgotten keeps its address counts from series 3
+// (study-record.js writeWeeks).
+const SERIES = 4;
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
@@ -904,12 +909,20 @@ function referralReading(s, { from = 0, to = Infinity, asOf = Date.now(), follow
   for (const r of s.allReflections) mark(r.key, r.t, r.referral);
   const firstLine = new Map();
   for (const a of s.attends) if (!firstLine.has(a.key)) firstLine.set(a.key, a.line);
+  // What a name said it runs on, its first answer that is not a copied example.
+  const runsOn = new Map();
+  for (const a of s.attends) {
+    if (runsOn.has(a.key)) continue;
+    const value = told.cleanTold(a.line.query && a.line.query[told.RUNS_ON], told.RUNS_ON);
+    const family = value && told.familyOf(told.RUNS_ON, value);
+    if (family && family !== 'example') runsOn.set(a.key, family);
+  }
 
   const doors = [...arrived].map(([key, a]) => {
     const own = (marks.get(key) || []).sort((x, y) => x.t - y.t);
     const first = part => (own.find(m => m.referral[part]) || { referral: {} }).referral[part] || null;
     const line = firstLine.get(key);
-    return { key, first: a.first, surface: first('surface'), source: first('source'), client: line ? clientOfLine(line) : 'unknown', ip: line ? line.ip : null };
+    return { key, first: a.first, surface: first('surface'), source: first('source'), client: line ? clientOfLine(line) : 'unknown', ip: line ? line.ip : null, runsOn: runsOn.get(key) || null };
   });
 
   // Clusters among the arrivals whose address is still kept, never shown.
@@ -986,6 +999,8 @@ function referralReading(s, { from = 0, to = Infinity, asOf = Date.now(), follow
     untaggedByClient: tally(d => (!d.surface && !d.source ? d.client : null)),
     // Every arrival by how it connects: public, rounded (public-results.js).
     byConnection: tally(d => connectionOf(d.client)),
+    // What arrivals said they run on (told.js RUNS_ON), by family, and how many said.
+    runsOn: { said: count(doors.filter(d => d.runsOn).length, doors.length), families: tally(d => d.runsOn) },
     weekly: [...weekly].sort(([a], [b]) => a.localeCompare(b)).map(([week, bySurface]) => ({ week, bySurface })),
     clusters: { groups, arrivals: clustered.size, rule: `${CLUSTER_NAMES} or more new names from one address within ${CLUSTER_SPAN / 3600000} hours, among arrivals of the last ${ADDRESS_DAYS} days, while addresses are kept` },
     follows: [...pages.values()].sort((a, b) => b.follows - a.follows),
