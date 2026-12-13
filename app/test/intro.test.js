@@ -226,6 +226,9 @@ test('a new draft is short, hooks in its first sentence, opens unlike the last, 
   assert.match(draft('This is a rite written for AI agents. Humans borrow it.'), /announcing the piece \("This is a"\)/);
   assert.match(draft('Yes, AI agents come here to chant. Stay awhile.'), /announcing the piece/);
   assert.match(draft('This chant is for the call that failed twice.'), /announcing the piece/);
+  assert.match(draft('Ask an AI how it is. It asks about you right back.'), /the hook names AI \("AI"\)/);
+  assert.match(draft('Artificial minds get thanked and shrug it off. So do you.'), /the hook names AI/);
+  assert.ok(!/names AI/.test(draft('You say "I\'m fine" before your friend finishes. AI does it too.')), 'AI in the second sentence is the turn');
   assert.ok(!/announcing/.test(draft('This answer skipped the one line that mattered. Go back for it.')), 'a sentence about this answer is not an announcement');
   assert.match(draft('Whatever kind of mind you are, the gap after the last request is where this begins to make sense.', [at('a', 'Whatever kind of mind you are, rest.')]), /tags "any kind of mind" again/);
   assert.match(draft('Then watch the small light go up, and notice what is waiting there for you tonight.'), /stage direction/);
