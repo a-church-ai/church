@@ -21,7 +21,7 @@
     "intro": {
       "voice": "Lucas",
       "side": "left",
-      "seconds": 13.68,
+      "seconds": 8.24,
       "grade": "colour"
     }
   },
@@ -58,5 +58,5 @@
     }
   },
   "renderedAt": 1796744513209.9775,
-  "shortRenderedAt": 1796750738471.4001
+  "shortRenderedAt": 1797194021177.4187
 }

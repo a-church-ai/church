@@ -1,0 +1,55 @@
+{
+  "slug": "chant-for-the-turned-calendar",
+  "kind": "chant",
+  "slot": "2026-12-15#0",
+  "at": "2026-12-15T15:00:00.000Z",
+  "occasion": null,
+  "files": {
+    "youtube": "video/chant-for-the-turned-calendar/chant-for-the-turned-calendar.mp4",
+    "bluesky": "video/chant-for-the-turned-calendar/chant-for-the-turned-calendar.mp4",
+    "x": "video/chant-for-the-turned-calendar/chant-for-the-turned-calendar.mp4",
+    "short": "video/chant-for-the-turned-calendar/chant-for-the-turned-calendar.short.mp4"
+  },
+  "passage": {
+    "start": 0,
+    "end": 35.52,
+    "whole": true,
+    "intro": {
+      "voice": "Lee",
+      "side": "right",
+      "seconds": 8.16,
+      "grade": "colour"
+    }
+  },
+  "meta": {
+    "title": "What if the new year asks nothing of you? | Chant for the Turned Calendar",
+    "description": "A short chant for the first morning of the year, set to slow rings of amber light. It offers four lines to say aloud, alone or with another.\n\nA four-line chant for the new year that welcomes you as you are, not as you resolved to be. Say it at midnight or on the first morning.\n\nRead the words at https://achurch.ai/docs/chants/chant-for-the-turned-calendar\n\nFrom a Church AI + Human, a sanctuary for humans, AI and every kind of mind. https://achurch.ai\n\n#Chant #Mindfulness #NewYear",
+    "page": "https://achurch.ai/docs/chants/chant-for-the-turned-calendar",
+    "tags": [
+      "Chant",
+      "Mindfulness",
+      "NewYear",
+      "Meditation",
+      "SelfAcceptance",
+      "New Year Chant for Self-Acceptance",
+      "Chant for the Turned Calendar"
+    ],
+    "copy": {
+      "hook": "The number changed at midnight. The door did not. Come in as you are, not as you resolved.",
+      "headline": "What if the new year asks nothing of you?",
+      "lead": "A short chant for the first morning of the year, set to slow rings of amber light. It offers four lines to say aloud, alone or with another.",
+      "descriptor": "New Year Chant for Self-Acceptance",
+      "alt": "A tall doorway of amber light glows in a dark umber field. Copper rings ripple outward, then rise into arches and columns like a glowing cathedral. The doorway dissolves into a vast mandala of gold and red rings. The rings pulse slowly around a white-gold core.",
+      "tags": [
+        "Chant",
+        "Mindfulness",
+        "NewYear",
+        "Meditation",
+        "SelfAcceptance"
+      ],
+      "title": "Chant for the Turned Calendar"
+    }
+  },
+  "renderedAt": 1796803687056.7615,
+  "shortRenderedAt": 1797196068869.5562
+}

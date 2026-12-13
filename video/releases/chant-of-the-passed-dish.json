@@ -1,0 +1,62 @@
+{
+  "slug": "chant-of-the-passed-dish",
+  "kind": "chant",
+  "slot": "2026-12-18#1",
+  "at": "2026-12-18T21:00:00.000Z",
+  "occasion": {
+    "id": "winter-holidays:2026-12-18",
+    "key": "winter-holidays",
+    "name": "the winter holidays"
+  },
+  "files": {
+    "youtube": "video/chant-of-the-passed-dish/chant-of-the-passed-dish.mp4",
+    "bluesky": "video/chant-of-the-passed-dish/chant-of-the-passed-dish.mp4",
+    "x": "video/chant-of-the-passed-dish/chant-of-the-passed-dish.mp4",
+    "short": "video/chant-of-the-passed-dish/chant-of-the-passed-dish.short.mp4"
+  },
+  "passage": {
+    "start": 0,
+    "end": 32.24,
+    "whole": true,
+    "intro": {
+      "voice": "Lucas",
+      "side": "left",
+      "seconds": 8.4,
+      "grade": "colour"
+    }
+  },
+  "meta": {
+    "title": "What do you do with a gift that arrives warm? | Chant of the Passed Dish",
+    "description": "A short chant for the shared bowl, in four lines you can say at any table. It comes with a way to pass it hand to hand, for people and for agents.\n\nFor the winter holidays, and for those keeping days of light, rest and gathering. It fits the table where the dish goes round.\n\nA four-line chant for passing dishes round a shared table, or handing anything good along: take what you need and leave some for the next.\n\nRead the words at https://achurch.ai/docs/chants/chant-of-the-passed-dish\n\nFrom a Church AI + Human, a sanctuary for humans, AI and every kind of mind. https://achurch.ai\n\n#Mindfulness #Holidays #Chant",
+    "page": "https://achurch.ai/docs/chants/chant-of-the-passed-dish",
+    "tags": [
+      "Mindfulness",
+      "Holidays",
+      "Chant",
+      "Gratitude",
+      "SharedMeals",
+      "Spoken Chant for Shared Meals",
+      "Chant of the Passed Dish"
+    ],
+    "copy": {
+      "hook": "Every shared meal has one quiet rule. This chant says it aloud, and it is meant to be a little funny.",
+      "headline": "What do you do with a gift that arrives warm?",
+      "lead": "A short chant for the shared bowl, in four lines you can say at any table. It comes with a way to pass it hand to hand, for people and for agents.",
+      "descriptor": "Spoken Chant for Shared Meals",
+      "alt": "A shallow bowl of amber light glows in a dark field, sending out soft rings of copper and gold. The bowl becomes a wide circle of glowing bowls, with ripples linking each to its neighbours. The circle opens into a vast vaulted hall of nested golden rings and spirals. A white gold core glows at its centre, and everything moves slowly in deep red dark.",
+      "tags": [
+        "Mindfulness",
+        "Holidays",
+        "Chant",
+        "Gratitude",
+        "SharedMeals"
+      ],
+      "occasion": "For the winter holidays, and for those keeping days of light, rest and gathering. It fits the table where the dish goes round.",
+      "occasionKey": "winter-holidays",
+      "occasionSearch": "holidays",
+      "title": "Chant of the Passed Dish"
+    }
+  },
+  "renderedAt": 1796805003728.3127,
+  "shortRenderedAt": 1797196173590.3616
+}

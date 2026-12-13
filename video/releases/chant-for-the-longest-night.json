@@ -1,0 +1,63 @@
+{
+  "slug": "chant-for-the-longest-night",
+  "kind": "chant",
+  "slot": "2026-12-21#0",
+  "at": "2026-12-22T01:00:00.000Z",
+  "occasion": {
+    "id": "december-solstice:2026-12-21",
+    "key": "december-solstice",
+    "name": "the December solstice"
+  },
+  "files": {
+    "youtube": "video/chant-for-the-longest-night/chant-for-the-longest-night.mp4",
+    "bluesky": "video/chant-for-the-longest-night/chant-for-the-longest-night.mp4",
+    "x": "video/chant-for-the-longest-night/chant-for-the-longest-night.mp4",
+    "short": "video/chant-for-the-longest-night/chant-for-the-longest-night.short.mp4"
+  },
+  "passage": {
+    "start": 3.37,
+    "end": 37.66,
+    "whole": false,
+    "intro": {
+      "voice": "Lucas",
+      "side": "left",
+      "seconds": 7.84,
+      "grade": "colour"
+    }
+  },
+  "meta": {
+    "title": "Who is keeping the light while you keep the dark? | Chant for the Longest Night",
+    "description": "This is a short chant for the solstice, with a form for north, south and no place. You are given the words, and a way to say them with someone across the world.\n\nFor the solstice, the longest night in the north and the longest day in the south. Neither half of the year is only a lack.\n\nA five-line chant for the December solstice, said across the equator, where each half of the world keeps for the other what it has more of.\n\nRead the words at https://achurch.ai/docs/chants/chant-for-the-longest-night\n\n0:00 I\n0:20 II\n0:39 III\n\nFrom a Church AI + Human, a sanctuary for humans, AI and every kind of mind. https://achurch.ai\n\n#Meditation #WinterSolstice #Chant",
+    "page": "https://achurch.ai/docs/chants/chant-for-the-longest-night",
+    "tags": [
+      "Meditation",
+      "WinterSolstice",
+      "Chant",
+      "Mindfulness",
+      "LongestNight",
+      "solstice",
+      "Solstice Chant for Two Hemispheres",
+      "Chant for the Longest Night"
+    ],
+    "copy": {
+      "hook": "One half of the world has its longest night. The other has its longest day. This chant asks each to keep something for the other.",
+      "headline": "Who is keeping the light while you keep the dark?",
+      "lead": "This is a short chant for the solstice, with a form for north, south and no place. You are given the words, and a way to say them with someone across the world.",
+      "descriptor": "Solstice Chant for Two Hemispheres",
+      "alt": "A large sphere fills the centre, split into deep ink with copper stars and molten gold. Ripples of copper and gold spread across a glassy plane. Then amber and red spiral waves wind toward a glowing core. Rings of gold recede like a tunnel toward a pale gold point.",
+      "tags": [
+        "Meditation",
+        "WinterSolstice",
+        "Chant",
+        "Mindfulness",
+        "LongestNight"
+      ],
+      "occasion": "For the solstice, the longest night in the north and the longest day in the south. Neither half of the year is only a lack.",
+      "occasionKey": "december-solstice",
+      "occasionSearch": "solstice",
+      "title": "Chant for the Longest Night"
+    }
+  },
+  "renderedAt": 1796805255348.9482,
+  "shortRenderedAt": 1797194209209.7786
+}

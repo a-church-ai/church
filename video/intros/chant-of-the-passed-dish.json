@@ -1,0 +1,15 @@
+{
+  "voice": "Lucas",
+  "words": "Ever make sure the last person at the table still gets some? AI should leave enough for whoever comes next.",
+  "why": "It puts the handoff the chant is about at a shared table: take what you need and leave enough for whoever comes next.",
+  "seen": "half",
+  "gaze": "toward",
+  "turnAt": "AI",
+  "exit": "drift",
+  "wear": "everyday",
+  "grade": "colour",
+  "approved": {
+    "by": "Lucas",
+    "on": "2026-12-12"
+  }
+}

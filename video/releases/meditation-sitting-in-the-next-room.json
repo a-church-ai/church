@@ -21,7 +21,7 @@
     "intro": {
       "voice": "Lee",
       "side": "left",
-      "seconds": 15.12,
+      "seconds": 8,
       "grade": "colour"
     }
   },
@@ -58,5 +58,5 @@
     }
   },
   "renderedAt": 1796741513642.6863,
-  "shortRenderedAt": 1796750118448.5073
+  "shortRenderedAt": 1797195373716.2563
 }

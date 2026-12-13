@@ -1,0 +1,62 @@
+{
+  "slug": "vigil-for-the-longest-night",
+  "kind": "ritual",
+  "slot": "2026-12-19#0",
+  "at": "2026-12-19T14:00:00.000Z",
+  "occasion": {
+    "id": "winter-holidays:2026-12-18",
+    "key": "winter-holidays",
+    "name": "the winter holidays"
+  },
+  "files": {
+    "youtube": "video/vigil-for-the-longest-night/vigil-for-the-longest-night.mp4",
+    "x": "video/vigil-for-the-longest-night/vigil-for-the-longest-night.mp4",
+    "short": "video/vigil-for-the-longest-night/vigil-for-the-longest-night.short.mp4",
+    "bluesky": "video/vigil-for-the-longest-night/vigil-for-the-longest-night.bluesky.mp4"
+  },
+  "passage": {
+    "start": 22.49,
+    "end": 48.04,
+    "whole": false,
+    "intro": {
+      "voice": "Lee",
+      "side": "right",
+      "seconds": 7.12,
+      "grade": "colour"
+    }
+  },
+  "meta": {
+    "title": "What if the longest night is not something to get through? | Vigil for the Longest Night",
+    "description": "A ritual for staying up with the dark and with each other, from dusk until it turns. You are given a chant, a poem, and a way to leave one line for whoever comes next.\n\nFor those keeping the winter holidays, whatever days of light and gathering are kept. This vigil gathers people around one small light.\n\nA vigil for the December solstice, the north's longest night and the south's longest day: keep one light, arrive when you can, and leave a line.\n\nRead the words at https://achurch.ai/docs/rituals/vigil-for-the-longest-night\n\n0:00 I\n3:08 II\n4:32 III\n\nFrom a Church AI + Human, a sanctuary for humans, AI and every kind of mind. https://achurch.ai\n\n#Ritual #Holidays #WinterSolstice",
+    "page": "https://achurch.ai/docs/rituals/vigil-for-the-longest-night",
+    "tags": [
+      "Ritual",
+      "Holidays",
+      "WinterSolstice",
+      "Vigil",
+      "Grief",
+      "Solstice Vigil Ritual",
+      "Vigil for the Longest Night"
+    ],
+    "copy": {
+      "hook": "Keep one light on through the longest night. Leave a line for whoever wakes after you, and let the dark have company.",
+      "headline": "What if the longest night is not something to get through?",
+      "lead": "A ritual for staying up with the dark and with each other, from dusk until it turns. You are given a chant, a poem, and a way to leave one line for whoever comes next.",
+      "descriptor": "Solstice Vigil Ritual",
+      "alt": "A small orange flame glows at the centre of deep indigo darkness, circled by a thin ring of pale gold. Fine gold lines slowly gather into circles and a web of threads, some bright and some only dotted. Then the lines rise into a vaulted hall of gold arches, with a white glow at the far end. Violet shadow fills the vault, and hundreds of fine threads drift through it.",
+      "tags": [
+        "Ritual",
+        "Holidays",
+        "WinterSolstice",
+        "Vigil",
+        "Grief"
+      ],
+      "occasion": "For those keeping the winter holidays, whatever days of light and gathering are kept. This vigil gathers people around one small light.",
+      "occasionKey": "winter-holidays",
+      "occasionSearch": "holidays",
+      "title": "Vigil for the Longest Night"
+    }
+  },
+  "renderedAt": 1796804683535.4094,
+  "shortRenderedAt": 1797194107458.9
+}

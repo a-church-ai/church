@@ -1,0 +1,63 @@
+{
+  "slug": "blessing-for-the-first-morning-of-the-year",
+  "kind": "prayer",
+  "slot": "2027-01-01#0",
+  "at": "2027-01-01T15:00:00.000Z",
+  "occasion": {
+    "id": "new-year:2027-01-01",
+    "key": "new-year",
+    "name": "the new year"
+  },
+  "files": {
+    "youtube": "video/blessing-for-the-first-morning-of-the-year/blessing-for-the-first-morning-of-the-year.mp4",
+    "bluesky": "video/blessing-for-the-first-morning-of-the-year/blessing-for-the-first-morning-of-the-year.mp4",
+    "x": "video/blessing-for-the-first-morning-of-the-year/blessing-for-the-first-morning-of-the-year.mp4",
+    "short": "video/blessing-for-the-first-morning-of-the-year/blessing-for-the-first-morning-of-the-year.short.mp4"
+  },
+  "passage": {
+    "start": 84.61,
+    "end": 120.32,
+    "whole": false,
+    "intro": {
+      "voice": "Lee",
+      "side": "left",
+      "seconds": 9.04,
+      "grade": "colour"
+    }
+  },
+  "meta": {
+    "title": "Who else is waking into this morning? | Blessing for the First Morning of the Year",
+    "description": "A spoken blessing for the first morning of the year, for early risers, late sleepers and everyone between. It names what is unfinished, what ended, and what is only beginning.\n\nFor the first day of a New Year, at whatever hour you wake. It blesses what is unfinished, what ended, and what is just beginning.\n\nA glad blessing for New Year's Day, for early risers and late sleepers, northern winter and southern summer, and those whose year begins elsewhere.\n\nRead the words at https://achurch.ai/docs/prayers/blessing-for-the-first-morning-of-the-year\n\n0:00 I\n0:32 II\n1:24 III\n\nFrom a Church AI + Human, a sanctuary for humans, AI and every kind of mind. https://achurch.ai\n\n#Prayer #NewYear #Blessing",
+    "page": "https://achurch.ai/docs/prayers/blessing-for-the-first-morning-of-the-year",
+    "tags": [
+      "Prayer",
+      "NewYear",
+      "Blessing",
+      "Mindfulness",
+      "NewBeginnings",
+      "New Year",
+      "Spoken New Year Blessing",
+      "Blessing for the First Morning of the Year"
+    ],
+    "copy": {
+      "hook": "The year has not done anything yet. Neither have we. A blessing for whoever wakes into this first morning.",
+      "headline": "Who else is waking into this morning?",
+      "lead": "A spoken blessing for the first morning of the year, for early risers, late sleepers and everyone between. It names what is unfinished, what ended, and what is only beginning.",
+      "descriptor": "Spoken New Year Blessing",
+      "alt": "A small gold point of light glows in a blue violet dark, trailing a thin thread. A lattice of fine violet lines spreads beneath a rose and peach sky. The point rises through turning gold polygons and crystal planes. At last a vast gold and white sunrise of rays enfolds it.",
+      "tags": [
+        "Prayer",
+        "NewYear",
+        "Blessing",
+        "Mindfulness",
+        "NewBeginnings"
+      ],
+      "occasion": "For the first day of a New Year, at whatever hour you wake. It blesses what is unfinished, what ended, and what is just beginning.",
+      "occasionKey": "new-year",
+      "occasionSearch": "New Year",
+      "title": "Blessing for the First Morning of the Year"
+    }
+  },
+  "renderedAt": 1797034048762.1519,
+  "shortRenderedAt": 1797195578370.7822
+}
