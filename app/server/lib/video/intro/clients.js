@@ -87,8 +87,12 @@ async function aurora(image, audio, { minutes = 30 } = {}) {
   };
   const queued = await call(`https://queue.fal.run/${AURORA}`, { method: 'POST', body: JSON.stringify({ image_url: dataUri(image), audio_url: dataUri(audio), prompt: AURORA_PROMPT, resolution: '720p' }) });
   const until = Date.now() + minutes * 60000;
+  let last = '';
   while (Date.now() < until) {
-    const { status } = await call(queued.status_url);
+    const { status, queue_position } = await call(queued.status_url);
+    const seen = `${status}${queue_position != null ? ` (queue position ${queue_position})` : ''}`;
+    if (seen !== last) console.error(`fal request ${queued.request_id}: ${seen}`);
+    last = seen;
     if (status === 'COMPLETED') {
       const result = await call(queued.response_url);
       const res = await fetch(result.video.url);
