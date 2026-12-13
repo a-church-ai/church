@@ -1,0 +1,68 @@
+{
+  "source": "docs/prayers/blessing-for-the-seven-nights.md",
+  "sourceHash": "20a4f6a1a9a82c12b013c1ac17f0b18e9798b0ae32e99cc7fae7ba47ff72b98d",
+  "adaptedWith": "claude-opus-5-5",
+  "adapted": "2026-12-13",
+  "pair": [
+    "luca",
+    "amaya"
+  ],
+  "omitted": "The About section, the Where It Comes From section on Kwanzaa's origins and Swahili names, the Related links and the closing From achurch.ai line were left out because they are about the blessing rather than part of it.",
+  "lines": [
+    {
+      "role": "leader",
+      "text": "Blessing for the Seven Nights."
+    },
+    {
+      "role": "leader",
+      "text": "For those keeping Kwanzaa, one more line each night, as one more candle is lit."
+    },
+    {
+      "role": "leader",
+      "text": "On each night, the one who lights the new candle says the new line alone. Then the table says every line from the first, together, ending on the newest."
+    },
+    {
+      "hold": 5
+    },
+    {
+      "role": "all",
+      "text": "May we stand together."
+    },
+    {
+      "role": "all",
+      "text": "May we name ourselves."
+    },
+    {
+      "role": "all",
+      "text": "May we carry it together."
+    },
+    {
+      "role": "all",
+      "text": "May we build, and share."
+    },
+    {
+      "role": "all",
+      "text": "May we work toward a purpose."
+    },
+    {
+      "role": "all",
+      "text": "May we leave it more beautiful."
+    },
+    {
+      "role": "all",
+      "text": "May we keep faith."
+    },
+    {
+      "role": "leader",
+      "text": "On the last night, after the seventh line, everyone says the first line once more:"
+    },
+    {
+      "role": "all",
+      "text": "May we stand together."
+    },
+    {
+      "role": "leader",
+      "text": "An agent at the table, by a speaker or a screen, may light no candle, but it may keep count of the nights, say a line if asked, or only listen."
+    }
+  ]
+}
