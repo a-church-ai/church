@@ -14,8 +14,8 @@
  *                                                       time, its look is chosen and kept (lib/video/intro/looks.js: the
  *                                                       side measured, the garment in rotation, its colour from the piece's
  *                                                       palette, the hair in rotation); --relook chooses again
- *   npm run video:intro -- <slug> avatar                the picked take spoken by the portraits its shape needs (Aurora on fal),
- *                                                       about $0.14 a second of face
+ *   npm run video:intro -- <slug> avatar                the picked take spoken by the portraits its shape needs (Kling's AI
+ *                                                       Avatar on fal), about $0.115 a second of clip
  *   npm run video:intro -- --pick <slug> voice|avatar <n>
  *   npm run video:intro -- --pick <slug> portrait <lens|light> <n> [--mirror]
  *   add --dry-run to print what would be sent and spend nothing
@@ -188,7 +188,7 @@ async function avatar(slug) {
     ? [{ look: intro.gaze === 'toward' ? 'light' : 'lens', from: 0, to: times.seen }]
     : [{ look: intro.gaze === 'turns' ? 'lens' : 'light', from: 0, to: times.turn }, { look: intro.gaze === 'turns' ? 'light' : 'lens', from: times.turn, to: times.seen }];
   const portraits = parts.map(p => need(p.look));
-  const cost = parts.reduce((a, p) => a + clients.auroraCost(p.to - p.from), 0);
+  const cost = parts.reduce((a, p) => a + clients.avatarCost(p.to - p.from + clients.AVATAR_TAIL), 0);
   console.log(`${slug}: ${intro.voice} on the ${side}, ${look.outfit}, hair ${look.hair}, ${intro.seen} (${times.seen.toFixed(1)} of ${times.total.toFixed(1)} s seen), ${intro.gaze}${times.turn !== null ? ` at ${times.turn.toFixed(1)} s` : ''}, ${intro.exit}: ${parts.length} clip(s), about $${cost.toFixed(2)}`);
   if (dryRun) return;
   const dir = path.join(files.introDir(slug), 'avatar');
@@ -200,13 +200,19 @@ async function avatar(slug) {
   const voiceWav = path.join(work, 'voice.wav');
   await ffmpeg(['-i', take.file, '-af', `apad=whole_dur=${times.total}`, '-ar', '44100', '-ac', '1', '-y', voiceWav]);
   const clips = [];
+  let spent = 0;
   for (const [k, part] of parts.entries()) {
     const audio = path.join(work, `part-${k}.wav`);
     await ffmpeg(['-ss', part.from.toFixed(3), '-t', (part.to - part.from).toFixed(3), '-i', voiceWav, '-y', audio]);
     console.log(`  clip ${k + 1}: ${part.look}, ${(part.to - part.from).toFixed(1)} s`);
-    const { mp4, requestId } = await clients.aurora(portraits[k], audio);
+    const { mp4, requestId, seconds: made } = await clients.avatarClip(portraits[k], audio);
+    const raw = path.join(work, `part-${k}.made.mp4`);
+    fs.writeFileSync(raw, mp4);
+    // Kling's still tail after the voice is cut: the clip is its stretch of the take.
     const clip = path.join(work, `part-${k}.mp4`);
-    fs.writeFileSync(clip, mp4);
+    await ffmpeg(['-i', raw, '-t', (part.to - part.from).toFixed(3), '-an', '-c:v', 'libx264', '-crf', '14', '-y', clip]);
+    spent += clients.avatarCost(made);
+    console.log(`  clip ${k + 1}: ${made.toFixed(1)} s made, $${clients.avatarCost(made).toFixed(2)}`);
     clips.push({ clip, requestId, ...part });
   }
   const out = path.join(dir, `${n}.mp4`);
@@ -219,7 +225,7 @@ async function avatar(slug) {
       '-map', '[v]', '-an', '-c:v', 'libx264', '-crf', '14', '-y', out]);
   }
   fs.writeFileSync(path.join(dir, `${n}.json`), JSON.stringify({ side, outfit: look.outfit, garment: look.garment, colour: look.colour, hair: look.hair, times, voice: take.sha, words: intro.words, shape: files.shapeKey(intro), portraits: portraits.map(sha), clips: clips.map(c => ({ look: c.look, from: c.from, to: c.to, requestId: c.requestId })) }, null, 2));
-  note(path.join(dir, `${n}.txt`), [`${intro.voice} on the ${side}, ${look.outfit}, ${parts.map(p => p.look).join(' then ')}, ${seconds(out).toFixed(1)} s, about $${cost.toFixed(2)}`]);
+  note(path.join(dir, `${n}.txt`), [`${intro.voice} on the ${side}, ${look.outfit}, ${parts.map(p => p.look).join(' then ')}, ${seconds(out).toFixed(1)} s, $${spent.toFixed(2)}`]);
   console.log(`avatar ${n}: ${path.relative(process.cwd(), out)}\nlook, then: npm run video:intro -- --pick ${slug} avatar ${n}`);
 }
 

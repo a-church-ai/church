@@ -12,7 +12,7 @@ const rules = require('../server/lib/video/intro/rules');
 const { NAMES, SPEAKERS } = require('../server/lib/video/intro/speakers');
 const looks = require('../server/lib/video/intro/looks');
 const { personGraph, GRADES } = require('../server/lib/video/intro/composite');
-const { speechRequest, auroraCost } = require('../server/lib/video/intro/clients');
+const { speechRequest, avatarCost } = require('../server/lib/video/intro/clients');
 const { shortMetadata, INTRO_LINE } = require('../server/lib/video/publish/metadata');
 const { nextVoice, draftProblems, moveOf } = require('../server/lib/video/intro/draft');
 
@@ -171,7 +171,7 @@ test('the composite stands the speaker on their side, and leaves by the intro\'s
   assert.ok(!/fade=in/.test(at({})), 'the speaker is there from the first frame, the cover some platforms show');
   assert.match(at({ kind: 'fade' }), /fade=out:st=12:d=2/);
   assert.match(at({ kind: 'drift' }), /overlay=x='-?\d+\+-?\d+\*\(clip\(\(t-12\)/, 'drifting moves along x, in time t');
-  assert.strictEqual(auroraCost(10.2), 1.54, 'billed by the whole second');
+  assert.strictEqual(avatarCost(10.2), 1.27, 'billed by the whole second');
 });
 
 test('an old-film intro grades the speaker alone, by an outline placed where they stand', () => {

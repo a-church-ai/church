@@ -15,8 +15,8 @@
  *
  * - 6 to 16 words (12 to 30 until 2026-12-12): on TikTok most viewers
  *   left in the first one to four seconds, while intros of 25 to 35 words
- *   held the piece back for ten seconds or more; and Aurora bills by the
- *   second.
+ *   held the piece back for ten seconds or more; and the talking clip
+ *   bills by the second.
  * - The first sentence is the hook: at most ten words, said to the viewer,
  *   a tension they know from their own day. It never opens by announcing
  *   the piece or who it is for ("This is a rite written for AI agents",
