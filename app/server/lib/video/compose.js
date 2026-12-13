@@ -173,8 +173,10 @@ async function grainFor(file, seconds) {
  */
 function cardFades(card) {
   const fade = card.fade ?? 0.15, fadeOut = card.fadeOut ?? fade;
-  if (!fade) return 'format=rgba';
-  return `format=rgba,fade=in:st=${card.start.toFixed(3)}:d=${fade}:alpha=1,fade=out:st=${Math.max(card.start, card.end - fadeOut).toFixed(3)}:d=${fadeOut}:alpha=1`;
+  // A card with no fade in (one there from the first frame) may still fade out.
+  return ['format=rgba',
+    ...(fade ? [`fade=in:st=${card.start.toFixed(3)}:d=${fade}:alpha=1`] : []),
+    ...(fadeOut ? [`fade=out:st=${Math.max(card.start, card.end - fadeOut).toFixed(3)}:d=${fadeOut}:alpha=1`] : [])].join(',');
 }
 
 // When a card is on screen: from its start until, not through, its end, so

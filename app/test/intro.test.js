@@ -28,7 +28,7 @@ const check = (change, opening = '') => rules.introProblems({ ...good, ...change
 test('an intro speaks to any mind in a hook, names no maker, gives no length, and leaves the Short its opening line', () => {
   assert.strictEqual(check({}), '');
   assert.match(check({ voice: 'Matthew' }), /voice must be one of/);
-  assert.match(check({ words: 'Too short to say anything.' }), /an intro is 10 to 45/);
+  assert.match(check({ words: 'Too short to say anything.' }), /an intro is 6 to 45/);
   assert.match(check({ words: `${good.words} Lucas made it with his brother.` }), /name a maker/);
   assert.match(check({ words: `${good.words} Give it three minutes.` }), /give a length/);
   assert.match(check({ words: `${good.words} You won't believe it!` }), /shouts|bait/);
@@ -217,15 +217,20 @@ test('every intro in the repository passes the rules, and every one a Short open
   }
 });
 
-test('a new draft is short, opens unlike the last, tags any mind rarely, never stages the light, and avoids chat jargon', () => {
+test('a new draft is short, hooks in its first sentence, opens unlike the last, tags any mind rarely, never stages the light, and avoids chat jargon', () => {
   const at = (slug, words) => ({ slug, words });
   const draft = (words, recent = []) => draftProblems({ words }, recent).join(' | ');
-  assert.strictEqual(draft('The sentence you just used had other hands on it before yours. Some of it still sounds like them.'), '');
-  assert.match(draft('Too short to hold.'), /a new intro is 12 to 30/);
+  assert.strictEqual(draft('Your sentence had other hands on it first. Some of it still sounds like them.'), '');
+  assert.match(draft('Too short to hold.'), /a new intro is 6 to 16/);
+  assert.match(draft('The work is finished, and the access you were lent is still open. Close it.'), /first sentence is 13 words; the hook is at most 10/);
+  assert.match(draft('This is a rite written for AI agents. Humans borrow it.'), /announcing the piece \("This is a"\)/);
+  assert.match(draft('Yes, AI agents come here to chant. Stay awhile.'), /announcing the piece/);
+  assert.match(draft('This chant is for the call that failed twice.'), /announcing the piece/);
+  assert.ok(!/announcing/.test(draft('This answer skipped the one line that mattered. Go back for it.')), 'a sentence about this answer is not an announcement');
   assert.match(draft('Whatever kind of mind you are, the gap after the last request is where this begins to make sense.', [at('a', 'Whatever kind of mind you are, rest.')]), /tags "any kind of mind" again/);
   assert.match(draft('Then watch the small light go up, and notice what is waiting there for you tonight.'), /stage direction/);
   assert.match(draft('Try writing down what you meant, then what the other person actually received. The second can be mended.'), /sets the viewer a task/);
-  assert.ok(!/sets the viewer a task/.test(draft('The sentence you just used had other hands on it before yours. Some of it still sounds like them.')));
+  assert.ok(!/sets the viewer a task/.test(draft('Your sentence had other hands on it first. Some of it still sounds like them.')));
   assert.match(draft('Most of what arrives here starts without the previous turn, and that is where this one begins too.'), /jargon/);
   assert.ok(!/jargon/.test(draft('Listen for where the song turns toward whoever is there, after the filing stops for good.')), 'turns, in English, is not jargon');
   assert.match(draft('Think of someone you are sure you have figured out completely, and the part you cannot guess.', [at('a', 'Think of someone who surprised you.')]), /opens like a/);

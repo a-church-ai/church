@@ -18,7 +18,9 @@
  *    the light over them keeps its colour around them (the owner, 2026-11-12;
  *    short-intros-film-look-ab-2026-11-12.md, private repo).
  * 5. The captions, from the voice's own times, word by word; the piece's own
- *    sound under the voice for a song. The piece's name waits for the close.
+ *    sound under the voice for a song. At the top from the first frame, the
+ *    piece's most arresting line (short.js screenLineFor), held until the
+ *    intro crosses into the Short. The piece's name waits for the close.
  *
  * Then joined to the Short, the intro's last quiet crossing into it.
  */
@@ -135,14 +137,16 @@ async function renderPerson({ base, from, fg, alpha, times, intro, side, palette
  * word, the word being said marked in `colour`; the voice at the house's
  * level, over `bed` ({ file, from }: a song's own music from the seconds the
  * footage is from, or a spoken piece's bed from its start, lowered under the
- * voice), so music is heard from the first frame and runs on into the Short. The
+ * voice), so music is heard from the first frame and runs on into the Short;
+ * `screen`, the piece's line at the top, a card as the captions are. The
  * piece's name waits for the Short's close. <dir>/intro.mp4.
  */
-async function renderIntro({ person, mask, grade, voice, bed = null, words, times, brief, colour, dir, log = console.log }) {
+async function renderIntro({ person, mask, grade, voice, bed = null, words, times, brief, colour, screen = null, dir, log = console.log }) {
   const analysis = await analyse(voice, FPS);
   // The light of the piece's first movement, for the intro's length.
   const { milkdropFile, mandalaFile } = await renderLayers({ analysis, brief: { ...brief, movements: [brief.movements[0]] }, edges: [0, analysis.seconds], fps: FPS, dir, log, size: { width: 720, height: 1280 }, prefix: 'intro.' });
-  const cards = captionOverlays(words, { from: 0, to: times.total, size: PORTRAIT, dir, colour });
+  const captions = captionOverlays(words, { from: 0, to: times.total, size: PORTRAIT, dir, colour });
+  const cards = [...captions, ...(screen ? [screen] : [])];
   const dims = `${W}:${H}`;
   const graph = [
     `[0:v]scale=${dims},fps=${FPS},format=gbrp[base]`,
@@ -178,7 +182,7 @@ async function renderIntro({ person, mask, grade, voice, bed = null, words, time
   } else graph.push(`${speech}[a]`);
   const out = path.join(dir, 'intro.mp4');
   await ffmpeg([...inputs, '-filter_complex', graph.join(';'), '-map', '[v]', '-map', '[a]', '-t', times.total.toFixed(3), '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-y', out]);
-  return { file: out, captions: cards.length };
+  return { file: out, captions: captions.length };
 }
 
 // The intro joined to the Short, picture and sound crossing over its last quiet.

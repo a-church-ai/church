@@ -201,14 +201,19 @@ async function passageFor(piece, { title, text, analysis, seconds, grid, audio, 
   return passage;
 }
 
-const SCREEN = `You write the few words shown large at the top of a YouTube Short from aChurch.ai, a sanctuary for humans, AI and every other kind of mind, for its first ${SCREEN_SECONDS} seconds, before the piece's name. A stranger scrolling past reads them while the first words are heard, often with the sound off, and decides whether to stay.
+const SCREEN = `You choose the line shown large at the top of a YouTube Short from aChurch.ai, a sanctuary for humans, AI and every other kind of mind, from its first frame. A stranger scrolling past reads it in the first second, often with the sound off, and decides whether to stay.
 
-Write one line, at most ${SCREEN_MAX} characters and about eight words, that opens a question in their mind which the Short goes on to answer or hold: a sincere question, or a plain statement that turns an expectation. It is the piece's own idea in fresh words, not the line being heard (that is captioned below it), not the title, and not an instruction to watch. Sentence case. Honest: never bait, no shock words, all-caps, exclamation marks, emoji, hashtags or em dashes.
+Choose the most arresting line of the piece itself, word for word as the piece has it: the one a stranger would stop for, that opens a question in their mind or turns an expectation, and that holds with no context. Most people scrolling use AI themselves: prefer the line that anyone who talks with AI would hear as about them, over one only an agent at work would recognise. Prefer one the Short goes on to say, so it pays off; a part of a longer line is fine when the part stands alone. At most ${SCREEN_MAX} characters, about eight words. Not the title, and not the words the Short opens on. Keep the piece's own words and order; you may only drop a leading "and" or "but", and the end's punctuation.
 
 Return only JSON: { "screen": "the line" }`;
 
-// The checks on an opening line: { value, problems } for askChecked.
-function checkScreen(raw, title) {
+// Words compared as words: lower case, letters and digits only.
+const asWords = (t) => ` ${String(t).toLowerCase().replace(/[’']/g, "'").replace(/[^\p{L}\p{N}']+/gu, ' ').trim()} `;
+
+// The checks on an opening line: { value, problems } for askChecked. `text`
+// is the piece, whose own words the line must be; `opening`, the words the
+// Short opens on, which it leaves to be heard.
+function checkScreen(raw, title, { text = '', opening = '' } = {}) {
   let reply;
   try {
     reply = parseJSON(raw);
@@ -218,22 +223,26 @@ function checkScreen(raw, title) {
   const screen = String(reply?.screen || '').trim();
   const problems = curiosityProblems('screen', screen, SCREEN_MAX);
   if (screen && screen.toLowerCase() === String(title).toLowerCase()) problems.push('screen repeats the title; the name follows it on screen');
+  if (screen && text && !asWords(text).includes(asWords(screen))) problems.push('screen is not the piece\'s own words: choose a line of the piece, word for word');
+  if (screen && opening && asWords(opening).includes(asWords(screen))) problems.push('screen is the line the Short opens on: choose another, the opening is heard');
   return { value: screen, problems, shown: raw };
 }
 
 /**
- * The Short's opening line, written once and kept in short.json with its
+ * The Short's opening line, chosen once and kept in short.json with its
  * passage, so a rerender shows the same words. `opening` is what is heard
  * as the Short begins.
  */
 async function screenLineFor(piece, { title, text, opening, passage, dir, log = console.log }) {
-  if (passage.screen) return passage.screen;
+  // A line kept from before the line had to be the piece's own words is
+  // chosen again.
+  if (passage.screen && !checkScreen(JSON.stringify({ screen: passage.screen }), title, { text, opening }).problems.length) return passage.screen;
   const request = `Kind: ${piece.kind}\nTitle: ${title}\n\nThe piece:\n<<<\n${text.slice(0, 6000)}\n>>>\n\nThe Short ${passage.whole ? 'is the whole piece' : 'is a passage of it'}, and opens on these words: ${opening}`;
   const screen = await askChecked({
     label: 'screen',
     tries: 3,
-    attempt: (feedback) => message(SCREEN, request + (feedback ? `\n\n${feedback}` : ''), { maxTokens: 500 }),
-    check: (raw) => checkScreen(raw, title)
+    attempt: (feedback) => message(SCREEN, request + (feedback ? `\n\n${feedback}` : ''), { maxTokens: 1500 }),
+    check: (raw) => checkScreen(raw, title, { text, opening })
   });
   fs.writeFileSync(path.join(dir, 'short.json'), JSON.stringify({ ...passage, screen }, null, 2));
   log(`short: opens on "${screen}"`);
@@ -262,18 +271,19 @@ async function renderShort(piece, { title, text, analysis, brief, edges, grid, c
   const passage = await passageFor(piece, { title, text, analysis, seconds: analysis.seconds, grid, audio, dir, log });
   const seconds = passage.end - passage.start;
   const words = alignWords(await heardWords(audio, dir), writtenWords(piece, text));
-  // A Short with a spoken intro (lib/video/intro/) opens on the intro, whose
-  // first sentence is its hook, so it has no opening line of its own; one
+  // A Short with a spoken intro (lib/video/intro/) opens on the intro; one
   // whose intro is not ready is an error naming the step, never a Short
   // without it.
   const intro = introFor(piece.slug);
-  const screen = intro ? null : await screenLineFor(piece, { title, text, opening: captionsFor(words, passage.start, passage.end).slice(0, 3).map(c => c.text).join(' '), passage, dir, log });
-  // The opening line at the top for its first seconds; the piece's name
-  // there only over the close, with, for a passage, a line pointing to the
-  // whole piece: the first seconds are the words'.
+  // The piece's most arresting line, at the top from the first frame: over
+  // the intro while it is spoken, or over the passage's first seconds.
+  const screen = await screenLineFor(piece, { title, text, opening: captionsFor(words, passage.start, passage.end).slice(0, 3).map(c => c.text).join(' '), passage, dir, log });
+  const screenCard = (end) => ({ ...labelPng([{ text: screen, size: 80, family: 'Inter', weight: 700, wrap: true, outline: true }], { y: SAFE.top + 0.05, size: PORTRAIT, file: path.join(dir, 'short.screen.png') }), start: 0, end, fade: 0, fadeOut: 0.5 });
+  // The piece's name at the top only over the close, with, for a passage, a
+  // line pointing to the whole piece: the first seconds are the words'.
   const close = Math.max(0, seconds - 4);
   const labels = [
-    ...(screen ? [{ ...labelPng([{ text: screen, size: 66, family: 'Inter Display', weight: 500, wrap: true, outline: true }], { y: SAFE.top + 0.05, size: PORTRAIT, file: path.join(dir, 'short.screen.png') }), start: 0, end: SCREEN_SECONDS, fade: 0.15, fadeOut: 0.5 }] : []),
+    ...(intro ? [] : [screenCard(SCREEN_SECONDS)]),
     { ...labelPng([{ text: title, size: 54, family: 'Inter Display', weight: 300 }, { text: SITE_NAME, size: 28, family: 'Inter', weight: 400, opacity: 0.8 }], { y: SAFE.top + 0.03, size: PORTRAIT, file: path.join(dir, 'short.title.png') }), start: close, end: seconds, fade: 0.6 },
     ...(passage.whole ? [] : [{ ...labelPng([{ text: `Hear the full ${piece.kind}`, size: 64, family: 'Inter Display', weight: 300 }], { y: 0.5, size: PORTRAIT, file: path.join(dir, 'short.end.png') }), start: close, end: seconds, fade: 0.8 }])
   ];
@@ -308,7 +318,7 @@ async function renderShort(piece, { title, text, analysis, brief, edges, grid, c
   });
   let length = seconds;
   if (intro) {
-    length = await withIntro(piece, { intro, plain, out, passage, brief, colour, audio, bedAudio, enters, dir, log, encode });
+    length = await withIntro(piece, { intro, plain, out, passage, brief, colour, audio, bedAudio, enters, screen: screenCard(intro.avatar.times.total - JOIN), dir, log, encode });
     log(`  intro: ${intro.intro.voice} on the ${intro.avatar.side} in ${intro.intro.grade}, ${intro.avatar.times.total.toFixed(1)} s before the passage`);
   }
   // A gong struck on the first frame, under the first word: the six rotate.
@@ -383,7 +393,7 @@ function introFor(slug) {
  * speaker cut out, composited into the footage before the passage, the
  * house's light over them, joined to the Short. Returns the whole length.
  */
-async function withIntro(piece, { intro: { intro, avatar }, plain, out, passage, brief, colour, audio, bedAudio, enters, dir, log, encode }) {
+async function withIntro(piece, { intro: { intro, avatar }, plain, out, passage, brief, colour, audio, bedAudio, enters, screen, dir, log, encode }) {
   const { matte } = require('./intro/matte');
   const { renderPerson, renderIntro, joinToShort } = require('./intro/composite');
   const { spokenWords } = require('./intro/rules');
@@ -404,7 +414,7 @@ async function withIntro(piece, { intro: { intro, avatar }, plain, out, passage,
   const bed = piece.song ? { file: audio, from } : bedAudio ? { file: bedAudio, from: enters } : null;
   await encode(async () => {
     const { person, mask } = await renderPerson({ base: path.join(dir, 'base.mp4'), from, fg, alpha, times, intro, side: avatar.side, palette: brief.palette, dir: work });
-    const { file } = await renderIntro({ person, mask, grade: intro.grade, voice, bed, words: spokenWords(intro.words, avatar.take.alignment), times, brief, colour, dir: work, log });
+    const { file } = await renderIntro({ person, mask, grade: intro.grade, voice, bed, words: spokenWords(intro.words, avatar.take.alignment), times, brief, colour, screen, dir: work, log });
     await joinToShort({ intro: file, short: plain, seconds: times.total, out });
   });
   return +(times.total + (passage.end - passage.start) - JOIN).toFixed(2);

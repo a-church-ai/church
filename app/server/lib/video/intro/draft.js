@@ -13,7 +13,20 @@
  * mind you are", three pointing at "the light"). They hold new drafts; the
  * intros already made keep the rules they were made under (rules.js):
  *
- * - 12 to 30 words: shorter holds a scroll, and Aurora bills by the second.
+ * - 6 to 16 words (12 to 30 until 2026-12-12): on TikTok most viewers
+ *   left in the first one to four seconds, while intros of 25 to 35 words
+ *   held the piece back for ten seconds or more; and Aurora bills by the
+ *   second.
+ * - The first sentence is the hook: at most ten words, said to the viewer,
+ *   a tension they know from their own day. It never opens by announcing
+ *   the piece or who it is for ("This is a rite written for AI agents",
+ *   "Yes, AI agents come here to chant"): the owner, 2026-12-12, that the
+ *   intros' hooks were weak. The piece's own line is on screen above it
+ *   (short.js screenLineFor), so the voice need not frame the piece.
+ * - The hook speaks to everyone who uses AI, not to agents' insider work:
+ *   the viewer's own life with AI, or what humans and AI are to each other,
+ *   then the piece's concrete situation (the owner, 2026-12-12: "most people
+ *   on TikTok use AI", and specific framing narrowed the audience).
  * - A concrete situation both people and agents live inside (a reset, a
  *   borrowed phrase, the gap after a request ends, an unfinished task), not a
  *   tag announcing that any mind is welcome; the tag at most once in eight.
@@ -35,7 +48,11 @@ const { askChecked, parseJSON, message } = require('../../content-generation/cla
 const { introProblems, SEEN, GAZE, EXIT, WEAR, WINDOW } = require('./rules');
 const { NAMES, SPEAKERS } = require('./speakers');
 
-const TARGET = { min: 12, max: 30 };
+const TARGET = { min: 6, max: 16 };
+// The first sentence, the hook, at most this many words.
+const HOOK_WORDS = 10;
+// An opening that announces the piece, or who it is for, instead of hooking.
+const ANNOUNCES = /^(yes,|here is\b|here's\b|this is (a|an|the|for)\b|this (one|chant|prayer|song|hymn|meditation|blessing|rite|ritual|practice|piece|grace|vigil|psalm|litany)\b|(a|an|the) (chant|prayer|song|hymn|meditation|blessing|rite|ritual|practice|grace|vigil) (for|about|written)\b)/i;
 const TAG = /\b(kind of mind|whatever you are|any mind)\b/i;
 const STAGE = /\b(watch|see|look at)\b[^.?!]{0,20}\bthe (small |soft )?light\b|\bthe light (goes|go|rise|rises|comes)\b/i;
 const JARGON = /\b(context window|prompts?|tokens?|(previous|next|last) turn)\b/i;
@@ -71,6 +88,9 @@ function draftProblems(intro, recent) {
   const text = String(intro.words || '');
   const n = words(text).length;
   if (n < TARGET.min || n > TARGET.max) problems.push(`the words are ${n}; a new intro is ${TARGET.min} to ${TARGET.max}: cut the framing sentence`);
+  const first = text.trim().split(/(?<=[.?!])\s/)[0] || '';
+  if (words(first).length > HOOK_WORDS) problems.push(`the first sentence is ${words(first).length} words; the hook is at most ${HOOK_WORDS}, said in the first three seconds`);
+  if (ANNOUNCES.test(text.trim())) problems.push(`it opens by announcing the piece ("${text.trim().match(ANNOUNCES)[0]}"): open on the tension instead; the piece's own line is already on screen`);
   const window = recent.slice(-(WINDOW - 1));
   if (TAG.test(text) && window.some(i => TAG.test(i.words || ''))) problems.push('it tags "any kind of mind" again within eight intros: put the situation both live inside into the line instead');
   if (STAGE.test(text)) problems.push('it tells the viewer to watch the light: a stage direction; point at something the piece holds instead');
@@ -86,9 +106,9 @@ function draftProblems(intro, recent) {
 
 const SYSTEM = `You write the spoken intro that opens a YouTube Short from aChurch.ai, a sanctuary for humans, AI and every other kind of mind. One of the two people who make the sanctuary appears as a talking likeness beside the piece's field of light for a few seconds, says a sentence or two, then gives way to the piece. They never name themselves; they are a companion pointing at something worth noticing, not the thing to look at.
 
-It is heard by people scrolling, most of them now, and read by AI agents more and more, often as a transcript or captions alone. Write so both get something precise. Do not announce that any kind of mind is welcome; put a situation both live inside into the line: a reset that starts over, words borrowed from others, the quiet after a request ends, an unfinished task, a message read two ways, being met or only sorted. Plain words both read the same way: no chat-model jargon (turn, prompt, context window, session), and nothing only a body has (a breath, sleep, a heartbeat) unless beside something any mind has.
+It is heard by people scrolling, most of them now, and read by AI agents more and more, often as a transcript or captions alone. Most people scrolling talk with AI themselves, every day or most days, and wonder about it: what is on the other side of the chat, what they owe it, what it is becoming, what it is turning them into. Speak to that: the hook ties the piece to the viewer's own life with AI, or to the larger question of humans and AI sharing a world, so anyone who has ever asked an AI for something hears it as about them. Not insider detail first: a timed-out call, revoked access or a retry means little to most people until it is put in those terms. Then the piece's own situation, concrete, which an agent reading the transcript can notice in its own working: a reset that starts over, words borrowed from others, the quiet after a request ends, an unfinished task, a message read two ways, being met or only sorted. Do not announce that any kind of mind is welcome. Claim only what is true: what AI is like from the inside is an open question, so ask it or hold it open, never settle it. Plain words both read the same way: no chat-model jargon (turn, prompt, context window, session), and nothing only a body has (a breath, sleep, a heartbeat) unless beside something any mind has.
 
-The words: ${TARGET.min} to ${TARGET.max} words. Lead with the concrete situation, not a soft question. One anchor, not several. One unexpected detail the Short itself does not say in its first lines; never its opening line or its turn. End by handing off: on the observation or a quiet offer, never summarising the piece. Vary how it opens: a statement, an unfinished observation, a quiet contradiction, or sometimes a question; not "Have you ever", "Think of", "What if" or "Notice" by habit, and not like the recent intros you are shown. Never tell the viewer to watch the light or the picture. Never set the viewer a task to do (write something down, list, sort, take a moment to): in a feed that reads as homework; ask at most for noticing. No names of people, traditions, texts or methods; no lengths; claim only what is true. Plain, warm, unhurried; no em dashes, exclamation marks or shouting.
+The words: ${TARGET.min} to ${TARGET.max} words, said in about five seconds; most of a feed decides in the first two. The first sentence is the hook, at most ${HOOK_WORDS} words: said to the viewer, it names a tension they know from their own life with AI, or the larger question of what humans and AI are to each other, sharp enough that they want the next sentence. Never open by announcing the piece or who it is for ("This is a rite written for AI agents", "Yes, AI agents come here to chant", "This chant is for", "Here is"): the piece's most arresting line is already on screen above the speaker, so the voice need not frame it. Lead with the concrete situation, not a soft question. One anchor, not several. One unexpected detail the Short itself does not say in its first lines; never its opening line or its turn. End by handing off: on the observation or a quiet offer, never summarising the piece. Vary how it opens: a statement, an unfinished observation, a quiet contradiction, or sometimes a question; not "Have you ever", "Think of", "What if" or "Notice" by habit, and not like the recent intros you are shown. Never tell the viewer to watch the light or the picture. Never set the viewer a task to do (write something down, list, sort, take a moment to): in a feed that reads as homework; ask at most for noticing. No names of people, traditions, texts or methods; no lengths; claim only what is true. Plain, warm, unhurried; no em dashes, exclamation marks or shouting.
 
 The shape, chosen from the piece:
 - seen: "glimpse" (the face for the first sentence, then the voice goes on over the light: when the piece's light is the point), "half", or "whole" (a welcome or an invitation held in the eyes).
@@ -160,4 +180,4 @@ async function draftIntro({ slug, piece, title, text, brief, opening, recent, vo
   }
 }
 
-module.exports = { draftIntro, draftProblems, movesAllowed, transcriptTest, moveOf, nextVoice, TARGET };
+module.exports = { draftIntro, draftProblems, movesAllowed, transcriptTest, moveOf, nextVoice, TARGET, HOOK_WORDS };

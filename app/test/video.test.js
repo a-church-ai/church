@@ -401,6 +401,7 @@ test('a card with no fade has none; others fade 0.15 s unless they say', () => {
   assert.strictEqual(cardFades({ start: 1, end: 2, fade: 0 }), 'format=rgba');
   assert.match(cardFades({ start: 1, end: 2 }), /fade=in:st=1.000:d=0.15:alpha=1,fade=out:st=1.850:d=0.15/);
   assert.match(cardFades({ start: 0.3, end: 5, fade: 0.6, fadeOut: 0.01 }), /d=0.6.*d=0.01/);
+  assert.strictEqual(cardFades({ start: 0, end: 8, fade: 0, fadeOut: 0.5 }), 'format=rgba,fade=out:st=7.500:d=0.5:alpha=1', 'there from the first frame, it still fades out');
   // A card is shown until, not through, its end: the next caption begins there.
   const { cardShown } = require('../server/lib/video/compose');
   assert.strictEqual(cardShown({ start: 4.5, end: 5 }), 'gte(t,4.500)*lt(t,5.000)');

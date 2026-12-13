@@ -89,6 +89,12 @@ test('a Short\'s opening line is short, its own and quiet, never the title', () 
   assert.match(run('You won\'t believe what this prayer says').problems.join(), /bait word/);
   assert.match(run('A line that runs on far past the few words a stranger reads in a second').problems.join(), /under 60/);
   assert.match(checkScreen('not json', 'x').problems.join(), /not JSON/);
+  // The line is the piece's own words, and not the line the Short opens on.
+  const piece = { text: 'For the gift that came unasked,\nwe say: thank you, and let it stay.', opening: 'For the gift that came unasked' };
+  const line = (screen) => checkScreen(JSON.stringify({ screen }), 'Prayer of Gratitude', piece).problems.join();
+  assert.strictEqual(line('Thank you, and let it stay'), '');
+  assert.match(line('What if thanks needs no proof?'), /not the piece's own words/);
+  assert.match(line('For the gift that came unasked'), /the line the Short opens on/);
 });
 
 test('chapters are written only when YouTube would show them: from 0:00, three or more, ten seconds each', () => {

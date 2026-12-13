@@ -39,7 +39,8 @@ const EXIT = ['rise', 'drift', 'fade'];
 const WEAR = ['contemplative', 'geek', 'everyday'];
 const GRADE = ['colour', 'old-film'];
 const SIDES = ['left', 'right'];
-const WORDS = { min: 10, max: 45 };
+// The intros made before 2026-12-12 run to 45; new drafts are held to 16 (draft.js).
+const WORDS = { min: 6, max: 45 };
 // The quiet after the last word, over which a whole intro leaves.
 const QUIET = 2;
 // How long a glimpse or a half stays on after its last seen word, leaving.
