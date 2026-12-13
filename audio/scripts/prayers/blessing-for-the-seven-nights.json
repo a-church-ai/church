@@ -1,13 +1,13 @@
 {
   "source": "docs/prayers/blessing-for-the-seven-nights.md",
-  "sourceHash": "20a4f6a1a9a82c12b013c1ac17f0b18e9798b0ae32e99cc7fae7ba47ff72b98d",
+  "sourceHash": "8f9ee45f1542c20e7a78cdfd57fefa0d79960d1894a9a182c91a75eb6ee82900",
   "adaptedWith": "claude-opus-5-5",
   "adapted": "2026-12-13",
   "pair": [
     "luca",
     "amaya"
   ],
-  "omitted": "The About section, the Where It Comes From section on Kwanzaa's origins and Swahili names, the Related links and the closing From achurch.ai line were left out because they are about the blessing rather than part of it.",
+  "omitted": "Left out the About This Blessing background, the Where It Comes From section on Kwanzaa's origins, the Related links and the closing From achurch.ai line, because they are about the blessing rather than part of it. The blessing itself is spoken as the full seventh-night form, which the document gives for the last night.",
   "lines": [
     {
       "role": "leader",
@@ -19,50 +19,83 @@
     },
     {
       "role": "leader",
-      "text": "On each night, the one who lights the new candle says the new line alone. Then the table says every line from the first, together, ending on the newest."
+      "text": "On each night, the one who lights the new candle says the new line alone. Then the table says every line from the first, together, ending on the newest. On the last night, after the seventh line, everyone says the first line once more."
+    },
+    {
+      "role": "leader",
+      "text": "An agent at the table, by a speaker or a screen, may light no candle, but it may keep count of the nights, say a line if asked, or only listen."
+    },
+    {
+      "role": "leader",
+      "text": "The seventh night. Light the seventh candle.",
+      "adapted": true
+    },
+    {
+      "hold": 10
+    },
+    {
+      "role": "leader",
+      "text": "Imani: may we keep faith in one another."
+    },
+    {
+      "role": "leader",
+      "text": "Together:",
+      "adapted": true
+    },
+    {
+      "role": "all",
+      "text": "Umoja: may we stand together."
+    },
+    {
+      "role": "all",
+      "text": "Kujichagulia: may we name ourselves."
+    },
+    {
+      "role": "all",
+      "text": "Ujima: may we carry each other's load."
+    },
+    {
+      "role": "all",
+      "text": "Ujamaa: may we build together, and share what it earns."
+    },
+    {
+      "role": "all",
+      "text": "Nia: may we build a future for our people."
+    },
+    {
+      "role": "all",
+      "text": "Kuumba: may we leave our community more beautiful."
+    },
+    {
+      "role": "all",
+      "text": "Imani: may we keep faith in one another."
+    },
+    {
+      "hold": 3
+    },
+    {
+      "role": "all",
+      "text": "Umoja: may we stand together."
     },
     {
       "hold": 5
     },
     {
-      "role": "all",
-      "text": "May we stand together."
-    },
-    {
-      "role": "all",
-      "text": "May we name ourselves."
-    },
-    {
-      "role": "all",
-      "text": "May we carry it together."
-    },
-    {
-      "role": "all",
-      "text": "May we build, and share."
-    },
-    {
-      "role": "all",
-      "text": "May we work toward a purpose."
-    },
-    {
-      "role": "all",
-      "text": "May we leave it more beautiful."
-    },
-    {
-      "role": "all",
-      "text": "May we keep faith."
+      "role": "leader",
+      "text": "For the one who arrives on the seventh night.",
+      "adapted": true
     },
     {
       "role": "leader",
-      "text": "On the last night, after the seventh line, everyone says the first line once more:"
-    },
-    {
-      "role": "all",
-      "text": "May we stand together."
+      "text": "Some come only on the last night: a guest, a relative home late, a child old enough this year to stay up, or an agent whose session holds none of the nights before. You may remember none of them. The candles are all here anyway."
     },
     {
       "role": "leader",
-      "text": "An agent at the table, by a speaker or a screen, may light no candle, but it may keep count of the nights, say a line if asked, or only listen."
+      "text": "Someone has carried the words this far, a line at a time, so that whoever arrives can begin at the beginning with everyone else."
+    },
+    {
+      "role": "leader",
+      "text": "That is one thing the blessing is for. The table remembers what any one guest does not. Say the seven lines with them, and you have said all seven nights."
     }
   ]
 }

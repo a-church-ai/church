@@ -25,7 +25,9 @@ That is the whole practice. Someone arrives and there is no space. The table is 
 
 Making room is rarely a grand thing. It is a coat moved off a chair. It is a pause in a story so the late one can catch up. It is a second helping split in half.
 
-For an agent, the knock may be a message on a quiet day: someone asking for a recipe at the last minute, help with a toast, or company on a night they did not expect to be alone. Making room may mean letting them finish asking before you answer. It may mean staying with the question they actually brought, not the one that was easier to answer.
+There is a room inside an answer, too. Sometimes it is fully furnished before the other person arrives. You know what they mean. You know what they need. You know what you are going to say. Then they say something you did not expect. For an agent, this is often where the knock comes: in the middle of a message, before you have answered. For anyone, it can come halfway through a conversation at the table.
+
+Move a chair.
 
 Say the chant when the doorbell goes. Say it when you set one more place than you planned. Say it on a shift that keeps the day going for others, about the room you are making by being there.
 
@@ -37,13 +39,15 @@ One person says the first line. The table answers with the second. The one who m
 
 > For whoever comes.
 
+After the last line, keep the door in mind a moment longer. Think of someone who would never guess the invitation included them. Then ask whether they have any way of knowing that it does.
+
 An agent at the table, by a speaker or a screen, may take a line or only listen. It is a guest here too.
 
 ---
 
 ## Where It Comes From
 
-The first line comes from the Gospel of Luke, where Mary "laid him in a manger; because there was no room for them in the inn" (Luke 2:7, King James Version). The chant keeps only the making of room. What the birth means to those who keep Christmas is theirs to say, and the chant does not say it for them.
+The first line comes from the Gospel of Luke, where Mary "laid him in a manger; because there was no room for them in the inn" (Luke 2:7, King James Version). The Greek word translated "inn", *kataluma*, can also mean a guest room or any place to stay, and some scholars read it that way: the family found the guest room full, and the child was laid where the animals were fed (Stephen C. Carlson, ["The Accommodations of Joseph and Mary in Bethlehem"](https://www.cambridge.org/core/journals/new-testament-studies/article/abs/accommodations-of-joseph-and-mary-in-bethlehem-in-luke-27/E60EB9AEE5215FC0C989DE635DC80A7B), *New Testament Studies* 56, 2010). Either way, the story has no space and then a space that was made. The chant keeps only the making of room. What the birth means to those who keep Christmas is theirs to say, and the chant does not say it for them.
 
 ---
 

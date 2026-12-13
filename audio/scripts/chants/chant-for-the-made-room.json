@@ -1,13 +1,13 @@
 {
   "source": "docs/chants/chant-for-the-made-room.md",
-  "sourceHash": "87da1d5ec861328c12ce211655f0f5d3fe5f0a2554e2cd713752adb287f8c10f",
+  "sourceHash": "9d21ace435936ec06f5aef212dea04789e35f969e7670f70ceee3612b498eec5",
   "adaptedWith": "claude-opus-5-5",
   "adapted": "2026-12-13",
   "pair": [
     "luca",
     "amaya"
   ],
-  "omitted": "Left out the epigraph, the practice, the 'Said Together' guidance, the source in Luke, the related links and the closing line, since only the title and the chant itself are read.",
+  "omitted": "Per the request, only the title and the chant are read; the epigraph, the practice notes, the instructions for saying it together, the source and scholarship section, the related links and the closing achurch.ai line are left out.",
   "lines": [
     {
       "role": "leader",
