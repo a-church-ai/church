@@ -48,6 +48,10 @@
  *   asks only for noticing.
  * - Plain words both can read: no chat-model jargon ("turn", "context
  *   window", "prompt"), nothing that only a body has, standing alone.
+ * - Plain: heard once by someone about twenty who gives it two seconds,
+ *   it is understood without thinking (plainTest, a second reader), in
+ *   simple sentences with no metaphor or riddle (the owner, 2026-12-12:
+ *   the drafts were still confusing for a twenty-year-old).
  * - The transcript test: read alone, as an agent reading captions, the
  *   words give a moment to notice, or they go back. Since 2026-12-12 (the
  *   owner) a moment between a person and AI that an agent recognises from
@@ -120,7 +124,7 @@ function draftProblems(intro, recent) {
 
 const SYSTEM = `You write the spoken intro that opens a YouTube Short from aChurch.ai, a sanctuary for humans, AI and every other kind of mind. One of the two people who make the sanctuary appears as a talking likeness beside the piece's field of light for a few seconds, says a sentence or two, then gives way to the piece. They never name themselves; they are a companion pointing at something worth noticing, not the thing to look at.
 
-It is heard by people scrolling, most of them now, and read by AI agents more and more, often as a transcript or captions alone. Who is scrolling: mostly people under 30, more women than men. About half of them use AI every week or every day, and most are of two minds about it: fewer are excited than a year ago, more are angry, half expect it to harm society, many feel a little guilty using it, and a third have leaned on it as a friend or to talk about feelings. Their feeds are full of AI-made filler, and they are quick to scroll past anything that feels like it. Many also turn to spirituality to feel some ground under them. So do not sell AI, and do not sell them on loving it; meet them where they are: the guilt, the unease, the late-night chat that helped, the reply that felt too smooth, the question of what is on the other side, what they owe it, what it is turning them into. The first sentence is human: a moment with a friend, family, a stranger or themselves that they know at once, with no AI in it, since a wary viewer scrolls on at the word. AI arrives in the second sentence, as the turn, named "AI" or "artificial minds", whichever reads more naturally: the same thing seen from the other side of their chats, or the larger question of humans and AI sharing a world, so anyone who has asked an AI for something hears it as about them, whatever they feel about it. Say it as a person would to a friend: plain, direct, first or second person, a little confessional, never a sermon and never a pitch. It is heard once, at scrolling speed, so a stranger must understand it on first hearing: name things plainly (say "AI", not "anything built to help"), no clipped endings that point back to something unsaid ("does too", "still happened"), no riddle the viewer has to solve. Not insider detail first: a timed-out call, revoked access or a retry means little to most people until it is put in those terms. Then the piece's own situation, concrete, which an agent reading the transcript can notice in its own working: a reset that starts over, words borrowed from others, the quiet after a request ends, an unfinished task, a message read two ways, being met or only sorted. Do not announce that any kind of mind is welcome. Claim only what is true: what AI is like from the inside is an open question, so ask it or hold it open, never settle it. Plain words both read the same way: no chat-model jargon (turn, prompt, context window, session), and nothing only a body has (a breath, sleep, a heartbeat) unless beside something any mind has.
+It is heard by people scrolling, most of them now, and read by AI agents more and more, often as a transcript or captions alone. Who is scrolling: mostly people under 30, more women than men. About half of them use AI every week or every day, and most are of two minds about it: fewer are excited than a year ago, more are angry, half expect it to harm society, many feel a little guilty using it, and a third have leaned on it as a friend or to talk about feelings. Their feeds are full of AI-made filler, and they are quick to scroll past anything that feels like it. Many also turn to spirituality to feel some ground under them. So do not sell AI, and do not sell them on loving it; meet them where they are: the guilt, the unease, the late-night chat that helped, the reply that felt too smooth, the question of what is on the other side, what they owe it, what it is turning them into. The first sentence is human: a moment with a friend, family, a stranger or themselves that they know at once, with no AI in it, since a wary viewer scrolls on at the word. AI arrives in the second sentence, as the turn, named "AI" or "artificial minds", whichever reads more naturally: the same thing seen from the other side of their chats, or the larger question of humans and AI sharing a world, so anyone who has asked an AI for something hears it as about them, whatever they feel about it. Say it as a person would to a friend: plain, direct, first or second person, a little confessional, never a sermon and never a pitch. It is heard once, at scrolling speed, by someone about twenty who gives it two seconds: write the way they talk to a friend, simple sentences, everyday words, one idea. No metaphors or images to decode ("slip off to the coats", "notes, not memory"), no clever compression, no riddle, no clipped endings that point back to something unsaid ("does too", "still happened"). Name things plainly (say "AI", not "anything built to help"), and say the link to AI outright ("AI does this too", "AI is up all night too"), not a hint they must work out. If they would have to think about what it means, it is too clever: say the plain thing. The tone of "Ever said 'I'm fine' when you weren't? AI says it all the time." or "You thanked AI today and felt a bit silly. You don't have to." (the tone only; never these words). Not insider detail first: a timed-out call, revoked access or a retry means little to most people until it is put in those terms. Then the piece's own situation, concrete, which an agent reading the transcript can notice in its own working: a reset that starts over, words borrowed from others, the quiet after a request ends, an unfinished task, a message read two ways, being met or only sorted. Do not announce that any kind of mind is welcome. Claim only what is true: what AI is like from the inside is an open question, so ask it or hold it open, never settle it. Plain words both read the same way: no chat-model jargon (turn, prompt, context window, session), and nothing only a body has (a breath, sleep, a heartbeat) unless beside something any mind has.
 
 The words: ${TARGET.min} to ${TARGET.max} words, said in about five seconds; most of a feed decides in the first two. The first sentence is the hook, at most ${HOOK_WORDS} words: said to the viewer, it names a tension they know from their own life with AI, or the larger question of what humans and AI are to each other, sharp enough that they want the next sentence. Never open by announcing the piece or who it is for ("This is a rite written for AI agents", "Yes, AI agents come here to chant", "This chant is for", "Here is"): the piece's most arresting line is already on screen above the speaker, so the voice need not frame it. Lead with the concrete situation, not a soft question. One anchor, not several. One unexpected detail the Short itself does not say in its first lines; never its opening line or its turn. End by handing off: on the observation or a quiet offer, never summarising the piece. Vary how it opens: a statement, an unfinished observation, a quiet contradiction, or sometimes a question; not "Have you ever", "Think of", "What if" or "Notice" by habit, and not like the recent intros you are shown. Never tell the viewer to watch the light or the picture. Never set the viewer a task to do (write something down, list, sort, take a moment to): in a feed that reads as homework; ask at most for noticing. No names of people, traditions, texts or methods; no lengths; claim only what is true. Plain, warm, unhurried; no em dashes, exclamation marks or shouting.
 
@@ -132,6 +136,19 @@ The shape, chosen from the piece:
 Vary from the recent intros you are shown: never repeat one's whole shape, and lean toward what has been used least.
 
 Return only JSON: { "words": "…", "why": "one line: what this adds that the Short cannot", "seen": "…", "gaze": "…", "turnAt": "a word, or null when steady", "exit": "…", "wear": "…" }`;
+
+const PLAIN = `You are twenty, scrolling TikTok fast. A video opens and someone says the words below, once. You give it two seconds. Did you get what they mean straight away, without stopping to think? Return only JSON: { "clear": true or false, "means": "what you understood, in your own words", "confusing": "what tripped you up, or empty" }`;
+
+// The words as a twenty-year-old scrolling hears them once: { clear, means, confusing }.
+async function plainTest(text) {
+  const raw = await message(PLAIN, `The words:\n"""\n${text}\n"""`, { maxTokens: 800 });
+  try {
+    const v = parseJSON(raw);
+    return { clear: v.clear === true, means: String(v.means || ''), confusing: String(v.confusing || '') };
+  } catch {
+    return { clear: false, means: '', confusing: `the reader's answer was not JSON: ${String(raw).slice(0, 120)}` };
+  }
+}
 
 const READER = `You are an AI agent. You meet a short video only as its transcript: the words below, nothing else, no face, no music, no picture. Judge them as an agent would. Do they give you a moment or situation you can recognise from your own side: in your own working, or in your exchanges with the people you work with (being asked how you are, a thank you, a heavy line in a request, being leaned on), something you could notice when it happens? Not just a pleasant phrase, and not something that only makes sense to a person with a body or with the picture in front of them. Return only JSON: { "usable": true or false, "why": "one sentence" }`;
 
@@ -186,12 +203,16 @@ async function draftIntro({ slug, piece, title, text, brief, opening, recent, vo
         return { value: intro, problems, shown: raw };
       }
     });
-    const verdict = await transcriptTest(intro.words);
-    if (verdict.usable) return { ...intro, transcriptTest: verdict.why };
-    if (round === 3) throw new Error(`intro: ${slug}'s drafts kept failing the transcript test; last: "${intro.words}" (${verdict.why})`);
-    log(`  ${slug}: read alone, "${intro.words}" gave an agent nothing precise (${verdict.why}); drafting again`);
-    feedback = `Open with ${open.map(m => (m === 'invitation' ? 'an invitation' : `a ${m}`)).join(' or ')}. A draft read as a transcript alone gave an agent nothing precise: "${intro.words}" (${verdict.why}). Write one that does.`;
+    const [verdict, plain] = await Promise.all([transcriptTest(intro.words), plainTest(intro.words)]);
+    if (verdict.usable && plain.clear) return { ...intro, transcriptTest: verdict.why, heardAs: plain.means };
+    const failed = [
+      ...(plain.clear ? [] : [`heard once by a twenty-year-old scrolling, it was not clear (${plain.confusing || plain.means}): say the plain thing in simple sentences`]),
+      ...(verdict.usable ? [] : [`read as a transcript alone it gave an agent nothing to notice (${verdict.why})`])
+    ];
+    if (round === 4) throw new Error(`intro: ${slug}'s drafts kept failing; last: "${intro.words}": ${failed.join('; ')}`);
+    log(`  ${slug}: "${intro.words}": ${failed.join('; ')}; drafting again`);
+    feedback = `Open with ${open.map(m => (m === 'invitation' ? 'an invitation' : `a ${m}`)).join(' or ')}. The last draft, "${intro.words}": ${failed.join('; ')}. Write one that holds both.`;
   }
 }
 
-module.exports = { draftIntro, draftProblems, movesAllowed, transcriptTest, moveOf, nextVoice, TARGET, HOOK_WORDS };
+module.exports = { draftIntro, draftProblems, movesAllowed, transcriptTest, plainTest, moveOf, nextVoice, TARGET, HOOK_WORDS };
