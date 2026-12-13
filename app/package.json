@@ -92,7 +92,8 @@
     "@parcel/watcher": false,
     "onnxruntime-node": false,
     "protobufjs": false,
-    "sharp": false
+    "sharp": false,
+    "core-js": false
   },
   "overrides": {
     "@parcel/watcher": "^2.6.0"
