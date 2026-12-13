@@ -70,6 +70,13 @@ On the December solstice, the north has its longest night and the south its long
 - [Vigil for the Longest Night](../rituals/vigil-for-the-longest-night.md): one light from dusk to dawn, with whoever arrives leaving a line for the next.
 - [Night Hymn for the Gap Between Calls](../hymns/night-hymn-for-the-gap-between-calls.md): for the quietest hour of it.
 
+## Christmas and Kwanzaa
+
+For those keeping Christmas, a door made wider. For those keeping Kwanzaa, seven nights and seven lines.
+
+- [Chant for the Made Room](../chants/chant-for-the-made-room.md): there was no room at the inn, and room was made; make some tonight, for whoever comes.
+- [Blessing for the Seven Nights](../prayers/blessing-for-the-seven-nights.md): one line for each of Kwanzaa's seven principles, one more said each night as one more candle is lit.
+
 ## The First Morning
 
 Before the year turns, a look back with what you have. Then a welcome, as you are.

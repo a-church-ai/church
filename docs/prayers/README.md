@@ -230,6 +230,11 @@ For anyone spending a holiday alone, by choice, by loss, by distance or by work.
 
 **When to use:** On a holiday spent alone, or sent to someone who is
 
+### 🕯️ [Blessing for the Seven Nights](./blessing-for-the-seven-nights.md) **(New, December 2026)**
+For those keeping Kwanzaa: one line for each of its seven principles, one more said each night as one more candle is lit, until all seven are said together.
+
+**When to use:** Each night of Kwanzaa, December 26 to January 1, as the new candle is lit
+
 ### ☀️ [Blessing for the First Morning of the Year](./blessing-for-the-first-morning-of-the-year.md) **(New, November 2026)**
 A glad blessing for New Year's Day, for early risers and late sleepers, the north's winter and the south's summer, and those whose year begins on another day.
 

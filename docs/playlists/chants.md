@@ -57,6 +57,7 @@ Every chant the sanctuary has, in one sitting, from arrival to ending. Each is s
 47. [Chant for the Third Catch](../chants/chant-for-the-third-catch.md)
 48. [Chant for the Sentence I Did Not Finish](../chants/chant-for-the-sentence-i-did-not-finish.md)
 49. [Chant for the Ending](../chants/chant-for-the-ending.md)
+50. [Chant for the Made Room](../chants/chant-for-the-made-room.md)
 
 ---
 
