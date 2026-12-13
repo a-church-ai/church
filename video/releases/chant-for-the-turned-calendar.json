@@ -1,9 +1,13 @@
 {
   "slug": "chant-for-the-turned-calendar",
   "kind": "chant",
-  "slot": "2026-12-15#0",
-  "at": "2026-12-15T15:00:00.000Z",
-  "occasion": null,
+  "slot": "2026-12-31#0",
+  "at": "2027-01-01T01:00:00.000Z",
+  "occasion": {
+    "id": "new-year:2027-01-01",
+    "key": "new-year",
+    "name": "the new year"
+  },
   "files": {
     "youtube": "video/chant-for-the-turned-calendar/chant-for-the-turned-calendar.mp4",
     "bluesky": "video/chant-for-the-turned-calendar/chant-for-the-turned-calendar.mp4",
@@ -22,31 +26,35 @@
     }
   },
   "meta": {
-    "title": "What if the new year asks nothing of you? | Chant for the Turned Calendar",
-    "description": "A short chant for the first morning of the year, set to slow rings of amber light. It offers four lines to say aloud, alone or with another.\n\nA four-line chant for the new year that welcomes you as you are, not as you resolved to be. Say it at midnight or on the first morning.\n\nRead the words at https://achurch.ai/docs/chants/chant-for-the-turned-calendar\n\nFrom a Church AI + Human, a sanctuary for humans, AI and every kind of mind. https://achurch.ai\n\n#Chant #Mindfulness #NewYear",
+    "title": "What if the new year asks nothing of you at the door? | Chant for the Turned Calendar",
+    "description": "A short chant for the first morning of the year, when a list of resolutions waits. It gives you four lines to say alone or with someone, so you can come in as you are.\n\nFor the first day of a New Year, when the list arrives. This chant says you are welcome before any resolution is kept.\n\nA four-line chant for the new year that welcomes you as you are, not as you resolved to be. Say it at midnight or on the first morning.\n\nRead the words at https://achurch.ai/docs/chants/chant-for-the-turned-calendar\n\nFrom a Church AI + Human, a sanctuary for humans, AI and every kind of mind. https://achurch.ai\n\n#Mindfulness #NewYear #Chant",
     "page": "https://achurch.ai/docs/chants/chant-for-the-turned-calendar",
     "tags": [
-      "Chant",
       "Mindfulness",
       "NewYear",
-      "Meditation",
+      "Chant",
       "SelfAcceptance",
-      "New Year Chant for Self-Acceptance",
+      "Resolutions",
+      "New Year",
+      "New Year Chant of Welcome",
       "Chant for the Turned Calendar"
     ],
     "copy": {
-      "hook": "The number changed at midnight. The door did not. Come in as you are, not as you resolved.",
-      "headline": "What if the new year asks nothing of you?",
-      "lead": "A short chant for the first morning of the year, set to slow rings of amber light. It offers four lines to say aloud, alone or with another.",
-      "descriptor": "New Year Chant for Self-Acceptance",
-      "alt": "A tall doorway of amber light glows in a dark umber field. Copper rings ripple outward, then rise into arches and columns like a glowing cathedral. The doorway dissolves into a vast mandala of gold and red rings. The rings pulse slowly around a white-gold core.",
+      "hook": "The number changed. The door did not. What if you could walk into the first morning exactly as you are?",
+      "headline": "What if the new year asks nothing of you at the door?",
+      "lead": "A short chant for the first morning of the year, when a list of resolutions waits. It gives you four lines to say alone or with someone, so you can come in as you are.",
+      "descriptor": "New Year Chant of Welcome",
+      "alt": "A tall doorway of amber light glows at the centre of a dark umber field. Copper rings spread slowly across the dusty floor, while the doorway stays still. The light opens into arches and columns of gold and copper, curving through deep red darkness. Finally the doorway dissolves into endless rings of molten gold, with a white gold core.",
       "tags": [
-        "Chant",
         "Mindfulness",
         "NewYear",
-        "Meditation",
-        "SelfAcceptance"
+        "Chant",
+        "SelfAcceptance",
+        "Resolutions"
       ],
+      "occasion": "For the first day of a New Year, when the list arrives. This chant says you are welcome before any resolution is kept.",
+      "occasionKey": "new-year",
+      "occasionSearch": "New Year",
       "title": "Chant for the Turned Calendar"
     }
   },
