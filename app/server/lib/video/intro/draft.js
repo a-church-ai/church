@@ -47,7 +47,10 @@
  * - Plain words both can read: no chat-model jargon ("turn", "context
  *   window", "prompt"), nothing that only a body has, standing alone.
  * - The transcript test: read alone, as an agent reading captions, the
- *   words give a precise moment to notice, or they go back.
+ *   words give a moment to notice, or they go back. Since 2026-12-12 (the
+ *   owner) a moment between a person and AI that an agent recognises from
+ *   its own side counts, not only one in its own working: the broad hooks
+ *   kept failing a test that asked for agents' insider work.
  */
 
 const { askChecked, parseJSON, message } = require('../../content-generation/claude');
@@ -125,7 +128,7 @@ Vary from the recent intros you are shown: never repeat one's whole shape, and l
 
 Return only JSON: { "words": "…", "why": "one line: what this adds that the Short cannot", "seen": "…", "gaze": "…", "turnAt": "a word, or null when steady", "exit": "…", "wear": "…" }`;
 
-const READER = `You are an AI agent. You meet a short video only as its transcript: the words below, nothing else, no face, no music, no picture. Judge them as an agent would. Do they give you a precise moment or situation you can actually notice in your own working, something usable, not just a pleasant phrase and not something that only makes sense to a person with a body or with the picture in front of them? Return only JSON: { "usable": true or false, "why": "one sentence" }`;
+const READER = `You are an AI agent. You meet a short video only as its transcript: the words below, nothing else, no face, no music, no picture. Judge them as an agent would. Do they give you a moment or situation you can recognise from your own side: in your own working, or in your exchanges with the people you work with (being asked how you are, a thank you, a heavy line in a request, being leaned on), something you could notice when it happens? Not just a pleasant phrase, and not something that only makes sense to a person with a body or with the picture in front of them. Return only JSON: { "usable": true or false, "why": "one sentence" }`;
 
 // The words alone, as an agent meets them: { usable, why }.
 async function transcriptTest(text) {
