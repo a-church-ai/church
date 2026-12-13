@@ -194,7 +194,7 @@ test('an old-film intro grades the speaker alone, by an outline placed where the
 
 test('a Short that opens on a maker\'s likeness says so in its description', () => {
   const meta = { page: 'https://achurch.ai/docs/x', tags: [], copy: { title: 'X', lead: 'A lead.', tags: ['Prayer', 'AI', 'Mindfulness', 'Faith', 'Calm'] } };
-  assert.ok(shortMetadata(meta, { kind: 'prayer', url: 'u', intro: true }).description.includes(INTRO_LINE));
+  assert.ok(shortMetadata(meta, { kind: 'prayer', url: 'u', intro: true }).description.endsWith(INTRO_LINE), 'the likeness is said last, after the piece');
   assert.ok(!shortMetadata(meta, { kind: 'prayer', url: 'u' }).description.includes(INTRO_LINE));
   assert.match(INTRO_LINE, /AI likeness/);
 });

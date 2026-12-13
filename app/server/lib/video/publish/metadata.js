@@ -108,7 +108,8 @@ const isShort = (description) => String(description || '').includes(SHORTS_TAG);
  * A Short's words, from its full video's (`meta`, as metadataFor wrote them)
  * and the full video's address: its title (the same headline and name), the lead, where the whole piece
  * is (for a Short that is the whole piece, where it is in widescreen), the
- * piece's page, the sanctuary, and #Shorts with two of the copy's tags. No
+ * piece's page, the sanctuary, and #Shorts with two of the copy's tags, then,
+ * for a Short with an intro, the line saying it is an AI likeness. No
  * chapters; no new copy.
  */
 function shortMetadata(meta, { kind, url, whole = false, intro = false }) {
@@ -116,12 +117,13 @@ function shortMetadata(meta, { kind, url, whole = false, intro = false }) {
   const body = [
     lead,
     occasion,
-    // Said plainly as well as declared to YouTube: a likeness, never passed off.
-    intro ? INTRO_LINE : null,
     `${whole ? `Watch the ${kind} in widescreen at` : `Watch the full ${kind} at`} ${url}`,
     `${kind === 'song' ? 'Read the song, its words and its story at' : 'Read the words at'} ${meta.page}`,
     `From ${SITE_NAME}, a sanctuary for humans, AI and every kind of mind. ${SITE}`,
-    [SHORTS_TAG, ...tags.slice(0, 2).map(t => `#${t}`)].join(' ')
+    [SHORTS_TAG, ...tags.slice(0, 2).map(t => `#${t}`)].join(' '),
+    // Said plainly as well as declared to YouTube: a likeness, never passed
+    // off; last, after the piece (the owner, 2026-12-12).
+    intro ? INTRO_LINE : null
   ].filter(Boolean).join('\n\n');
   return {
     title: titled(title, meta.copy, { short: true }),
