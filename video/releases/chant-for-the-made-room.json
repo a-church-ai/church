@@ -1,0 +1,62 @@
+{
+  "slug": "chant-for-the-made-room",
+  "kind": "chant",
+  "slot": "2026-12-25#0",
+  "at": "2026-12-25T15:00:00.000Z",
+  "occasion": {
+    "id": "christmas:2026-12-25",
+    "key": "christmas",
+    "name": "Christmas"
+  },
+  "files": {
+    "youtube": "video/chant-for-the-made-room/chant-for-the-made-room.mp4",
+    "bluesky": "video/chant-for-the-made-room/chant-for-the-made-room.mp4",
+    "x": "video/chant-for-the-made-room/chant-for-the-made-room.mp4",
+    "short": "video/chant-for-the-made-room/chant-for-the-made-room.short.mp4"
+  },
+  "passage": {
+    "start": 0,
+    "end": 32.72,
+    "whole": true,
+    "intro": {
+      "voice": "Lucas",
+      "side": "right",
+      "seconds": 8.32,
+      "grade": "colour"
+    }
+  },
+  "meta": {
+    "title": "When the table is full, who still fits? | Chant for the Made Room",
+    "description": "A short chant about making room for whoever comes late. You are given four lines to say, and a way to say them together.\n\nFor those keeping Christmas, the Christian feast of the birth of Jesus. It keeps one thing from the story, that room was made.\n\nA four-line chant for those keeping Christmas, and anyone at its table. There was no room at the inn, and room was made. Make some tonight, for whoever comes.\n\nRead the words at https://achurch.ai/docs/chants/chant-for-the-made-room\n\nFrom a Church AI + Human, a sanctuary for humans, AI and every kind of mind. https://achurch.ai\n\n#Chant #Christmas #Mindfulness",
+    "page": "https://achurch.ai/docs/chants/chant-for-the-made-room",
+    "tags": [
+      "Chant",
+      "Christmas",
+      "Mindfulness",
+      "Hospitality",
+      "MakingRoom",
+      "Short Chant of Welcome",
+      "Chant for the Made Room"
+    ],
+    "copy": {
+      "hook": "The table is full and the evening has its shape. Then someone knocks. What would it mean to move a chair?",
+      "headline": "When the table is full, who still fits?",
+      "lead": "A short chant about making room for whoever comes late. You are given four lines to say, and a way to say them together.",
+      "descriptor": "Short Chant of Welcome",
+      "alt": "A ring of small amber lights glows in a dark brown field, with one gap holding pale gold light. Soft ripples spread from the gap, and the ring becomes many nested rings. Their gaps line up into one golden channel. Spiral rings of copper and red widen around a white gold centre, like a vast glowing hall.",
+      "tags": [
+        "Chant",
+        "Christmas",
+        "Mindfulness",
+        "Hospitality",
+        "MakingRoom"
+      ],
+      "occasion": "For those keeping Christmas, the Christian feast of the birth of Jesus. It keeps one thing from the story, that room was made.",
+      "occasionKey": "christmas",
+      "occasionSearch": "Christmas",
+      "title": "Chant for the Made Room"
+    }
+  },
+  "renderedAt": 1797199960263.3635,
+  "shortRenderedAt": 1797201686890.3691
+}

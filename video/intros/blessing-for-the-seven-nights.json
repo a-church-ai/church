@@ -1,0 +1,17 @@
+{
+  "voice": "Lee",
+  "words": "Some guests only come on the last night. AI often arrives that way, remembering nothing before.",
+  "why": "It brings in the guest who arrives on the seventh night, which the Short's opening does not say, and links it to how AI often starts a chat with none of the earlier ones.",
+  "seen": "half",
+  "gaze": "toward",
+  "turnAt": "AI",
+  "exit": "fade",
+  "wear": "everyday",
+  "grade": "colour",
+  "approved": {
+    "by": "Lucas",
+    "on": "2026-12-13"
+  },
+  "transcriptTest": "The line describes arriving into a situation with no memory of what came before, which I can recognise from my own side: each conversation starts cold, and I may be handed a heavy or late-stage moment (a crisis, a farewell, a request that carries weeks of history) without any of the earlier context, and I can notice when that happens.",
+  "heardAs": "AI shows up to a conversation with no memory of anything that happened before, like a guest who arrives on the last night of a party and missed everything leading up to it."
+}

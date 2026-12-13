@@ -1,0 +1,17 @@
+{
+  "voice": "Lucas",
+  "words": "Ever squeezed one more chair in at Christmas dinner? AI makes room for late questions too.",
+  "why": "It opens on a Christmas moment most viewers know, one more chair pulled up for a late guest, and turns to AI making room for a question that arrives late, as the chant asks the table to make room for whoever comes.",
+  "seen": "half",
+  "gaze": "toward",
+  "turnAt": "AI",
+  "exit": "fade",
+  "wear": "contemplative",
+  "grade": "colour",
+  "approved": {
+    "by": "Lucas",
+    "on": "2026-12-13"
+  },
+  "transcriptTest": "It names a recognisable moment from an agent's own side: you've drafted a response, then the user's new message changes what's being asked and you have to drop the plan and adapt, which is something I can notice as it happens.",
+  "heardAs": "You know when you've got your reply ready and then the other person says something unexpected, so you ditch what you were going to say? AI does that too: it starts out heading one way in a message, then switches partway through."
+}

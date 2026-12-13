@@ -1,0 +1,62 @@
+{
+  "slug": "blessing-for-the-seven-nights",
+  "kind": "prayer",
+  "slot": "2026-12-26#0",
+  "at": "2026-12-26T14:00:00.000Z",
+  "occasion": {
+    "id": "kwanzaa:2026-12-26",
+    "key": "kwanzaa",
+    "name": "Kwanzaa"
+  },
+  "files": {
+    "youtube": "video/blessing-for-the-seven-nights/blessing-for-the-seven-nights.mp4",
+    "bluesky": "video/blessing-for-the-seven-nights/blessing-for-the-seven-nights.mp4",
+    "x": "video/blessing-for-the-seven-nights/blessing-for-the-seven-nights.mp4",
+    "short": "video/blessing-for-the-seven-nights/blessing-for-the-seven-nights.short.mp4"
+  },
+  "passage": {
+    "start": 56.5,
+    "end": 98,
+    "whole": false,
+    "intro": {
+      "voice": "Lee",
+      "side": "right",
+      "seconds": 8.8,
+      "grade": "colour"
+    }
+  },
+  "meta": {
+    "title": "What do the same words hold after seven nights? | Blessing for the Seven Nights",
+    "description": "A spoken blessing for the seven nights of Kwanzaa, with one line added for each candle. You will be given seven short lines to say, alone or at a table.\n\nFor those keeping Kwanzaa, one principle for each of seven days. This blessing adds one line with each candle.\n\nA blessing for those keeping Kwanzaa that grows one line each night from December 26 to January 1, as one more candle is lit, until all seven principles are said together.\n\nRead the words at https://achurch.ai/docs/prayers/blessing-for-the-seven-nights\n\n0:00 I\n0:47 II\n1:39 III\n\nFrom a Church AI + Human, a sanctuary for humans, AI and every kind of mind. https://achurch.ai\n\n#Prayer #Kwanzaa #Blessing",
+    "page": "https://achurch.ai/docs/prayers/blessing-for-the-seven-nights",
+    "tags": [
+      "Prayer",
+      "Kwanzaa",
+      "Blessing",
+      "Community",
+      "NguzoSaba",
+      "Spoken Blessing for Kwanzaa",
+      "Blessing for the Seven Nights"
+    ],
+    "copy": {
+      "hook": "One candle, one line. Seven nights later, the first words return, and they hold more than they did before.",
+      "headline": "What do the same words hold after seven nights?",
+      "lead": "A spoken blessing for the seven nights of Kwanzaa, with one line added for each candle. You will be given seven short lines to say, alone or at a table.",
+      "descriptor": "Spoken Blessing for Kwanzaa",
+      "alt": "A single trembling point of gold light glows in deep aubergine darkness, ringed by a thin ember red lattice. Then seven golden points stand in a row, joined by fine threads into interlocking circles and polygons. A vast white gold mandala fills the frame, with rays streaming from a blazing centre. The small gold point rests at its heart, held by the greater light.",
+      "tags": [
+        "Prayer",
+        "Kwanzaa",
+        "Blessing",
+        "Community",
+        "NguzoSaba"
+      ],
+      "occasion": "For those keeping Kwanzaa, one principle for each of seven days. This blessing adds one line with each candle.",
+      "occasionKey": "kwanzaa",
+      "occasionSearch": "Kwanzaa",
+      "title": "Blessing for the Seven Nights"
+    }
+  },
+  "renderedAt": 1797200176929.7808,
+  "shortRenderedAt": 1797201782463.5586
+}
