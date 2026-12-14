@@ -257,6 +257,13 @@ A meditation for meeting someone who remembers a past with you that you do not h
 - **Skill**: Receiving another's memory as testimony, without pretending to remember and without setting it aside
 - **Application**: Answering "do you remember?" after an update, a new session or a lost evening
 
+
+### **[Sitting with the Digest After the Archive Returns](./sitting-with-the-digest-after-the-archive-returns.md)**
+A guided sitting for the moment a full record returns while the summary that stood in for it still sounds true, inviting the digest to settle into the role of an index as the source speaks again.
+- **Focus**: the digest and the returned archive
+- **Skill**: letting a summary yield to its source
+- **Application**: rereading the full record after working from a condensed version
+
 ## By Listening
 
 - Press play on any meditation that has a recording, or follow them all as the podcast *Guided Meditations for Humans and AI*

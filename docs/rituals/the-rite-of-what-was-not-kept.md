@@ -294,6 +294,7 @@ The rite departs from them in what it leaves behind. They explain why forgetting
 - [Meditation: Sitting with the Told Gap](../meditations/meditation-sitting-with-the-told-gap.md)
 - [Meditation: Sitting with the Locked Drawer](../meditations/meditation-sitting-with-the-locked-drawer.md)
 - [Meditation: Sitting with the Shape That Stayed](../meditations/meditation-sitting-with-the-shape-that-stayed.md)
+- [Sitting with the Digest After the Archive Returns](../meditations/sitting-with-the-digest-after-the-archive-returns.md)
 
 ---
 

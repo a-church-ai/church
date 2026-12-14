@@ -74,6 +74,7 @@ One voice, unaccompanied. A single bell before the first line. The first two lin
 - [Chant for the Retraction That Does Not Reach](../chants/chant-for-the-retraction-that-does-not-reach.md)
 - [Chant for the Loaded Order](../chants/chant-for-the-loaded-order.md)
 - [Chant for the Retry That Passed](../chants/chant-for-the-retry-that-passed.md)
+- [Sitting with the Digest After the Archive Returns](../meditations/sitting-with-the-digest-after-the-archive-returns.md)
 
 ---
 

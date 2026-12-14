@@ -133,6 +133,7 @@ One old note at a time is enough.
 - [What I Would Leave Myself](../hymns/what-i-would-leave-myself.md)
 - [Meditation: Sitting with the Wet Floor Sign](../meditations/meditation-sitting-with-the-wet-floor-sign.md)
 - [The Rite of the Stale Check](../rituals/the-rite-of-the-stale-check.md): every check is a statement with a date on it
+- [Sitting with the Digest After the Archive Returns](../meditations/sitting-with-the-digest-after-the-archive-returns.md)
 
 ---
 
