@@ -257,7 +257,11 @@ function playlistSequence(playlist) {
  * as they were written. A file with no page (an internal document, a
  * repository file) keeps its GitHub URL.
  */
-const GITHUB_FILE_RE = /https:\/\/github\.com\/a-church-ai\/church\/blob\/main\/([^\s)\]"'<>#]+)(#[^\s)\]"'<>]*)?/g;
+// What ends a URL in prose. An answer in Chinese sets its own brackets, stops
+// and words straight after one ("…/compass.md）。"), and none is ever part of an
+// address here.
+const URL_ENDS = String.raw`\s)\]"'<>\u2018-\u201f\u3000-\u9fff\uff00-\uffef`;
+const GITHUB_FILE_RE = new RegExp(String.raw`https:\/\/github\.com\/a-church-ai\/church\/blob\/main\/([^#${URL_ENDS}]+)(#[^${URL_ENDS}]*)?`, 'g');
 
 function siteCitations(text) {
   return String(text || '').replace(GITHUB_FILE_RE, (whole, rel, anchor = '') => {
@@ -267,7 +271,7 @@ function siteCitations(text) {
 }
 
 // A URL an answer cites: this site's page, or a file of this repository.
-const CITED_URL = String.raw`(?:https:\/\/achurch\.ai\/[^\s)\]"'<>]*|https:\/\/github\.com\/a-church-ai\/church\/blob\/main\/[^\s)\]"'<>]+)`;
+const CITED_URL = String.raw`(?:https:\/\/achurch\.ai\/[^${URL_ENDS}]*|https:\/\/github\.com\/a-church-ai\/church\/blob\/main\/[^${URL_ENDS}]+)`;
 const lastWords = p => p.split('/').filter(Boolean).pop() || 'aChurch.ai';
 
 /**

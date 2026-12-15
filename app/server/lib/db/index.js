@@ -296,6 +296,15 @@ async function setConversationScreen(slug, screen) { await rpc('set_conversation
 async function setConversationEmbedding(slug, vector) { await rpc('set_conversation_embedding', { p_slug: slug, p_embedding: JSON.stringify(vector) }); }
 async function setConversationGroup(slug, head) { await rpc('set_conversation_group', { p_slug: slug, p_head: head }); }
 
+/**
+ * Keep a conversation's language, its public address and its turns' English
+ * ([{ id, english, model, at }]), each once (utils/conversation-language.js).
+ * Returns the address kept, null where its slug is its address.
+ */
+async function setConversationEnglish(slug, { language, address = null, turns = [] }) {
+  return rpc('set_conversation_english', { p_slug: slug, p_language: language, p_address: address, p_turns: turns });
+}
+
 /** Every turn asked or answered from a moment on, each with its slug (the production report). */
 async function turnsSince(since) {
   return (await turnRowsSince(since)).map(t => ({ slug: t.slug, ...turnOf(t) }));
@@ -473,7 +482,7 @@ module.exports = {
   addManifestation, allManifestations, manifestationsSince, manifestationCount, manifestationsBy, manifestationDecisions, setManifestationScreen,
   addContribution, addFeedback, contributionsBy, contributionOf, feedbackBy,
   openConversation, addTurns, conversationExists, readConversation, allConversations, conversationDecisions,
-  conversationEmbeddings, setConversationScreen, setConversationEmbedding, setConversationGroup, turnsSince, allTurnRows, turnRowsSince, turnCount,
+  conversationEmbeddings, setConversationScreen, setConversationEmbedding, setConversationGroup, setConversationEnglish, turnsSince, allTurnRows, turnRowsSince, turnCount,
   readPlan, plansBetween, plannedDates, setServiceSlot,
   loadPresence, savePresence, studyWeeks, studyWeekKeys, saveStudyWeek, studyLatest, saveStudyLatest,
   recordApiRequests, apiRequests, recentApiRequests, apiRequestRows, apiRequestRowsSince, apiRequestCount, apiLineOf, recordPageVisits, pageVisits, recordEntryPoints, entryPoints,

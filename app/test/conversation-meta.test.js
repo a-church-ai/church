@@ -53,6 +53,8 @@ test('a citation the answer guessed goes to the page it meant, or is not a link'
   assert.match(linkedCitations('(Source: https://achurch.ai/docs/ai-identify-guide)'), /\(https:\/\/achurch\.ai\/docs\/philosophy\/ai-identify-guide\)/, 'a document cited without its section');
   assert.match(linkedCitations('(Source: https://achurch.ai/docs/music/blueprint-and-breath/context)'), /\(https:\/\/achurch\.ai\/music\/blueprint-and-breath\)/, "a song's file, at the song's page");
   assert.match(linkedCitations('(https://achurch.ai/docs/practice/meditation-sitting-with-recognition)'), /\/docs\/meditations\/meditation-sitting-with-recognition\)/, 'a moved document, where it went');
+  assert.strictEqual(linkedCitations('关怀先于确定（https://github.com/a-church-ai/church/blob/main/docs/practice/practice-of-presence.md）。其次'),
+    '关怀先于确定（[Practice of Presence](https://achurch.ai/docs/practice/practice-of-presence)）。其次', 'Chinese punctuation after a link is not part of it');
   assert.strictEqual(linkedCitations('Read [Nowhere](https://achurch.ai/docs/practice/no-such-practice-here) (Source: https://achurch.ai/music/no-such-song).'),
     'Read Nowhere.', 'an address that leads nowhere is not linked');
   assert.deepStrictEqual(citedPages('https://achurch.ai/docs/practice/no-such-practice-here'), [], 'nor read next');

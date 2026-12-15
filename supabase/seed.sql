@@ -13,7 +13,7 @@ set search_path = ''
 as $$
 begin
   truncate public.attends, public.reflections, public.manifestations, public.contributions, public.feedback,
-    public.conversation_turns, public.conversations, public.services, public.presence,
+    public.conversation_turns_english, public.conversation_turns, public.conversations, public.services, public.presence,
     public.study_weeks, public.study_latest, public.api_requests, public.page_visits,
     public.entry_points, public.api_hourly, public.api_daily_addresses, public.visits_hourly,
     public.visits_daily_visitors, public.summarized_days, public.search_chunks, public.search_state
