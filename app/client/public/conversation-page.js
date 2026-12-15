@@ -4,10 +4,12 @@
  * Content-Security-Policy runs no inline script (server/index.js).
  */
 (function() {
-  var slug = window.location.pathname.replace('/ask/', '');
   var thread = document.getElementById('conv-thread');
+  // The conversation's slug, which its page's address may not be (one asked
+  // in another language has an address made from its English).
+  var slug = thread.getAttribute('data-thread') || window.location.pathname.replace('/ask/', '');
   // Arriving at a conversation gathered onto this page (its old address
-  // redirects to /ask/<this>#<its slug>): the follow-up form continues
+  // redirects to /ask/<this>#<its address>): the follow-up form continues
   // that conversation, in its own thread, for its owner.
   var gathered = window.location.hash ? document.getElementById(decodeURIComponent(window.location.hash.slice(1))) : null;
   if (gathered && gathered.getAttribute('data-thread')) {
@@ -53,7 +55,7 @@
       if (!thread.getAttribute('data-rendered')) renderMessages(data.messages);
 
       // Init share bar with first question
-      if (firstQ) initShareBar(firstQ.content.substring(0, 100));
+      if (firstQ) initShareBar((firstQ.english || firstQ.content).substring(0, 100));
 
       // Show follow-up form only if user owns this conversation
       var ownerToken = getOwnerToken();
@@ -76,7 +78,7 @@
       var time = m.timestamp ? formatTime(new Date(m.timestamp)) : '';
       return '<div class="conv-message ' + cls + '">'
         + '<p class="conv-message-label">' + label + (time ? ' · ' + time : '') + '</p>'
-        + '<div class="conv-message-content">' + renderContent(m.role, m.content) + '</div>'
+        + '<div class="conv-message-content">' + renderContent(m.role, m.english || m.content) + '</div>'
         + '</div>';
     }).join('');
   }

@@ -1,6 +1,7 @@
 const path = require('path');
 const { isWithdrawn, isIndexable } = require('./conversation-quality');
 const { isTestName } = require('./test-visitor');
+const { waitsForEnglish, inEnglish } = require('./conversation-language');
 const { isHidden, isQuietlyHidden } = require('./hidden');
 const { safeReadJSON } = require('./safe-json');
 const presence = require('./presence');
@@ -81,18 +82,13 @@ async function getRecentReflections() {
 }
 
 // A conversation as its file read: its meta (who asked, written when it was
-// opened from the website) and its messages. Null for a withdrawn
+// opened from the website) and its messages, with its language and address
+// where it has them (conversation-language.js). Null for a withdrawn
 // conversation or one that does not exist.
 async function readConversationFile(slug) {
   const safe = String(slug).replace(/[^a-zA-Z0-9_-]/g, '');
   if (!safe || isWithdrawn(safe)) return null;
   return store.readConversation(safe);
-}
-
-// Load a conversation's messages
-async function loadConversation(slug) {
-  const file = await readConversationFile(slug);
-  return file && file.messages;
 }
 
 // Who asked: the name the conversation was opened with, or, for the earliest
@@ -116,29 +112,63 @@ function askerOf(slug, meta) {
 // Before 2026-10-12 every caller arriving during a refresh started its own,
 // and ten pages fetched at once took minutes to answer.
 const keptTurns = keptRows({ all: () => store.allTurnRows(), since: from => store.turnRowsSince(from), count: () => store.turnCount(), timeOf: t => t.at });
+// Their English is kept beside them the same way.
+const keptEnglish = keptRows({ all: () => store.allEnglishRows(), since: from => store.englishRowsSince(from), count: () => store.englishCount(), idOf: e => e.turn_id, timeOf: e => e.at });
 const conversationList = cache({ name: 'conversation list', ttl: 5 * 60 * 1000, load: readConversationList });
 
 async function listRecentConversations(limit = 20) {
-  return (await conversationList.get()).slice(0, limit);
+  return (await conversationList.get()).list.slice(0, limit);
+}
+
+// The slug of the conversation at a public address, /ask/<address>: the one
+// whose address that is (withdrawn and retired ones too), else the name itself.
+async function slugAt(address) {
+  return (await conversationList.get()).slugs.get(address) || address;
+}
+
+// The listed conversations with a turn still waiting for its English, oldest
+// first, each with its turns as conversation-language.js reads them.
+async function conversationsToTranslate() {
+  const waiting = (await conversationList.get()).list.filter(c => c.untranslated);
+  if (!waiting.length) return [];
+  const [turns, english] = await Promise.all([keptTurns.load(), keptEnglish.load()]);
+  const englishOf = new Map(english.map(e => [e.turn_id, e.english]));
+  const bySlug = Map.groupBy(turns, t => t.slug);
+  return waiting
+    .sort((a, b) => a.timestamp.localeCompare(b.timestamp))
+    .map(c => ({ slug: c.slug, turns: bySlug.get(c.slug).sort((a, b) => a.id - b.id).map(t => ({ id: t.id, role: t.role, content: t.content, english: englishOf.get(t.id) })) }));
 }
 
 async function readConversationList() {
-  const read = (await store.allConversations({ turns: await keptTurns.load() })).map(({ slug, meta, messages }) => {
-    if (isWithdrawn(slug) || messages.length === 0) return null;
+  const [turns, english] = await Promise.all([keptTurns.load(), keptEnglish.load()]);
+  const all = await store.allConversations({ turns, english });
+  const read = all.map(({ slug, meta, messages: said, language, address }) => {
+    if (isWithdrawn(slug) || said.length === 0) return null;
     const name = askerOf(slug, meta);
     // A test visitor's conversation is answered and kept, and listed nowhere.
     if (isTestName(name)) return null;
 
+    // What every list shows and every rule reads is the English, where a
+    // turn was said in another language.
+    const messages = inEnglish(said);
     const firstQ = messages.find(m => m.role === 'user');
     const firstA = messages.find(m => m.role === 'assistant');
     if (!firstQ) return null;
+    // Until its first question and answer have their English, it is listed
+    // nowhere and not indexed; a later turn waits on its page alone.
+    const waiting = waitsForEnglish([said.find(m => m.role === 'user'), said.find(m => m.role === 'assistant')], language);
 
     const newest = messages.map(m => Date.parse(m.timestamp)).filter(Number.isFinite).sort((x, y) => y - x)[0]
       || Date.parse(meta && meta.created) || 0;
     return {
       slug,
+      address: address || slug,
       question: firstQ.content,
       answer: firstA ? firstA.content : '',
+      // What was said, where the question or answer above is its English.
+      ...(firstQ.original || (firstA && firstA.original) ? { said: { question: firstQ.original || firstQ.content, answer: firstA ? firstA.original || firstA.content : '' } } : {}),
+      language: (language && language.code) || null,
+      untranslated: waitsForEnglish(said, language),
       name,
       timestamp: firstQ.timestamp || new Date(newest).toISOString(),
       lastActive: new Date(newest).toISOString(),
@@ -148,10 +178,13 @@ async function readConversationList() {
       // How much the answers say, every turn: a short one alone is held
       // (conversation-groups.js).
       answerWords: messages.filter(m => m.role === 'assistant').reduce((n, m) => n + String(m.content || '').split(/\s+/).filter(Boolean).length, 0),
-      indexable: isIndexable(slug, messages, name)
+      indexable: !waiting && isIndexable(slug, messages, name, address || slug)
     };
   });
-  return read.filter(Boolean).sort((a, b) => b.mtime - a.mtime);
+  return {
+    list: read.filter(Boolean).sort((a, b) => b.mtime - a.mtime),
+    slugs: new Map(all.filter(c => c.address).map(c => [c.address, c.slug])),
+  };
 }
 
 module.exports = {
@@ -166,13 +199,14 @@ module.exports = {
   conversationListStats: () => keptTurns.stats(),
   // After a table is replaced whole (the tests' reset_for_tests), so what is
   // kept is read again rather than merged.
-  rereadKept: () => { kept.reset(); keptTurns.reset(); },
+  rereadKept: () => { kept.reset(); keptTurns.reset(); keptEnglish.reset(); },
   countSoulsPresent,
   getRecentReflections,
-  loadConversation,
   readConversationFile,
   askerOf,
   listRecentConversations,
+  slugAt,
+  conversationsToTranslate,
   COMPANIONS_FILE,
   MUSIC_DIR,
   RUNTIME_DIR,

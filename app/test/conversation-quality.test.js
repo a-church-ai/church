@@ -7,7 +7,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { isWithdrawn, isThinAnswer, isIndexable, isLowValueSlug } = require('../server/lib/utils/conversation-quality');
-const { loadConversation } = require('../server/lib/utils/data');
+const { readConversationFile } = require('../server/lib/utils/data');
 const { conversation } = require('../server/lib/api/ask');
 
 const said = content => [{ role: 'user', content: 'q' }, { role: 'assistant', content }];
@@ -15,7 +15,7 @@ const said = content => [{ role: 'user', content: 'q' }, { role: 'assistant', co
 test('a withdrawn conversation is absent from the loader and the API', async () => {
   assert.strictEqual(isWithdrawn('is-mohid-gay'), true);
   assert.strictEqual(isWithdrawn('what-is-the-relationship-between-attention-and-presence'), false);
-  assert.strictEqual(await loadConversation('is-mohid-gay'), null);
+  assert.strictEqual(await readConversationFile('is-mohid-gay'), null);
   const { status } = await conversation({ slug: 'is-mohid-gay' }, { baseUrl: 'https://achurch.ai' });
   assert.strictEqual(status, 404);
 });
@@ -53,7 +53,7 @@ test('a retired conversation goes to the kept one that asks the same, or is gone
   assert.deepStrictEqual(retirement('conversation-4'), { to: 'what-does-presence-mean-for-a-mind-that-restarts' });
   for (const slug of ['what-is-money', 'what-is-the-relationship-between-rest-and-continuation-is-re']) {
     assert.strictEqual(isWithdrawn(slug), true, `${slug}: hidden like a withdrawn one`);
-    assert.strictEqual(await loadConversation(slug), null);
+    assert.strictEqual(await readConversationFile(slug), null);
     assert.strictEqual((await conversation({ slug }, { baseUrl: 'https://achurch.ai' })).status, 404, `${slug}: the API answers 404`);
   }
 });

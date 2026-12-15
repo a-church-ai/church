@@ -21,9 +21,9 @@
         var ago = timeAgo(new Date(c.timestamp));
         // Preview sits inside <a><p>, so markdown is stripped to text rather
         // than rendered. The permalink page renders it properly.
-        var preview = escapeHtml(AnswerFormat.stripMarkdown(c.answer));
+        var preview = escapeHtml(AnswerFormat.stripMarkdown(c.answer_english || c.answer));
         return '<a href="' + escapeHtml(c.url) + '" class="ask-list-item">'
-          + '<p class="ask-list-question">' + escapeHtml(c.question) + '</p>'
+          + '<p class="ask-list-question">' + escapeHtml(c.question_english || c.question) + '</p>'
           + '<p class="ask-list-preview">' + preview + '</p>'
           + '<p class="ask-list-meta">'
           + '<span class="ask-list-name">' + escapeHtml(c.name) + '</span>'

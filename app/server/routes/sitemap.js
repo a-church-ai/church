@@ -93,7 +93,7 @@ async function buildSitemap() {
   for (const c of placed) if (c.role) newestIn.set(c.head, [newestIn.get(c.head), c.lastActive].filter(Boolean).sort().pop());
   for (const c of placed) {
     if (!c.listed) continue;
-    entries.push({ loc: `https://achurch.ai/ask/${c.slug}`, lastmod: newestIn.get(c.head).slice(0, 10), changefreq: 'monthly', priority: '0.5' });
+    entries.push({ loc: `https://achurch.ai${c.path}`, lastmod: newestIn.get(c.head).slice(0, 10), changefreq: 'monthly', priority: '0.5' });
   }
 
   // Manifestations (lib/manifestations/): the wall, and each theme at the

@@ -71,8 +71,10 @@ function isThinAnswer(messages) {
 
 // Indexable: worth a search engine's attention and a place in the sitemap.
 // asker is who opened it (data.js askerOf); a test visitor's never is.
-function isIndexable(slug, messages, asker) {
-  return !isWithdrawn(slug) && !isLowValueSlug(slug) && !isThinAnswer(messages) && !isTestName(asker);
+// messages and address as readers have them: in English, at the address made
+// from it, for one asked in another language (conversation-language.js).
+function isIndexable(slug, messages, asker, address = slug) {
+  return !isWithdrawn(slug) && !isLowValueSlug(address) && !isThinAnswer(messages) && !isTestName(asker);
 }
 
 module.exports = { withdrawKey, isWithdrawn, retirement, isLowValueSlug, isThinAnswer, isIndexable };

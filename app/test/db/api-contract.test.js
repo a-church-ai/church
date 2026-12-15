@@ -77,6 +77,25 @@ const MANIFEST = ['received', 'kind', 'private', 'shown', 'burns', 'wall', 'mess
 const MANIFESTATIONS = ['about', 'manifestations', 'total', 'burning', 'wall', 'themes', 'next_steps'];
 const MANIFESTATION = ['id', 'kind', 'name', 'text', 'createdAt', 'theme', 'themeName', 'page', 'burning'];
 
+test('/api/ask/conversation and /api/ask/recent keep every field agents read', async () => {
+  const { ask } = require('../../server/lib/api');
+  const { seedConversation } = require('../database');
+  const timestamp = '2026-12-14T00:00:00.000Z';
+  await seedConversation('a-question-in-chinese', { messages: [{ role: 'user', content: '什么是临在？', timestamp }, { role: 'assistant', content: '注意。', timestamp }] });
+  const store = require('../../server/lib/db');
+  const turns = (await store.allTurnRows()).map(t => ({ id: t.id, english: t.role === 'user' ? 'What is presence?' : 'Attention, given whole. '.repeat(60), model: 'test', at: timestamp }));
+  await store.setConversationEnglish('a-question-in-chinese', { language: { code: 'zh', at: timestamp, model: 'test' }, address: 'what-is-presence', turns });
+  require('../../server/lib/utils/data').conversationsChanged();
+
+  const { body: one } = await ask.conversation({ slug: 'a-question-in-chinese' }, ctx);
+  for (const field of ['slug', 'name', 'session_id', 'has_owner', 'messages', 'next_steps', 'language']) assert.ok(field in one, `conversation.${field}`);
+  for (const field of ['role', 'content', 'timestamp', 'english']) assert.ok(field in one.messages[0], `messages[].${field}`);
+  const { body: list } = await ask.recent({}, ctx);
+  for (const field of ['slug', 'name', 'question', 'answer', 'timestamp', 'exchanges', 'url', 'language', 'question_english', 'answer_english']) {
+    assert.ok(field in (list.conversations[0] || {}), `recent.conversations[].${field}`);
+  }
+});
+
 test('/api/manifest and /api/manifestations keep every field agents read', async () => {
   const { manifestations } = require('../../server/lib/api');
   manifestations.useScreen(async () => ({ show: true, theme: 'healing', at: new Date().toISOString(), model: 'contract' }));

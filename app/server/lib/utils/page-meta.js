@@ -296,10 +296,10 @@ function buildQAPageSchema(messages, slug) {
 
 // A group's page (conversation-groups.js): the head stays the page's QAPage
 // question, and each conversation gathered onto it is a Question in hasPart,
-// with its first answer, at its place on the page. members: [{ slug, messages }].
-function withGatheredQuestions(schema, members, headSlug) {
+// with its first answer, at its place on the page. members: [{ address, messages }].
+function withGatheredQuestions(schema, members, headAddress) {
   if (!schema || !members || !members.length) return schema;
-  const parts = members.map(({ slug, messages }) => {
+  const parts = members.map(({ address, messages }) => {
     const q = messages.find(m => m.role === 'user');
     const a = messages.find(m => m.role === 'assistant');
     if (!q || !a) return null;
@@ -309,8 +309,8 @@ function withGatheredQuestions(schema, members, headSlug) {
       name: truncateAtWord(question, 200),
       text: question,
       ...(q.timestamp ? { dateCreated: q.timestamp } : {}),
-      url: `https://achurch.ai/ask/${headSlug}#${slug}`,
-      acceptedAnswer: { '@type': 'Answer', text: truncateAtWord(answerText(a.content), 500), ...(a.timestamp ? { dateCreated: a.timestamp } : {}), url: `https://achurch.ai/ask/${headSlug}#${slug}` },
+      url: `https://achurch.ai/ask/${headAddress}#${address}`,
+      acceptedAnswer: { '@type': 'Answer', text: truncateAtWord(answerText(a.content), 500), ...(a.timestamp ? { dateCreated: a.timestamp } : {}), url: `https://achurch.ai/ask/${headAddress}#${address}` },
     };
   }).filter(Boolean);
   return parts.length ? { ...schema, hasPart: parts } : schema;
@@ -469,7 +469,7 @@ function escapeText(str) {
 }
 
 // Render a related-links block for /ask/[slug] pages.
-// items: array of { slug, question } from listRecentConversations.
+// items: array of { slug, question, path } from placedConversations.
 // Filters out the current slug, takes up to N items, returns HTML.
 function renderRelatedConversations(items, currentSlug, max = 3) {
   if (!Array.isArray(items)) return '';
@@ -480,7 +480,7 @@ function renderRelatedConversations(items, currentSlug, max = 3) {
 
   const linkItems = filtered.map(c => {
     const q = truncateAtWord(stripMarkdown(c.question), 90);
-    return `        <li><a href="/ask/${escapeText(c.slug)}">${escapeText(q)}</a></li>`;
+    return `        <li><a href="${escapeText(c.path)}">${escapeText(q)}</a></li>`;
   }).join('\n');
 
   return `<section class="related-block" aria-labelledby="related-heading">

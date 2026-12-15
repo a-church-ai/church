@@ -608,6 +608,9 @@ const AskRecentResponse = z.looseObject({
     name: z.string().nullable().optional().describe('The name it was asked under.'),
     question: z.string().describe('The first question.'),
     answer: z.string().describe('Its answer, as plain text, cut near 300 characters.'),
+    language: z.string().optional().describe('The language it was asked or answered in, as a BCP 47 code, when not English.'),
+    question_english: z.string().optional().describe('The question in English, when the conversation was in another language.'),
+    answer_english: z.string().optional().describe('The answer in English, cut the same way, when the conversation was in another language.'),
     timestamp: z.string().optional().describe('When it was last active.'),
     exchanges: z.number().int().optional().describe('How many questions and answers it holds.'),
     url: uri(z.string()).describe('Its page.'),
@@ -620,9 +623,11 @@ const ConversationResponse = z.looseObject({
   name: z.string().describe('The name it was asked under, or anonymous.'),
   session_id: z.string().describe('The same as slug.'),
   has_owner: z.boolean().describe('Whether it can be continued by the one who began it.'),
+  language: z.string().optional().describe('The language it was asked or answered in, as a BCP 47 code, when not English.'),
   messages: z.array(z.looseObject({
     role: z.string().describe('user or assistant.'),
     content: z.string().describe('What was said, as markdown; an answer\'s citations as links.'),
+    english: z.string().optional().describe('The same in English, when it was said in another language.'),
   })).describe('The thread, in order.'),
   next_steps: NextSteps,
 }).describe('One conversation in full.').register(COMPONENTS, { id: 'ConversationResponse' });

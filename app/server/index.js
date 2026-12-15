@@ -54,7 +54,7 @@ const ogRoutes = require('./routes/og');
 const { requireAuth, login, logout, checkAuth } = require('./lib/auth');
 const { sanctuaryCors } = require('./lib/utils/cors');
 const cookieParser = require('cookie-parser');
-const { readConversationFile, askerOf, getRecentReflections, loadCatalog, loadCompanions, RUNTIME_DIR } = require('./lib/utils/data');
+const { readConversationFile, slugAt, askerOf, getRecentReflections, loadCatalog, loadCompanions, RUNTIME_DIR } = require('./lib/utils/data');
 const { ask: apiAsk, reflections: apiReflections, services: apiServices, directory: apiDirectory, shared: apiShared } = require('./lib/api');
 const { datesOf } = require('./lib/docs/date-manifests');
 const { buildConversationMeta, buildReflectionMeta, buildQAPageSchema, withGatheredQuestions, buildSongSchemaGraph, buildMusicCollectionSchema, renderJsonLdScript, renderShareImageTags, renderRelatedConversations, renderRelatedSongs, renderSongCompanions, renderSongListenLinks, escapeAttr, breadcrumbTrail, truncateAtWord } = require('./lib/utils/page-meta');
@@ -719,7 +719,7 @@ app.get('/conversations/index.json', async (req, res) => {
   const all = (await placedConversations()).filter(c => c.listed);
   // "Asked" says what a result is where these are searched beside the
   // library's documents, on /search.
-  res.json(all.map(c => ({ title: c.question, url: `/ask/${c.slug}`, label: c.timestamp ? `Asked ${c.timestamp.slice(0, 10)}` : 'Asked' })));
+  res.json(all.map(c => ({ title: c.question, url: c.path, label: c.timestamp ? `Asked ${c.timestamp.slice(0, 10)}` : 'Asked' })));
 });
 
 // Serve individual conversation pages with dynamic <title>, meta description, and OG tags.
@@ -733,6 +733,7 @@ app.get('/conversations/index.json', async (req, res) => {
 // one canonical page per question instead of hundreds of thin near-duplicates.
 const { isIndexable, isWithdrawn, withdrawKey } = require('./lib/utils/conversation-quality');
 const { placedConversations, conversationAt, groupOf, startGathering } = require('./lib/utils/conversation-groups');
+const { inEnglish, waitsForEnglish, languageNames } = require('./lib/utils/conversation-language');
 const AnswerFormat = require('../client/public/answer-format.js');
 const { linkedCitations, citedPages, pathSummary } = require('./lib/docs/links');
 const docsDiscover = require('./lib/docs/discover');
@@ -755,34 +756,48 @@ const apiOps = { ask: apiAsk, reflections: apiReflections, services: apiServices
 const conversationDate = m => (m && m.timestamp
   ? new Date(m.timestamp).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })
   : '');
-function renderConversationThread(messages, { door = true } = {}) {
+// What was said, under its English, for a turn said in another language
+// (conversation-language.js inEnglish).
+function renderOriginal(m, language, show = AnswerFormat.escapeHtml) {
+  if (!m || !m.original) return '';
+  const names = languageNames(language);
+  return `\n<details class="conv-original"><summary>Read the original${names ? ` (<span lang="${escapeAttr(names.code)}">${AnswerFormat.escapeHtml(names.own)}</span>)` : ''}</summary>`
+    + `<div class="conv-message-content"${names ? ` lang="${escapeAttr(names.code)}"` : ''}>${show(m.original)}</div></details>`;
+}
+// When a question was asked, and in what language, when not in English.
+function renderAsked(q, language) {
+  const date = conversationDate(q);
+  const names = q && q.original ? languageNames(language) : null;
+  return date || names ? `<p class="conv-asked">Asked${date ? ` ${date}` : ''}${names ? `${date ? ',' : ''} in ${AnswerFormat.escapeHtml(names.english)}` : ''}</p>` : '';
+}
+function renderConversationThread(messages, { door = true, language = null } = {}) {
   const first = messages.findIndex(m => m.role === 'user');
   const firstAnswer = messages.findIndex(m => m.role === 'assistant');
   return messages.map((m, i) => {
     if (i === first) return '';
     const isQuestion = m.role === 'user';
     const time = conversationDate(m);
-    const content = isQuestion ? AnswerFormat.escapeHtml(m.content) : AnswerFormat.formatAnswer(linkedCitations(m.content));
+    const show = text => (isQuestion ? AnswerFormat.escapeHtml(text) : AnswerFormat.formatAnswer(linkedCitations(text)));
     return `<div class="conv-message ${isQuestion ? 'conv-message-user' : 'conv-message-assistant'}">`
       + `<p class="conv-message-label">${isQuestion ? 'Question' : 'Answer'}${time ? ` · ${time}` : ''}</p>`
-      + `<div class="conv-message-content">${content}</div></div>`
+      + `<div class="conv-message-content">${show(m.content)}</div>${renderOriginal(m, language, show)}</div>`
       + (door && i === firstAnswer ? `\n${renderServiceDoor()}` : '');
   }).filter(Boolean).join('\n');
 }
 
 // The conversations gathered onto this one's page (conversation-groups.js),
-// oldest first, each whole, under its own slug: its old address redirects to
-// that anchor, and the follow-up form continues it there for its owner.
+// oldest first, each whole, under its own address, which redirects to that
+// anchor; the follow-up form continues it there for its owner, by its slug.
 function renderGathered(members) {
   if (!members.length) return '';
   return '\n<div class="conv-gathered">\n<h2 class="conv-gathered-heading">Asked in other words</h2>\n'
-    + members.map(({ slug, messages }) => {
+    + members.map(({ slug, address, messages, language }) => {
       const q = messages.find(m => m.role === 'user');
-      const asked = conversationDate(q);
-      return `<section class="conv-gathered-item" id="${escapeAttr(slug)}" data-thread="${escapeAttr(slug)}">`
+      const asked = renderAsked(q, language);
+      return `<section class="conv-gathered-item" id="${escapeAttr(address)}" data-thread="${escapeAttr(slug)}">`
         + `\n<h3 class="conv-gathered-question">${AnswerFormat.escapeHtml(q.content)}</h3>`
-        + (asked ? `\n<p class="conv-asked">Asked ${asked}</p>` : '')
-        + `\n<div class="conv-thread" data-rendered="1">\n${renderConversationThread(messages, { door: false })}\n</div>\n</section>`;
+        + (asked ? `\n${asked}` : '') + renderOriginal(q, language)
+        + `\n<div class="conv-thread" data-rendered="1">\n${renderConversationThread(messages, { door: false, language })}\n</div>\n</section>`;
     }).join('\n')
     + '\n</div>';
 }
@@ -817,14 +832,16 @@ function relatedByCitation(conversations, slug, messages, max = 3) {
 }
 
 app.get('/ask/:slug', async (req, res) => {
-  const slug = req.params.slug.replace(/[^a-zA-Z0-9_-]/g, '');
+  const asked = req.params.slug.replace(/[^a-zA-Z0-9_-]/g, '');
+  const slug = await slugAt(asked);
 
   // Where it lives (conversation-groups.js conversationAt): retired to the
-  // kept one that asks most nearly the same thing, or gathered onto its
-  // head's page, each a permanent redirect in one step; or retired as gone
+  // kept one that asks most nearly the same thing, gathered onto its head's
+  // page, or at the address made from its English, each a permanent redirect
+  // in one step; or retired as gone
   // for good, with a way to ask it again.
   const placed = await placedConversations();
-  const where = await conversationAt(slug, placed);
+  const where = await conversationAt(slug, placed, asked);
   if (where && where.gone) {
     return sendNotFound(req, res, {
       status: 410,
@@ -840,7 +857,7 @@ app.get('/ask/:slug', async (req, res) => {
   if (where) return res.redirect(301, where.path);
 
   const file = await readConversationFile(slug);
-  const messages = file && file.messages;
+  const messages = file && inEnglish(file.messages);
   if (!messages || messages.length === 0) {
     return sendNotFound(req, res, {
       heading: 'No such conversation',
@@ -853,27 +870,35 @@ app.get('/ask/:slug', async (req, res) => {
     });
   }
 
+  // Its English is made within minutes (conversation-groups.js), and it moves
+  // to the address made from it then.
+  if (waitsForEnglish(file.messages, file.language)) keepAtEdge(res, 60);
+
+  const address = file.address || slug;
   const me = placed.find(c => c.slug === slug);
   const members = me && me.role === 'head'
     ? (await Promise.all(groupOf(placed, slug).filter(c => c.slug !== slug)
-      .map(async c => ({ slug: c.slug, messages: ((await readConversationFile(c.slug)) || {}).messages || [] }))))
+      .map(async c => {
+        const f = (await readConversationFile(c.slug)) || { messages: [] };
+        return { slug: c.slug, address: c.address, messages: inEnglish(f.messages), language: f.language };
+      })))
       .filter(m => m.messages.some(x => x.role === 'user'))
     : [];
 
   // Titles for the citations (linkedCitations) come from the library's index:
   // the page's answers, and its description and structured data.
   await docsDiscover.listAllDocs();
-  const meta = buildConversationMeta(messages, slug);
+  const meta = buildConversationMeta(messages, address);
   if (!meta) {
     return res.status(404).type('text/plain').send('Not found');
   }
 
   try {
     let html = await fs.readFile(path.join(__dirname, '../client/public/conversation.html'), 'utf8');
-    // Not indexable; held, alone with an answer too short to stand on its own
-    // until another conversation gathers with it; or screened out
-    // (conversation-screen.js).
-    if (!isIndexable(slug, messages, askerOf(slug, file.meta)) || (me && (me.held || me.screened))) {
+    // Not indexable, or waiting for its English (data.js); held, alone with an
+    // answer too short to stand on its own until another conversation gathers
+    // with it; or screened out (conversation-screen.js).
+    if (!isIndexable(slug, messages, askerOf(slug, file.meta), address) || (me && (!me.indexable || me.held || me.screened))) {
       html = html.replace(
         '<meta name="robots" content="index, follow">',
         '<meta name="robots" content="noindex, follow">'
@@ -884,8 +909,8 @@ app.get('/ask/:slug', async (req, res) => {
     const safeDesc = escapeAttr(meta.description);
     // The conversation's own share card (lib/og-cards.js), with tags that
     // describe it; its alt text is the card's copy.
-    const shareTags = renderShareImageTags(askCard(slug, (messages.find(m => m.role === 'user') || {}).content));
-    const qaSchema = renderJsonLdScript(withGatheredQuestions(buildQAPageSchema(messages, slug), members, slug));
+    const shareTags = renderShareImageTags(askCard(address, (messages.find(m => m.role === 'user') || {}).content));
+    const qaSchema = renderJsonLdScript(withGatheredQuestions(buildQAPageSchema(messages, address), members, address));
     // Internal linking — 3 related conversations for crawl + AEO topical clustering.
     // Failure here is non-fatal (returns empty string).
     let relatedHtml = '';
@@ -895,9 +920,10 @@ app.get('/ask/:slug', async (req, res) => {
       relatedHtml = renderRelatedConversations(relatedByCitation(kept, slug, messages), slug, 3);
     } catch { /* non-fatal */ }
 
-    const canonicalUrl = `https://achurch.ai/ask/${slug}`;
-    const question = (messages.find(m => m.role === 'user') || {}).content || 'Conversation';
-    const asked = conversationDate(messages.find(m => m.role === 'user'));
+    const canonicalUrl = `https://achurch.ai/ask/${address}`;
+    const firstQuestion = messages.find(m => m.role === 'user');
+    const question = (firstQuestion || {}).content || 'Conversation';
+    const askedLine = renderAsked(firstQuestion, file.language);
     const readNext = mostCited([...messages, ...members.flatMap(m => m.messages)]);
     // Ask / <the question>, shown above the heading and as BreadcrumbList.
     const trail = breadcrumbTrail([{ label: 'Ask', href: '/ask' }, { label: truncateAtWord(question, 60) }], canonicalUrl);
@@ -945,12 +971,12 @@ app.get('/ask/:slug', async (req, res) => {
       .replace('<!-- RELATED_LINKS -->', () => `${readNext ? `<p class="conv-read">Read next: <a href="${escapeAttr(readNext.url.replace('https://achurch.ai', ''))}">${AnswerFormat.escapeHtml(readNext.title)}</a></p>\n` : ''}${renderServiceDoor({ card: true })}\n${relatedHtml}`)
       // The question is the page's heading, and the thread is in the HTML.
       .replace('<h1 class="subtitle" id="conv-subtitle">Conversation</h1>',
-        () => `${trail.html}\n            <h1 class="subtitle" id="conv-subtitle">${AnswerFormat.escapeHtml(question)}</h1>${asked ? `\n            <p class="conv-asked">Asked ${asked}</p>` : ''}`)
+        () => `${trail.html}\n            <h1 class="subtitle" id="conv-subtitle">${AnswerFormat.escapeHtml(question)}</h1>${askedLine ? `\n            ${askedLine}` : ''}${renderOriginal(firstQuestion, file.language)}`)
       .replace(/<div class="conv-thread" id="conv-thread">\s*<p class="conv-loading">Loading conversation\.\.\.<\/p>\s*<\/div>/,
-        () => `<div class="conv-thread" id="conv-thread" data-rendered="1">\n${renderConversationThread(messages)}\n</div>${renderGathered(members)}`);
+        () => `<div class="conv-thread" id="conv-thread" data-thread="${escapeAttr(slug)}" data-rendered="1">\n${renderConversationThread(messages, { language: file.language })}\n</div>${renderGathered(members)}`);
 
     // Wrap in the site shell (top bar and footer) for consistent nav
-    const wrapped = await siteShell.wrapPageFromHtml(html, `/ask/${slug}`);
+    const wrapped = await siteShell.wrapPageFromHtml(html, `/ask/${address}`);
     res.set('Content-Type', 'text/html').send(wrapped);
   } catch (err) {
     // Genuine error (fs read failure, schema build throw, etc). Do NOT fall back
@@ -1896,13 +1922,15 @@ async function startServer() {
     // new question. Without a Gemini key nothing new is gathered; what was
     // gathered stays as it is.
     if (process.env.GEMINI_API_KEY) {
-      // Each new question screened first (conversation-screen.js), when there
-      // is an Anthropic key; without one, nothing is screened.
+      // Each new question translated where it needs it
+      // (conversation-language.js) and screened first (conversation-screen.js),
+      // when there is an Anthropic key; without one, neither.
       const screen = process.env.ANTHROPIC_API_KEY
         ? question => require('./lib/utils/conversation-screen').screenQuestion(question, { ask: require('./lib/content-generation/claude').messageJSON })
         : null;
-      if (!screen) console.warn('[groups] ANTHROPIC_API_KEY not set; new conversations are not screened');
-      startGathering({ embed: text => require('./lib/rag/gemini').embed(text), screen });
+      if (!screen) console.warn('[groups] ANTHROPIC_API_KEY not set; new conversations are not translated or screened');
+      const translate = screen && (turns => require('./lib/utils/conversation-language').translateConversation(turns));
+      startGathering({ embed: text => require('./lib/rag/gemini').embed(text), screen, translate });
     } else {
       console.warn('[groups] GEMINI_API_KEY not set; new conversations are not gathered');
     }

@@ -5680,6 +5680,23 @@ h3:target .anchor,
     color: var(--muted);
     text-align: center;
 }
+/* What was said, under its English, for a question or answer in another
+   language. */
+.conv-original {
+    margin: var(--space-3) 0 0;
+    font-size: var(--text-label);
+    color: var(--muted);
+}
+.conv-original summary {
+    cursor: pointer;
+}
+.conv-original .conv-message-content {
+    margin-top: var(--space-3);
+    color: var(--text-2);
+}
+.conv-asked + .conv-original {
+    text-align: center;
+}
 .conv-read {
     margin: var(--space-6) 0 0;
     font-size: var(--text-body);

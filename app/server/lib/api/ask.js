@@ -6,7 +6,7 @@ const { isTransient, isUnfunded } = require('../utils/retry');
 const { stripMarkdown } = require('../../../client/public/answer-format.js');
 const rag = require('../rag');
 const { createSlugSession, getSessionMeta } = require('../rag/conversations');
-const { readConversationFile } = require('../utils/data');
+const { readConversationFile, slugAt } = require('../utils/data');
 const ns = require('../utils/next-steps');
 const { refuse } = require('./errors');
 const inputs = require('./inputs');
@@ -225,15 +225,20 @@ async function recent(input, ctx) {
       .map(c => {
         // Strip markdown before cutting: cutting first left previews ending in
         // fragments such as "[music/wha..." that no stripper could recognize.
-        let answer = stripMarkdown(c.answer);
-        if (answer.length > 300) {
-          answer = answer.substring(0, 297) + '...';
-        }
+        const preview = text => {
+          const plain = stripMarkdown(text);
+          return plain.length > 300 ? plain.substring(0, 297) + '...' : plain;
+        };
+        // As it was said; its English beside it where that was in another
+        // language (conversation-language.js).
+        const said = c.said || c;
         return {
           slug: c.slug,
           name: c.name,
-          question: c.question,
-          answer,
+          question: said.question,
+          answer: preview(said.answer),
+          ...(c.language ? { language: c.language } : {}),
+          ...(c.said ? { question_english: c.question, answer_english: preview(c.answer) } : {}),
           timestamp: c.timestamp,
           exchanges: c.exchanges,
           // Where it lives: a gathered one, its place on its group's page.
@@ -255,7 +260,7 @@ async function recent(input, ctx) {
       // Drop obvious test entries: questions with fewer than 5 non-whitespace chars.
       // Real questions (even short ones like "why?") are ≥ 5 real chars after
       // "Why does...", "How do...", etc. Anything shorter is noise.
-      const trimmed = c.question.replace(/\s+/g, ' ').trim();
+      const trimmed = (c.question_english || c.question).replace(/\s+/g, ' ').trim();
       if (trimmed.length < 5) continue;
       const key = normalizedKey(trimmed);
       if (seen.has(key)) continue;
@@ -283,10 +288,11 @@ async function recent(input, ctx) {
   }
 }
 
-// GET /api/ask/conversation/:slug: one public conversation.
+// GET /api/ask/conversation/:slug: one public conversation, by its slug or by
+// the address of its page.
 async function conversation(input, ctx) {
   try {
-    const slug = input.slug.replace(/[^a-zA-Z0-9_-]/g, '');
+    const slug = await slugAt(input.slug.replace(/[^a-zA-Z0-9_-]/g, ''));
     // Null for a withdrawn conversation or one not kept.
     const file = slug ? await readConversationFile(slug) : null;
     if (!file) {
@@ -306,7 +312,7 @@ async function conversation(input, ctx) {
     await discover.listAllDocs();
     // `nearest` is the report's (rag/conversations.js), not the visitor's.
     const messages = file.messages
-      .map(({ nearest, door, referral, ...m }) => (m.role === 'assistant' ? { ...m, content: linkedCitations(m.content) } : m));
+      .map(({ nearest, door, referral, ...m }) => (m.role === 'assistant' ? { ...m, content: linkedCitations(m.content), ...(m.english ? { english: linkedCitations(m.english) } : {}) } : m));
 
     // Parse name
     let name = meta?.name || 'anonymous';
@@ -321,6 +327,7 @@ async function conversation(input, ctx) {
       name,
       session_id: slug,
       has_owner: !!meta?.owner_token,
+      ...(file.language && file.language.code ? { language: file.language.code } : {}),
       messages,
       next_steps: [
         ns.askQuestion(baseUrl),

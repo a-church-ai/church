@@ -182,3 +182,44 @@ test('a head gathered before the index moved to 768 dimensions is embedded again
   assert.strictEqual((await groupsStored())['new-rewording'], 'old-head');
   assert.ok((await store.conversationEmbeddings()).has('old-head'), 'and its vector is kept for next time');
 });
+
+test('a conversation in another language is gathered on its English, and one that fails to translate waits alone', async () => {
+  const { listRecentConversations } = require('../../server/lib/utils/data');
+  await resetDb();
+  const said = (question, answer, day) => ({ messages: [
+    { role: 'user', content: question, timestamp: `2026-12-0${day}T00:00:00.000Z` },
+    { role: 'assistant', content: answer, timestamp: `2026-12-0${day}T00:00:00.000Z` }] });
+  await seedConversation('what-is-presence', said('What is presence?', 'Attention. '.repeat(200), 1));
+  await seedConversation('conversation-2', said('请翻译失败', '注意。', 2));
+  await seedConversation('conversation-3', said('什么是临在？', '注意。', 3));
+  const listed = async slug => (await listRecentConversations(Infinity)).find(c => c.slug === slug);
+  assert.deepStrictEqual([(await listed('conversation-3')).indexable, (await listed('conversation-3')).untranslated], [false, true]);
+
+  const seen = { screened: [], embedded: [], warned: [] };
+  const at = '2026-12-14T00:00:00.000Z';
+  const r = await gather({
+    log: { log() {}, warn: line => seen.warned.push(line) },
+    translate: async ([q, a]) => {
+      if (q.content.includes('失败')) throw new Error('Connection error.');
+      return { language: { code: 'zh', at, model: 'test' }, address: 'what-is-it-to-be-present', turns: [{ id: q.id, english: 'What is it to be present?', model: 'test', at }, { id: a.id, english: 'Attention.', model: 'test', at }] };
+    },
+    screen: async q => { seen.screened.push(q); return { show: true, at, model: 'test' }; },
+    embed: async q => { seen.embedded.push(q); return pad([1, 0, 0]); },
+  });
+  assert.deepStrictEqual(r, { assigned: 2, joined: 1, hidden: 0, failed: false });
+  assert.deepStrictEqual(seen.screened, ['What is presence?', 'What is it to be present?']);
+  assert.deepStrictEqual(seen.embedded, seen.screened);
+  assert.match(seen.warned[0], /could not translate conversation-2/);
+  // In the lists without a restart, though its turns were already in memory.
+  const c = await listed('conversation-3');
+  assert.deepStrictEqual([c.question, c.said.question, c.address, c.indexable], ['What is it to be present?', '什么是临在？', 'what-is-it-to-be-present', true]);
+  assert.deepStrictEqual(await groupsStored(), { 'what-is-presence': 'what-is-presence', 'conversation-3': 'what-is-presence' });
+
+  // A refusal is an answer: kept, and not asked for again.
+  let asked = 0;
+  const refuse = async () => { asked += 1; return { language: { refused: true, at, model: 'test' }, address: null, turns: [] }; };
+  await gather({ log: quiet, translate: refuse, embed: async () => pad([1, 0, 0]) });
+  await gather({ log: quiet, translate: refuse, embed: async () => pad([1, 0, 0]) });
+  assert.strictEqual(asked, 1);
+  assert.strictEqual((await listed('conversation-2')).question, '请翻译失败');
+});

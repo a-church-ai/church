@@ -18,7 +18,7 @@ function escapeXml(str) {
 
 async function buildConversationsFeed() {
   // Each links to where it lives (a gathered one, its place on its group's
-  // page); its id is its own address, which never changes, so a reader never
+  // page); its id is made from its slug, which never changes, so a reader never
   // sees an entry twice.
   // A held one (alone, its answer too short) or a screened-out one is listed
   // nowhere, here included.

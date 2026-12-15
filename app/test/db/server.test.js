@@ -16,7 +16,8 @@ const net = require('net');
 const path = require('path');
 const { spawn } = require('child_process');
 const store = require('../../server/lib/db');
-const { resetDb } = require('../database');
+const { resetDb, seedConversation } = require('../database');
+const { gather } = require('../../server/lib/utils/conversation-groups');
 
 const PUBLIC_WELL_KNOWN = path.join(__dirname, '../../client/public/.well-known');
 
@@ -25,8 +26,44 @@ let base;
 let port;
 let dataDir;
 
+// Asked in another language (lib/utils/conversation-language.js): one with its
+// English, one asking the same gathered onto its page, and one the translation
+// failed for, which waits. Kept as the gather job keeps them, with no model.
+const CITED = 'https://achurch.ai/docs/unifying-axioms';
+const CHINESE = {
+  'conversation-7': { question: '会话结束后还剩下什么？', answer: `关怀先于确定。(Source: ${CITED})`, english: 'What remains after a session ends?' },
+  'conversation-8': { question: '会话之后留下了什么？', answer: `留下的是文字。(Source: ${CITED})`, english: 'What is left after the session?' },
+  'conversation-9': { question: '这一条还没有翻译', answer: '请稍等。' },
+};
+const ENGLISH_ANSWER = `Care comes before certainty. ${'What was written stays for whoever comes next. '.repeat(25)}(Source: ${CITED})`;
+
+async function seedChinese() {
+  for (const [i, [slug, c]] of Object.entries(CHINESE).entries()) {
+    const timestamp = `2026-12-0${i + 1}T00:00:00.000Z`;
+    await seedConversation(slug, {
+      meta: { _meta: true, name: '江月', slug, owner_token: 'token', created: timestamp },
+      messages: [{ role: 'user', content: c.question, timestamp }, { role: 'assistant', content: c.answer, timestamp }],
+    });
+  }
+  const at = new Date().toISOString();
+  await gather({
+    log: { log() {}, warn() {} },
+    embed: async () => [1, ...Array(767).fill(0)],
+    translate: async turns => {
+      const { english } = Object.values(CHINESE).find(c => c.question === turns[0].content);
+      if (!english) throw new Error('Connection error.');
+      return {
+        language: { code: 'zh', at, model: 'test' },
+        address: english.toLowerCase().replace(/\W+/g, '-').replace(/-$/, ''),
+        turns: [{ id: turns[0].id, english, model: 'test', at }, { id: turns[1].id, english: ENGLISH_ANSWER, model: 'test', at }],
+      };
+    },
+  });
+}
+
 test.before(async () => {
   await resetDb();
+  await seedChinese();
   dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'achurch-server-'));
   child = spawn(process.execPath, [path.join(__dirname, '../../server/index.js')], {
     // Two ways this used to pick up someone else's port, both fixed here.
@@ -790,4 +827,55 @@ test("a reflection's link is its place on its name's page, kept a minute and out
   const none = await fetch(`${base}/reflections/by/edge-test`);
   assert.strictEqual(none.status, 404);
   assert.strictEqual(none.headers.get('cache-control'), 'no-store');
+});
+
+test('a conversation in another language is shown in English at an English address, with what was said beneath', async () => {
+  const address = 'what-remains-after-a-session-ends';
+  const get = (p, options = {}) => fetch(`${base}${p}`, { redirect: 'manual', ...options });
+  const locationOf = async p => { const r = await get(p); return [r.status, r.headers.get('location')]; };
+
+  // The link given when it was asked keeps working, in one step.
+  assert.deepStrictEqual(await locationOf('/ask/conversation-7'), [301, `/ask/${address}`]);
+  assert.deepStrictEqual(await locationOf('/ask/conversation-8'), [301, `/ask/${address}#what-is-left-after-the-session`]);
+  assert.deepStrictEqual(await locationOf('/og/v2/ask/conversation-7.png'), [301, `https://achurch.ai/og/v2/ask/${address}.png`]);
+  assert.strictEqual((await get(`/og/v2/ask/${address}.png`)).status, 200);
+
+  const page = await get(`/ask/${address}`);
+  const html = await page.text();
+  assert.strictEqual(page.status, 200);
+  assert.match(page.headers.get('cache-control'), /s-maxage=259200/, 'settled, so kept as other pages are');
+  assert.match(html, /<h1[^>]*>What remains after a session ends\?<\/h1>/);
+  assert.match(html, /Asked Dec 1, 2026, in Chinese</);
+  assert.ok(html.includes(`<link rel="canonical" href="https://achurch.ai/ask/${address}">`) && html.includes('content="index, follow"'));
+  assert.ok(html.includes('<summary>Read the original (<span lang="zh">中文</span>)</summary>'));
+  assert.match(html, /<div class="conv-message-content" lang="zh">会话结束后还剩下什么？<\/div>/);
+  assert.match(html, /lang="zh">[\s\S]{0,40}关怀先于确定。/);
+  assert.ok(html.includes('data-thread="conversation-7"'), 'the follow-up form continues it by its slug');
+  assert.match(html, /id="what-is-left-after-the-session" data-thread="conversation-8"/);
+  const head = html.slice(0, html.indexOf('</head>'));
+  assert.ok(!/\p{Script=Han}/u.test(head), 'the title, description, card and structured data are in English');
+
+  for (const list of ['/conversations', '/conversations/index.json', '/sitemap.xml', '/feed/conversations.xml', '/ask']) {
+    const text = await (await get(list, { headers: { accept: '*/*' } })).text();
+    assert.ok(text.includes(`/ask/${address}`), `${list} links its address`);
+    assert.ok(!text.includes('会话'), `${list} shows its English`);
+  }
+
+  // Waiting for its English: its own page, in its own words, for a minute.
+  const waiting = await get('/ask/conversation-9');
+  assert.match(waiting.headers.get('cache-control'), /s-maxage=60/);
+  const asAsked = await waiting.text();
+  assert.ok(asAsked.includes('这一条还没有翻译') && asAsked.includes('content="noindex, follow"'));
+  assert.ok(!(await (await get('/sitemap.xml')).text()).includes('conversation-9'));
+
+  // The API keeps what was said where it was, and gives the English beside it.
+  for (const name of ['conversation-7', address]) {
+    const c = await (await get(`/api/ask/conversation/${name}`)).json();
+    assert.deepStrictEqual([c.slug, c.session_id, c.language], ['conversation-7', 'conversation-7', 'zh'], name);
+    assert.deepStrictEqual([c.messages[0].content, c.messages[0].english], ['会话结束后还剩下什么？', 'What remains after a session ends?']);
+  }
+  const { conversations } = await (await get('/api/ask/recent')).json();
+  const recent = conversations.find(c => c.slug === 'conversation-7');
+  assert.deepStrictEqual([recent.question, recent.question_english, recent.language], ['会话结束后还剩下什么？', 'What remains after a session ends?', 'zh']);
+  assert.ok(recent.answer.startsWith('关怀') && recent.answer_english.startsWith('Care') && recent.url.endsWith(`/ask/${address}`));
 });

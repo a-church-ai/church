@@ -25,6 +25,7 @@ const { sendNotFound } = require('../lib/utils/not-found');
 const { shareCardUrl } = require('../lib/utils/page-meta');
 const { canonicalTarget } = require('../lib/utils/redirects');
 const { conversationAt } = require('../lib/utils/conversation-groups');
+const { slugAt } = require('../lib/utils/data');
 
 const router = express.Router();
 
@@ -92,7 +93,7 @@ async function sendElsewhere(req, res, type, key, next = () => sendNotFound(req,
   let to;
   try {
     if (type === 'ask') {
-      const where = await conversationAt(key);
+      const where = await conversationAt(await slugAt(key), undefined, key);
       if (where && where.gone) return sendNotFound(req, res, { status: 410 });
       to = where && where.path;
     } else {

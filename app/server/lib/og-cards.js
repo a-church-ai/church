@@ -14,7 +14,8 @@
 const path = require('path');
 const zlib = require('zlib');
 const { Resvg } = require('@resvg/resvg-js');
-const { loadConversation, loadCatalog } = require('./utils/data');
+const { readConversationFile, slugAt, loadCatalog } = require('./utils/data');
+const { inEnglish } = require('./utils/conversation-language');
 const { resolveServedDoc } = require('./docs/serve');
 // Squares and episode covers draw the folder's name (titleCase): a cover's
 // URL hashes what it draws, and Spotify and Apple fetch every changed cover again.
@@ -124,8 +125,11 @@ const pageCard = key => (PAGE_CARDS[key] ? PAGE_CARDS[key]() : null);
 async function resolveCard(type, key) {
   if (type === 'ask') {
     const slug = String(key).replace(/[^a-zA-Z0-9_-]/g, '');
-    const messages = slug === key ? await loadConversation(slug) : null;
-    const question = messages && messages.find(m => m.role === 'user');
+    const file = slug === key ? await readConversationFile(await slugAt(slug)) : null;
+    // A conversation with an address of its own has its card there alone
+    // (routes/og.js sends the old one on).
+    if (!file || (file.address && file.address !== slug)) return null;
+    const question = inEnglish(file.messages).find(m => m.role === 'user');
     return question ? askCard(slug, question.content) : null;
   }
   if (type === 'song') {

@@ -205,7 +205,8 @@ async function feedbackBy(name, since) {
 // ---- conversations ------------------------------------------------------------
 
 const metaOf = c => (c.has_meta ? { _meta: true, name: c.name, slug: c.slug, owner_token: c.owner_token, created: iso(c.created_at) } : null);
-const turnOf = t => ({ role: t.role, content: t.content, timestamp: iso(t.at), ...(t.details || {}) });
+// english: the turn's English, where it was said in another language (utils/conversation-language.js).
+const turnOf = (t, english) => ({ role: t.role, content: t.content, timestamp: iso(t.at), ...(t.details || {}), ...(english ? { english } : {}) });
 
 /** Open a conversation from the website; the slug taken (slug, slug-2, ...). */
 async function openConversation({ slug, name, ownerToken, at = new Date() }) {
@@ -222,29 +223,32 @@ async function conversationExists(slug) {
   return rows.length > 0;
 }
 
-/** A conversation as its file read: { meta, messages }, or null. */
+/** A conversation as its file read: { meta, messages }, with its language and public address where it has them, or null. */
 async function readConversation(slug) {
-  const rows = await one('conversation', db().from('conversations').select('slug, has_meta, name, owner_token, created_at').eq('slug', slug).limit(1));
+  const rows = await one('conversation', db().from('conversations').select('slug, has_meta, name, owner_token, created_at, language, address').eq('slug', slug).limit(1));
   if (!rows.length) return null;
-  const turns = await fetchAll('conversation turns', () => db().from('conversation_turns').select('role, content, at, details, id').eq('slug', slug).order('id'));
-  return { meta: metaOf(rows[0]), messages: turns.map(turnOf) };
+  const turns = await fetchAll('conversation turns', () => db().from('conversation_turns').select('role, content, at, details, id, conversation_turns_english(english)').eq('slug', slug).order('id'));
+  return { meta: metaOf(rows[0]), messages: turns.map(t => turnOf(t, t.conversation_turns_english && t.conversation_turns_english.english)), language: rows[0].language, address: rows[0].address };
 }
 
 /**
- * Every conversation, each as { slug, meta, messages, group, screen }. Its
- * turns are read whole, or given: the conversation list keeps them in memory
- * and passes what it holds (lib/utils/data.js, lib/utils/kept-rows.js), so a
- * refresh reads only the conversations themselves, a single page.
+ * Every conversation, each as { slug, meta, messages, group, screen,
+ * language, address }. Its turns and their English are read whole, or given:
+ * the conversation list keeps them in memory and passes what it holds
+ * (lib/utils/data.js, lib/utils/kept-rows.js), so a refresh reads only the
+ * conversations themselves, a single page.
  */
-async function allConversations({ turns = null } = {}) {
-  const [convs, rows] = await Promise.all([
-    fetchAll('conversations', () => db().from('conversations').select('slug, has_meta, name, owner_token, created_at, group_head, screen').order('slug')),
+async function allConversations({ turns = null, english = null } = {}) {
+  const [convs, rows, englishRows] = await Promise.all([
+    fetchAll('conversations', () => db().from('conversations').select('slug, has_meta, name, owner_token, created_at, group_head, screen, language, address').order('slug')),
     turns || allTurnRows(),
+    english || allEnglishRows(),
   ]);
-  const bySlug = new Map(convs.map(c => [c.slug, { slug: c.slug, meta: metaOf(c), messages: [], group: c.group_head, screen: c.screen }]));
+  const englishOf = new Map(englishRows.map(e => [e.turn_id, e.english]));
+  const bySlug = new Map(convs.map(c => [c.slug, { slug: c.slug, meta: metaOf(c), messages: [], group: c.group_head, screen: c.screen, language: c.language, address: c.address }]));
   for (const t of [...rows].sort((a, b) => a.id - b.id)) {
     const c = bySlug.get(t.slug);
-    if (c) c.messages.push(turnOf(t));
+    if (c) c.messages.push(turnOf(t, englishOf.get(t.id)));
   }
   return [...bySlug.values()];
 }
@@ -270,6 +274,24 @@ async function turnRowsSince(since) {
 async function turnCount() {
   const { count, error, status } = await db().from('conversation_turns').select('id', { count: 'exact', head: true });
   if (error) throw new DbError('turn count', { ...error, status });
+  return count;
+}
+
+// The turns' English, kept in memory the same way.
+const englishRowOf = e => ({ ...e, at: iso(e.at) });
+const englishRows = () => db().from('conversation_turns_english').select('turn_id, english, at');
+
+async function allEnglishRows() {
+  return (await fetchAll('turns in English', () => englishRows().order('turn_id'))).map(englishRowOf);
+}
+
+async function englishRowsSince(since) {
+  return (await fetchAll('turns in English since', () => englishRows().gte('at', iso(since)).order('turn_id'))).map(englishRowOf);
+}
+
+async function englishCount() {
+  const { count, error, status } = await db().from('conversation_turns_english').select('turn_id', { count: 'exact', head: true });
+  if (error) throw new DbError('turns in English count', { ...error, status });
   return count;
 }
 
@@ -482,7 +504,7 @@ module.exports = {
   addManifestation, allManifestations, manifestationsSince, manifestationCount, manifestationsBy, manifestationDecisions, setManifestationScreen,
   addContribution, addFeedback, contributionsBy, contributionOf, feedbackBy,
   openConversation, addTurns, conversationExists, readConversation, allConversations, conversationDecisions,
-  conversationEmbeddings, setConversationScreen, setConversationEmbedding, setConversationGroup, setConversationEnglish, turnsSince, allTurnRows, turnRowsSince, turnCount,
+  conversationEmbeddings, setConversationScreen, setConversationEmbedding, setConversationGroup, setConversationEnglish, turnsSince, allTurnRows, turnRowsSince, turnCount, allEnglishRows, englishRowsSince, englishCount,
   readPlan, plansBetween, plannedDates, setServiceSlot,
   loadPresence, savePresence, studyWeeks, studyWeekKeys, saveStudyWeek, studyLatest, saveStudyLatest,
   recordApiRequests, apiRequests, recentApiRequests, apiRequestRows, apiRequestRowsSince, apiRequestCount, apiLineOf, recordPageVisits, pageVisits, recordEntryPoints, entryPoints,

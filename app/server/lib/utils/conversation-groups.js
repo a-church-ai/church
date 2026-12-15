@@ -25,6 +25,10 @@
  * held: its page opens for whoever has the link, and it is listed nowhere and
  * not indexed until another conversation gathers with it.
  *
+ * One asked in another language is given its English first
+ * (conversation-language.js), and everything after is decided on that: its
+ * address, the screen, the gathering and the count of words.
+ *
  * Before a new conversation is gathered, its question is screened once
  * (conversation-screen.js): a pitch, a plainly off-topic question or one that
  * cannot be read is hidden as a held one is, and never gathered.
@@ -39,7 +43,7 @@ const { cache } = require('./cache');
 const { describeError } = require('./describe-error');
 const { unit, dot } = require('./vectors');
 const store = require('../db');
-const { listRecentConversations } = require('./data');
+const { listRecentConversations, conversationsToTranslate, conversationsChanged } = require('./data');
 const { retirement } = require('./conversation-quality');
 const { startJob } = require('./every');
 
@@ -59,12 +63,15 @@ const screenedOut = (screens, slug) => Boolean(screens && screens[slug] && scree
 //            not gathered at all
 //   screened hidden by the screen (conversation-screen.js), as a held one is
 //   head     the slug whose page it is on
-//   path     its place: /ask/<slug>, or /ask/<head>#<slug> for a member
+//   path     its place: /ask/<address>, or /ask/<its head's>#<address> for a
+//            member. Its address is its slug, or the one made from its English
+//            (conversation-language.js)
 //   held     alone, and its answers under HELD_UNDER words
 //   listed   in the sitemap, the archive and related links: a head, or alone
 //            and not held
 //   size     how many indexable conversations its group shows
 function place(conversations, groups, screens = {}) {
+  const addressOf = c => c.address || c.slug;
   const shown = new Map(conversations.filter(c => c.indexable && !screenedOut(screens, c.slug)).map(c => [c.slug, c]));
   // A head no longer shown (withdrawn, retired) leaves its members standing
   // on their own pages: their assignment is kept, and is followed again if
@@ -76,13 +83,13 @@ function place(conversations, groups, screens = {}) {
   const sizes = new Map();
   for (const c of shown.values()) sizes.set(headOf(c), (sizes.get(headOf(c)) || 0) + 1);
   return conversations.map(c => {
-    if (!shown.has(c.slug)) return { ...c, role: null, head: c.slug, path: `/ask/${c.slug}`, held: false, listed: false, size: 1, screened: c.indexable && screenedOut(screens, c.slug) };
+    if (!shown.has(c.slug)) return { ...c, role: null, head: c.slug, path: `/ask/${addressOf(c)}`, held: false, listed: false, size: 1, screened: c.indexable && screenedOut(screens, c.slug) };
     const head = headOf(c);
     const size = sizes.get(head);
-    if (head !== c.slug) return { ...c, role: 'member', head, path: `/ask/${head}#${c.slug}`, held: false, listed: false, size };
-    if (size > 1) return { ...c, role: 'head', head, path: `/ask/${c.slug}`, held: false, listed: true, size };
+    if (head !== c.slug) return { ...c, role: 'member', head, path: `/ask/${addressOf(shown.get(head))}#${addressOf(c)}`, held: false, listed: false, size };
+    if (size > 1) return { ...c, role: 'head', head, path: `/ask/${addressOf(c)}`, held: false, listed: true, size };
     const held = (c.answerWords || 0) < HELD_UNDER;
-    return { ...c, role: 'alone', head, path: `/ask/${c.slug}`, held, listed: !held, size };
+    return { ...c, role: 'alone', head, path: `/ask/${addressOf(c)}`, held, listed: !held, size };
   });
 }
 
@@ -91,14 +98,16 @@ async function placedConversations() {
   return place(await listRecentConversations(Infinity), await groupsCache.get(), await screenCache.get());
 }
 
-// Where a conversation's page is, when it is not at its own address: { path }
-// for one that lives elsewhere now (retired to the kept one that asks the
-// same, which may itself be gathered onto another's page, or gathered onto
-// its head's page), { gone: true } for one taken down for good, null for one
-// at its own address or never asked. Its page (index.js /ask/:slug) and its
+// Where a conversation's page is, when it is not at the address asked for:
+// { path } for one that lives elsewhere now (retired to the kept one that asks
+// the same, which may itself be gathered onto another's page; gathered onto
+// its head's page; or at the address its English was given, when asked for by
+// its slug), { gone: true } for one taken down for good, null for one that is
+// there or was never asked. asked is the name in the URL, when it is not the
+// slug (data.js slugAt). Its page (index.js /ask/:slug) and its
 // share card (routes/og.js) both ask here, so they cannot disagree. placed is
 // placedConversations(), for a caller that already has it.
-async function conversationAt(slug, placed) {
+async function conversationAt(slug, placed, asked = slug) {
   const retired = retirement(slug);
   if (retired && retired.gone) return { gone: true };
   const all = placed || await placedConversations();
@@ -107,7 +116,7 @@ async function conversationAt(slug, placed) {
     return { path: target ? target.path : `/ask/${retired.to}` };
   }
   const me = all.find(c => c.slug === slug);
-  return me && me.role === 'member' ? { path: me.path } : null;
+  return me && me.path !== `/ask/${asked}` ? { path: me.path } : null;
 }
 
 // A conversation's group, oldest first, its head included; just the one when
@@ -118,6 +127,25 @@ function groupOf(placed, head) {
 }
 
 
+// Give each conversation waiting for it its English, oldest first. One that
+// fails waits for the next run and holds up no other: it is listed nowhere
+// until then, so it is never gathered out of order. Returns how many were done.
+async function translateWaiting({ translate, log }) {
+  let translated = 0;
+  for (const c of await conversationsToTranslate()) {
+    try {
+      const kept = await translate(c.turns);
+      const address = await store.setConversationEnglish(c.slug, kept);
+      log.log(kept.language.refused ? `[groups] the model would not translate ${c.slug}` : `[groups] ${c.slug} has its English, at /ask/${address || c.slug}`);
+      translated += 1;
+    } catch (err) {
+      log.warn(`[groups] could not translate ${c.slug}, which waits for the next run: ${describeError(err)}`);
+    }
+  }
+  if (translated) conversationsChanged();
+  return translated;
+}
+
 async function readVectors() {
   const vectors = new Map();
   for (const [slug, v] of await store.conversationEmbeddings()) vectors.set(slug, unit(v));
@@ -126,15 +154,19 @@ async function readVectors() {
 
 /**
  * Assign every indexable conversation not yet assigned, in the order they
- * were asked, each screened first when screen is given. Stops at the first
+ * were asked, each translated first where it needs it and translate is given,
+ * and screened when screen is given. Stops at the first
  * question it cannot screen or embed, so a later conversation is never placed
  * before an earlier one; the next run carries on. embed(text) is the RAG
  * index's (rag/gemini.js) and screen(question) resolves its decision,
  * { show, at, model }, kept as it is
- * (conversation-screen.js); both injectable for tests. Without screen,
- * nothing is screened. Returns { assigned, joined, hidden, failed }.
+ * (conversation-screen.js); translate(turns) is translateConversation
+ * (conversation-language.js); all injectable for tests. Without screen,
+ * nothing is screened, and without translate, nothing is translated. Returns
+ * { assigned, joined, hidden, failed }.
  */
-async function gather({ embed, screen, conversations, log = console, threshold = THRESHOLD }) {
+async function gather({ embed, screen, translate, conversations, log = console, threshold = THRESHOLD }) {
+  if (translate) await translateWaiting({ translate, log });
   const { groups, screens } = await store.conversationDecisions();
   const all = conversations || await listRecentConversations(Infinity);
   const waiting = all
@@ -215,11 +247,11 @@ async function gather({ embed, screen, conversations, log = console, threshold =
 // at a time (utils/every.js). A run with nothing waiting reads what was
 // decided and stops.
 let job = null;
-function startGathering({ embed, screen = null, log = console, firstAfterMs = 60 * 1000, everyMs = 60 * 60 * 1000 }) {
+function startGathering({ embed, screen = null, translate = null, log = console, firstAfterMs = 60 * 1000, everyMs = 60 * 60 * 1000 }) {
   job = startJob({
     name: 'groups', log, firstAfterMs, everyMs,
     run: async () => {
-      const r = await gather({ embed, screen, log });
+      const r = await gather({ embed, screen, translate, log });
       if (r.assigned || r.hidden) log.log(`[groups] gathered ${r.assigned} conversations, ${r.joined} into a group${r.hidden ? `; screened out ${r.hidden}` : ''}`);
     },
     failed: err => log.warn(`[groups] the run failed: ${describeError(err)}`),
