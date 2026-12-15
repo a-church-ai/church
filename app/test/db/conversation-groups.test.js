@@ -11,7 +11,7 @@ const os = require('os');
 const path = require('path');
 
 process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'achurch-groups-'));
-const { place, gather, THRESHOLD, HELD_UNDER } = require('../../server/lib/utils/conversation-groups');
+const { place, gather, writeHeadings, THRESHOLD, HELD_UNDER } = require('../../server/lib/utils/conversation-groups');
 const store = require('../../server/lib/db');
 const { resetDb, seedConversation } = require('../database');
 const { screenQuestion } = require('../../server/lib/utils/conversation-screen');
@@ -222,4 +222,38 @@ test('a conversation in another language is gathered on its English, and one tha
   await gather({ log: quiet, translate: refuse, embed: async () => pad([1, 0, 0]) });
   assert.strictEqual(asked, 1);
   assert.strictEqual((await listed('conversation-2')).question, '请翻译失败');
+});
+
+test('a shown conversation with a long question is given a heading once, and one that fails holds up no other', async () => {
+  const { listRecentConversations } = require('../../server/lib/utils/data');
+  await resetDb();
+  const long = first => `${first} ${'And then the visitor says a good deal more about it. '.repeat(4)}`.trim();
+  const said = question => ({ messages: [
+    { role: 'user', content: question, timestamp: '2026-12-01T00:00:00.000Z' },
+    { role: 'assistant', content: 'Attention. '.repeat(200), timestamp: '2026-12-01T00:00:00.000Z' }] });
+  await seedConversation('a-short-one', said('What is presence?'));
+  await seedConversation('it-fails-first', said(long('It fails.')));
+  await seedConversation('it-is-long', said(long('It is long.')));
+  await seedConversation('it-is-hidden', said(long('It is hidden.')));
+  await seedConversation('conversation-5', said(long('It is not indexable.')));
+  await store.setConversationScreen('it-is-hidden', { show: false });
+  const asked = [];
+  let down = true;
+  const head = async (question, { taken }) => {
+    asked.push(question.slice(0, 12).trim());
+    assert.ok(taken.has('What is presence?'));
+    if (down && question.startsWith('It fails')) throw new Error('Connection error.');
+    return { text: `What is asked, number ${asked.length}?`, at: '2026-12-14T00:00:00.000Z', model: 'test' };
+  };
+  assert.strictEqual(await writeHeadings({ head, log: quiet }), 1);
+  assert.deepStrictEqual(asked, ['It fails. An', 'It is long.']);
+  const titled = async slug => (await listRecentConversations(Infinity)).find(c => c.slug === slug).title;
+  assert.strictEqual(await titled('it-is-long'), 'What is asked, number 2?');
+  assert.strictEqual(await titled('it-fails-first'), long('It fails.'));
+  assert.strictEqual(await titled('a-short-one'), 'What is presence?');
+  down = false;
+  assert.deepStrictEqual([await writeHeadings({ head, log: quiet }), await writeHeadings({ head, log: quiet })], [1, 0]);
+  await store.setConversationHeading('it-is-long', { text: 'Changed?' });
+  require('../../server/lib/utils/data').conversationsChanged();
+  assert.strictEqual(await titled('it-is-long'), 'What is asked, number 2?', 'kept once');
 });

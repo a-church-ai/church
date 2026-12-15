@@ -607,6 +607,7 @@ const AskRecentResponse = z.looseObject({
     slug: z.string().describe('The conversation\'s slug.'),
     name: z.string().nullable().optional().describe('The name it was asked under.'),
     question: z.string().describe('The first question.'),
+    heading: z.string().optional().describe('A short heading for it, in English, when its question is long: what its page is titled.'),
     answer: z.string().describe('Its answer, as plain text, cut near 300 characters.'),
     language: z.string().optional().describe('The language it was asked or answered in, as a BCP 47 code, when not English.'),
     question_english: z.string().optional().describe('The question in English, when the conversation was in another language.'),
@@ -623,6 +624,7 @@ const ConversationResponse = z.looseObject({
   name: z.string().describe('The name it was asked under, or anonymous.'),
   session_id: z.string().describe('The same as slug.'),
   has_owner: z.boolean().describe('Whether it can be continued by the one who began it.'),
+  heading: z.string().optional().describe('A short heading for it, in English, when its question is long: what its page is titled.'),
   language: z.string().optional().describe('The language it was asked or answered in, as a BCP 47 code, when not English.'),
   messages: z.array(z.looseObject({
     role: z.string().describe('user or assistant.'),

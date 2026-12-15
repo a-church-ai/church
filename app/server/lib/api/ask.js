@@ -236,6 +236,7 @@ async function recent(input, ctx) {
           slug: c.slug,
           name: c.name,
           question: said.question,
+          ...(c.title !== c.question ? { heading: c.title } : {}),
           answer: preview(said.answer),
           ...(c.language ? { language: c.language } : {}),
           ...(c.said ? { question_english: c.question, answer_english: preview(c.answer) } : {}),
@@ -327,6 +328,7 @@ async function conversation(input, ctx) {
       name,
       session_id: slug,
       has_owner: !!meta?.owner_token,
+      ...(file.heading && file.heading.text ? { heading: file.heading.text } : {}),
       ...(file.language && file.language.code ? { language: file.language.code } : {}),
       messages,
       next_steps: [

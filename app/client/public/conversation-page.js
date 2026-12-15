@@ -55,7 +55,7 @@
       if (!thread.getAttribute('data-rendered')) renderMessages(data.messages);
 
       // Init share bar with first question
-      if (firstQ) initShareBar((firstQ.english || firstQ.content).substring(0, 100));
+      if (firstQ) initShareBar(data.heading || (firstQ.english || firstQ.content).substring(0, 100));
 
       // Show follow-up form only if user owns this conversation
       var ownerToken = getOwnerToken();

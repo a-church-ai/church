@@ -130,7 +130,7 @@ async function resolveCard(type, key) {
     // (routes/og.js sends the old one on).
     if (!file || (file.address && file.address !== slug)) return null;
     const question = inEnglish(file.messages).find(m => m.role === 'user');
-    return question ? askCard(slug, question.content) : null;
+    return question ? askCard(slug, (file.heading && file.heading.text) || question.content) : null;
   }
   if (type === 'song') {
     const song = (await loadCatalog()).find(s => s.slug === key);

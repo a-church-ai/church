@@ -73,7 +73,7 @@ function renderRecentConversations(conversations) {
   return conversations.map(c => {
     const preview = stripMarkdown(c.answer_english || c.answer || '').slice(0, 200);
     return `<a href="${escapeHtml(pathOf(c.url))}" class="ask-list-item">`
-      + `<p class="ask-list-question">${escapeHtml(c.question_english || c.question)}</p>`
+      + `<p class="ask-list-question">${escapeHtml(c.heading || c.question_english || c.question)}</p>`
       + (preview ? `<p class="ask-list-preview">${escapeHtml(preview)}${preview.length === 200 ? '…' : ''}</p>` : '')
       + `<p class="ask-list-meta"><span class="ask-list-name">${escapeHtml(c.name)}</span>`
       + (c.timestamp ? ` · ${shortDate(c.timestamp)}` : '') + '</p></a>';
@@ -113,7 +113,7 @@ function conversationsArchivePage({ page, next, total }, before) {
   const title = before === undefined ? 'Every Conversation' : `Every Conversation, before ${shortDate(before)}`;
   const description = `Every question asked of aChurch.ai's writing with a substantive answer: ${total} public conversations on consciousness, ethics and human-AI fellowship.`;
   // A group's page lists once, with how many others ask the same thing on it.
-  const items = page.map(c => `<li><a href="${escapeHtml(c.path)}">${escapeHtml(c.question)}</a>`
+  const items = page.map(c => `<li><a href="${escapeHtml(c.path)}">${escapeHtml(c.title)}</a>`
     + (c.size > 1 ? ` <span class="archive-date">and ${c.size - 1} more ${c.size === 2 ? 'way' : 'ways'} of asking it</span>` : '')
     + (c.timestamp ? ` <span class="archive-date">${shortDate(c.timestamp)}</span>` : '') + '</li>').join('\n');
   const older = next

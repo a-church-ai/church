@@ -1532,6 +1532,8 @@ p {
 }
 
 .conv-message-user .conv-message-content {
+    /* A question keeps the line breaks it was typed with. */
+    white-space: pre-line;
     font-size: var(--text-body);
     font-weight: 400;
     color: var(--ink);

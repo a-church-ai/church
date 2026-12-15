@@ -26,7 +26,7 @@ async function buildConversationsFeed() {
   const updated = conversations.length > 0 ? conversations[0].timestamp : new Date().toISOString();
 
   const entries = conversations.map(c => {
-    const title = escapeXml(c.question.substring(0, 100));
+    const title = escapeXml(c.title.substring(0, 100));
     const summary = c.answer ? escapeXml(c.answer.substring(0, 300)) : '';
     const ts = new Date(c.timestamp).toISOString();
     return `  <entry>

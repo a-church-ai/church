@@ -23,7 +23,7 @@
         // than rendered. The permalink page renders it properly.
         var preview = escapeHtml(AnswerFormat.stripMarkdown(c.answer_english || c.answer));
         return '<a href="' + escapeHtml(c.url) + '" class="ask-list-item">'
-          + '<p class="ask-list-question">' + escapeHtml(c.question_english || c.question) + '</p>'
+          + '<p class="ask-list-question">' + escapeHtml(c.heading || c.question_english || c.question) + '</p>'
           + '<p class="ask-list-preview">' + preview + '</p>'
           + '<p class="ask-list-meta">'
           + '<span class="ask-list-name">' + escapeHtml(c.name) + '</span>'

@@ -2,6 +2,7 @@ const path = require('path');
 const { isWithdrawn, isIndexable } = require('./conversation-quality');
 const { isTestName } = require('./test-visitor');
 const { waitsForEnglish, inEnglish } = require('./conversation-language');
+const { isLong } = require('./conversation-heading');
 const { isHidden, isQuietlyHidden } = require('./hidden');
 const { safeReadJSON } = require('./safe-json');
 const presence = require('./presence');
@@ -142,7 +143,7 @@ async function conversationsToTranslate() {
 async function readConversationList() {
   const [turns, english] = await Promise.all([keptTurns.load(), keptEnglish.load()]);
   const all = await store.allConversations({ turns, english });
-  const read = all.map(({ slug, meta, messages: said, language, address }) => {
+  const read = all.map(({ slug, meta, messages: said, language, address, heading }) => {
     if (isWithdrawn(slug) || said.length === 0) return null;
     const name = askerOf(slug, meta);
     // A test visitor's conversation is answered and kept, and listed nowhere.
@@ -164,6 +165,10 @@ async function readConversationList() {
       slug,
       address: address || slug,
       question: firstQ.content,
+      // What a list shows it as: its heading, where its question is long
+      // (conversation-heading.js), else the question.
+      title: (heading && heading.text) || firstQ.content,
+      needsHeading: !heading && isLong(firstQ.content),
       answer: firstA ? firstA.content : '',
       // What was said, where the question or answer above is its English.
       ...(firstQ.original || (firstA && firstA.original) ? { said: { question: firstQ.original || firstQ.content, answer: firstA ? firstA.original || firstA.content : '' } } : {}),

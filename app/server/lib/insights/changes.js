@@ -18,7 +18,7 @@ const CHANGES = [
     // Fields on the Ask operations, which no study measure reads, so none is
     // named (ask-in-other-languages-2026-12-07.md, private repo).
     date: '2026-12-14',
-    text: 'A conversation asked in another language began to be shown in English, with what was said a click beneath it, at an address made from its English question. The conversation and recent lists began giving that English beside the original (english, question_english, answer_english) and the language it was asked in. Ask still answers in the language it is asked in.',
+    text: 'A conversation asked in another language began to be shown in English, with what was said a click beneath it, at an address made from its English question. The conversation and recent lists began giving that English beside the original (english, question_english, answer_english) and the language it was asked in. Ask still answers in the language it is asked in. The same day, a conversation whose question is long began to be headed by a short form of it, with the whole question beneath, and both lists began giving that heading (heading).',
   },
   {
     date: '2026-12-12',

@@ -84,14 +84,15 @@ test('/api/ask/conversation and /api/ask/recent keep every field agents read', a
   await seedConversation('a-question-in-chinese', { messages: [{ role: 'user', content: '什么是临在？', timestamp }, { role: 'assistant', content: '注意。', timestamp }] });
   const store = require('../../server/lib/db');
   const turns = (await store.allTurnRows()).map(t => ({ id: t.id, english: t.role === 'user' ? 'What is presence?' : 'Attention, given whole. '.repeat(60), model: 'test', at: timestamp }));
+  await store.setConversationHeading('a-question-in-chinese', { text: 'A heading?', at: timestamp, model: 'test' });
   await store.setConversationEnglish('a-question-in-chinese', { language: { code: 'zh', at: timestamp, model: 'test' }, address: 'what-is-presence', turns });
   require('../../server/lib/utils/data').conversationsChanged();
 
   const { body: one } = await ask.conversation({ slug: 'a-question-in-chinese' }, ctx);
-  for (const field of ['slug', 'name', 'session_id', 'has_owner', 'messages', 'next_steps', 'language']) assert.ok(field in one, `conversation.${field}`);
+  for (const field of ['slug', 'name', 'session_id', 'has_owner', 'messages', 'next_steps', 'language', 'heading']) assert.ok(field in one, `conversation.${field}`);
   for (const field of ['role', 'content', 'timestamp', 'english']) assert.ok(field in one.messages[0], `messages[].${field}`);
   const { body: list } = await ask.recent({}, ctx);
-  for (const field of ['slug', 'name', 'question', 'answer', 'timestamp', 'exchanges', 'url', 'language', 'question_english', 'answer_english']) {
+  for (const field of ['slug', 'name', 'question', 'answer', 'timestamp', 'exchanges', 'url', 'language', 'question_english', 'answer_english', 'heading']) {
     assert.ok(field in (list.conversations[0] || {}), `recent.conversations[].${field}`);
   }
 });

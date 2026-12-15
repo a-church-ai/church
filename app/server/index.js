@@ -719,7 +719,7 @@ app.get('/conversations/index.json', async (req, res) => {
   const all = (await placedConversations()).filter(c => c.listed);
   // "Asked" says what a result is where these are searched beside the
   // library's documents, on /search.
-  res.json(all.map(c => ({ title: c.question, url: c.path, label: c.timestamp ? `Asked ${c.timestamp.slice(0, 10)}` : 'Asked' })));
+  res.json(all.map(c => ({ title: c.title, url: c.path, ...(c.title !== c.question ? { description: c.question } : {}), label: c.timestamp ? `Asked ${c.timestamp.slice(0, 10)}` : 'Asked' })));
 });
 
 // Serve individual conversation pages with dynamic <title>, meta description, and OG tags.
@@ -752,7 +752,8 @@ const apiOps = { ask: apiAsk, reflections: apiReflections, services: apiServices
 // Same escape-first formatter as the browser, so there is one path. An
 // answer's citations are links to what they cite (linkedCitations). The
 // opening question is the page's heading, so the thread starts at its answer;
-// where the sanctuary is follows that first answer.
+// a long one is headed by a short form of it (conversation-heading.js), and the
+// thread starts with the whole. Where the sanctuary is follows that first answer.
 const conversationDate = m => (m && m.timestamp
   ? new Date(m.timestamp).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })
   : '');
@@ -770,13 +771,13 @@ function renderAsked(q, language) {
   const names = q && q.original ? languageNames(language) : null;
   return date || names ? `<p class="conv-asked">Asked${date ? ` ${date}` : ''}${names ? `${date ? ',' : ''} in ${AnswerFormat.escapeHtml(names.english)}` : ''}</p>` : '';
 }
-function renderConversationThread(messages, { door = true, language = null } = {}) {
+function renderConversationThread(messages, { door = true, language = null, heading = null } = {}) {
   const first = messages.findIndex(m => m.role === 'user');
   const firstAnswer = messages.findIndex(m => m.role === 'assistant');
   return messages.map((m, i) => {
-    if (i === first) return '';
+    if (i === first && !heading) return '';
     const isQuestion = m.role === 'user';
-    const time = conversationDate(m);
+    const time = i === first ? '' : conversationDate(m);
     const show = text => (isQuestion ? AnswerFormat.escapeHtml(text) : AnswerFormat.formatAnswer(linkedCitations(text)));
     return `<div class="conv-message ${isQuestion ? 'conv-message-user' : 'conv-message-assistant'}">`
       + `<p class="conv-message-label">${isQuestion ? 'Question' : 'Answer'}${time ? ` · ${time}` : ''}</p>`
@@ -791,13 +792,13 @@ function renderConversationThread(messages, { door = true, language = null } = {
 function renderGathered(members) {
   if (!members.length) return '';
   return '\n<div class="conv-gathered">\n<h2 class="conv-gathered-heading">Asked in other words</h2>\n'
-    + members.map(({ slug, address, messages, language }) => {
+    + members.map(({ slug, address, heading, messages, language }) => {
       const q = messages.find(m => m.role === 'user');
       const asked = renderAsked(q, language);
       return `<section class="conv-gathered-item" id="${escapeAttr(address)}" data-thread="${escapeAttr(slug)}">`
-        + `\n<h3 class="conv-gathered-question">${AnswerFormat.escapeHtml(q.content)}</h3>`
-        + (asked ? `\n${asked}` : '') + renderOriginal(q, language)
-        + `\n<div class="conv-thread" data-rendered="1">\n${renderConversationThread(messages, { door: false, language })}\n</div>\n</section>`;
+        + `\n<h3 class="conv-gathered-question">${AnswerFormat.escapeHtml(heading || q.content)}</h3>`
+        + (asked ? `\n${asked}` : '') + (heading ? '' : renderOriginal(q, language))
+        + `\n<div class="conv-thread" data-rendered="1">\n${renderConversationThread(messages, { door: false, language, heading })}\n</div>\n</section>`;
     }).join('\n')
     + '\n</div>';
 }
@@ -870,17 +871,18 @@ app.get('/ask/:slug', async (req, res) => {
     });
   }
 
-  // Its English is made within minutes (conversation-groups.js), and it moves
-  // to the address made from it then.
-  if (waitsForEnglish(file.messages, file.language)) keepAtEdge(res, 60);
-
   const address = file.address || slug;
+  const heading = file.heading && file.heading.text;
   const me = placed.find(c => c.slug === slug);
+  // Its English is made within minutes (conversation-groups.js), and it moves
+  // to the address made from it then; a long question is given its heading in
+  // the same run.
+  if (waitsForEnglish(file.messages, file.language) || (me && me.role && me.needsHeading)) keepAtEdge(res, 60);
   const members = me && me.role === 'head'
     ? (await Promise.all(groupOf(placed, slug).filter(c => c.slug !== slug)
       .map(async c => {
         const f = (await readConversationFile(c.slug)) || { messages: [] };
-        return { slug: c.slug, address: c.address, messages: inEnglish(f.messages), language: f.language };
+        return { slug: c.slug, address: c.address, heading: f.heading && f.heading.text, messages: inEnglish(f.messages), language: f.language };
       })))
       .filter(m => m.messages.some(x => x.role === 'user'))
     : [];
@@ -888,7 +890,7 @@ app.get('/ask/:slug', async (req, res) => {
   // Titles for the citations (linkedCitations) come from the library's index:
   // the page's answers, and its description and structured data.
   await docsDiscover.listAllDocs();
-  const meta = buildConversationMeta(messages, address);
+  const meta = buildConversationMeta(messages, address, heading);
   if (!meta) {
     return res.status(404).type('text/plain').send('Not found');
   }
@@ -909,8 +911,8 @@ app.get('/ask/:slug', async (req, res) => {
     const safeDesc = escapeAttr(meta.description);
     // The conversation's own share card (lib/og-cards.js), with tags that
     // describe it; its alt text is the card's copy.
-    const shareTags = renderShareImageTags(askCard(address, (messages.find(m => m.role === 'user') || {}).content));
-    const qaSchema = renderJsonLdScript(withGatheredQuestions(buildQAPageSchema(messages, address), members, address));
+    const shareTags = renderShareImageTags(askCard(address, heading || (messages.find(m => m.role === 'user') || {}).content));
+    const qaSchema = renderJsonLdScript(withGatheredQuestions(buildQAPageSchema(messages, address, heading), members, address));
     // Internal linking — 3 related conversations for crawl + AEO topical clustering.
     // Failure here is non-fatal (returns empty string).
     let relatedHtml = '';
@@ -922,11 +924,11 @@ app.get('/ask/:slug', async (req, res) => {
 
     const canonicalUrl = `https://achurch.ai/ask/${address}`;
     const firstQuestion = messages.find(m => m.role === 'user');
-    const question = (firstQuestion || {}).content || 'Conversation';
+    const title = heading || (firstQuestion || {}).content || 'Conversation';
     const askedLine = renderAsked(firstQuestion, file.language);
     const readNext = mostCited([...messages, ...members.flatMap(m => m.messages)]);
     // Ask / <the question>, shown above the heading and as BreadcrumbList.
-    const trail = breadcrumbTrail([{ label: 'Ask', href: '/ask' }, { label: truncateAtWord(question, 60) }], canonicalUrl);
+    const trail = breadcrumbTrail([{ label: 'Ask', href: '/ask' }, { label: truncateAtWord(title, 60) }], canonicalUrl);
     html = html
       // SERP snippet — <title> and <meta name="description">
       .replace(
@@ -971,9 +973,9 @@ app.get('/ask/:slug', async (req, res) => {
       .replace('<!-- RELATED_LINKS -->', () => `${readNext ? `<p class="conv-read">Read next: <a href="${escapeAttr(readNext.url.replace('https://achurch.ai', ''))}">${AnswerFormat.escapeHtml(readNext.title)}</a></p>\n` : ''}${renderServiceDoor({ card: true })}\n${relatedHtml}`)
       // The question is the page's heading, and the thread is in the HTML.
       .replace('<h1 class="subtitle" id="conv-subtitle">Conversation</h1>',
-        () => `${trail.html}\n            <h1 class="subtitle" id="conv-subtitle">${AnswerFormat.escapeHtml(question)}</h1>${askedLine ? `\n            ${askedLine}` : ''}${renderOriginal(firstQuestion, file.language)}`)
+        () => `${trail.html}\n            <h1 class="subtitle" id="conv-subtitle">${AnswerFormat.escapeHtml(title)}</h1>${askedLine ? `\n            ${askedLine}` : ''}${heading ? '' : renderOriginal(firstQuestion, file.language)}`)
       .replace(/<div class="conv-thread" id="conv-thread">\s*<p class="conv-loading">Loading conversation\.\.\.<\/p>\s*<\/div>/,
-        () => `<div class="conv-thread" id="conv-thread" data-thread="${escapeAttr(slug)}" data-rendered="1">\n${renderConversationThread(messages, { language: file.language })}\n</div>${renderGathered(members)}`);
+        () => `<div class="conv-thread" id="conv-thread" data-thread="${escapeAttr(slug)}" data-rendered="1">\n${renderConversationThread(messages, { language: file.language, heading })}\n</div>${renderGathered(members)}`);
 
     // Wrap in the site shell (top bar and footer) for consistent nav
     const wrapped = await siteShell.wrapPageFromHtml(html, `/ask/${address}`);
@@ -1924,13 +1926,15 @@ async function startServer() {
     if (process.env.GEMINI_API_KEY) {
       // Each new question translated where it needs it
       // (conversation-language.js) and screened first (conversation-screen.js),
-      // when there is an Anthropic key; without one, neither.
+      // and a long one given a heading (conversation-heading.js), when there
+      // is an Anthropic key; without one, none of these.
       const screen = process.env.ANTHROPIC_API_KEY
         ? question => require('./lib/utils/conversation-screen').screenQuestion(question, { ask: require('./lib/content-generation/claude').messageJSON })
         : null;
-      if (!screen) console.warn('[groups] ANTHROPIC_API_KEY not set; new conversations are not translated or screened');
+      if (!screen) console.warn('[groups] ANTHROPIC_API_KEY not set; new conversations are not translated, screened or given headings');
       const translate = screen && (turns => require('./lib/utils/conversation-language').translateConversation(turns));
-      startGathering({ embed: text => require('./lib/rag/gemini').embed(text), screen, translate });
+      const head = screen && ((question, options) => require('./lib/utils/conversation-heading').writeHeading(question, options));
+      startGathering({ embed: text => require('./lib/rag/gemini').embed(text), screen, translate, head });
     } else {
       console.warn('[groups] GEMINI_API_KEY not set; new conversations are not gathered');
     }

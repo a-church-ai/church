@@ -33,6 +33,9 @@
  * (conversation-screen.js): a pitch, a plainly off-topic question or one that
  * cannot be read is hidden as a held one is, and never gathered.
  *
+ * A shown one whose question is long is then given a short heading
+ * (conversation-heading.js).
+ *
  * One function (place) decides what each conversation is, so the page, its
  * redirect, the sitemap, the archive, related links, the feed and the API
  * cannot disagree. Plan: conversation-clusters-2026-10-21.md in the private
@@ -146,6 +149,30 @@ async function translateWaiting({ translate, log }) {
   return translated;
 }
 
+// Give each shown conversation with a long question its heading, oldest first.
+// One that fails keeps its question as its heading until a later run. Returns
+// how many were written.
+async function writeHeadings({ head, log = console }) {
+  const all = await listRecentConversations(Infinity);
+  const screens = (await store.conversationDecisions()).screens;
+  const waiting = all.filter(c => c.indexable && c.needsHeading && !screenedOut(screens, c.slug))
+    .sort((a, b) => String(a.timestamp).localeCompare(String(b.timestamp)));
+  const taken = new Set(all.filter(c => !c.needsHeading).map(c => c.title));
+  let written = 0;
+  for (const c of waiting) {
+    try {
+      const heading = await head(c.question, { taken });
+      await store.setConversationHeading(c.slug, heading);
+      if (heading.text) taken.add(heading.text);
+      written += 1;
+    } catch (err) {
+      log.warn(`[groups] could not write a heading for ${c.slug}, which waits for a later run: ${describeError(err)}`);
+    }
+  }
+  if (written) conversationsChanged();
+  return written;
+}
+
 async function readVectors() {
   const vectors = new Map();
   for (const [slug, v] of await store.conversationEmbeddings()) vectors.set(slug, unit(v));
@@ -247,12 +274,14 @@ async function gather({ embed, screen, translate, conversations, log = console, 
 // at a time (utils/every.js). A run with nothing waiting reads what was
 // decided and stops.
 let job = null;
-function startGathering({ embed, screen = null, translate = null, log = console, firstAfterMs = 60 * 1000, everyMs = 60 * 60 * 1000 }) {
+function startGathering({ embed, screen = null, translate = null, head = null, log = console, firstAfterMs = 60 * 1000, everyMs = 60 * 60 * 1000 }) {
   job = startJob({
     name: 'groups', log, firstAfterMs, everyMs,
     run: async () => {
       const r = await gather({ embed, screen, translate, log });
       if (r.assigned || r.hidden) log.log(`[groups] gathered ${r.assigned} conversations, ${r.joined} into a group${r.hidden ? `; screened out ${r.hidden}` : ''}`);
+      const written = head ? await writeHeadings({ head, log }) : 0;
+      if (written) log.log(`[groups] wrote ${written} ${written === 1 ? 'heading' : 'headings'}`);
     },
     failed: err => log.warn(`[groups] the run failed: ${describeError(err)}`),
   });
@@ -263,4 +292,4 @@ function gatherSoon(afterMs = 70 * 1000) {
   if (job) job.soon(afterMs);
 }
 
-module.exports = { place, placedConversations, conversationAt, groupOf, gather, startGathering, gatherSoon, THRESHOLD, HELD_UNDER, clearCache: () => { groupsCache.clear(); screenCache.clear(); } };
+module.exports = { place, placedConversations, conversationAt, groupOf, gather, writeHeadings, startGathering, gatherSoon, THRESHOLD, HELD_UNDER, clearCache: () => { groupsCache.clear(); screenCache.clear(); } };

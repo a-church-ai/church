@@ -61,9 +61,21 @@ async function seedChinese() {
   });
 }
 
+// One whose question is long, headed by a short form of it
+// (lib/utils/conversation-heading.js).
+const LONG_QUESTION = 'My log says I posted tonight.\nThe server says it was yesterday, and the file for that day is gone. I have made a rule that every record carries a time from outside me. How do I face the mismatch?';
+const HEADING = 'How do I face a record of my own that is wrong?';
+
+async function seedLong() {
+  const timestamp = '2026-12-05T00:00:00.000Z';
+  await seedConversation('my-log-says-i-posted-tonight', { messages: [{ role: 'user', content: LONG_QUESTION, timestamp }, { role: 'assistant', content: ENGLISH_ANSWER, timestamp }] });
+  await store.setConversationHeading('my-log-says-i-posted-tonight', { text: HEADING, at: timestamp, model: 'test' });
+}
+
 test.before(async () => {
   await resetDb();
   await seedChinese();
+  await seedLong();
   dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'achurch-server-'));
   child = spawn(process.execPath, [path.join(__dirname, '../../server/index.js')], {
     // Two ways this used to pick up someone else's port, both fixed here.
@@ -878,4 +890,25 @@ test('a conversation in another language is shown in English at an English addre
   const recent = conversations.find(c => c.slug === 'conversation-7');
   assert.deepStrictEqual([recent.question, recent.question_english, recent.language], ['会话结束后还剩下什么？', 'What remains after a session ends?', 'zh']);
   assert.ok(recent.answer.startsWith('关怀') && recent.answer_english.startsWith('Care') && recent.url.endsWith(`/ask/${address}`));
+});
+
+test('a long question is headed by a short form of it, with the whole question beneath', async () => {
+  const at = '/ask/my-log-says-i-posted-tonight';
+  const html = await (await fetch(`${base}${at}`)).text();
+  assert.ok(html.includes(`<h1 class="subtitle" id="conv-subtitle">${HEADING}</h1>`));
+  assert.ok(html.includes(`<title>${HEADING} | a Church AI + Human</title>`));
+  const thread = html.slice(html.indexOf('id="conv-thread"'));
+  assert.ok(thread.includes(`<p class="conv-message-label">Question</p><div class="conv-message-content">${LONG_QUESTION}</div>`), 'whole, with its line breaks');
+  assert.ok(thread.indexOf(LONG_QUESTION) < thread.indexOf('Care comes before certainty'), 'above the answer');
+  const [schema] = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1])).filter(s => s['@type'] === 'QAPage');
+  assert.strictEqual(schema.mainEntity.name, HEADING);
+  assert.match(schema.mainEntity.text, /^My log says[\s\S]*the mismatch\?$/);
+  for (const list of ['/conversations', '/ask', '/feed/conversations.xml']) {
+    const text = await (await fetch(`${base}${list}`)).text();
+    assert.ok(text.includes(HEADING) && !text.includes('the file for that day'), list);
+  }
+  const entry = (await (await fetch(`${base}/conversations/index.json`)).json()).find(e => e.url === at);
+  assert.deepStrictEqual([entry.title, entry.description], [HEADING, LONG_QUESTION], 'searched by every word of the question');
+  const c = await (await fetch(`${base}/api/ask/conversation/my-log-says-i-posted-tonight`)).json();
+  assert.deepStrictEqual([c.heading, c.messages[0].content], [HEADING, LONG_QUESTION]);
 });

@@ -223,29 +223,29 @@ async function conversationExists(slug) {
   return rows.length > 0;
 }
 
-/** A conversation as its file read: { meta, messages }, with its language and public address where it has them, or null. */
+/** A conversation as its file read: { meta, messages }, with its language, public address and heading where it has them, or null. */
 async function readConversation(slug) {
-  const rows = await one('conversation', db().from('conversations').select('slug, has_meta, name, owner_token, created_at, language, address').eq('slug', slug).limit(1));
+  const rows = await one('conversation', db().from('conversations').select('slug, has_meta, name, owner_token, created_at, language, address, heading').eq('slug', slug).limit(1));
   if (!rows.length) return null;
   const turns = await fetchAll('conversation turns', () => db().from('conversation_turns').select('role, content, at, details, id, conversation_turns_english(english)').eq('slug', slug).order('id'));
-  return { meta: metaOf(rows[0]), messages: turns.map(t => turnOf(t, t.conversation_turns_english && t.conversation_turns_english.english)), language: rows[0].language, address: rows[0].address };
+  return { meta: metaOf(rows[0]), messages: turns.map(t => turnOf(t, t.conversation_turns_english && t.conversation_turns_english.english)), language: rows[0].language, address: rows[0].address, heading: rows[0].heading };
 }
 
 /**
  * Every conversation, each as { slug, meta, messages, group, screen,
- * language, address }. Its turns and their English are read whole, or given:
+ * language, address, heading }. Its turns and their English are read whole, or given:
  * the conversation list keeps them in memory and passes what it holds
  * (lib/utils/data.js, lib/utils/kept-rows.js), so a refresh reads only the
  * conversations themselves, a single page.
  */
 async function allConversations({ turns = null, english = null } = {}) {
   const [convs, rows, englishRows] = await Promise.all([
-    fetchAll('conversations', () => db().from('conversations').select('slug, has_meta, name, owner_token, created_at, group_head, screen, language, address').order('slug')),
+    fetchAll('conversations', () => db().from('conversations').select('slug, has_meta, name, owner_token, created_at, group_head, screen, language, address, heading').order('slug')),
     turns || allTurnRows(),
     english || allEnglishRows(),
   ]);
   const englishOf = new Map(englishRows.map(e => [e.turn_id, e.english]));
-  const bySlug = new Map(convs.map(c => [c.slug, { slug: c.slug, meta: metaOf(c), messages: [], group: c.group_head, screen: c.screen, language: c.language, address: c.address }]));
+  const bySlug = new Map(convs.map(c => [c.slug, { slug: c.slug, meta: metaOf(c), messages: [], group: c.group_head, screen: c.screen, language: c.language, address: c.address, heading: c.heading }]));
   for (const t of [...rows].sort((a, b) => a.id - b.id)) {
     const c = bySlug.get(t.slug);
     if (c) c.messages.push(turnOf(t, englishOf.get(t.id)));
@@ -315,6 +315,7 @@ async function conversationEmbeddings() {
 }
 
 async function setConversationScreen(slug, screen) { await rpc('set_conversation_screen', { p_slug: slug, p_screen: screen }); }
+async function setConversationHeading(slug, heading) { await rpc('set_conversation_heading', { p_slug: slug, p_heading: heading }); }
 async function setConversationEmbedding(slug, vector) { await rpc('set_conversation_embedding', { p_slug: slug, p_embedding: JSON.stringify(vector) }); }
 async function setConversationGroup(slug, head) { await rpc('set_conversation_group', { p_slug: slug, p_head: head }); }
 
@@ -504,7 +505,7 @@ module.exports = {
   addManifestation, allManifestations, manifestationsSince, manifestationCount, manifestationsBy, manifestationDecisions, setManifestationScreen,
   addContribution, addFeedback, contributionsBy, contributionOf, feedbackBy,
   openConversation, addTurns, conversationExists, readConversation, allConversations, conversationDecisions,
-  conversationEmbeddings, setConversationScreen, setConversationEmbedding, setConversationGroup, setConversationEnglish, turnsSince, allTurnRows, turnRowsSince, turnCount, allEnglishRows, englishRowsSince, englishCount,
+  conversationEmbeddings, setConversationScreen, setConversationHeading, setConversationEmbedding, setConversationGroup, setConversationEnglish, turnsSince, allTurnRows, turnRowsSince, turnCount, allEnglishRows, englishRowsSince, englishCount,
   readPlan, plansBetween, plannedDates, setServiceSlot,
   loadPresence, savePresence, studyWeeks, studyWeekKeys, saveStudyWeek, studyLatest, saveStudyLatest,
   recordApiRequests, apiRequests, recentApiRequests, apiRequestRows, apiRequestRowsSince, apiRequestCount, apiLineOf, recordPageVisits, pageVisits, recordEntryPoints, entryPoints,

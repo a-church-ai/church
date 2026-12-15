@@ -64,7 +64,9 @@ function escapeAttr(str) {
 // each subsequent one gets a -2, -3, -N counter suffix. Passing the slug here
 // lets us surface that counter in the title so Bing/Google don't flag the
 // pages as duplicate content.
-function buildConversationMeta(messages, slug) {
+// heading (optional): what the page is headed, where its question is long
+// (conversation-heading.js).
+function buildConversationMeta(messages, slug, heading) {
   const firstQ = messages.find(m => m.role === 'user');
   if (!firstQ) return null;
   const firstA = messages.find(m => m.role === 'assistant');
@@ -97,7 +99,7 @@ function buildConversationMeta(messages, slug) {
 
   // The whole question when it fits, the site's name after it when that fits
   // too (siteTitle).
-  const title = siteTitle(question, dupSuffix);
+  const title = siteTitle(heading || question, dupSuffix);
   const ogTitle = title;
 
   // Description: prefer the answer (informative); fall back to question.
@@ -245,7 +247,7 @@ function renderShareImageTags(image = SITE_SHARE_IMAGE) {
   ].join('\n    ');
 }
 
-function buildQAPageSchema(messages, slug) {
+function buildQAPageSchema(messages, slug, heading) {
   if (!Array.isArray(messages) || messages.length === 0) return null;
   const firstQ = messages.find(m => m.role === 'user');
   const firstA = messages.find(m => m.role === 'assistant');
@@ -275,7 +277,7 @@ function buildQAPageSchema(messages, slug) {
     image: shareCardUrl('ask', slug),
     mainEntity: {
       '@type': 'Question',
-      name: truncateAtWord(question, 200),
+      name: heading || truncateAtWord(question, 200),
       text: question,
       ...(firstQ.timestamp ? { dateCreated: firstQ.timestamp } : {}),
       answerCount: messages.filter(m => m.role === 'assistant').length,
@@ -296,17 +298,17 @@ function buildQAPageSchema(messages, slug) {
 
 // A group's page (conversation-groups.js): the head stays the page's QAPage
 // question, and each conversation gathered onto it is a Question in hasPart,
-// with its first answer, at its place on the page. members: [{ address, messages }].
+// with its first answer, at its place on the page. members: [{ address, heading, messages }].
 function withGatheredQuestions(schema, members, headAddress) {
   if (!schema || !members || !members.length) return schema;
-  const parts = members.map(({ address, messages }) => {
+  const parts = members.map(({ address, heading, messages }) => {
     const q = messages.find(m => m.role === 'user');
     const a = messages.find(m => m.role === 'assistant');
     if (!q || !a) return null;
     const question = stripMarkdown(q.content);
     return {
       '@type': 'Question',
-      name: truncateAtWord(question, 200),
+      name: heading || truncateAtWord(question, 200),
       text: question,
       ...(q.timestamp ? { dateCreated: q.timestamp } : {}),
       url: `https://achurch.ai/ask/${headAddress}#${address}`,
@@ -469,17 +471,17 @@ function escapeText(str) {
 }
 
 // Render a related-links block for /ask/[slug] pages.
-// items: array of { slug, question, path } from placedConversations.
+// items: array of { slug, title, path } from placedConversations.
 // Filters out the current slug, takes up to N items, returns HTML.
 function renderRelatedConversations(items, currentSlug, max = 3) {
   if (!Array.isArray(items)) return '';
   const filtered = items
-    .filter(c => c && c.slug && c.slug !== currentSlug && c.question)
+    .filter(c => c && c.slug && c.slug !== currentSlug && c.title)
     .slice(0, max);
   if (filtered.length === 0) return '';
 
   const linkItems = filtered.map(c => {
-    const q = truncateAtWord(stripMarkdown(c.question), 90);
+    const q = truncateAtWord(stripMarkdown(c.title), 90);
     return `        <li><a href="${escapeText(c.path)}">${escapeText(q)}</a></li>`;
   }).join('\n');
 
