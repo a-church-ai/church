@@ -50,10 +50,13 @@
     "at": "2026-12-16T06:56:44.957Z",
     "id": "TGsycYQBcJ8",
     "url": "https://www.youtube.com/watch?v=TGsycYQBcJ8",
-    "privacy": "private",
+    "privacy": "public",
     "publishAt": "2026-12-16T21:00:00.000Z",
     "found": false,
-    "playlist": null
+    "playlist": {
+      "id": "PLcbEKLHGb6eCv3NXi4sgCvozfwW9L0p6K",
+      "title": "Church Music"
+    }
   },
   "short": {
     "at": "2026-12-16T07:02:43.719Z",
@@ -63,5 +66,10 @@
     "publishAt": "2026-12-16T22:00:00.000Z",
     "found": false,
     "playlist": null
+  },
+  "bluesky": {
+    "at": "2026-12-16T21:20:12.503Z",
+    "uri": "at://did:plc:yzx4bgsekhpuqlowbtsqckgx/app.bsky.feed.post/3n4svfiduew2g",
+    "url": "https://bsky.app/profile/did:plc:yzx4bgsekhpuqlowbtsqckgx/post/3n4svfiduew2g"
   }
 }
