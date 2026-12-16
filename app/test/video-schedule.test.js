@@ -51,7 +51,7 @@ test('two videos on one day go out at least six hours apart', () => {
 });
 
 test('the most answered go first, a song and a spoken piece in turn', () => {
-  const { placed } = plan({
+  const placed = plan({
     start: START,
     now: BEFORE,
     candidates: [piece('s1', 'song', 90), piece('s2', 'song', 80), piece('s3', 'song', 70), piece('p1', 'prayer', 10), piece('c1', 'chant', 5)]
@@ -60,7 +60,7 @@ test('the most answered go first, a song and a spoken piece in turn', () => {
 });
 
 test('never two of one kind running while the backlog allows', () => {
-  const { placed } = plan({
+  const placed = plan({
     start: START,
     now: BEFORE,
     candidates: [piece('p1', 'prayer', 9), piece('p2', 'prayer', 8), piece('r1', 'ritual', 1)]
@@ -68,37 +68,24 @@ test('never two of one kind running while the backlog allows', () => {
   assert.deepStrictEqual(placed.map(p => p.slug), ['p1', 'r1', 'p2']);
 });
 
-test('a song back on the channel waits for week 13, and says so when nothing else is left', () => {
-  const { placed, waiting } = plan({
-    start: START,
-    now: BEFORE,
-    candidates: [piece('old', 'song', 999, { rerelease: true }), piece('new', 'prayer', 1)]
-  });
-  assert.deepStrictEqual(placed.map(p => p.slug), ['new']);
-  assert.deepStrictEqual(waiting, ['old']);
-  const later = plan({ start: START, now: new Date(Date.parse(`${START}T00:00:00Z`) + 13 * 7 * 86400000), candidates: [piece('old', 'song', 999, { rerelease: true })] });
-  assert.strictEqual(later.placed[0].slug, 'old');
-  assert.ok(later.placed[0].week >= 12);
-});
-
 test('placed videos keep their slots, and new ones fill the slots after', () => {
   const first = plan({ start: START, now: BEFORE, candidates: [piece('a', 'song', 5), piece('b', 'prayer', 4)] });
-  const placed = first.placed.map(p => ({ ...p, kind: p.slug === 'a' ? 'song' : 'prayer' }));
+  const placed = first.map(p => ({ ...p, kind: p.slug === 'a' ? 'song' : 'prayer' }));
   const second = plan({ start: START, now: BEFORE, placed, candidates: [piece('c', 'chant', 9)] });
-  assert.strictEqual(second.placed.length, 1);
-  assert.ok(!placed.some(p => p.slot === second.placed[0].slot));
-  assert.ok(second.placed[0].at > placed[1].at);
+  assert.strictEqual(second.length, 1);
+  assert.ok(!placed.some(p => p.slot === second[0].slot));
+  assert.ok(second[0].at > placed[1].at);
 });
 
 test('a slot too near or past is left alone', () => {
   const now = instantAt(TZ, '2026-11-03', 6);
-  const { placed } = plan({ start: START, now, candidates: [piece('a', 'song', 1)] });
+  const placed = plan({ start: START, now, candidates: [piece('a', 'song', 1)] });
   // Week one's first slot is the 3rd at 10:00, four hours away: too near.
   assert.ok(Date.parse(placed[0].at) - now.getTime() >= 12 * 3600000);
 });
 
 test('a piece with hours goes out within them', () => {
-  const { placed } = plan({ start: START, now: BEFORE, candidates: [piece('night', 'song', 1, { hours: { start: 22, end: 2 } })] });
+  const placed = plan({ start: START, now: BEFORE, candidates: [piece('night', 'song', 1, { hours: { start: 22, end: 2 } })] });
   const hour = localTime(TZ, new Date(placed[0].at)).hour;
   assert.ok(hour >= 22 || hour < 2, `went out at ${hour}`);
   assert.strictEqual(hourFor({ start: 5, end: 10 }, 14), 7);

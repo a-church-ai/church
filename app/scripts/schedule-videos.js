@@ -58,7 +58,7 @@ const { cutFor } = require('../server/lib/video/publish/cut');
 const { allRecords, updateRecord, RELEASES_DIR } = require('../server/lib/video/publish/record');
 const { makePoster, POSTER_DIR } = require('../server/lib/video/on-site');
 const { uploadObject } = require('../server/lib/audio/storage');
-const { plan, TZ, RERELEASE_WEEK } = require('../server/lib/video/schedule');
+const { plan, TZ } = require('../server/lib/video/schedule');
 const { occasionsBetween, occasionById } = require('../server/lib/utils/occasions');
 const { addDays } = require('../server/lib/utils/seasons');
 const { matchOccasions } = require('../server/lib/video/occasion-match');
@@ -102,7 +102,7 @@ async function reflectionCounts() {
   return Object.fromEntries((await res.json()).songs.map(s => [s.slug, s.reflectionCount]));
 }
 
-// A piece's frontmatter: its hours, and for a song the music video it had.
+// A piece's frontmatter: its hours.
 function frontmatterOf(piece) {
   const file = path.join(ROOT, piece.song || piece.doc);
   return splitFrontmatter(fs.readFileSync(file, 'utf8')).data;
@@ -173,18 +173,14 @@ async function main() {
     const brief = JSON.parse(fs.readFileSync(path.join(VIDEO_DIR, slug, 'brief.json'), 'utf8'));
     const { title, text } = pieceText(piece);
     about.set(slug, { slug, kind: piece.kind, title, about: (data.tldr || text).replace(/\s+/g, ' ').slice(0, 500), mood: brief.mood });
-    return { slug, kind: piece.kind, reflections: counts[slug] || 0, rerelease: Boolean(piece.song && data.youtube), hours: parseHours(data.hours) };
+    return { slug, kind: piece.kind, reflections: counts[slug] || 0, hours: parseHours(data.hours) };
   });
   const today = localTime(TZ).date;
   const occasions = occasionsBetween(today, addDays(today, OCCASION_DAYS), { spaceWeather: await fetchSpaceWeather() });
-  // Only videos that can go out before the occasions run out are offered: a
-  // song held until its week cannot keep a day that comes first.
-  const horizon = addDays(today, OCCASION_DAYS);
-  const inTime = candidates.filter(c => !c.rerelease || addDays(start, RERELEASE_WEEK * 7) <= horizon).map(c => about.get(c.slug));
-  const pairs = await matchOccasions(occasions, inTime);
+  const pairs = await matchOccasions(occasions, [...about.values()]);
   for (const p of pairs) console.log(`[${p.slug}] for ${p.occasion.name} (${p.occasion.from === p.occasion.to ? p.occasion.from : `${p.occasion.from} to ${p.occasion.to}`}): ${p.why}`);
   const occasionOf = new Map(occasions.map(o => [o.id, o]));
-  const { placed, waiting } = plan({ start, now: new Date(), placed: kept, candidates, pairs });
+  const placed = plan({ start, now: new Date(), placed: kept, candidates, pairs });
   const ready = new Map(records.filter(r => r.files && r.meta).map(r => [r.slug, r]));
   if (!placed.length) console.log('Nothing new to place.');
   // Videos placed before they had Shorts: just the Short, into S3. One put on
@@ -301,7 +297,6 @@ async function main() {
       process.exitCode = 1;
     }
   }
-  if (waiting.length) console.log(`Waiting for week 13, when songs that had music videos may return: ${waiting.join(', ')}`);
   if (!opts.dryRun) {
     show(await allRecords());
     if (placed.length) console.log('\nCommit and push video/ and the posters (app/client/public/assets/video/) so the release job and the pages see them.');

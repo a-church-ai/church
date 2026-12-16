@@ -8,9 +8,7 @@
  *
  * The order: within the videos rendered and not yet placed, the pieces
  * visitors have answered most go first; a song and a spoken piece take turns
- * where they can, never two of one kind running; a song that already had a
- * music video on the channel (its song.md names it) waits until week 13, so
- * the channel leads with what it never had.
+ * where they can, never two of one kind running.
  *
  * The hour, in US Eastern time: weekdays at 10:00 and weekends at 09:00, a
  * day's second video at 16:00, so each has the most of a day to be found
@@ -40,8 +38,6 @@ const TZ = 'America/New_York';
 const CURVE = [7, 7, 7, 7, 7, 9, 11, 12, ...Array(12).fill(13), 8, 6, 5, 4, 4, 4];
 // After the curve: about the rate new pieces arrive.
 const STEADY = 4;
-// Week 13, counted from 0.
-const RERELEASE_WEEK = 12;
 // A slot this close is left alone: the video is uploaded to YouTube ahead of
 // its hour, and needs the time to process.
 const LEAD_HOURS = 12;
@@ -96,16 +92,15 @@ function hourFor(range, fallback, others = []) {
 }
 
 /**
- * The next to go out after `prev`: of those allowed this week, one of
- * another kind and of the other sort (song or spoken) first, then one of
- * another kind, then any; the queue is already in order of strength.
+ * The next to go out after `prev`: one of another kind and of the other
+ * sort (song or spoken) first, then one of another kind, then any; the
+ * queue is already in order of strength.
  */
-function pick(queue, prev, week) {
-  const allowed = queue.filter(c => !c.rerelease || week >= RERELEASE_WEEK);
+function pick(queue, prev) {
   const isSong = (c) => c.kind === 'song';
-  return allowed.find(c => !prev || (c.kind !== prev.kind && isSong(c) !== isSong(prev)))
-    || allowed.find(c => !prev || c.kind !== prev.kind)
-    || allowed[0]
+  return queue.find(c => !prev || (c.kind !== prev.kind && isSong(c) !== isSong(prev)))
+    || queue.find(c => !prev || c.kind !== prev.kind)
+    || queue[0]
     || null;
 }
 
@@ -119,11 +114,9 @@ const byStrength = (a, b) => (b.reflections || 0) - (a.reflections || 0) || a.sl
  * @param {string} p.start the schedule's first day, YYYY-MM-DD
  * @param {Date} p.now
  * @param {{ slug, kind, slot, at }[]} p.placed videos already placed, which keep their slots
- * @param {{ slug, kind, reflections, rerelease, hours }[]} p.candidates videos to place
+ * @param {{ slug, kind, reflections, hours }[]} p.candidates videos to place
  * @param {{ slug, occasion: { id, day, from, to, night } }[]} [p.pairs] videos paired with occasions
- * @returns {{ placed: { slug, slot, at, week, occasion }[], waiting: string[] }} the new
- *   places, and the videos left waiting (songs back on the channel before
- *   their week, when nothing else is left)
+ * @returns {{ slug, slot, at, week, occasion }[]} the new places
  */
 function plan({ start, now, placed = [], candidates, pairs = [] }) {
   const taken = new Map(placed.filter(p => p.slot && p.at)
@@ -159,14 +152,11 @@ function plan({ start, now, placed = [], candidates, pairs = [] }) {
     // first, then the soonest ending; else the queue, without those whose
     // occasion is still to come.
     const onDay = (c) => (occasionOf.get(c.slug).day === slot.date ? 0 : 1);
-    const due = queue.filter(c => inside(c) && (!c.rerelease || slot.week >= RERELEASE_WEEK))
+    const due = queue.filter(inside)
       .sort((a, b) => onDay(a) - onDay(b) || occasionOf.get(a.slug).to.localeCompare(occasionOf.get(b.slug).to));
-    const next = due[0] || pick(queue.filter(c => !ahead(c) && !inside(c)), prev, slot.week);
-    if (!next) {
-      // Nothing for this slot but videos waiting for their occasions.
-      if (queue.some(c => ahead(c) || inside(c))) continue;
-      break;
-    }
+    const next = due[0] || pick(queue.filter(c => !ahead(c) && !inside(c)), prev);
+    // Nothing for this slot but videos waiting for their occasions.
+    if (!next) continue;
     const occasion = inside(next) ? occasionOf.get(next.slug) : null;
     const base = occasion && occasion.night && !next.hours ? HOURS.night : slot.hour;
     const hour = hourFor(next.hours, base, hoursOn(slot.date));
@@ -174,10 +164,7 @@ function plan({ start, now, placed = [], candidates, pairs = [] }) {
     queue.splice(queue.indexOf(next), 1);
     prev = next;
   }
-  return {
-    placed: out.map(({ slug, slot, at, week, occasion }) => ({ slug, slot, at, week, occasion })),
-    waiting: queue.map(c => c.slug)
-  };
+  return out.map(({ slug, slot, at, week, occasion }) => ({ slug, slot, at, week, occasion }));
 }
 
-module.exports = { plan, slots, weekSlots, weeklyCount, hourFor, pick, CURVE, STEADY, RERELEASE_WEEK, LEAD_HOURS, TZ, HOURS };
+module.exports = { plan, slots, weekSlots, weeklyCount, hourFor, pick, CURVE, STEADY, LEAD_HOURS, TZ, HOURS };

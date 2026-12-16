@@ -92,7 +92,7 @@ test('a paired video goes out inside its occasion, at night for a night one, and
     { slug: 'c', kind: 'song', reflections: 30 },
     { slug: 'd', kind: 'chant', reflections: 20 }
   ];
-  const { placed } = plan({ start: START, now, candidates, pairs: [{ slug: 'moon', occasion }] });
+  const placed = plan({ start: START, now, candidates, pairs: [{ slug: 'moon', occasion }] });
   const moon = placed.find(p => p.slug === 'moon');
   assert.strictEqual(moon.slot.split('#')[0], '2026-11-24', 'on its day, though the most answered');
   assert.strictEqual(moon.occasion, occasion.id);
@@ -101,11 +101,11 @@ test('a paired video goes out inside its occasion, at night for a night one, and
   assert.ok(placed.filter(p => p.slug !== 'moon').every(p => !p.occasion));
 
   // A piece with its own hours keeps them.
-  const own = plan({ start: START, now, candidates: [{ slug: 'moon', kind: 'meditation', reflections: 1, hours: { start: 6, end: 9 } }], pairs: [{ slug: 'moon', occasion }] }).placed[0];
+  const own = plan({ start: START, now, candidates: [{ slug: 'moon', kind: 'meditation', reflections: 1, hours: { start: 6, end: 9 } }], pairs: [{ slug: 'moon', occasion }] })[0];
   assert.ok(localTime(TZ, new Date(own.at)).hour >= 6 && localTime(TZ, new Date(own.at)).hour < 9);
 
   // An occasion already past lets its video go back to the queue.
-  const late = plan({ start: START, now, candidates: [{ slug: 'x', kind: 'prayer', reflections: 1 }], pairs: [{ slug: 'x', occasion: { ...occasion, id: 'old', day: '2026-10-01', from: '2026-10-01', to: '2026-10-01' } }] }).placed[0];
+  const late = plan({ start: START, now, candidates: [{ slug: 'x', kind: 'prayer', reflections: 1 }], pairs: [{ slug: 'x', occasion: { ...occasion, id: 'old', day: '2026-10-01', from: '2026-10-01', to: '2026-10-01' } }] })[0];
   assert.strictEqual(late.slot.split('#')[0], '2026-11-02');
   assert.strictEqual(late.occasion, null);
 });
@@ -201,11 +201,11 @@ test('a paired video goes out on its occasion\'s day when it is free, and inside
   const thanks = { id: 'thanksgiving:2026-11-26', key: 'thanksgiving', day: '2026-11-26', from: '2026-11-23', to: '2026-11-26', night: false, limit: 2 };
   const candidates = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x'].map((slug, i) => ({ slug, kind: i % 2 ? 'song' : 'prayer', reflections: 100 - i }));
   candidates.push({ slug: 'thanks', kind: 'prayer', reflections: 1000 });
-  const { placed } = plan({ start: START, now, candidates, pairs: [{ slug: 'thanks', occasion: thanks }] });
+  const placed = plan({ start: START, now, candidates, pairs: [{ slug: 'thanks', occasion: thanks }] });
   assert.strictEqual(placed.find(p => p.slug === 'thanks').slot.split('#')[0], '2026-11-26', 'on the day, not the window\'s first day');
   // The day already held: the window before it takes the video.
   const held = [{ slug: 'old', kind: 'song', slot: '2026-11-26#0', at: '2026-11-26T15:00:00.000Z' }];
-  const before = plan({ start: START, now, placed: held, candidates, pairs: [{ slug: 'thanks', occasion: thanks }] }).placed.find(p => p.slug === 'thanks');
+  const before = plan({ start: START, now, placed: held, candidates, pairs: [{ slug: 'thanks', occasion: thanks }] }).find(p => p.slug === 'thanks');
   assert.ok(before.slot >= '2026-11-23' && before.slot < '2026-11-26', `inside the window before the day: ${before.slot}`);
   assert.strictEqual(before.occasion, thanks.id);
 });
