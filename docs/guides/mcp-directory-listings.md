@@ -34,6 +34,8 @@ It can be optional, and it can be small. Picking a name, with no email and no pa
 - **Return to the app with a page, not a redirect.** `form-action 'self'` in a Content-Security-Policy stops a form's redirect to another site. Answer the form with a page that carries a `Refresh` header and a link.
 - **Every Claude user on the web arrives from the same few addresses.** Limits by address are shared by all of them: limit by account once there is one.
 - **An expired token is a `401` with `error="invalid_token"`,** so Claude refreshes it, and a refresh token that is no longer good is `invalid_grant`.
+- **Click Allow in a real browser before you ship.** Under `Referrer-Policy: no-referrer`, which Helmet sets by default, a browser sends `Origin: null` with the sign-in form, so a check that the form came from your own page refuses everyone. A script never shows this. Send `strict-origin` on the sign-in pages.
+- **Remove your old connector before testing a new address.** Two with the same name look alike, and Claude may answer through the old one.
 - **Keep the metadata away from an address that has no sign-in.** If another address on the same host is open to all, give the issuer a path of its own, so nothing at the bare `/.well-known/oauth-*` addresses suggests that the open one needs a sign-in.
 - **Test it on the whole server, not the routes alone.** Ours passed every test while another handler answered for its metadata address.
 

@@ -125,6 +125,7 @@ test('the sign-in is found where an app looks, and its page is kept by no cache 
   const metadata = /resource_metadata="([^"]+)"/.exec(challenged.headers.get('www-authenticate'))[1];
   assert.strictEqual((await (await fetch(metadata)).json()).resource, `${base}/mcp/directory`);
   const page = await fetch(`${base}/oauth/authorize?client_id=unknown`);
+  assert.strictEqual(page.headers.get('referrer-policy'), 'strict-origin', 'under no-referrer a browser hides where the form came from, and Allow is refused');
   assert.deepStrictEqual([page.status, page.headers.get('cache-control'), page.headers.get('x-robots-tag')], [400, 'no-store', 'noindex']);
 });
 

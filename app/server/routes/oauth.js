@@ -34,6 +34,9 @@ router.get(rules.SERVER_METADATA_PATH, (req, res) => {
 router.use('/oauth', (req, res, next) => {
   res.set('Cache-Control', 'no-store');
   res.set('X-Robots-Tag', 'noindex');
+  // The site's own policy, no-referrer, has a browser send `Origin: null` with
+  // the form below. This sends our address, never the request in it.
+  res.set('Referrer-Policy', 'strict-origin');
   next();
 });
 
