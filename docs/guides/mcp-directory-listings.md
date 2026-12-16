@@ -64,7 +64,7 @@ The form has ten steps:
 
 1. **Connection.** Add your server as a custom connector (name and URL). It connects live and reads the tools, resources and sign-in method. The connector stays in your Settings, under Connectors, until you remove it.
 2. **Tools.** Lists every tool with its annotations and any suggestions, such as a missing `annotations.title`. **It keeps the tool list it read at step 1**: after you fix and deploy, reconnect from step 1 (Change, then choose the connector again). In our run even that, and a page reload, still showed the old list, though the suggestions did not block the later steps.
-3. **Listing.** Name, a permanent slug, one-liner, description, up to five categories, author name and URL, and links to docs, support and privacy.
+3. **Listing.** Name, a slug that is permanent once approved (hyphenate it so each word people search for stands alone: ours is `a-church-ai`, not `achurch-ai`), one-liner, description, up to five categories, author name and URL, and links to docs, support and privacy.
 4. **Use cases.** Three use cases, each with an example prompt; prerequisites (write "None" and say so if no account is needed); and read only, write only, or read and write. Choose read and write if any tool has `readOnlyHint: false`, or the form refuses the answer.
 5. **Company.** Company name and website, and a primary contact prefilled from your Claude account.
 6. **Authentication.** Detected from the live connection. An open server shows "None", and so does one with an optional sign-in, because it opens without one: change that to **Required when the server asks**, choose OAuth, and pick **Client ID Metadata Document**.
