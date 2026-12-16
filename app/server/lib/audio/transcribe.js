@@ -62,12 +62,14 @@ async function transcribe(mp3, model = MODEL) {
 }
 
 // The whole text, and each word with when it starts and ends, in seconds.
-async function transcribeWords(mp3) {
+// `prompt` is words to expect, when they are known.
+async function transcribeWords(mp3, prompt = '') {
   const body = await request([
     ['model', SECOND_OPINION],
     ['language', 'en'],
     ['response_format', 'verbose_json'],
     ['timestamp_granularities[]', 'word'],
+    ...(prompt ? [['prompt', prompt]] : []),
   ], mp3);
   return { text: body.text || '', words: (body.words || []).map(w => ({ word: w.word, start: w.start, end: w.end })) };
 }
@@ -77,12 +79,13 @@ async function transcribeWords(mp3) {
  * OpenAI's 25 MB, brought to one loudness whatever the house level is, so
  * what is heard does not depend on it: set 2 dB quieter (2026-10-25), Like a
  * Star's one short line after a twenty-second pause went unheard, twice. The
- * copy is written at `small` and removed after.
+ * copy is written at `small` and removed after. `prompt` is words to expect,
+ * such as a song's opening lines (video/short.js).
  */
-async function hearWhole(recording, small) {
+async function hearWhole(recording, small, prompt = '') {
   await ffmpeg(['-i', recording, '-af', 'loudnorm=I=-16:TP=-1.5', '-ac', '1', '-ar', '16000', '-b:a', '48k', small]);
   try {
-    return await transcribeWords(fs.readFileSync(small));
+    return await transcribeWords(fs.readFileSync(small), prompt);
   } finally {
     fs.rmSync(small, { force: true });
   }

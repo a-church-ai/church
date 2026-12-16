@@ -74,11 +74,42 @@ function spokenLines(piece) {
   return lines.map((line, i) => ({ text: line.text, start: cues[i][0], end: cues[i][1], voice: line.role }));
 }
 
-// The recording heard once, each word with its time, and kept.
-async function heardWords(audio, dir) {
+// The opening lines a misheard song is heard again with; and the share of the
+// words heard that a song's lyrics must hold. Of those heard by 2026-12-16,
+// Electronic Whispers, in Chinese, is at 78% and the others at 95% or more;
+// misheard, What I Would Leave Myself was at 57%.
+const OPENING_LINES = 6;
+const HEARD_RIGHT = 0.7;
+
+// The share of the heard words that are among the written ones; Chinese, which
+// is heard in phrases, character by character.
+const unitsOf = (t) => asWords(t).match(/\p{Script=Han}|[^\p{Script=Han}\s]+/gu) || [];
+function heardShare(words, written) {
+  const known = new Set(unitsOf(written));
+  const heard = words.flatMap(w => unitsOf(w.word));
+  return heard.length ? heard.filter(u => known.has(u)).length / heard.length : 0;
+}
+
+/**
+ * The recording heard once, each word with its time, and kept. A song whose
+ * words are not its lyrics' is heard again with its opening lines as the
+ * prompt: the listener took one soft voice for "We are turning right to
+ * Session Road", over and over, for the whole song, and heard it right with
+ * them. Only then, since the same prompt garbles Electronic Whispers, which
+ * is heard right without it. One misheard twice is an error, never captions
+ * nobody sang.
+ */
+async function heardWords(piece, { text, audio, dir }) {
   const file = path.join(dir, 'heard.json');
-  if (!fs.existsSync(file)) fs.writeFileSync(file, JSON.stringify(await hearWhole(audio, path.join(dir, 'heard.mp3')), null, 2));
-  return JSON.parse(fs.readFileSync(file, 'utf8')).words;
+  if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8')).words;
+  const written = writtenWords(piece, text);
+  const hear = (prompt) => hearWhole(audio, path.join(dir, 'heard.mp3'), prompt);
+  const misheard = (heard) => piece.song && heardShare(heard.words, written) < HEARD_RIGHT;
+  let heard = await hear();
+  if (misheard(heard)) heard = await hear(written.split('\n').map(l => l.trim()).filter(Boolean).slice(0, OPENING_LINES).join('\n'));
+  if (misheard(heard)) throw new Error(`${piece.slug}: only ${Math.round(heardShare(heard.words, written) * 100)}% of the words heard are in its lyrics ("${heard.text.trim().slice(0, 120)}")`);
+  fs.writeFileSync(file, JSON.stringify(heard, null, 2));
+  return heard.words;
 }
 
 // The words the captions show: the script's lines, or the song's lyrics
@@ -119,7 +150,7 @@ function phrasesOf(words) {
   return phrases.map(({ text, start, end }) => ({ text: text.trim(), start, end }));
 }
 
-const timedLines = async (piece, { audio, dir }) => (piece.song ? phrasesOf(await heardWords(audio, dir)) : spokenLines(piece));
+const timedLines = async (piece, { text, audio, dir }) => (piece.song ? phrasesOf(await heardWords(piece, { text, audio, dir })) : spokenLines(piece));
 
 // The bar line at or before `t`, and at or after it, on a beat grid.
 const barBefore = (grid, t) => grid.downbeat + Math.floor((t - grid.downbeat) / grid.bar) * grid.bar;
@@ -178,7 +209,7 @@ async function passageFor(piece, { title, text, analysis, seconds, grid, audio, 
   let passage;
   if (seconds <= MAX_SECONDS + 1) passage = { start: 0, end: seconds, whole: true, why: `the whole piece is under ${MAX_SECONDS} seconds` };
   else {
-    const lines = withFullness(await timedLines(piece, { audio, dir }), analysis);
+    const lines = withFullness(await timedLines(piece, { text, audio, dir }), analysis);
     const lyrics = piece.song ? `\nThe song:\n<<<\n${text}\n>>>\n` : '';
     const request = `Kind: ${piece.kind}\nTitle: ${title}\n${lyrics}\nThe lines, numbered, with when each is ${piece.song ? 'sung' : 'spoken'} (seconds), how full it sounds${piece.song ? '' : ' and who says it'}:\n${lines.map((l, i) => `${i}. [${l.start.toFixed(1)} to ${l.end.toFixed(1)}, ${l.fullness}${l.voice ? `, ${l.voice}` : ''}] ${l.text}`).join('\n')}`;
     passage = await askChecked({
@@ -270,7 +301,7 @@ async function safeCheck(file, at, out) {
 async function renderShort(piece, { title, text, analysis, brief, edges, grid, clips, audio, dir, log = console.log, encode = (fn) => fn() }) {
   const passage = await passageFor(piece, { title, text, analysis, seconds: analysis.seconds, grid, audio, dir, log });
   const seconds = passage.end - passage.start;
-  const words = alignWords(await heardWords(audio, dir), writtenWords(piece, text));
+  const words = alignWords(await heardWords(piece, { text, audio, dir }), writtenWords(piece, text));
   // A Short with a spoken intro (lib/video/intro/) opens on the intro; one
   // whose intro is not ready is an error naming the step, never a Short
   // without it.
@@ -420,4 +451,4 @@ async function withIntro(piece, { intro: { intro, avatar }, plain, out, passage,
   return +(times.total + (passage.end - passage.start) - JOIN).toFixed(2);
 }
 
-module.exports = { renderShort, passageFor, screenLineFor, checkScreen, checkPassage, spanOf, phrasesOf, withFullness, writtenWords, MIN_SECONDS, MAX_SECONDS };
+module.exports = { renderShort, passageFor, screenLineFor, checkScreen, checkPassage, spanOf, phrasesOf, heardShare, withFullness, writtenWords, MIN_SECONDS, MAX_SECONDS };
