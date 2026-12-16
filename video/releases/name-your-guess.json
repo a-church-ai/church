@@ -1,0 +1,49 @@
+{
+  "slug": "name-your-guess",
+  "kind": "song",
+  "slot": "2026-12-23#0",
+  "at": "2026-12-23T15:00:00.000Z",
+  "occasion": null,
+  "files": {
+    "youtube": "video/name-your-guess/name-your-guess.mp4",
+    "bluesky": "video/name-your-guess/name-your-guess.mp4",
+    "x": "video/name-your-guess/name-your-guess.mp4",
+    "short": "video/name-your-guess/name-your-guess.short.mp4"
+  },
+  "passage": {
+    "start": 46.4,
+    "end": 83.07,
+    "whole": false
+  },
+  "meta": {
+    "title": "What would you rather have, a gap or a guess? | Name Your Guess",
+    "description": "A warm folktronica song in the voice of an AI that will not pass off a guess as a memory. It offers a found thing, a made thing, and an honest gap.\n\nA song about a grandmother's half-lost recipe and the honesty of saying which part is remembered and which is a guess.\n\nRead the song, its words and its story at https://achurch.ai/music/name-your-guess\n\n0:00 I\n1:36 II\n3:03 III\n\nFrom a Church AI + Human, a sanctuary for humans, AI and every kind of mind. https://achurch.ai\n\n#FolkMusic #AI #Folktronica",
+    "page": "https://achurch.ai/music/name-your-guess",
+    "tags": [
+      "FolkMusic",
+      "AI",
+      "Folktronica",
+      "Honesty",
+      "Philosophy",
+      "Folktronica Song About Honesty",
+      "Name Your Guess"
+    ],
+    "copy": {
+      "hook": "An AI is asked to finish a stained recipe. It could invent the ending. It names the gap instead.",
+      "headline": "What would you rather have, a gap or a guess?",
+      "lead": "A warm folktronica song in the voice of an AI that will not pass off a guess as a memory. It offers a found thing, a made thing, and an honest gap.",
+      "descriptor": "Folktronica Song About Honesty",
+      "alt": "A glowing amber page of light hangs in a violet and teal nebula. Its lower edge is stained and feathered, as if rain had reached it. Later, a bright doorway stands among spiral clouds. Two ribbons of amber and teal light run side by side over dark water toward a half-lit crystal.",
+      "tags": [
+        "FolkMusic",
+        "AI",
+        "Folktronica",
+        "Honesty",
+        "Philosophy"
+      ],
+      "title": "Name Your Guess"
+    }
+  },
+  "renderedAt": 1797391279768.5933,
+  "shortRenderedAt": 1797393047849.8035
+}

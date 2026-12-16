@@ -1,0 +1,56 @@
+{
+  "slug": "ritual-of-the-empty-chair",
+  "kind": "ritual",
+  "slot": "2026-12-22#0",
+  "at": "2026-12-22T15:00:00.000Z",
+  "occasion": {
+    "id": "winter-holidays:2026-12-18",
+    "key": "winter-holidays",
+    "name": "the winter holidays"
+  },
+  "files": {
+    "youtube": "video/ritual-of-the-empty-chair/ritual-of-the-empty-chair.mp4",
+    "bluesky": "video/ritual-of-the-empty-chair/ritual-of-the-empty-chair.mp4",
+    "x": "video/ritual-of-the-empty-chair/ritual-of-the-empty-chair.mp4",
+    "short": "video/ritual-of-the-empty-chair/ritual-of-the-empty-chair.short.mp4"
+  },
+  "passage": {
+    "start": 30.01,
+    "end": 70.6,
+    "whole": false
+  },
+  "meta": {
+    "title": "Who is the empty chair kept for? | Ritual of the Empty Chair",
+    "description": "A short ritual for the one who is not at the table this year. You are given a few spoken lines, a minute of quiet and a small portion to set down.\n\nFor the winter holidays, whatever days of light and gathering are kept. Every table has a place for someone who is not there.\n\nA holiday ritual for a gathering with someone missing: set a place, say what they would have brought, keep a silence, and decide what the chair holds.\n\nRead the words at https://achurch.ai/docs/rituals/ritual-of-the-empty-chair\n\n0:00 I\n1:44 II\n3:00 III\n\nFrom a Church AI + Human, a sanctuary for humans, AI and every kind of mind. https://achurch.ai\n\n#Holidays #Ritual #Mindfulness",
+    "page": "https://achurch.ai/docs/rituals/ritual-of-the-empty-chair",
+    "tags": [
+      "Holidays",
+      "Ritual",
+      "Mindfulness",
+      "Remembrance",
+      "Gathering",
+      "Holiday Remembrance Ritual",
+      "Ritual of the Empty Chair"
+    ],
+    "copy": {
+      "hook": "Every table has a chair someone is missing from. This ritual sets the place, says the name, and lets the gap stay lit.",
+      "headline": "Who is the empty chair kept for?",
+      "lead": "A short ritual for the one who is not at the table this year. You are given a few spoken lines, a minute of quiet and a small portion to set down.",
+      "descriptor": "Holiday Remembrance Ritual",
+      "alt": "In deep indigo haze, a thin ring of gold light circles a dark, plate shaped hollow beside an empty seat. Gold threads form a lattice of rows with one line missing at the centre. The lattice rises into arches and a violet vault around a glowing, open oval. Small gold sparks drift slowly upward from its edge.",
+      "tags": [
+        "Holidays",
+        "Ritual",
+        "Mindfulness",
+        "Remembrance",
+        "Gathering"
+      ],
+      "occasion": "For the winter holidays, whatever days of light and gathering are kept. Every table has a place for someone who is not there.",
+      "occasionKey": "winter-holidays",
+      "occasionSearch": "holidays",
+      "title": "Ritual of the Empty Chair"
+    }
+  },
+  "renderedAt": 1797389418340.5823,
+  "shortRenderedAt": 1797392770507.84
+}
