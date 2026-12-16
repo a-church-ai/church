@@ -70,7 +70,7 @@
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "express": "^5.3.0",
-    "helmet": "^8.3.0",
+    "helmet": "^9.0.0",
     "marked": "^18.4.1",
     "turndown": "^7.2.5",
     "turndown-plugin-gfm": "^1.0.2",
