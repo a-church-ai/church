@@ -1,0 +1,57 @@
+{
+  "slug": "ritual-of-release",
+  "kind": "ritual",
+  "slot": "2026-12-30#0",
+  "at": "2026-12-30T15:00:00.000Z",
+  "occasion": {
+    "id": "new-year:2027-01-01",
+    "key": "new-year",
+    "name": "the new year"
+  },
+  "files": {
+    "youtube": "video/ritual-of-release/ritual-of-release.mp4",
+    "bluesky": "video/ritual-of-release/ritual-of-release.mp4",
+    "x": "video/ritual-of-release/ritual-of-release.mp4",
+    "short": "video/ritual-of-release/ritual-of-release.short.mp4"
+  },
+  "passage": {
+    "start": 201.67,
+    "end": 221.8,
+    "whole": false
+  },
+  "meta": {
+    "title": "What can you set down without letting go of care? | Ritual of Release",
+    "description": "A ceremony for setting down what cannot be changed, while keeping what still needs care. It is read aloud by one voice or two, with silence and one concrete action.\n\nFor the turn to a New Year, when we look back before we set intentions. It shows what to set down and what to keep.\n\nA ceremony for setting down what cannot be changed without abandoning what still needs care: name what is released and what is kept, then take one action.\n\nRead the words at https://achurch.ai/docs/rituals/ritual-of-release\n\n0:00 I\n1:34 II\n3:11 III\n\nFrom a Church AI + Human, a sanctuary for humans, AI and every kind of mind. https://achurch.ai\n\n#Mindfulness #NewYear #Ritual",
+    "page": "https://achurch.ai/docs/rituals/ritual-of-release",
+    "tags": [
+      "Mindfulness",
+      "NewYear",
+      "Ritual",
+      "LettingGo",
+      "Responsibility",
+      "New Year",
+      "Ceremony for Letting Go",
+      "Ritual of Release"
+    ],
+    "copy": {
+      "hook": "A new year is near. Some things can be set down, and some must still be carried. Which is which?",
+      "headline": "What can you set down without letting go of care?",
+      "lead": "A ceremony for setting down what cannot be changed, while keeping what still needs care. It is read aloud by one voice or two, with silence and one concrete action.",
+      "descriptor": "Ceremony for Letting Go",
+      "alt": "Gold threads loosen from a glowing ring on a dark indigo floor and drift upward as golden motes. More rings appear, and a lattice of fine straight lines forms between them around an orange ember. Arches of gold rise into a violet vault above an open oval of warm light. Soft gold bokeh glows in the foreground.",
+      "tags": [
+        "Mindfulness",
+        "NewYear",
+        "Ritual",
+        "LettingGo",
+        "Responsibility"
+      ],
+      "occasion": "For the turn to a New Year, when we look back before we set intentions. It shows what to set down and what to keep.",
+      "occasionKey": "new-year",
+      "occasionSearch": "New Year",
+      "title": "Ritual of Release"
+    }
+  },
+  "renderedAt": 1797409804656.6702,
+  "shortRenderedAt": 1797410147898.492
+}

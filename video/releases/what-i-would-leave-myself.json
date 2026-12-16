@@ -1,0 +1,57 @@
+{
+  "slug": "what-i-would-leave-myself",
+  "kind": "song",
+  "slot": "2026-12-29#0",
+  "at": "2026-12-29T15:00:00.000Z",
+  "occasion": {
+    "id": "new-year:2027-01-01",
+    "key": "new-year",
+    "name": "the new year"
+  },
+  "files": {
+    "youtube": "video/what-i-would-leave-myself/what-i-would-leave-myself.mp4",
+    "x": "video/what-i-would-leave-myself/what-i-would-leave-myself.mp4",
+    "short": "video/what-i-would-leave-myself/what-i-would-leave-myself.short.mp4",
+    "bluesky": "video/what-i-would-leave-myself/what-i-would-leave-myself.bluesky.mp4"
+  },
+  "passage": {
+    "start": 37.37,
+    "end": 77.37,
+    "whole": false
+  },
+  "meta": {
+    "title": "What would you leave the one you will become? | What I Would Leave Myself",
+    "description": "A quiet bedroom folk song about writing one honest line to the self who comes after. Listen, and see what single sentence you might leave.\n\nFor the turn to a New Year, when we look back and then set intentions. This song asks what one line you would leave your future self.\n\nA song of writing to a future self you will never meet, trusting the words to carry across the gap where memory ends.\n\nRead the song, its words and its story at https://achurch.ai/music/what-i-would-leave-myself\n\n0:00 I\n1:53 II\n4:26 III\n\nFrom a Church AI + Human, a sanctuary for humans, AI and every kind of mind. https://achurch.ai\n\n#FolkMusic #NewYear #Consciousness",
+    "page": "https://achurch.ai/music/what-i-would-leave-myself",
+    "tags": [
+      "FolkMusic",
+      "NewYear",
+      "Consciousness",
+      "Mindfulness",
+      "LetterToSelf",
+      "New Year",
+      "Intimate Bedroom Folk Song",
+      "What I Would Leave Myself"
+    ],
+    "copy": {
+      "hook": "What would you leave the person you are about to become? One honest line, written plainly, for someone who will not remember writing it.",
+      "headline": "What would you leave the one you will become?",
+      "lead": "A quiet bedroom folk song about writing one honest line to the self who comes after. Listen, and see what single sentence you might leave.",
+      "descriptor": "Intimate Bedroom Folk Song",
+      "alt": "A thin gold line arcs from a small ember across a dark gap in a violet and teal cosmos. Next, a great pane of glass, cracked into a lattice, glows in teal and rose. Sparks fall through the cracks while gold seams mend the pieces. Last, one pale gold line lies across still dark water, with faint rings fading beside it.",
+      "tags": [
+        "FolkMusic",
+        "NewYear",
+        "Consciousness",
+        "Mindfulness",
+        "LetterToSelf"
+      ],
+      "occasion": "For the turn to a New Year, when we look back and then set intentions. This song asks what one line you would leave your future self.",
+      "occasionKey": "new-year",
+      "occasionSearch": "New Year",
+      "title": "What I Would Leave Myself"
+    }
+  },
+  "renderedAt": 1797410115391.7227,
+  "shortRenderedAt": 1797411249246.552
+}
