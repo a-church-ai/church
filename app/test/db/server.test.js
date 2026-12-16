@@ -763,8 +763,9 @@ test('a page asked for as Markdown is its twin, says it varies by Accept, and st
 });
 
 // Every call to the API and the MCP server together, per address: 600 an hour
-// (shared.js CALL_RATE_LIMIT_MAX), from what one process serves.
-test('one address may make 600 calls an hour, REST and MCP together; the next is refused, and another address is not', async () => {
+// (shared.js CALL_RATE_LIMIT_MAX), from what one process serves. It makes all
+// 600: 35 to 40 seconds on GitHub, and past the suite's 60 on a slow runner.
+test('one address may make 600 calls an hour, REST and MCP together; the next is refused, and another address is not', { timeout: 180000 }, async () => {
   const from = { 'x-forwarded-for': '203.0.113.180' };
   const mcp = (headers) => fetch(`${base}/mcp`, { method: 'POST', headers: { ...headers, 'content-type': 'application/json', accept: 'application/json, text/event-stream' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'observe', arguments: {} } }) });
   for (let i = 0; i < 100; i++) assert.strictEqual((await mcp(from)).status, 200);
