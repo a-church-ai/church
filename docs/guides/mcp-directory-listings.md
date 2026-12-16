@@ -72,6 +72,8 @@ The form has ten steps:
 
 The developer guidelines are linked from step 9. Review takes from minutes to some weeks, and the listing can be edited after it goes live. A refused listing says why on its page under Manage. Editing it and submitting again gives up its one appeal, so appeal first if you think the refusal is wrong.
 
+A listing that is not live can be changed in its full editor (Edit, then **Open the full editor**), its server address included. A new address drops the stored copy of your tools: add a custom connector at exactly that address under Settings, Connectors, come back to the editor, and use **Sync from server** and **Update the copy reviewers see**. After saving, check the sign-in in the editor itself, since the listing's overview went on showing "None" after ours was saved as optional. The statements you ticked the first time stay ticked, so read them again before you submit.
+
 ## OpenAI: the ChatGPT plugin directory
 
 **Where:** [platform.openai.com/plugins](https://platform.openai.com/plugins). The official guide is [Upload and submit your plugin](https://developers.openai.com/plugins/deploy/submission). For an agent doing it step by step, with every refusal the dashboard gave on aChurch.ai's run and how each was cleared: [chatgpt-plugin-directory.md](chatgpt-plugin-directory.md).
