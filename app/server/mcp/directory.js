@@ -12,7 +12,7 @@
  *     public pull request, brings up the sign-in.
  *
  * Claude opens a sign-in only for an HTTP 401 with WWW-Authenticate, never for
- * a tool's own answer, and then sends the same call again with its token. So
+ * a tool's own answer, and sends its token with the calls that follow. So
  * the gate stands before the MCP server, on the parsed body.
  * Plan: claude-directory-sign-in-2026-12-16.md in the private repo.
  */

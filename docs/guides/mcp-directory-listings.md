@@ -27,7 +27,7 @@ Most of the work is the same for both directories, and doing it first makes each
 
 It can be optional, and it can be small. Picking a name, with no email and no password, has been accepted.
 
-- **Claude opens a sign-in only for an HTTP `401` with a `WWW-Authenticate` header** naming your protected-resource metadata. A tool's own error does not open it. After the person signs in, Claude sends the same call again with its token.
+- **Claude opens a sign-in only for an HTTP `401` with a `WWW-Authenticate` header** naming your protected-resource metadata. A tool's own error does not open it. After the person signs in, Claude has the token, but in a chat it may have already answered that the call failed, so the person asks it to try again. Say so in the note to reviewers.
 - **Leave `initialize`, `tools/list` and the open tools open.** The sign-in then appears only when something needs it.
 - **Support client metadata documents (CIMD).** Claude uses its own only when your authorization server's metadata has both `client_id_metadata_document_supported: true` and `"none"` in `token_endpoint_auth_methods_supported`. Keep registration (RFC 7591) for apps without one.
 - **`resource` in the metadata must be the MCP address exactly** as it was typed into the directory.
@@ -35,6 +35,7 @@ It can be optional, and it can be small. Picking a name, with no email and no pa
 - **Every Claude user on the web arrives from the same few addresses.** Limits by address are shared by all of them: limit by account once there is one.
 - **An expired token is a `401` with `error="invalid_token"`,** so Claude refreshes it, and a refresh token that is no longer good is `invalid_grant`.
 - **Click Allow in a real browser before you ship.** Under `Referrer-Policy: no-referrer`, which Helmet sets by default, a browser sends `Origin: null` with the sign-in form, so a check that the form came from your own page refuses everyone. A script never shows this. Send `strict-origin` on the sign-in pages.
+- **Add the connector in the account that owns the listing.** The Claude desktop app and Claude in a browser can be signed in to different accounts. Ours were, and the listing could not see a connector added in the other one.
 - **Remove your old connector before testing a new address.** Two with the same name look alike, and Claude may answer through the old one.
 - **Keep the metadata away from an address that has no sign-in.** If another address on the same host is open to all, give the issuer a path of its own, so nothing at the bare `/.well-known/oauth-*` addresses suggests that the open one needs a sign-in.
 - **Test it on the whole server, not the routes alone.** Ours passed every test while another handler answered for its metadata address.
