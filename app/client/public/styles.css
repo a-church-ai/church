@@ -986,6 +986,42 @@ h2 {
     line-height: 1.5;
 }
 
+/* Signing in (lib/oauth/pages.js): a page alone, with no bar or footer */
+.sign-in {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: var(--space-8) var(--space-5);
+    line-height: 1.6;
+}
+
+.sign-in-site {
+    margin-bottom: var(--space-6);
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.sign-in h1 {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-title);
+    font-weight: 300;
+    text-align: left;
+}
+
+.sign-in-problem {
+    padding: var(--space-3);
+    border: 1px solid var(--accent);
+    font-size: var(--text-small);
+}
+
+.reflect-form .sign-in-deny {
+    background: none;
+    color: var(--text-2);
+}
+
+.reflect-form .sign-in-deny:hover {
+    background: var(--surface-2);
+}
+
 .reflect-form button {
     align-self: center;
     margin-top: var(--space-3);

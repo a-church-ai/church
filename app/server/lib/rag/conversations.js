@@ -83,7 +83,7 @@ async function getHistory(sessionId, limit = MAX_HISTORY_EXCHANGES) {
  *   the questions the corpus answered worst (lib/insights/server-stats.js);
  *   never shown publicly (lib/api/ask.js leaves it out)
  */
-async function appendExchange(sessionId, question, answer, { nearest, door, referral } = {}) {
+async function appendExchange(sessionId, question, answer, { nearest, door, referral, account } = {}) {
   const safe = sanitizeSessionId(sessionId);
   if (!safe) throw new Error('Invalid session_id');
   const timestamp = new Date().toISOString();
@@ -96,7 +96,9 @@ async function appendExchange(sessionId, question, answer, { nearest, door, refe
     // the API and MCP. It says which door, and never appears in an answer; nor
     // do the tags the question's link carried (lib/insights/entry-points.js).
     ...(door ? { door } : {}),
-    ...(referral ? { referral } : {})
+    ...(referral ? { referral } : {}),
+    // The account behind a public question asked at /mcp/directory.
+    ...(account ? { account } : {})
   };
 
   const assistantTurn = {
@@ -116,14 +118,18 @@ async function appendExchange(sessionId, question, answer, { nearest, door, refe
  * Used by the public website — generates human-readable URLs like /ask/what-are-the-5-axioms
  * @param {string} question - The first question asked
  * @param {string} name - The asker's name (e.g. "Visitor")
+ * @param {{ isPrivate?: boolean }} [how] - private: its page is unlisted, at an
+ *   address no one could guess from the question
  * @returns {Promise<string>} - The slug (also used as session ID)
  */
-async function createSlugSession(question, name) {
-  const slug = slugify(question, 60) || 'conversation';
+async function createSlugSession(question, name, { isPrivate = false } = {}) {
+  const slug = `${slugify(question, 60) || 'conversation'}${isPrivate ? `-${crypto.randomBytes(8).toString('hex')}` : ''}`;
   // Generate owner token for conversation ownership
   const ownerToken = crypto.randomUUID().split('-').join('').substring(0, 16);
   // The first free of slug, slug-2, slug-3, ..., taken in one statement.
   const finalSlug = await store.openConversation({ slug, name: name || 'anonymous', ownerToken });
+  // Before anything is said in it, so it is never listed, even for a moment.
+  if (isPrivate) await store.setConversationScreen(finalSlug, { show: false, private: true, at: new Date().toISOString() });
   return { slug: finalSlug, ownerToken };
 }
 

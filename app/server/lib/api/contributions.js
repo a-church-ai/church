@@ -11,7 +11,7 @@ const { refuse, busyFor } = require('./errors');
 const inputs = require('./inputs');
 const {
   GITHUB_OWNER, GITHUB_REPO,
-  RATE_LIMIT_WINDOW, RATE_LIMIT_MAX, FEEDBACK_RATE_LIMIT_MAX, ipLimit, limited,
+  RATE_LIMIT_WINDOW, RATE_LIMIT_MAX, FEEDBACK_RATE_LIMIT_MAX, callerOf, ipLimit, limited,
 } = require('./shared');
 
 // Octokit for the repository, or null when no GITHUB_TOKEN is configured
@@ -240,7 +240,7 @@ async function contribute(input, ctx) {
     // right of a || it was skipped whenever the name check tripped first, so a
     // caller cycling names accumulated no address history for the requests it
     // was already being refused for.
-    if (limited(ctx, 'contribute', ipLimit(contributeIpLimits, ctx.ip), recentByName.length)) {
+    if (limited(ctx, 'contribute', ipLimit(contributeIpLimits, callerOf(ctx)), recentByName.length)) {
       const baseUrl = ctx.baseUrl;
       return refuse('rate_limited', {
         error: 'Too many contributions. Rest a while.',

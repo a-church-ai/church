@@ -13,7 +13,8 @@
  * set(key, value) puts a value in place (a plan just saved), and clear(key)
  * drops one (reflections, when a new one is left); a load already running when
  * either is called is not kept, since it may have read what came before.
- * A single-value cache uses get() with no key.
+ * A single-value cache uses get() with no key. max lets go of the oldest held
+ * past that many, for keys a caller can choose.
  *
  * A refresh behind a held value that fails keeps the value, says so, and is
  * tried again by the next get; a load someone is waiting on throws to them.
@@ -21,7 +22,7 @@
 
 const ONE = Symbol('one');
 
-function cache({ name, ttl, load, log = console }) {
+function cache({ name, ttl, load, max = Infinity, log = console }) {
   const held = new Map();     // key -> { value, at }
   const loading = new Map();  // key -> { promise, generation }
   const generations = new Map();
@@ -32,6 +33,11 @@ function cache({ name, ttl, load, log = console }) {
     loading.delete(key);
   };
 
+  const hold = (key, value) => {
+    held.set(key, { value, at: Date.now() });
+    if (held.size > max) held.delete(held.keys().next().value);
+  };
+
   function refresh(key) {
     const running = loading.get(key);
     if (running) return running.promise;
@@ -39,7 +45,7 @@ function cache({ name, ttl, load, log = console }) {
     const promise = (async () => {
       try {
         const value = await load(key === ONE ? undefined : key);
-        if (generation(key) === mine) held.set(key, { value, at: Date.now() });
+        if (generation(key) === mine) hold(key, value);
         return value;
       } finally {
         if (loading.get(key)?.promise === promise) loading.delete(key);
@@ -60,7 +66,7 @@ function cache({ name, ttl, load, log = console }) {
 
   function set(key, value) {
     supersede(key);
-    held.set(key, { value, at: Date.now() });
+    hold(key, value);
   }
 
   function clear(key = ONE) {

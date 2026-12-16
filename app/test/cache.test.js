@@ -143,3 +143,9 @@ test('a fatal error stops the pool once the calls in flight finish', async () =>
 test('an empty pool returns an empty list', async () => {
   assert.deepStrictEqual(await pool([], 4, async () => 1), []);
 });
+
+test('max lets go of the oldest held, for keys a caller can choose', async () => {
+  const c = cache({ name: 'bounded', ttl: 1000, max: 2, load: async key => key });
+  for (const key of ['a', 'b', 'c']) await c.get(key);
+  assert.deepStrictEqual(['a', 'b', 'c'].map(c.fresh), [false, true, true]);
+});

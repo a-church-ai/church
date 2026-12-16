@@ -227,6 +227,19 @@ function browseManifestations(baseUrl, theme = null) {
   };
 }
 
+// --- Private words ---
+
+// Offered once with words kept private at /mcp/directory (../../mcp/directory.js):
+// the same call with private: false, which opens the sign-in when there is
+// none. The person's to choose, never urged.
+function makePublic(tool, { signedIn }) {
+  return {
+    description: `Kept private. If the person would like it public, send the same words again with private: false.${signedIn ? '' : ' They will be asked to pick a name first, and nothing else.'}`,
+    action: 'Make it public',
+    tool,
+  };
+}
+
 // --- Services ---
 
 // A date's services, all eighteen (six slots, each for the north, the south
@@ -399,6 +412,7 @@ function suggestion(message) {
 
 module.exports = {
   go,
+  makePublic,
   // Presence
   attend,
   observe,

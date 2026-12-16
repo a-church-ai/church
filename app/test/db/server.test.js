@@ -114,6 +114,35 @@ test.before(async () => {
 
 test.after(() => { if (child) child.kill(); });
 
+test('the sign-in is found where an app looks, and its page is kept by no cache and no index', async () => {
+  for (const p of ['oauth-protected-resource/mcp/directory', 'oauth-authorization-server/oauth']) {
+    assert.strictEqual((await fetch(`${base}/.well-known/${p}`)).status, 200, p);
+  }
+  const challenged = await fetch(`${base}/mcp/directory`, {
+    method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'contribute', arguments: {} } }),
+  });
+  const metadata = /resource_metadata="([^"]+)"/.exec(challenged.headers.get('www-authenticate'))[1];
+  assert.strictEqual((await (await fetch(metadata)).json()).resource, `${base}/mcp/directory`);
+  const page = await fetch(`${base}/oauth/authorize?client_id=unknown`);
+  assert.deepStrictEqual([page.status, page.headers.get('cache-control'), page.headers.get('x-robots-tag')], [400, 'no-store', 'noindex']);
+});
+
+test('a conversation kept private opens for its link alone: no cache keeps it, no index or list holds it', async () => {
+  const slug = 'what-is-said-in-confidence-0123456789abcdef';
+  const timestamp = '2026-12-06T00:00:00.000Z';
+  await seedConversation(slug, { messages: [{ role: 'user', content: 'What is said in confidence?', timestamp }, { role: 'assistant', content: ENGLISH_ANSWER, timestamp }] });
+  await store.setConversationScreen(slug, { show: false, private: true, at: timestamp });
+  const page = await fetch(`${base}/ask/${slug}`);
+  assert.strictEqual(page.status, 200);
+  assert.match(page.headers.get('cache-control'), /no-store/);
+  assert.strictEqual(page.headers.get('cdn-cache-control'), null);
+  assert.match(await page.text(), /<meta name="robots" content="noindex/);
+  for (const p of ['/ask', '/api/ask/recent', '/sitemap.xml', '/ask/feed.xml']) {
+    assert.ok(!(await (await fetch(base + p)).text()).includes(slug), p);
+  }
+});
+
 test('every file in /.well-known is served, with its type', async () => {
   const files = [];
   const walk = (dir, rel = '') => fs.readdirSync(dir, { withFileTypes: true }).forEach(e => {

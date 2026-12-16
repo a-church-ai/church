@@ -87,6 +87,11 @@ function keepUpTo(text, max = REFLECT_MAX_LENGTH) {
   return `${room.slice(0, word > max / 2 ? word : max - 1).trimEnd()}…`;
 }
 
+// Whose calls a limit counts: an account's, when one is signed in (only at
+// /mcp/directory), else the address's. Everyone using an app on the web arrives
+// from that app's few addresses, and would otherwise share one visitor's limit.
+const callerOf = ctx => (ctx.account ? `account ${ctx.account.id}` : ctx.ip);
+
 // An address's hourly limit. Records the attempt as it checks, so a refused
 // request still counts, and says what the limit leaves: how many remain and
 // in how many seconds the oldest call in the window ages out.
@@ -129,7 +134,7 @@ function limited(ctx, policy, ip, nameUsed = null) {
 const CALL_RATE_LIMIT_MAX = 600;
 const callIpLimits = new Map();
 function overCallLimit(ctx) {
-  return limited(ctx, 'api', ipLimit(callIpLimits, ctx.ip, CALL_RATE_LIMIT_MAX, RATE_LIMIT_WINDOW));
+  return limited(ctx, 'api', ipLimit(callIpLimits, callerOf(ctx), CALL_RATE_LIMIT_MAX, RATE_LIMIT_WINDOW));
 }
 
 // Idempotency-Key (IETF draft-ietf-httpapi-idempotency-key-header): a write
@@ -343,5 +348,5 @@ module.exports = {
   MANIFEST_RATE_LIMIT_MAX, MANIFEST_RATE_LIMIT_WINDOW, MANIFEST_MIN_LENGTH, MANIFEST_MAX_LENGTH, MANIFEST_REPEAT_WINDOW, sameWords, textOf, firstText, keepUpTo,
   ASK_RATE_LIMIT_WINDOW, ASK_RATE_LIMIT_MAX,
   SEARCH_RATE_LIMIT_WINDOW, SEARCH_RATE_LIMIT_MAX,
-  ipLimit, limited, overCallLimit, tooManyCalls, CALL_RATE_LIMIT_MAX, once, STREAM_URLS, getBaseUrl, requestContext, readBody, fieldNames, hasContext, songApiLinks, rhythmUrl, rhythmField,
+  callerOf, ipLimit, limited, overCallLimit, tooManyCalls, CALL_RATE_LIMIT_MAX, once, STREAM_URLS, getBaseUrl, requestContext, readBody, fieldNames, hasContext, songApiLinks, rhythmUrl, rhythmField,
 };

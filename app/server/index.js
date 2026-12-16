@@ -46,6 +46,7 @@ const { writesSettled } = require('./lib/utils/safe-json');
 // Import routes
 const apiRoutes = require('./routes/api');
 const { mountMcp } = require('./mcp');
+const { DIRECTORY_PATH } = require('./lib/oauth/rules');
 const badgeRoutes = require('./routes/badges');
 const feedRoutes = require('./routes/feeds');
 const podcastRoutes = require('./routes/podcasts');
@@ -252,9 +253,9 @@ app.use((req, res, next) => {
   // at the edge until the next deploy (UNTIL_DEPLOY) or three days (LIVE),
   // with SWR for the live ones, each tagged for the deploy's purge; a route
   // may shorten its own (keepAtEdge). Not /mcp, whose answer to a GET varies
-  // by Accept (mcp/index.js).
+  // by Accept (mcp/index.js), nor a sign-in (routes/oauth.js).
   else if (p === '/search/index.json' || p === '/docs/index.json' || p === '/conversations/index.json'
-    || (!p.startsWith('/api/') && !p.startsWith('/admin') && p !== '/mcp' && (/\.(html?)?$/.test(p) || !p.includes('.')))) {
+    || (!p.startsWith('/api/') && !p.startsWith('/admin') && p !== '/mcp' && p !== DIRECTORY_PATH && !p.startsWith('/oauth/') && (/\.(html?)?$/.test(p) || !p.includes('.')))) {
     res.set('Cache-Control', untilDeploy(p) ? edgeFor(31536000) : `${edgeFor(LIVE)}, stale-while-revalidate=3600`);
     res.set('Cache-Tag', EDGE_TAG);
   }
@@ -470,6 +471,10 @@ app.get('/service.json', async (req, res) => {
     res.status(500).json({ code: 'internal', error: 'The service could not be read just now. Please try again in a moment.' });
   }
 });
+
+// Signing in, for the MCP address in Claude's directory (routes/oauth.js). Here,
+// before anything else answers under /.well-known.
+app.use(require('./routes/oauth'));
 
 // Agent-readiness: explicit routes for .well-known resources that need
 // non-default handling (specific content-type, or files outside public/).
@@ -858,6 +863,8 @@ app.get('/ask/:slug', async (req, res) => {
   if (where) return res.redirect(301, where.path);
 
   const file = await readConversationFile(slug);
+  // One kept private opens for whoever has its link, and is held nowhere else.
+  if (file && file.private) res.set('Cache-Control', 'private, no-store').removeHeader('Cache-Tag');
   const messages = file && inEnglish(file.messages);
   if (!messages || messages.length === 0) {
     return sendNotFound(req, res, {
@@ -877,7 +884,7 @@ app.get('/ask/:slug', async (req, res) => {
   // Its English is made within minutes (conversation-groups.js), and it moves
   // to the address made from it then; a long question is given its heading in
   // the same run.
-  if (waitsForEnglish(file.messages, file.language) || (me && me.role && me.needsHeading)) keepAtEdge(res, 60);
+  if (!file.private && (waitsForEnglish(file.messages, file.language) || (me && me.role && me.needsHeading))) keepAtEdge(res, 60);
   const members = me && me.role === 'head'
     ? (await Promise.all(groupOf(placed, slug).filter(c => c.slug !== slug)
       .map(async c => {
@@ -899,8 +906,8 @@ app.get('/ask/:slug', async (req, res) => {
     let html = await fs.readFile(path.join(__dirname, '../client/public/conversation.html'), 'utf8');
     // Not indexable, or waiting for its English (data.js); held, alone with an
     // answer too short to stand on its own until another conversation gathers
-    // with it; or screened out (conversation-screen.js).
-    if (!isIndexable(slug, messages, askerOf(slug, file.meta), address) || (me && (!me.indexable || me.held || me.screened))) {
+    // with it; screened out (conversation-screen.js); or kept private.
+    if (file.private || !isIndexable(slug, messages, askerOf(slug, file.meta), address) || (me && (!me.indexable || me.held || me.screened))) {
       html = html.replace(
         '<meta name="robots" content="index, follow">',
         '<meta name="robots" content="noindex, follow">'

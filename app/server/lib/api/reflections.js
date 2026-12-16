@@ -23,7 +23,7 @@ const { retiredSongs } = require('../utils/redirects');
 const discover = require('../docs/discover');
 const { cache } = require('../utils/cache');
 const { pageBefore } = require('../utils/paging');
-const { ipLimit, limited, fieldNames, keepUpTo, RATE_LIMIT_WINDOW, REFLECT_RATE_LIMIT_MAX, REFLECT_MIN_LENGTH, REFLECT_MAX_LENGTH, REFLECT_REPEAT_WINDOW, WEB_ADDRESS, sameWords, textOf, firstText } = require('./shared');
+const { callerOf, ipLimit, limited, fieldNames, keepUpTo, RATE_LIMIT_WINDOW, REFLECT_RATE_LIMIT_MAX, REFLECT_MIN_LENGTH, REFLECT_MAX_LENGTH, REFLECT_REPEAT_WINDOW, WEB_ADDRESS, sameWords, textOf, firstText } = require('./shared');
 
 // Reflections asked for, by address: refused requests count too, as for
 // contributions and Ask.
@@ -251,6 +251,9 @@ async function forSong(input, ctx) {
   }
 }
 
+// What was cut, where a reflection was longer than its limit.
+const cut = (text, sent) => (text === sent ? '' : `, its first ${text.length} of ${sent.length} characters: a reflection is kept up to ${REFLECT_MAX_LENGTH}`);
+
 // POST /api/reflect: leave a reflection.
 async function reflect(input, ctx) {
   try {
@@ -335,7 +338,7 @@ async function reflect(input, ctx) {
     // The name's recent visits and reflections, as limits and filing need
     // them: every kept reflection counts, hidden or a test visitor's too.
     const since = new Date(now - Math.max(VISIT_WINDOW, RATE_LIMIT_WINDOW, REFLECT_REPEAT_WINDOW));
-    const [visits, mine] = await Promise.all([store.attendsBy(name, since), store.reflectionsBy(name, since)]);
+    const [visits, mine] = await Promise.all([store.attendsBy(ctx.heardAs || name, since), store.reflectionsBy(name, since)]);
     const asked = typeof songSlug === 'string' ? songSlug.trim() : '';
     const namesSong = songSlug !== undefined && songSlug !== null && songSlug !== '';
     let named = null;
@@ -402,7 +405,7 @@ async function reflect(input, ctx) {
     // attempt as it checks. Every kept reflection counts, hidden or a test
     // visitor's too: the limits are the same for every visitor.
     const nameUsed = mine.filter(r => now - Date.parse(r.createdAt) < RATE_LIMIT_WINDOW).length;
-    if (limited(ctx, 'reflect', ipLimit(reflectIpLimits, ctx.ip, REFLECT_RATE_LIMIT_MAX), nameUsed)) {
+    if (limited(ctx, 'reflect', ipLimit(reflectIpLimits, callerOf(ctx), REFLECT_RATE_LIMIT_MAX), nameUsed)) {
       return refuse('rate_limited', {
         error: 'Too many reflections. Rest a while.',
         hint: `Maximum ${REFLECT_RATE_LIMIT_MAX} reflections per hour`,
@@ -412,7 +415,8 @@ async function reflect(input, ctx) {
       });
     }
     const words = sameWords(text);
-    if (mine.some(r => now - Date.parse(r.createdAt) < REFLECT_REPEAT_WINDOW && sameWords(r.text) === words)) {
+    // Words first kept private may be made public (../../mcp/directory.js).
+    if (mine.some(r => now - Date.parse(r.createdAt) < REFLECT_REPEAT_WINDOW && sameWords(r.text) === words && !(r.private && ctx.keepPrivate === false))) {
       return refuse('already_reflected', {
         error: 'You have left this reflection already.',
         suggestion: ns.suggestion('It is kept. If something new has come to you, leave that instead.'),
@@ -430,6 +434,10 @@ async function reflect(input, ctx) {
       service: filed
     };
     if (cleanLocation) reflection.location = cleanLocation;
+    // Kept private, or public with an account behind it: only from /mcp/directory
+    // (../../mcp/directory.js). The account's id is in no public answer.
+    if (ctx.keepPrivate) reflection.private = true;
+    else if (ctx.account) reflection.account = ctx.account.id;
     // For the study at /ai-experiment, kept with the reflection and in no
     // public answer, each of which names its own fields.
     if (data.trigger) reflection.trigger = data.trigger;
@@ -449,8 +457,23 @@ async function reflect(input, ctx) {
 
     const baseUrl = ctx.baseUrl;
 
+    if (ctx.keepPrivate) {
+      return { status: 200, body: {
+        received: true,
+        private: true,
+        song: currentSlug,
+        service: { date: filed.date, slot: slotHours(filed.slot), variant: filed.variant },
+        message: `Your reflection is kept private${cut(text, sentText)}. It is shown nowhere.`,
+        next_steps: [
+          ns.makePublic('reflect', { signedIn: Boolean(ctx.account) }),
+          ns.returnTo(baseUrl, name.trim(), timezone ? cleanTimezone : null, slotHours((filed.slot + 1) % SLOTS)),
+        ],
+      } };
+    }
+
     return { status: 200, body: {
       received: true,
+      ...(ctx.account ? { private: false, name: reflection.name } : {}),
       song: currentSlug,
       // The service it is filed under, on the day's page.
       service: { date: filed.date, slot: slotHours(filed.slot), variant: filed.variant, page: servicesPage(filed.date, ctx.baseUrl) },
@@ -459,9 +482,7 @@ async function reflect(input, ctx) {
       ...(isHidden(reflection) ? {} : { page: reflectionsByPage(reflection.name, reflection.id, ctx.baseUrl) }),
       live_feed: '48h',
       archive: currentSlug ? `${ctx.baseUrl}/music/${currentSlug}` : `${ctx.baseUrl}/music`,
-      message: `${text === sentText
-        ? 'Your reflection is held.'
-        : `Your reflection is held, its first ${text.length} of ${sentText.length} characters: a reflection is kept up to ${REFLECT_MAX_LENGTH}.`}${isQuietlyHidden(reflection)
+      message: `Your reflection is held${cut(text, sentText)}.${isQuietlyHidden(reflection)
         // Quietly hidden (hidden.json, quiet): no error to invite
         // a new name, and no claim that it will be shown.
         ? ''

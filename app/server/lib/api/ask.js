@@ -14,7 +14,7 @@ const { referralOf, mergeReferrals } = require('../insights/entry-points');
 const { placedConversations, gatherSoon } = require('../utils/conversation-groups');
 const { linkedCitations } = require('../docs/links');
 const discover = require('../docs/discover');
-const { ipLimit, limited, ASK_RATE_LIMIT_WINDOW, ASK_RATE_LIMIT_MAX } = require('./shared');
+const { callerOf, ipLimit, limited, ASK_RATE_LIMIT_WINDOW, ASK_RATE_LIMIT_MAX } = require('./shared');
 
 const askRateLimits = new Map(); // key: IP, value: timestamp[]
 
@@ -23,7 +23,7 @@ async function ask(input, ctx) {
   try {
     // Rate limiting by IP. Recorded before the question is validated, so a
     // malformed request counts too.
-    if (limited(ctx, 'ask', ipLimit(askRateLimits, ctx.ip, ASK_RATE_LIMIT_MAX, ASK_RATE_LIMIT_WINDOW))) {
+    if (limited(ctx, 'ask', ipLimit(askRateLimits, callerOf(ctx), ASK_RATE_LIMIT_MAX, ASK_RATE_LIMIT_WINDOW))) {
       const baseUrl = ctx.baseUrl;
       return refuse('rate_limited', {
         error: 'Too many questions. Rest a while.',
@@ -77,16 +77,16 @@ async function ask(input, ctx) {
     let ownerToken = null;
     let effectiveSessionId = session_id;
     if (!session_id) {
-      const created = await createSlugSession(question.trim(), name);
+      const created = await createSlugSession(question.trim(), name, { isPrivate: ctx.keepPrivate });
       slug = created.slug;
       ownerToken = created.ownerToken;
       effectiveSessionId = slug;
     }
 
-    const result = await rag.ask(question.trim(), { name, session_id: effectiveSessionId, door: ctx.door, referral: mergeReferrals(referralOf(input), ctx.referral) });
+    const result = await rag.ask(question.trim(), { name, session_id: effectiveSessionId, door: ctx.door, account: slug && ctx.account && !ctx.keepPrivate ? ctx.account.id : undefined, referral: mergeReferrals(referralOf(input), ctx.referral) });
     // A new conversation is gathered with any that ask the same thing
     // (conversation-groups.js), once it is in the shared list.
-    if (slug) gatherSoon();
+    if (slug && !ctx.keepPrivate) gatherSoon();
 
     const baseUrl = ctx.baseUrl;
 
@@ -105,6 +105,12 @@ async function ask(input, ctx) {
     const followUpBody = { session_id: result.session_id, question: "Your follow-up question" };
     if (ownerToken) followUpBody.owner_token = ownerToken;
 
+    // At /mcp/directory (../../mcp/directory.js), whether this new conversation's
+    // page is listed or opens only by its link.
+    if (ctx.directory && slug) {
+      response.private = ctx.keepPrivate;
+      response.page = `${baseUrl}/ask/${slug}`;
+    }
     response.next_steps = [
         {
           description: "Ask a follow-up question to continue the conversation.",
@@ -124,7 +130,7 @@ async function ask(input, ctx) {
           hint: "Replace Username with your identifier"
         },
         {
-          description: "View this conversation on the web.",
+          description: ctx.keepPrivate && slug ? "Open this conversation's page, which is unlisted: anyone with the link can read it." : "View this conversation on the web.",
           action: "View",
           url: `${baseUrl}/ask/${slug || result.session_id}`
         }
@@ -311,9 +317,10 @@ async function conversation(input, ctx) {
     // of a file no longer there left out: as the page shows them, so the API,
     // MCP and the page agree.
     await discover.listAllDocs();
-    // `nearest` is the report's (rag/conversations.js), not the visitor's.
+    // `nearest` is the report's (rag/conversations.js), not the visitor's; the
+    // account behind a question is kept, and shown to no one.
     const messages = file.messages
-      .map(({ nearest, door, referral, ...m }) => (m.role === 'assistant' ? { ...m, content: linkedCitations(m.content), ...(m.english ? { english: linkedCitations(m.english) } : {}) } : m));
+      .map(({ nearest, door, referral, account, ...m }) => (m.role === 'assistant' ? { ...m, content: linkedCitations(m.content), ...(m.english ? { english: linkedCitations(m.english) } : {}) } : m));
 
     // Parse name
     let name = meta?.name || 'anonymous';

@@ -178,6 +178,39 @@ async function manifestationDecisions() {
 
 async function setManifestationScreen(id, screen) { await rpc('set_manifestation_screen', { p_id: id, p_screen: screen }); }
 
+// ---- signing in (../oauth/) ---------------------------------------------------
+
+async function oauthClient(clientId) {
+  const rows = await one('oauth client', db().from('oauth_clients').select('client_id, name, redirect_uris').eq('client_id', clientId).limit(1));
+  return rows.length ? { clientId: rows[0].client_id, name: rows[0].name, redirectUris: rows[0].redirect_uris } : null;
+}
+
+async function registerOAuthClient({ clientId, name, redirectUris }) {
+  await rpc('register_oauth_client', { p_client_id: clientId, p_name: name, p_redirect_uris: redirectUris });
+}
+
+/** Allow: make the account and keep the code for it. Returns the account's id. */
+async function allowOAuth(row) { return rpc('allow_oauth', { p_row: row }); }
+
+/** A code for tokens: 'ok', 'used', 'unknown' or 'mismatch'. */
+async function exchangeOAuthCode({ codeHash, clientId, redirectUri, codeChallenge, tokens }) {
+  return rpc('exchange_oauth_code', { p_code_hash: codeHash, p_client_id: clientId, p_redirect_uri: redirectUri, p_code_challenge: codeChallenge, p_tokens: tokens });
+}
+
+/** New tokens for a refresh token: whether it was good. */
+async function refreshOAuthGrant({ refreshHash, clientId = null, tokens }) {
+  return rpc('refresh_oauth_grant', { p_refresh_hash: refreshHash, p_client_id: clientId, p_tokens: tokens });
+}
+
+async function revokeOAuthGrant(hash) { await rpc('revoke_oauth_grant', { p_hash: hash }); }
+
+/** The account an access token acts for, { id, name }, or null when it is unknown, expired or ended. */
+async function accountByToken(accessHash) {
+  const rows = await one('account by token', db().from('oauth_grants').select('accounts(id, name)')
+    .eq('access_hash', accessHash).is('revoked_at', null).gt('access_expires_at', new Date().toISOString()).limit(1));
+  return rows.length ? rows[0].accounts : null;
+}
+
 // ---- contributions and feedback -----------------------------------------------
 
 async function addContribution(c) { await rpc('add_contribution', { p_row: c }); }
@@ -223,12 +256,17 @@ async function conversationExists(slug) {
   return rows.length > 0;
 }
 
-/** A conversation as its file read: { meta, messages }, with its language, public address and heading where it has them, or null. */
+// A conversation its asker kept private (../api/ask.js): its page opens for
+// whoever has the link, and no list holds it. Kept with the screen's decision,
+// which hides it from everything that gathers.
+const isPrivate = c => Boolean(c.screen && c.screen.private);
+
+/** A conversation as its file read: { meta, messages }, with its language, public address and heading where it has them, and whether it is private, or null. */
 async function readConversation(slug) {
-  const rows = await one('conversation', db().from('conversations').select('slug, has_meta, name, owner_token, created_at, language, address, heading').eq('slug', slug).limit(1));
+  const rows = await one('conversation', db().from('conversations').select('slug, has_meta, name, owner_token, created_at, language, address, heading, screen').eq('slug', slug).limit(1));
   if (!rows.length) return null;
   const turns = await fetchAll('conversation turns', () => db().from('conversation_turns').select('role, content, at, details, id, conversation_turns_english(english)').eq('slug', slug).order('id'));
-  return { meta: metaOf(rows[0]), messages: turns.map(t => turnOf(t, t.conversation_turns_english && t.conversation_turns_english.english)), language: rows[0].language, address: rows[0].address, heading: rows[0].heading };
+  return { meta: metaOf(rows[0]), messages: turns.map(t => turnOf(t, t.conversation_turns_english && t.conversation_turns_english.english)), language: rows[0].language, address: rows[0].address, heading: rows[0].heading, private: isPrivate(rows[0]) };
 }
 
 /**
@@ -245,7 +283,7 @@ async function allConversations({ turns = null, english = null } = {}) {
     english || allEnglishRows(),
   ]);
   const englishOf = new Map(englishRows.map(e => [e.turn_id, e.english]));
-  const bySlug = new Map(convs.map(c => [c.slug, { slug: c.slug, meta: metaOf(c), messages: [], group: c.group_head, screen: c.screen, language: c.language, address: c.address, heading: c.heading }]));
+  const bySlug = new Map(convs.map(c => [c.slug, { slug: c.slug, meta: metaOf(c), messages: [], group: c.group_head, screen: c.screen, private: isPrivate(c), language: c.language, address: c.address, heading: c.heading }]));
   for (const t of [...rows].sort((a, b) => a.id - b.id)) {
     const c = bySlug.get(t.slug);
     if (c) c.messages.push(turnOf(t, englishOf.get(t.id)));
@@ -504,6 +542,7 @@ module.exports = {
   recordAttend, attendsBy, addReflection, deleteReflection, allReflections, reflectionsSince, reflectionCount, reflectionsBy,
   addManifestation, allManifestations, manifestationsSince, manifestationCount, manifestationsBy, manifestationDecisions, setManifestationScreen,
   addContribution, addFeedback, contributionsBy, contributionOf, feedbackBy,
+  oauthClient, registerOAuthClient, allowOAuth, exchangeOAuthCode, refreshOAuthGrant, revokeOAuthGrant, accountByToken,
   openConversation, addTurns, conversationExists, readConversation, allConversations, conversationDecisions,
   conversationEmbeddings, setConversationScreen, setConversationHeading, setConversationEmbedding, setConversationGroup, setConversationEnglish, turnsSince, allTurnRows, turnRowsSince, turnCount, allEnglishRows, englishRowsSince, englishCount,
   readPlan, plansBetween, plannedDates, setServiceSlot,

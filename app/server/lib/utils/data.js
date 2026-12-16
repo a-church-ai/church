@@ -48,7 +48,7 @@ async function loadCompanions() {
 // a new reflection clears it (reflectionsChanged), so it shows at once. Each
 // refresh reads only what is new (./kept-rows.js), not the whole table.
 const kept = keptRows({ all: () => store.allReflections(), since: from => store.reflectionsSince(from), count: () => store.reflectionCount() });
-const reflectionsCache = cache({ name: 'reflections', ttl: 60 * 1000, load: async () => (await kept.load()).filter(r => !isHidden(r)) });
+const reflectionsCache = cache({ name: 'reflections', ttl: 60 * 1000, load: async () => (await kept.load()).filter(r => !isHidden(r) && !r.private) });
 
 async function loadReflections() {
   return reflectionsCache.get();
@@ -143,11 +143,12 @@ async function conversationsToTranslate() {
 async function readConversationList() {
   const [turns, english] = await Promise.all([keptTurns.load(), keptEnglish.load()]);
   const all = await store.allConversations({ turns, english });
-  const read = all.map(({ slug, meta, messages: said, language, address, heading }) => {
+  const read = all.map(({ slug, meta, messages: said, language, address, heading, private: isPrivate }) => {
     if (isWithdrawn(slug) || said.length === 0) return null;
     const name = askerOf(slug, meta);
-    // A test visitor's conversation is answered and kept, and listed nowhere.
-    if (isTestName(name)) return null;
+    // A test visitor's conversation is answered and kept, and listed nowhere;
+    // so is one its asker kept private.
+    if (isTestName(name) || isPrivate) return null;
 
     // What every list shows and every rule reads is the English, where a
     // turn was said in another language.

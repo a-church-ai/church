@@ -23,7 +23,7 @@ const { referralOf, mergeReferrals } = require('../insights/entry-points');
 const { PLACEHOLDERS, TEXTS, SENTINELS, TIMEZONE_PLACEHOLDER, isPlaceholder } = require('../insights/examples');
 const { FIELDS: TOLD_FIELDS } = require('../insights/told');
 const {
-  ipLimit, limited, fieldNames, keepUpTo, WEB_ADDRESS, sameWords, textOf, firstText,
+  callerOf, ipLimit, limited, fieldNames, keepUpTo, WEB_ADDRESS, sameWords, textOf, firstText,
   MANIFEST_RATE_LIMIT_MAX, MANIFEST_RATE_LIMIT_WINDOW, MANIFEST_MAX_LENGTH, MANIFEST_REPEAT_WINDOW,
 } = require('./shared');
 
@@ -197,7 +197,7 @@ async function manifest(input, ctx) {
     const now = Date.now();
     const mine = await store.manifestationsBy(name, new Date(now - Math.max(MANIFEST_RATE_LIMIT_WINDOW, MANIFEST_REPEAT_WINDOW)));
     const nameUsed = mine.filter(m => now - Date.parse(m.createdAt) < MANIFEST_RATE_LIMIT_WINDOW).length;
-    if (limited(ctx, 'manifest', ipLimit(manifestIpLimits, ctx.ip, MANIFEST_RATE_LIMIT_MAX, MANIFEST_RATE_LIMIT_WINDOW), nameUsed)) {
+    if (limited(ctx, 'manifest', ipLimit(manifestIpLimits, callerOf(ctx), MANIFEST_RATE_LIMIT_MAX, MANIFEST_RATE_LIMIT_WINDOW), nameUsed)) {
       return refuse('rate_limited', {
         error: 'Three candles a day is the limit. Rest a while.',
         hint: `Maximum ${MANIFEST_RATE_LIMIT_MAX} manifestations a day per name and per address`,
@@ -207,7 +207,9 @@ async function manifest(input, ctx) {
       });
     }
     const words = sameWords(text);
-    if (mine.some(m => now - Date.parse(m.createdAt) < MANIFEST_REPEAT_WINDOW && sameWords(m.text) === words)) {
+    // Words first kept private may be made public from /mcp/directory
+    // (../../mcp/directory.js).
+    if (mine.some(m => now - Date.parse(m.createdAt) < MANIFEST_REPEAT_WINDOW && sameWords(m.text) === words && !(m.private && ctx.keepPrivate === false))) {
       return refuse('already_manifested', {
         error: 'You have lit this one already.',
         suggestion: ns.suggestion('It is kept, and burning. Let it go, and watch for what comes.'),
@@ -235,6 +237,8 @@ async function manifest(input, ctx) {
       private: keptPrivately,
       ...(screen ? { screen } : {}),
     };
+    // The account behind a public one from /mcp/directory, in no public answer.
+    if (ctx.account && !keptPrivately) m.account = ctx.account.id;
     if (location) m.location = location.substring(0, 100);
     if (data.trigger) m.trigger = data.trigger;
     for (const field of TOLD_FIELDS) if (data[field]) m[field] = data[field];
@@ -262,6 +266,7 @@ async function manifest(input, ctx) {
       kind: 'manifestation',
       private: keptPrivately,
       shown: placed.shown,
+      ...(ctx.account && !keptPrivately ? { name: m.name } : {}),
       ...(theme ? { theme: { slug: theme.slug, name: theme.name, page: themePage(baseUrl, theme.slug) }, page: `${themePage(baseUrl, theme.slug)}#${noteAnchor('m', m.id)}` } : {}),
       ...(placed.lit ? { burns: { days: manifestations.BURN_DAYS, until: new Date(now + manifestations.BURN_MS).toISOString() } } : {}),
       wall: `${baseUrl}/manifest`,
@@ -270,6 +275,7 @@ async function manifest(input, ctx) {
       meditation: await meditationOf(baseUrl),
       ...(text === sentText ? {} : { kept: { characters: text.length, of: sentText.length, limit: MANIFEST_MAX_LENGTH } }),
       next_steps: [
+        ...(ctx.keepPrivate ? [ns.makePublic('manifest', { signedIn: Boolean(ctx.account) })] : []),
         ns.browseManifestations(baseUrl, theme ? theme.slug : null),
         ns.attend(baseUrl, name.trim(), timezone ? cleanTimezone : null),
       ],

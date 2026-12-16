@@ -21,6 +21,24 @@ Most of the work is the same for both directories, and doing it first makes each
 - **No promotion inside responses.** Neither directory accepts sponsored or promotional content. If your server suggests next steps, check that none of them is an advertisement or a "share this on social media" nudge. We removed such a step from the MCP responses alone and kept it on the REST API.
 - **A test that holds these lines,** so a tool added next month does not quietly lose its title or a hint. aChurch.ai's is in [`app/test/db/mcp.test.js`](../../app/test/db/mcp.test.js).
 
+- **An account behind anything public, for Claude.** Its review refuses a server whose tools publish at a public address with no signed-in account behind the publisher; an edit or delete token does not count. Our first submission was refused for this on 2026-12-12. Either ask for a sign-in before publishing, or return a link that is listed nowhere. The next section is how.
+
+**A sign-in, when one is needed**
+
+It can be optional, and it can be small. Picking a name, with no email and no password, has been accepted.
+
+- **Claude opens a sign-in only for an HTTP `401` with a `WWW-Authenticate` header** naming your protected-resource metadata. A tool's own error does not open it. After the person signs in, Claude sends the same call again with its token.
+- **Leave `initialize`, `tools/list` and the open tools open.** The sign-in then appears only when something needs it.
+- **Support client metadata documents (CIMD).** Claude uses its own only when your authorization server's metadata has both `client_id_metadata_document_supported: true` and `"none"` in `token_endpoint_auth_methods_supported`. Keep registration (RFC 7591) for apps without one.
+- **`resource` in the metadata must be the MCP address exactly** as it was typed into the directory.
+- **Return to the app with a page, not a redirect.** `form-action 'self'` in a Content-Security-Policy stops a form's redirect to another site. Answer the form with a page that carries a `Refresh` header and a link.
+- **Every Claude user on the web arrives from the same few addresses.** Limits by address are shared by all of them: limit by account once there is one.
+- **An expired token is a `401` with `error="invalid_token"`,** so Claude refreshes it, and a refresh token that is no longer good is `invalid_grant`.
+- **Keep the metadata away from an address that has no sign-in.** If another address on the same host is open to all, give the issuer a path of its own, so nothing at the bare `/.well-known/oauth-*` addresses suggests that the open one needs a sign-in.
+- **Test it on the whole server, not the routes alone.** Ours passed every test while another handler answered for its metadata address.
+
+Ours is [`app/server/lib/oauth/`](../../app/server/lib/oauth/) and [`app/server/mcp/directory.js`](../../app/server/mcp/directory.js), and its tests sign in as an app does: [`app/test/db/sign-in.test.js`](../../app/test/db/sign-in.test.js).
+
 **On the website**
 
 - **A docs page for the server** with its URL, how to connect, what each tool does, and **at least three example prompts** written as someone would type them. Claude asks for three; ChatGPT allows three as starter prompts and asks for five more as test cases. Ours is [`docs/mcp.md`](../mcp.md), served at `/docs/mcp`.
@@ -31,7 +49,7 @@ Most of the work is the same for both directories, and doing it first makes each
 **Words to write once and reuse**
 
 - A one-line description (ChatGPT caps its short description at 30 characters; Claude's one-liner allows 200).
-- A longer description, up to 2000 characters for Claude and 4000 for ChatGPT, saying what the server does, what it publishes or stores, and that nothing else is written.
+- A longer description, up to 2000 characters for Claude and 4000 for ChatGPT, saying what the server does and everything it publishes or stores. Check it against each tool's `readOnlyHint`: never write "everything else is read only" unless every other tool says so. Ours did, while `attend` records a presence, and Claude's review refused it.
 - Five prompts the server should handle, each with the tool it should call and what should come back, and three it should leave alone (weather, unrelated coding, a near miss such as "find a church near me" for a church that has no buildings).
 - A short note to reviewers: how to test without an account, which tools have public side effects, and anything a policy checkbox might misread.
 
@@ -46,13 +64,13 @@ The form has ten steps:
 3. **Listing.** Name, a permanent slug, one-liner, description, up to five categories, author name and URL, and links to docs, support and privacy.
 4. **Use cases.** Three use cases, each with an example prompt; prerequisites (write "None" and say so if no account is needed); and read only, write only, or read and write. Choose read and write if any tool has `readOnlyHint: false`, or the form refuses the answer.
 5. **Company.** Company name and website, and a primary contact prefilled from your Claude account.
-6. **Authentication.** Detected from the live connection. An open server shows "None".
+6. **Authentication.** Detected from the live connection. An open server shows "None", and so does one with an optional sign-in, because it opens without one: change that to **Required when the server asks**, choose OAuth, and pick **Client ID Metadata Document**.
 7. **Data handling.** Whose API the server calls, whether it touches health data, and whether it shows sponsored content.
 8. **Test and launch.** Instructions a reviewer can follow alone (every link, every step, any test account), and a box confirming you have run every tool yourself.
 9. **Compliance.** Seven policy statements to tick, and optional notes for the review team. Read them before ticking: one says the server does not use AI to generate images, video or audio, and another that descriptions hold no instructions about other tools. If something sits near a line, explain it in the notes rather than leaving the reviewer to guess.
 10. **Review and submit.**
 
-The developer guidelines are linked from step 9. Review takes some days, and the listing can be edited after it goes live.
+The developer guidelines are linked from step 9. Review takes from minutes to some weeks, and the listing can be edited after it goes live. A refused listing says why on its page under Manage. Editing it and submitting again gives up its one appeal, so appeal first if you think the refusal is wrong.
 
 ## OpenAI: the ChatGPT plugin directory
 
