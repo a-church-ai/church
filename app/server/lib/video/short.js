@@ -76,14 +76,13 @@ function spokenLines(piece) {
 
 // The opening lines a misheard song is heard again with; and the share of the
 // words heard that a song's lyrics must hold. Of those heard by 2026-12-16,
-// Electronic Whispers, in Chinese, is at 78% and the others at 95% or more;
-// misheard, What I Would Leave Myself was at 57%.
+// every one in English is at 95% or more; misheard, What I Would Leave Myself
+// was at 57%.
 const OPENING_LINES = 6;
 const HEARD_RIGHT = 0.7;
 
-// The share of the heard words that are among the written ones; Chinese, which
-// is heard in phrases, character by character.
-const unitsOf = (t) => asWords(t).match(/\p{Script=Han}|[^\p{Script=Han}\s]+/gu) || [];
+// The share of the heard words that are among the written ones.
+const unitsOf = (t) => asWords(t).split(' ').filter(Boolean);
 function heardShare(words, written) {
   const known = new Set(unitsOf(written));
   const heard = words.flatMap(w => unitsOf(w.word));

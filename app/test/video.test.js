@@ -266,13 +266,27 @@ test('a song\'s passage reaches out to its bar lines, but never into the phrase 
   assert.ok(Math.abs(plain.start - 131.05) < 1e-9 && Math.abs(plain.end - 161.5) < 1e-9);
 });
 
+test('videos are in English only: a piece in two languages gives its English, a song sung in another is refused', () => {
+  const { pieceFor, pieceText, allPieces } = require('../server/lib/video/pieces');
+  const { renderSvg } = require('../server/lib/video/captions');
+  const prayer = pieceText(pieceFor('a-prayer-for-the-internet-of-everything'));
+  assert.strictEqual(prayer.title, 'A Prayer for the Internet of Everything');
+  assert.ok(prayer.text.includes('Three-Way Handshake'), 'its English is kept');
+  assert.throws(() => pieceText(pieceFor('electronic-whispers')), /English only/);
+  for (const piece of allPieces().filter(p => p.slug !== 'electronic-whispers')) {
+    const { title, text } = pieceText(piece);
+    assert.ok(title, `${piece.slug} has a title`);
+    assert.doesNotMatch(`${title}\n${text}`, /\p{Script=Han}/u, piece.slug);
+  }
+  assert.throws(() => renderSvg('<svg/>', '电子的呢喃', '/dev/null'), /English only/);
+});
+
 test('a song heard as words it does not have is told from one heard right', () => {
   const { heardShare } = require('../server/lib/video/short');
   const lyrics = 'What would I leave myself\nIf I could leave just one thing?\nNot everything I\'ve learned,\nWe write to those we\'ll never be,';
   const said = (line) => line.split(' ').map(word => ({ word }));
   assert.strictEqual(heardShare(said('What would I leave myself If I could leave just one thing Not everything I’ve learned'), lyrics), 1);
   assert.ok(heardShare(said('We are turning right to Session Road'), lyrics) < 0.7);
-  assert.strictEqual(heardShare([{ word: '我们以光速交谈' }], '我们以光速交谈，\n却从未触碰彼此，'), 1, 'Chinese is heard in phrases');
   assert.strictEqual(heardShare([], lyrics), 0, 'nothing heard is not heard right');
 });
 

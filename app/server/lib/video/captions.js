@@ -26,21 +26,13 @@ const { RESVG_FONTS, escapeXml, measureIn } = require('../og-cards');
 const { wordsOf } = require('../audio/words');
 const { rgb, distance, luminance, contrast } = require('./colour');
 
-/**
- * The fonts a video's text is drawn with: the share cards' (og-cards.js), and
- * for the glyphs they lack, a Chinese face from this machine. The house's
- * fonts have no CJK, and a bilingual title (电子的呢喃 / Electronic Whispers)
- * drew boxes; videos are rendered offline on a Mac, which has these. Inter
- * still draws every glyph it has (measured: Latin text renders identically).
- */
-const CJK_FONTS = ['/System/Library/Fonts/STHeiti Light.ttc', '/System/Library/Fonts/Hiragino Sans GB.ttc'].filter(f => fs.existsSync(f));
-const VIDEO_FONTS = { ...RESVG_FONTS, fontFiles: [...RESVG_FONTS.fontFiles, ...CJK_FONTS] };
-
-// SVG drawn to a PNG with the video's fonts; text needing a face this
-// machine lacks is an error, not boxes in a published video.
+// SVG drawn to a PNG with the share cards' fonts (og-cards.js). Videos are in
+// English only (pieces.js), and the fonts have no Chinese, Japanese or Korean:
+// text in one is an error, not boxes in a published video.
+const CJK = /[\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff]/;
 function renderSvg(svg, text, file) {
-  if (/[\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff]/.test(text) && !CJK_FONTS.length) throw new Error(`"${text}" needs a CJK font, and none of ${['STHeiti Light', 'Hiragino Sans GB'].join(', ')} is on this machine`);
-  fs.writeFileSync(file, new Resvg(svg, { font: VIDEO_FONTS }).render().asPng());
+  if (CJK.test(text)) throw new Error(`"${text}" is not in English, and videos are in English only`);
+  fs.writeFileSync(file, new Resvg(svg, { font: RESVG_FONTS }).render().asPng());
   return file;
 }
 
@@ -340,4 +332,4 @@ function captionOverlays(words, { from, to, size, dir, colour }) {
   }).filter(o => o.end - o.start > 0.01));
 }
 
-module.exports = { alignWords, groupCaptions, captionsFor, captionPng, captionOverlays, pillColour, labelPng, renderSvg, SAFE };
+module.exports = { alignWords, groupCaptions, captionsFor, captionPng, captionOverlays, pillColour, labelPng, renderSvg, CJK, SAFE };

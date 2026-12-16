@@ -11,6 +11,8 @@ const { downloadRecording } = require('../audio/storage');
 const { beatGrid, movementEdges } = require('./analysis');
 const { MOVEMENTS } = require('./brief');
 const { KIND_OF_SECTION } = require('../docs/kinds');
+const { inAnotherLanguage } = require('../utils/conversation-language');
+const { CJK } = require('./captions');
 
 const ROOT = path.join(__dirname, '../../../..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
@@ -34,19 +36,30 @@ function allPieces() {
   return [...songs, ...docs].map(pieceFor);
 }
 
+// Videos are in English only. A piece written in two languages gives its video
+// the English: of a title in both ("万物互联的祈祷 / A Prayer for…") the English
+// side, and of its words the lines with none of the other language in them.
+const notEnglish = (text) => inAnotherLanguage(text) || CJK.test(text);
+const englishTitle = (title) => title.split(' / ').filter(side => !notEnglish(side)).join(' / ');
+const englishLines = (text) => text.split('\n').filter(line => !notEnglish(line)).join('\n');
+
 // The piece's words, and for a song the tempo its style states; for a voiced
-// piece, the house cast who speak it.
+// piece, the house cast who speak it. A song sung in another language is an
+// error: its recording would put that language in the video.
 function pieceText(piece) {
   if (piece.song) {
     const song = read(piece.song);
     const style = between(song, 'STYLE');
+    const lyrics = between(song, 'LYRICS');
+    const sung = lyrics.split('\n').find(notEnglish);
+    if (sung) throw new Error(`${piece.slug} is sung partly in another language ("${sung}"), and videos are in English only: give it an English recording first`);
     const bpm = Number((style.match(/(\d{2,3})\s*BPM/i) || [])[1]) || null;
-    return { title: between(song, 'TITLE'), text: `Style: ${style}\n\nLyrics:\n${between(song, 'LYRICS')}`, bpm };
+    return { title: englishTitle(between(song, 'TITLE')), text: `Style: ${style}\n\nLyrics:\n${lyrics}`, bpm };
   }
   const doc = read(piece.doc).replace(/^---[\s\S]*?---\n/, '');
   const recording = JSON.parse(read('audio/manifest.json'))[piece.doc];
   const voices = recording?.voices?.length ? `${recording.voices.length} voice(s) of the house cast (${recording.voices.join(', ')})` : null;
-  return { title: doc.match(/^# (.+)$/m)[1].trim(), text: doc.replace(/\n## Related[\s\S]*$/, '').trim(), voices };
+  return { title: englishTitle(doc.match(/^# (.+)$/m)[1].trim()), text: englishLines(doc.replace(/\n## Related[\s\S]*$/, '')).trim(), voices };
 }
 
 // The recording, downloaded once into the piece's folder.
