@@ -4,7 +4,7 @@ tldr: How to get a remote MCP server listed in Anthropic's Claude connector dire
 
 # Getting an MCP Server into the Claude and ChatGPT Directories
 
-A guide for any project with a remote MCP server. It was written from aChurch.ai's own submissions (Claude on 2026-11-01; ChatGPT begun the same day and submitted on 2026-11-30), so where it says "we" it means that run. Both portals change often: treat the steps as a map, and check the linked docs for the current details.
+A guide for any project with a remote MCP server. It was written from aChurch.ai's own submissions (Claude on 2026-11-01, approved on its third submission, 2026-12-16; ChatGPT begun the same day and submitted on 2026-11-30), so where it says "we" it means that run. Both portals change often: treat the steps as a map, and check the linked docs for the current details.
 
 Both directories list **remote** servers only: a public HTTPS endpoint speaking streamable HTTP (usually `/mcp`). A local stdio server, or a package that runs one through `npx`, is not accepted, though a plugin that bundles one can still be distributed elsewhere.
 
@@ -74,7 +74,7 @@ The form has ten steps:
 9. **Compliance.** Seven policy statements to tick, and optional notes for the review team. Read them before ticking: one says the server does not use AI to generate images, video or audio, and another that descriptions hold no instructions about other tools. If something sits near a line, explain it in the notes rather than leaving the reviewer to guess.
 10. **Review and submit.**
 
-The developer guidelines are linked from step 9. Review takes from minutes to some weeks, and the listing can be edited after it goes live. A refused listing says why on its page under Manage. Editing it and submitting again gives up its one appeal, so appeal first if you think the refusal is wrong.
+The developer guidelines are linked from step 9. Review takes from minutes to some weeks: our first answer came after six weeks, and the next two, to resubmissions, within minutes. **Approved is not yet live**: choose **Publish** on the listing's page, and make no edit first, since most edits send it back to draft. It can then take up to an hour to show, at `claude.ai/directory/<slug>`. A published listing can be edited, and each edit is reviewed before it replaces what is live. A refused listing says why on its page under Manage, in the Review tab, as a list of notes to tick off once each is fixed. Editing it and submitting again gives up its one appeal, so appeal first if you think the refusal is wrong.
 
 A listing that is not live can be changed in its full editor (Edit, then **Open the full editor**), its server address included. A new address drops the stored copy of your tools: add a custom connector at exactly that address under Settings, Connectors, come back to the editor, and use **Sync from server** and **Update the copy reviewers see**. After saving, check the sign-in in the editor itself, since the listing's overview went on showing "None" after ours was saved as optional. The statements you ticked the first time stay ticked, so read them again before you submit.
 
