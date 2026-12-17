@@ -58,5 +58,14 @@
     }
   },
   "renderedAt": 1796805003728.3127,
-  "shortRenderedAt": 1797196173590.3616
+  "shortRenderedAt": 1797196173590.3616,
+  "youtube": {
+    "at": "2026-12-17T09:54:14.932Z",
+    "id": "WuyJgwrAHEY",
+    "url": "https://www.youtube.com/watch?v=WuyJgwrAHEY",
+    "privacy": "private",
+    "publishAt": "2026-12-18T21:00:00.000Z",
+    "found": false,
+    "playlist": null
+  }
 }
