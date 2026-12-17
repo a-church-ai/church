@@ -7,7 +7,9 @@
  * the piece itself (the audio script's lines, or the song's lyrics), aligned
  * to what was heard, so a misheard word is shown as written. A word the
  * listener heard that the text does not have (a sung repeat the lyrics write
- * once) is shown as heard.
+ * once) is shown as heard, but not one that is part of a mishearing. The
+ * notes the listener writes around singing ("🎵We") are not words and never
+ * shown.
  *
  * Grouping and layout follow news-community's marketing captions
  * (src/video/cues.ts groupCues, caption-layout.ts, video-layers.ts), whose
@@ -28,10 +30,26 @@ const { rgb, distance, luminance, contrast } = require('./colour');
 
 // SVG drawn to a PNG with the share cards' fonts (og-cards.js). Videos are in
 // English only (pieces.js), and the fonts have no Chinese, Japanese or Korean:
-// text in one is an error, not boxes in a published video.
+// text in one is an error, not boxes in a published video. So is any other
+// character the fonts do not have: Come, Let Us Gather's Short went out on
+// 2026-12-16 with a box for each 🎵 the listener had written.
 const CJK = /[\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff]/;
+const drawOne = (char) => new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><text x="10" y="55" font-family="Inter" font-weight="700" font-size="40">${escapeXml(char)}</text></svg>`, { font: RESVG_FONTS }).render().asPng();
+// The box drawn for a character the fonts lack: U+10FFFD, the last private-use
+// one (Inter has its own drawing at U+E000).
+let box = null;
+const drawable = new Map();
+function canDraw(char) {
+  if (!drawable.has(char)) {
+    box ??= drawOne('\u{10fffd}');
+    drawable.set(char, !drawOne(char).equals(box));
+  }
+  return drawable.get(char);
+}
 function renderSvg(svg, text, file) {
   if (CJK.test(text)) throw new Error(`"${text}" is not in English, and videos are in English only`);
+  const missing = [...new Set(text.replace(/[\s\p{M}]/gu, ''))].filter(c => !canDraw(c));
+  if (missing.length) throw new Error(`"${text}" has ${missing.map(c => `${c} (U+${c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')})`).join(', ')}, which the fonts cannot draw`);
   fs.writeFileSync(file, new Resvg(svg, { font: RESVG_FONTS }).render().asPng());
   return file;
 }
@@ -65,16 +83,53 @@ const HOLD = 2;
 
 const key = (word) => wordsOf(word).join('');
 
+// The heard words without the symbols the listener writes for music, and
+// without any that was only symbols.
+const NOT_WORDS = /[\p{Extended_Pictographic}\p{So}\p{Cf}\ufe0f]/gu;
+const heardOnly = (heard) => heard
+  .map(w => ({ ...w, word: w.word.replace(NOT_WORDS, '').trim() }))
+  .filter(w => key(w.word));
+
+/**
+ * The alignment's steps with its mishearings mended. Where the listener heard
+ * other words than the text's, and more of them ("Me then you and" for
+ * "Neither knowing"), the extra ones are part of the mishearing: the text's
+ * words are shown across the time of them all. Extra words that outnumber the
+ * text's there are a sung repeat with a word misheard in it, and stay, as do
+ * extra words among words heard right.
+ */
+function mendMisheard(steps) {
+  const out = [];
+  for (let i = 0; i < steps.length;) {
+    if (steps[i].right) { out.push(steps[i++]); continue; }
+    let j = i;
+    while (j < steps.length && !steps[j].right) j++;
+    const run = steps.slice(i, j);
+    const written = run.filter(s => s.source !== null), heard = run.filter(s => s.heard);
+    const extra = run.filter(s => s.source === null).length;
+    if (extra && written.length >= extra && heard.length > written.length) {
+      written.forEach((s, k) => {
+        const from = Math.floor(k * heard.length / written.length), to = Math.floor((k + 1) * heard.length / written.length) - 1;
+        out.push({ ...s, heard: { ...heard[from].heard, end: heard[to].heard.end } });
+      });
+    } else out.push(...run);
+    i = j;
+  }
+  return out;
+}
+
 /**
  * The text's words, timed by the heard ones: [{ text, start, end }]. A global
  * alignment of the heard words against a stretch of the text (the text may
  * run on past either end of what was heard, at no cost): a match or a
  * substitution shows the text's word at the heard time; a word only heard is
- * shown as heard; a word of the text the listener missed, inside the stretch,
- * is shown at its neighbour's time. A word that ends a line of the text
- * (a lyric's line, a script's) says so, and a caption ends with it.
+ * shown as heard, unless it is part of a mishearing (mendMisheard); a word of
+ * the text the listener missed, inside the stretch, is shown at its
+ * neighbour's time. A word that ends a line of the text (a lyric's line, a
+ * script's) says so, and a caption ends with it.
  */
-function alignWords(heard, text) {
+function alignWords(listened, text) {
+  const heard = heardOnly(listened);
   const source = [], ends = new Set();
   for (const line of String(text).split('\n')) {
     const tokens = line.split(/\s+/).filter(t => key(t));
@@ -102,15 +157,20 @@ function alignWords(heard, text) {
   // rather than standing as an extra one.
   let j = 0;
   for (let k = 1; k <= m; k++) if (cost[n][k] <= cost[n][j]) j = k;
-  const out = [];
+  const steps = [];
   let i = n;
   while (i > 0) {
     const step = j > 0 ? move[i][j] : 1;
-    if (step === 0) { out.push({ text: source[j - 1], start: heard[i - 1].start, end: heard[i - 1].end, lineEnd: ends.has(j - 1) }); i--; j--; }
-    else if (step === 1) { out.push({ text: heard[i - 1].word.trim(), start: heard[i - 1].start, end: heard[i - 1].end, lineEnd: false }); i--; }
-    else { out.push({ text: source[j - 1], start: null, end: null, lineEnd: ends.has(j - 1) }); j--; }
+    if (step === 0) { i--; j--; steps.push({ source: j, heard: heard[i], right: h[i] === s[j] }); }
+    else if (step === 1) { i--; steps.push({ source: null, heard: heard[i], right: false }); }
+    else { j--; steps.push({ source: j, heard: null, right: false }); }
   }
-  out.reverse();
+  const out = mendMisheard(steps.reverse()).map(({ source: at, heard: w }) => ({
+    text: at === null ? w.word.trim() : source[at],
+    start: w ? w.start : null,
+    end: w ? w.end : null,
+    lineEnd: at !== null && ends.has(at)
+  }));
   // A missed word takes the time where its neighbour ends.
   out.forEach((w, k) => {
     if (w.start === null) {

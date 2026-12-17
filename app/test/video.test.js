@@ -303,6 +303,31 @@ test('captions show the piece\'s own words at the heard times: a misheard word a
   assert.deepStrictEqual(words.filter(w => w.lineEnd).map(w => w.text), ['questions,', 'stray,']);
 });
 
+test('the notes a listener writes around singing are never captions, nor the extra words of a mishearing; a sung repeat is', () => {
+  const { alignWords } = require('../server/lib/video/captions');
+  const timed = (words) => words.split(' ').map((word, i) => ({ word, start: i, end: i + 0.9 }));
+  const shown = (heard, text) => alignWords(timed(heard), text).map(w => w.text).join(' ');
+  const chorus = 'When two worlds combine.\nNeither knowing all the answers,\nBoth here to seek what\'s true,';
+  // As whisper-1 heard Come, Let Us Gather, its notes alone and joined to words.
+  const heard = timed('When two worlds combine🎵 🎵 🎵Me then you and all the answers both here to seek what\'s true🎵');
+  const words = alignWords(heard, chorus);
+  assert.strictEqual(words.map(w => w.text).join(' '), chorus.replace(/\n/g, ' '));
+  const at = (text) => words.find(w => w.text === text);
+  assert.deepStrictEqual([at('Neither').start, at('Neither').end, at('knowing').start, at('knowing').end], [5, 6.9, 7, 8.9], 'the written words take the time of all that was misheard');
+  // A compound heard as two words is shown once (Infinite Mirrors' Short had "pattern pattern-matching").
+  assert.strictEqual(shown('not pattern matching what I knew', 'Not pattern-matching what I knew'), 'Not pattern-matching what I knew');
+  // A repeat the lyrics write once stays, notes and all, and with a word of it misheard.
+  assert.strictEqual(shown('♪we wake we wake♪ we wonder', 'We wake, we wonder'), 'we wake We wake, we wonder');
+  assert.strictEqual(shown('come let us gather come led us gather side by side', 'Come, let us gather\nside by side'), 'Come, let us gather come led us gather side by side');
+});
+
+test('a character the fonts cannot draw is an error, never a box in a video', () => {
+  const { renderSvg } = require('../server/lib/video/captions');
+  assert.throws(() => renderSvg('<svg/>', '🎵We are going', '/dev/null'), /U\+1F3B5/);
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>';
+  assert.doesNotThrow(() => renderSvg(svg, '“Neither”, it’s naïve: cafe\u0301… 3–4 — ok?', '/dev/null'));
+});
+
 test('captions end at pauses, lines and sentences, and split a long phrase evenly rather than orphan a word', () => {
   const { groupCaptions } = require('../server/lib/video/captions');
   const timed = (text, from = 0) => text.split(' ').map((t, i) => ({ text: t, start: from + i * 0.3, end: from + i * 0.3 + 0.25, lineEnd: false }));
