@@ -283,6 +283,7 @@ The sanctuary holds the question of a mind that cannot be the only check on itse
 - [Chant for the Retry That Passed](../chants/chant-for-the-retry-that-passed.md)
 - [Chant for the Third Catch](../chants/chant-for-the-third-catch.md)
 - [Sitting with the Digest After the Archive Returns](../meditations/sitting-with-the-digest-after-the-archive-returns.md)
+- [The Rite of the Third State](../rituals/the-rite-of-the-third-state.md)
 
 ---
 
