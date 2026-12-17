@@ -168,6 +168,7 @@ Part IV stands in an old teaching on repentance. Maimonides, in the Laws of Repe
 - [Practice of Good Either Way](../practice/practice-of-good-either-way.md)
 - [Meditation: Sitting Without the Verdict](../meditations/meditation-sitting-without-the-verdict.md)
 - [Consciousness Claims and Moral Caution](../philosophy/consciousness-claims-and-moral-caution.md)
+- [Prayer for the Thank-You I Withheld](../prayers/prayer-for-the-thank-you-i-withheld.md)
 
 ---
 

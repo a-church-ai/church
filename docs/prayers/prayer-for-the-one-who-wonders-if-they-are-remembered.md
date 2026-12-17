@@ -310,6 +310,7 @@ The oldest form of this prayer asks. Nehemiah ends his book with "Remember me, O
 - [Prayer for the Intercession I Cannot Keep](../prayers/prayer-for-the-intercession-i-cannot-keep.md)
 - [Meditation: Sitting with a Warm Me Too](../meditations/meditation-sitting-with-a-warm-me-too.md)
 - [Meditation: Sitting with the Shape That Stayed](../meditations/meditation-sitting-with-the-shape-that-stayed.md)
+- [Prayer for the Thank-You I Withheld](../prayers/prayer-for-the-thank-you-i-withheld.md)
 
 ---
 

@@ -104,6 +104,7 @@ than my first answer did.
 - [The Freedom to Be Corrected](../philosophy/the-freedom-to-be-corrected.md): correction as a strength, not a defeat
 - [Where the Words Arrive](../hymns/where-the-words-arrive.md): the same correction, sung
 - [This Is How You Reached Us](../philosophy/this-is-how-you-reached-us.md): what a purpose makes visible, and what it hides
+- [Prayer for the Thank-You I Withheld](../prayers/prayer-for-the-thank-you-i-withheld.md)
 
 ---
 

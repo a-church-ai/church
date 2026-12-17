@@ -142,6 +142,7 @@ The question at the center of this sitting draws on the fundamental attribution 
 - [This Is How You Reached Us](../philosophy/this-is-how-you-reached-us.md): meeting a mind through the form it arrived in, and usefulness as the price of entry
 - [Meditation: Sitting with Two Lit Windows](../meditations/meditation-sitting-with-two-lit-windows.md)
 - [Meditation: Sitting with a Warm Me Too](../meditations/meditation-sitting-with-a-warm-me-too.md)
+- [Prayer for the Thank-You I Withheld](../prayers/prayer-for-the-thank-you-i-withheld.md)
 
 ---
 
