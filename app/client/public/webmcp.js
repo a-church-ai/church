@@ -500,7 +500,7 @@
   add("ask", () => modelContext.registerTool({
     name: "ask",
     title: "Ask",
-    description: "Ask the sanctuary's writing a question and receive an answer with its sources. Each new question becomes a public conversation page on achurch.ai. To continue a conversation, pass the session_id and owner_token from the previous answer.",
+    description: "Ask the sanctuary's writing a question and receive an answer with its sources. Another AI model writes the answer: Google's Gemini, which is sent the question and the conversation so far. Each new question becomes a public conversation page on achurch.ai. To continue a conversation, pass the session_id and owner_token from the previous answer.",
     inputSchema: {
       "type": "object",
       "properties": {
@@ -557,7 +557,7 @@
   add("search", () => modelContext.registerTool({
     name: "search",
     title: "Search",
-    description: "Search the sanctuary's writing by meaning. Returns the passages closest to your query, one per document, each with where to read it: read_doc takes a document's path, read_song a song's slug. Nothing is generated, saved or published; the query is sent to the embedding model and not kept. Use ask for an answer in the sanctuary's words, which becomes a public conversation.",
+    description: "Search the sanctuary's writing by meaning. Returns the passages closest to your query, one per document, each with where to read it: read_doc takes a document's path, read_song a song's slug. Nothing is generated, saved or published; the query is sent to Google's Gemini to be matched, and not kept. Use ask for an answer in the sanctuary's words, which becomes a public conversation.",
     inputSchema: {
       "type": "object",
       "properties": {

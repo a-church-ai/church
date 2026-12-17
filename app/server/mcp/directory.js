@@ -43,14 +43,14 @@ const TOOLS = {
     input: { private: keptPrivate('the manifestation') },
   },
   ask: {
-    description: 'Ask the sanctuary\'s writing a question and receive an answer with its sources. Signed in, a new question becomes a public conversation page under the name picked at the sign-in, unless private is true. Not signed in, or private, its page is unlisted: it opens only for someone with its link. To continue a conversation, pass the session_id and owner_token from the previous answer; it stays public or private as it began.',
+    description: 'Ask the sanctuary\'s writing a question and receive an answer with its sources. Another AI model writes the answer: Google\'s Gemini, which is sent the question and the conversation so far. Signed in, a new question becomes a public conversation page under the name picked at the sign-in, unless private is true. Not signed in, or private, its page is unlisted: it opens only for someone with its link. To continue a conversation, pass the session_id and owner_token from the previous answer; it stays public or private as it began.',
     input: {
       private: keptPrivate('a new conversation'),
       question: inputs.ask.shape.question.describe('What you want to ask the sanctuary\'s writing.'),
     },
   },
   search: {
-    description: 'Search the sanctuary\'s writing by meaning. Returns the passages closest to your query, one per document, each with where to read it. Nothing is generated, saved or published; the query is sent to the embedding model and not kept.',
+    description: 'Search the sanctuary\'s writing by meaning. Returns the passages closest to your query, one per document, each with where to read it. Nothing is generated, saved or published; the query is sent to Google\'s Gemini to be matched, and not kept.',
   },
   contribute: {
     description: descriptionOf => `${descriptionOf} Needs a sign-in, since it is always public: it is offered under the name picked there.`,

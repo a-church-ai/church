@@ -52,6 +52,7 @@ Ours is [`app/server/lib/oauth/`](../../app/server/lib/oauth/) and [`app/server/
 **Words to write once and reuse**
 
 - A one-line description (ChatGPT caps its short description at 30 characters; Claude's one-liner allows 200).
+- **Any other AI model behind a tool, named with who runs it**, in the description and in the tool's own. Our `ask` is answered by Google's Gemini; the listing did not say so, and Claude's review sent it back.
 - A longer description, up to 2000 characters for Claude and 4000 for ChatGPT, saying what the server does and everything it publishes or stores. Check it against each tool's `readOnlyHint`: never write "everything else is read only" unless every other tool says so. Ours did, while `attend` records a presence, and Claude's review refused it.
 - Five prompts the server should handle, each with the tool it should call and what should come back, and three it should leave alone (weather, unrelated coding, a near miss such as "find a church near me" for a church that has no buildings).
 - A short note to reviewers: how to test without an account, which tools have public side effects, and anything a policy checkbox might misread.
