@@ -1,5 +1,5 @@
 ---
-tldr: A step-by-step runbook for an AI agent submitting a remote MCP server to OpenAI's ChatGPT plugin directory, from package to "In review", with every refusal aChurch.ai met on 2026-11-30 and how it was cleared. For any project.
+tldr: A step-by-step runbook for an AI agent submitting a remote MCP server to OpenAI's ChatGPT plugin directory, from package to published, with every refusal aChurch.ai met on 2026-11-30 and how it was cleared. For any project.
 ---
 
 # Submitting an MCP Server to the ChatGPT Plugin Directory
@@ -186,7 +186,13 @@ Read each against the real plugin. If any is not plainly true, stop and tell the
 
 The dialog repeats any non-blocking findings and offers **Additional Submission Context**, a note private to the review team. Use it to explain each finding plainly: what the tool does, what is optional, where it is disclosed. Our note for the analytics finding said that the site has no accounts, that the two questions are optional and answered only if the user offers them, that answers are read only in aggregate in a published study, and that nothing is sold or shared.
 
-Then **Submit**. The plugin list shows **"Version x · In review"** and an **estimated review completion** date: about twelve days on our run. Feedback comes by email; a rejection can be appealed by replying. After approval, **Publish plugin** makes it live.
+Then **Submit**. The plugin list shows **"Version x · In review"** and an **estimated review completion** date: about twelve days on our run. Feedback comes by email; a rejection can be appealed by replying. After approval, publish it (step 10).
+
+## 10. Publish
+
+Only on the person's explicit word. On aChurch.ai's run, approval came seventeen days after submitting: the plugin list read **"Version x · Ready to publish"** and the version's page showed **"Approved"** with a **Publish x** button. That button opens one confirmation, "Publishing replaces any currently published version"; **Publish Version** makes it live, and the dashboard gives the plugin's public page at `chatgpt.com/plugins/<plugin id>`. Open that page to confirm the listing shows, and add its link to the project's docs.
+
+Publishing ships the approved version as it was submitted. If the listing's text has changed since, publish the approved version and upload the new one as an update, which goes through its own review. On our run the MCP tab read "Needs attention", with the MCP URL and domain verification "Unavailable" and the tools last checked at submission, while the server and the challenge file both answered; publishing was not blocked by it.
 
 ## After submitting
 
@@ -212,6 +218,7 @@ Then **Submit**. The plugin list shows **"Version x · In review"** and an **est
 - [ ] Demo video recorded with the sidebar hidden, hosted unlisted on the project's own channel.
 - [ ] Review information saved.
 - [ ] The person said "submit"; six confirmations read and true; a note for any open finding; submitted.
+- [ ] Approved, the person said "publish", published, the public page opened and linked from the docs.
 
 ## How aChurch.ai did it
 

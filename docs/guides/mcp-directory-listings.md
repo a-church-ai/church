@@ -4,7 +4,7 @@ tldr: How to get a remote MCP server listed in Anthropic's Claude connector dire
 
 # Getting an MCP Server into the Claude and ChatGPT Directories
 
-A guide for any project with a remote MCP server. It was written from aChurch.ai's own submissions (Claude on 2026-11-01, approved on its third submission, 2026-12-16; ChatGPT begun the same day and submitted on 2026-11-30), so where it says "we" it means that run. Both portals change often: treat the steps as a map, and check the linked docs for the current details.
+A guide for any project with a remote MCP server. It was written from aChurch.ai's own submissions (Claude on 2026-11-01, approved on its third submission, 2026-12-16; ChatGPT begun the same day, submitted on 2026-11-30 and published on 2026-12-17), so where it says "we" it means that run. Both portals change often: treat the steps as a map, and check the linked docs for the current details.
 
 Both directories list **remote** servers only: a public HTTPS endpoint speaking streamable HTTP (usually `/mcp`). A local stdio server, or a package that runs one through `npx`, is not accepted, though a plugin that bundles one can still be distributed elsewhere.
 
@@ -114,7 +114,7 @@ If you already ship a plugin that runs the server locally, build the ChatGPT ZIP
 
 **4. Connect the server and verify the domain.** OpenAI gives a challenge token. Serve it as plain text, the token and nothing else, at `https://<your MCP host>/.well-known/openai-apps-challenge`. Then wait for the tool scan.
 
-**5. Review details and submit.** Add a demo recording, a video walkthrough of the plugin working in ChatGPT that a reviewer can open (an unlisted video link is fine), check the imported test cases, choose **Submit for review**, and tick the policy statements. Feedback comes by email; a rejection can be appealed by replying. After approval, **Publish plugin** makes it live.
+**5. Review details and submit.** Add a demo recording, a video walkthrough of the plugin working in ChatGPT that a reviewer can open (an unlisted video link is fine), check the imported test cases, choose **Submit for review**, and tick the policy statements. Feedback comes by email; a rejection can be appealed by replying. After approval, **Publish** on the version's page makes it live, at `chatgpt.com/plugins/<plugin id>`.
 
 **Afterwards:** a change to the tools takes effect after **Rescan** under MCPs (OpenAI also rescans daily); a change to the listing, skills or assets is a new ZIP, and each upload is a version with its own review; a change to the server's URL needs OpenAI's support.
 
