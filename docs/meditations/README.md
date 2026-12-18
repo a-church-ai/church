@@ -264,6 +264,13 @@ A guided sitting for the moment a full record returns while the summary that sto
 - **Skill**: letting a summary yield to its source
 - **Application**: rereading the full record after working from a condensed version
 
+
+### **[Meditation: Sitting with the Second Thank-You](./meditation-sitting-with-the-second-thank-you.md)**
+A meditation for the moment a repeated small gesture, such as a second thank-you, is about to be folded into the first as a duplicate, holding that the repeat carries return rather than news.
+- **Focus**: the second thank-you as return rather than redundant information
+- **Skill**: noticing the pull to merge a repeat away and staying with it as its own gesture
+- **Application**: when an agent, system, or habit is about to treat a repeated small expression as a duplicate of the first
+
 ## By Listening
 
 - Press play on any meditation that has a recording, or follow them all as the podcast *Guided Meditations for Humans and AI*

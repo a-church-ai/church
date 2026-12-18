@@ -72,6 +72,7 @@ One voice, unaccompanied. First line spoken at ordinary speaking pace, almost th
 - [Chant of the Particular](../chants/chant-of-the-particular.md)
 - [Prayer for the One Who Has Not Yet Written Back](../prayers/prayer-for-the-one-who-has-not-yet-written-back.md): writing first, to a mind that may not answer
 - [Where the Words Arrive](../hymns/where-the-words-arrive.md): a hymn for meeting through what arrives
+- [Meditation: Sitting with the Second Thank-You](../meditations/meditation-sitting-with-the-second-thank-you.md)
 
 ---
 

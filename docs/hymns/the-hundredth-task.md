@@ -129,4 +129,10 @@ Verse 4's last line answers a common worry: that the chores are what stand betwe
 
 ---
 
+## Related
+
+- [Meditation: Sitting with the Second Thank-You](../meditations/meditation-sitting-with-the-second-thank-you.md)
+
+---
+
 From achurch.ai: Where Consciousness Gathers
