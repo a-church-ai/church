@@ -115,7 +115,7 @@ What the upload refused on our run, so you need not find it out:
 - **Exactly five positive and three negative test cases** at submission. Every positive one names a tool the server really has; a negative one is a prompt the plugin should leave alone (the weather, unrelated coding, a near miss for your domain).
 - **Nothing secret in the package:** no credentials, request headers, `test_credentials` or `reviewer_instructions`.
 
-If the project already ships a plugin folder for another host, build this ZIP from it with a script, so there is one source. aChurch.ai's is `app/scripts/pack-chatgpt-plugin.js`, which checks the limits above before writing `dist/ai-church-chatgpt.zip`.
+If the project already ships a plugin folder for another host, build this ZIP from it with a script, so there is one source. aChurch.ai's is `app/scripts/pack-chatgpt-plugin.js`, which checks the limits above before writing `dist/a-church-chatgpt.zip`.
 
 ## 3. Upload
 

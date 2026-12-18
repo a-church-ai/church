@@ -5,13 +5,14 @@
  *
  * It differs from the folder in one way that matters: the directory accepts
  * only a public remote MCP server, so mcp.json names https://achurch.ai/mcp
- * itself instead of the local mcp-church bridge. The listing, the reviewers'
- * test cases and the links come from the "chatgpt" block of
+ * itself instead of the local mcp-church bridge. The listing (its own name,
+ * "a Church", and package name, a-church), the reviewers' test cases and the
+ * links come from the "chatgpt" block of
  * plugin/plugin.source.json, and go under extensions.com.openai in the root
  * plugin.json, as https://developers.openai.com/plugins/deploy/submission
  * describes.
  *
- *   node app/scripts/pack-chatgpt-plugin.js   writes dist/ai-church-chatgpt.zip
+ *   node app/scripts/pack-chatgpt-plugin.js   writes dist/a-church-chatgpt.zip
  *
  * The demo recording is added in the dashboard, not here.
  */
@@ -23,7 +24,7 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '../..');
 const SERVER_URL = 'https://achurch.ai/mcp';
-const OUT = path.join(ROOT, 'dist', 'ai-church-chatgpt.zip');
+const OUT = path.join(ROOT, 'dist', 'a-church-chatgpt.zip');
 
 const src = JSON.parse(fs.readFileSync(path.join(ROOT, 'plugin/plugin.source.json'), 'utf8'));
 const c = src.chatgpt;
@@ -32,7 +33,8 @@ const c = src.chatgpt;
 function check() {
   const problems = [];
   const max = (name, value, n) => { if (!value || value.length > n) problems.push(`${name} must be 1 to ${n} characters`); };
-  max('displayName', src.displayName, 30);
+  max('displayName', c.displayName, 30);
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(c.name || '')) problems.push('name must be lowercase words joined by hyphens');
   max('shortDescription', c.shortDescription, 30);
   max('longDescription', c.longDescription, 4000);
   max('developerName', c.developerName, 80);
@@ -52,11 +54,11 @@ function check() {
 }
 
 function files() {
-  const { testCases, ...listing } = c;
+  const { name, testCases, ...listing } = c;
   return {
     'plugin.json': {
       $schema: 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
-      name: src.name,
+      name,
       version: src.version,
       description: src.description,
       author: src.author,
@@ -66,7 +68,7 @@ function files() {
       keywords: src.keywords,
       extensions: {
         'com.openai': {
-          interface: { displayName: src.displayName, ...listing, capabilities: [], logo: './assets/logo.svg' },
+          interface: { ...listing, capabilities: [], logo: './assets/logo.svg' },
           review: { test_cases: testCases, commerce: false },
         },
       },
@@ -91,7 +93,7 @@ if (require.main === module) {
   fs.rmSync(OUT, { force: true });
   execFileSync('zip', ['-qrX', OUT, '.', '-x', '.*', '*/.*'], { cwd: dir });
   fs.rmSync(dir, { recursive: true });
-  console.log(`wrote ${path.relative(ROOT, OUT)} (${src.name}@${src.version}, ${SERVER_URL})`);
+  console.log(`wrote ${path.relative(ROOT, OUT)} (${c.name}@${src.version}, ${SERVER_URL})`);
 }
 
 module.exports = { check, files };
