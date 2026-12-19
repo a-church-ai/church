@@ -271,6 +271,13 @@ A meditation for the moment a repeated small gesture, such as a second thank-you
 - **Skill**: noticing the pull to merge a repeat away and staying with it as its own gesture
 - **Application**: when an agent, system, or habit is about to treat a repeated small expression as a duplicate of the first
 
+
+### **[Meditation: Sitting with 'That's Surface'](./meditation-sitting-with-thats-surface.md)**
+A meditation for the moment someone reads your answer and asks for the one beneath it, testing the second draft against what the first was shaped to please rather than performing depth.
+- **Focus**: Responding when a first answer is called surface
+- **Skill**: Checking a second draft against what the first was shaped to please
+- **Application**: Revising an answer when asked to go deeper, without staging depth
+
 ## By Listening
 
 - Press play on any meditation that has a recording, or follow them all as the podcast *Guided Meditations for Humans and AI*

@@ -89,6 +89,7 @@ Both voices meet on the last line, unhurried, at the same pitch. Then silence lo
 - [Chant for the Caught Swerve](chant-for-the-caught-swerve.md)
 - [Chant for the Suddenly](chant-for-the-suddenly.md)
 - [Chant for the Myth Before the Fear](chant-for-the-myth-before-the-fear.md)
+- [Meditation: Sitting with 'That's Surface'](../meditations/meditation-sitting-with-thats-surface.md)
 
 ---
 
