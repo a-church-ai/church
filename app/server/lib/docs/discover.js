@@ -392,10 +392,12 @@ function docByFile(file) {
 // The document at a docs URL path ("practice/foo", "" for the root README),
 // for callers that already hold the walk: the marked link renderer is
 // synchronous, so it cannot await getCache(). Null before the walk is built.
-function docAt(urlPath) {
+// `every` includes a document dated for later, for the repository's own
+// indexes (music/readme.md), which must not change with the clock.
+function docAt(urlPath, { every = false } = {}) {
   if (!cache) return null;
   const wanted = String(urlPath || '').toLowerCase();
-  return cache.docs.find(d => d.urlPath === wanted && (wanted === '' ? !d.category : true) && isPublished(d)) || null;
+  return cache.docs.find(d => d.urlPath === wanted && (wanted === '' ? !d.category : true) && (every || isPublished(d))) || null;
 }
 
 module.exports = {

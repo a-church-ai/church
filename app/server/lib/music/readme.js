@@ -28,7 +28,7 @@ async function musicReadme() {
   const unmade = songFolders().filter(f => !listed.has(f.slug))
     .map(f => ({ slug: f.slug, title: f.data.title || markedTitle(f.slug) || f.slug }))
     .sort((a, b) => discover.byName(a.title, b.title));
-  const playlists = await listPlaylists();
+  const playlists = await listPlaylists({ every: true });
   // Every hymn and every recording, dated or not: this is the repository's
   // index, read on GitHub, and it must not go stale by the clock
   // (discover.js isPublished).

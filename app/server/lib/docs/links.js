@@ -221,14 +221,23 @@ function writtenSequence(collection) {
  * document by its repository path ("docs/prayers/x.md"), a song as
  * "music/<slug>". Written like a reading path, and read the same way, except
  * that a song is a piece here. A link to anything else (a section, another
- * playlist, a page) is a pointer, not a piece. Read once, as paths are.
+ * playlist, a page) is a pointer, not a piece. Read once for each set of
+ * public documents (discover.js publicationKey), so a dated piece joins its
+ * playlists the moment it goes public. `every` reads it as written, dated
+ * pieces included, for music/readme.md, which must not change with the clock.
  */
 const playlists = new Map();
+let playlistsFor = null;
 
-function playlistSequence(playlist) {
+function playlistSequence(playlist, { every = false } = {}) {
   const name = String(playlist || '');
   if (!/^[a-z0-9-]+$/.test(name)) return null;
-  if (playlists.has(name)) return playlists.get(name);
+  if (playlistsFor !== discover.publicationKey()) {
+    playlists.clear();
+    playlistsFor = discover.publicationKey();
+  }
+  const key = every ? `${name} every` : name;
+  if (playlists.has(key)) return playlists.get(key);
   const file = path.join(DOCS_DIR, 'playlists', `${name}.md`);
   let sequence = null;
   if (fs.existsSync(file)) {
@@ -239,13 +248,13 @@ function playlistSequence(playlist) {
       let id = null;
       if (song && SONG_SLUGS.has(song[1])) id = `music/${song[1]}`;
       else if (/^\/docs\/./.test(urlPath)) {
-        const doc = discover.docAt(urlPath.slice('/docs/'.length));
+        const doc = discover.docAt(urlPath.slice('/docs/'.length), { every });
         if (doc && doc.stem.toLowerCase() !== 'readme' && doc.category !== 'playlists') id = `docs/${doc.docsRelPath}`;
       }
       if (id && !sequence.includes(id)) sequence.push(id);
     }
   }
-  playlists.set(name, sequence);
+  playlists.set(key, sequence);
   return sequence;
 }
 

@@ -11,16 +11,22 @@ const discover = require('../docs/discover');
 const { playlistSequence } = require('../docs/links');
 const { loadPlayable } = require('../service/catalog');
 const { listeningTime } = require('../audio/markup');
+const { loadManifest } = require('../audio/manifest');
 
 const escape = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // The Cycle first, as the playlists' own index introduces it, then by title.
-async function listPlaylists() {
-  const docs = (await discover.listAllDocs()).filter(d => d.category === 'playlists' && d.stem.toLowerCase() !== 'readme');
+// `every` counts each playlist as written, a piece dated for later included
+// by its recording, for music/readme.md, which must not change with the
+// clock; the site counts what plays now.
+async function listPlaylists({ every = false } = {}) {
+  const docs = (await (every ? discover.listEveryDoc() : discover.listAllDocs())).filter(d => d.category === 'playlists' && d.stem.toLowerCase() !== 'readme');
   const catalog = await loadPlayable();
+  const manifest = every ? loadManifest() : {};
+  const piece = id => catalog.get(id) || (manifest[id] ? { kind: 'doc', seconds: manifest[id].seconds } : null);
   return docs.map(d => {
     const name = d.stem.toLowerCase();
-    const pieces = (playlistSequence(name) || []).map(id => catalog.get(id)).filter(Boolean);
+    const pieces = (playlistSequence(name, { every }) || []).map(piece).filter(Boolean);
     return {
       name,
       title: d.title,

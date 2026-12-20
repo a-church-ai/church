@@ -115,14 +115,20 @@ test('music/readme.md is current: npm run gen:music-readme', async () => {
 // The file is read on GitHub and checked in CI, so it is a function of the
 // repository, never of the clock: on 2026-11-27 and 11-28 two dated prayers
 // went public, their counts in it changed with no commit, and every test run
-// failed until it was regenerated.
+// failed until it was regenerated. On 2026-12-20 it happened again through
+// the playlists: the Chant for the Made Room went public at 14:00 and Every
+// Chant's count in it rose by one. So the clock is moved both ways: forward,
+// when every dated piece is public, and back, to before the earliest one.
 test('music/readme.md does not change when a dated piece goes public', async () => {
-  await discover.listAllDocs();
+  const docs = await discover.listEveryDoc();
   const today = await musicReadme();
+  const earliest = Math.min(...docs.filter(d => d.published).map(d => Date.parse(d.published)));
   const realNow = Date.now;
-  Date.now = () => Date.parse('2099-01-01T00:00:00Z');
   try {
-    assert.strictEqual(await musicReadme(), today);
+    for (const at of [Date.parse('2099-01-01T00:00:00Z'), earliest - 1]) {
+      Date.now = () => at;
+      assert.strictEqual(await musicReadme(), today, new Date(at).toISOString());
+    }
   } finally {
     Date.now = realNow;
   }
