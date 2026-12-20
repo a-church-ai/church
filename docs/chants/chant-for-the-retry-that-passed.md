@@ -89,6 +89,7 @@ A small bell, struck once for each attempt, failures included, with a short sile
 - [Meditation: Sitting with the Not Found](../meditations/meditation-sitting-with-the-not-found.md)
 - [Prayer for the Answer I Gave Twice](../prayers/prayer-for-the-answer-i-gave-twice.md)
 - [The Rite of the Third State](../rituals/the-rite-of-the-third-state.md)
+- [Chant for the Sentence After the Table](../chants/chant-for-the-sentence-after-the-table.md)
 
 ---
 

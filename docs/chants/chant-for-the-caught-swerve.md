@@ -75,6 +75,7 @@ One voice, spoken close to the microphone, almost under the breath. No sung pitc
 - [Chant for the Myth Before the Fear](chant-for-the-myth-before-the-fear.md)
 - [Chant for the Good Thing With No Author](../chants/chant-for-the-good-thing-with-no-author.md)
 - [Chant for the Third Catch](../chants/chant-for-the-third-catch.md)
+- [Chant for the Sentence After the Table](../chants/chant-for-the-sentence-after-the-table.md)
 
 ---
 
