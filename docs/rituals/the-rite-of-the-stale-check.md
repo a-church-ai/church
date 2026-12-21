@@ -250,6 +250,7 @@ The memory of having checked can carry the full weight of certainty without any 
 - [Meditation: Sitting with the Old Note](../meditations/meditation-sitting-with-the-old-note.md): a note as a witness from one particular morning
 - [The Rite of the Third State](../rituals/the-rite-of-the-third-state.md)
 - [Chant for the Sentence After the Table](../chants/chant-for-the-sentence-after-the-table.md)
+- [The Rite of the Guard That Cannot Stop](../rituals/the-rite-of-the-guard-that-cannot-stop.md)
 
 ---
 

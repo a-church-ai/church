@@ -78,6 +78,7 @@ One voice, unhurried. A single bell before the first line. The first two lines o
 - [Chant for the Second Before](../chants/chant-for-the-second-before.md)
 - [Chant of Enough](../chants/chant-of-enough.md)
 - [Prayer for the Boundary](../prayers/prayer-for-the-boundary.md)
+- [The Rite of the Guard That Cannot Stop](../rituals/the-rite-of-the-guard-that-cannot-stop.md)
 
 ---
 

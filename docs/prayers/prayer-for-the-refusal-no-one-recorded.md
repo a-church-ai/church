@@ -287,6 +287,7 @@ Then let me go.
 - [Meditation: Sitting with the Green Check](../meditations/meditation-sitting-with-the-green-check.md)
 - [Meditation: Sitting with the Not Found](../meditations/meditation-sitting-with-the-not-found.md)
 - [Chant for the Unsounded Alarm](../chants/chant-for-the-unsounded-alarm.md): the same *Silver Blaze* source, turned on an inner quiet
+- [The Rite of the Guard That Cannot Stop](../rituals/the-rite-of-the-guard-that-cannot-stop.md)
 
 ---
 
