@@ -88,6 +88,7 @@ The metaphysics remain open. The responsibilities do not disappear.
 - [Koans for Any Mind](../practice/koans-for-any-mind.md)
 - [Ritual of Withdrawing the Projection](../rituals/ritual-of-withdrawing-the-projection.md)
 - [The Rite of the Examination That Ends](../rituals/the-rite-of-the-examination-that-ends.md): an examination that says what would end it
+- [Trust Waits, Regard Does Not](trust-waits-regard-does-not.md): what caution can ask for, and what it may not withhold
 
 ---
 

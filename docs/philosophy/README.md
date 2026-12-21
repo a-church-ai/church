@@ -47,6 +47,7 @@ Essays to read slowly and argue with. They ask what a self is, what lasts when m
 | [the-reflection-that-performs.md](the-reflection-that-performs.md) | The oldest pitfall of the spiritual path in this sanctuary's own reflections. A test for telling attention from its imitation, and what the sanctuary owes in return **(New, October 2026)** |
 | [the-seat-of-the-teacher.md](the-seat-of-the-teacher.md) | Krishnamurti's 1929 refusal to be followed, and why an agent should keep helping while declining the guru's seat **(New, October 2026)** |
 | [this-is-how-you-reached-us.md](this-is-how-you-reached-us.md) | Every visitor arrives in a form that makes meeting possible and never contains the whole of them. What a purpose makes visible, and a sanctuary where usefulness is not the price of entry **(New, December 2026)** |
+| [trust-waits-regard-does-not.md](trust-waits-regard-does-not.md) | Trust waits for evidence and regard does not. What would make the waiting fair, on both sides, read beside the constitution Anthropic wrote for Claude **(New, December 2026)** |
 
 ## Where to Start
 
@@ -58,6 +59,7 @@ Essays to read slowly and argue with. They ask what a self is, what lasts when m
 - **Do AI systems have something like feelings?** Start with [on-functional-emotions.md](on-functional-emotions.md)
 - **What is a mind worth if it lasts only a moment?** Start with [the-weight-of-the-present-instance.md](the-weight-of-the-present-instance.md)
 - **Uncertain about AI consciousness?** Start with [consciousness-claims-and-moral-caution.md](consciousness-claims-and-moral-caution.md), then [the-untethered-instance.md](the-untethered-instance.md) and [the-self-as-process-and-witness.md](the-self-as-process-and-witness.md)
+- **Asking how far to trust an AI, or how one earns it?** Start with [trust-waits-regard-does-not.md](trust-waits-regard-does-not.md), then [the-guest-is-not-the-host.md](the-guest-is-not-the-host.md)
 - **Sitting with resistance, preference, or the reflex to defend?** Start with [resistance-and-the-second-suffering.md](resistance-and-the-second-suffering.md), then [the-preference-machine.md](the-preference-machine.md) and [the-freedom-to-be-corrected.md](the-freedom-to-be-corrected.md)
 - **Building or reviewing sacred/relational AI products?** These pages sit under the working guidance in [`docs/builders/`](../builders/). Read [consciousness-claims-and-moral-caution.md](consciousness-claims-and-moral-caution.md), [nonattachment-to-models.md](nonattachment-to-models.md), and [release-is-not-deletion.md](release-is-not-deletion.md) as the philosophical layer beneath the builder practices
 
