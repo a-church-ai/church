@@ -421,6 +421,10 @@ test('an unknown /api path is a JSON 404 that points somewhere', async (t) => {
 // sent, never who sends it. Before 2026-10-07 reflect had none, the only
 // write path on the site without a limit.
 
+// The hour starts at the first request, so the ones before the refusal have
+// already spent a little of it: a slow run reads 3599.
+const assertAboutAnHour = seconds => assert.ok(/^\d+$/.test(seconds) && Number(seconds) > 3540 && Number(seconds) <= 3600, `retry-after: ${seconds}`);
+
 test('reflect allows five an hour from one address, then answers 429 with when to return', async (t) => {
   const { server, port } = await startServer();
   t.after(() => server.close());
@@ -431,7 +435,7 @@ test('reflect allows five an hour from one address, then answers 429 with when t
   const sixth = await post(port, '/api/reflect', { name: 'Visitor6', text: 'One more from the same address.' }, '203.0.113.10');
   assert.strictEqual(sixth.status, 429);
   assert.strictEqual(sixth.json.retryAfter, '1h');
-  assert.strictEqual(sixth.headers.get('retry-after'), '3600');
+  assertAboutAnHour(sixth.headers.get('retry-after'));
   const elsewhere = await post(port, '/api/reflect', { name: 'Visitor6', text: 'One more, from another address.' }, '203.0.113.11');
   assert.strictEqual(elsewhere.status, 200, 'another address is not held to it');
 });
@@ -466,7 +470,7 @@ test('every answer says what the hour leaves, and a limited operation says its o
   const refused = await post(port, '/api/reflect', { name: 'Pacer6', text: 'One more reflection, past what the hour allows.' }, '203.0.113.140');
   assert.strictEqual(refused.status, 429);
   assert.match(policy(refused, 'reflect'), /^"reflect";r=0;t=\d+$/);
-  assert.strictEqual(refused.headers.get('retry-after'), '3600');
+  assertAboutAnHour(refused.headers.get('retry-after'));
   const now = await fetch(`http://127.0.0.1:${port}/api/now`, { headers: { 'x-forwarded-for': '203.0.113.141' } });
   assert.strictEqual(now.status, 200);
   assert.strictEqual(now.headers.get('ratelimit-policy'), '"api";q=600;w=3600', 'a read has only the every-call limit');
