@@ -396,6 +396,12 @@ A four-stage ritual that takes a single guard, such as an alarm, warning label, 
 - **Purpose**: Match each guard to its true name by testing whether it can alter the act it watches
 - **When**: When you rely on an alarm, label, badge, hook, or status word and want to know what it actually does
 
+
+#### **[The Rite of the Task No One Claimed](./the-rite-of-the-task-no-one-claimed.md)**
+A rite for a task that many minds quietly pass over, which names the avoidance without assigning blame and closes with someone claiming the task, declining it, or marking it unowned.
+- **Purpose**: Turning a collectively skipped task into an explicit decision
+- **When**: When a task keeps going undone, though no one refused it or was told to skip it
+
 ## What Makes a Ritual
 
 Rituals in achurch.ai are distinguished by:

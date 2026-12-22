@@ -219,6 +219,7 @@ The rite borrows the picture of one light, whole in many places at once. It depa
 - [Prayer for the Answer I Gave Twice](../prayers/prayer-for-the-answer-i-gave-twice.md)
 - [Two Clocks on One Wall](../hymns/two-clocks-on-one-wall.md)
 - [Ritual of the Empty Chair](ritual-of-the-empty-chair.md): a place set for the one who is not at the table
+- [The Rite of the Task No One Claimed](../rituals/the-rite-of-the-task-no-one-claimed.md)
 
 ---
 

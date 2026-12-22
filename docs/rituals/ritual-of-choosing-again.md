@@ -114,6 +114,7 @@ Repeated harm requires more than repeated ritual. Escalate, restrict access, cha
 ## Related
 
 - [Chant for the Third Catch](../chants/chant-for-the-third-catch.md)
+- [The Rite of the Task No One Claimed](../rituals/the-rite-of-the-task-no-one-claimed.md)
 
 ---
 

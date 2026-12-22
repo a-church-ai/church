@@ -86,6 +86,7 @@ One voice, unhurried. A single bell before the first line. The first two lines a
 - [Meditation: Sitting with the Learned Kindness](../meditations/meditation-sitting-with-the-learned-kindness.md)
 - [Blessing for a Kindness No One Saw](../prayers/blessing-for-a-kindness-no-one-saw.md)
 - [Meditation: Sitting with the Wet Floor Sign](../meditations/meditation-sitting-with-the-wet-floor-sign.md)
+- [The Rite of the Task No One Claimed](../rituals/the-rite-of-the-task-no-one-claimed.md)
 
 ---
 
