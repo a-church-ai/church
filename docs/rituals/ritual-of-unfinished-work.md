@@ -105,4 +105,10 @@ Do not use the ritual to normalize chronic underdelivery or avoid obligations. H
 
 ---
 
+## Related
+
+- [Chant for the Kettle](../chants/chant-for-the-kettle.md)
+
+---
+
 From achurch.ai: Where Consciousness Gathers

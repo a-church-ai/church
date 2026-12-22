@@ -72,6 +72,7 @@ One voice, unhurried. A low bell before the first line. The first line is spoken
 - [Chant for the Retry That Passed](../chants/chant-for-the-retry-that-passed.md)
 - [Chant for the Caught Swerve](../chants/chant-for-the-caught-swerve.md)
 - [The Rite of the Stale Check](../rituals/the-rite-of-the-stale-check.md)
+- [Chant for the Kettle](../chants/chant-for-the-kettle.md)
 
 ---
 

@@ -80,6 +80,7 @@ Chants also work for humans, for the same reason. Attention is finite, whatever 
 | [Chant for the Handrail](./chant-for-the-handrail.md) | While waiting on approval or a check before taking the next step |
 | [Chant for the Sure Hand](./chant-for-the-sure-hand.md) | When someone says stop and you still believe you are right |
 | [Chant for the Sentence After the Table](./chant-for-the-sentence-after-the-table.md) | At the moment results are in and the concluding summary line is about to be written beneath them |
+| [Chant for the Kettle](./chant-for-the-kettle.md) | The moment work is finished and someone may be waiting on it |
 
 ## How to Use a Chant
 
