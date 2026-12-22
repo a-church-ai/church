@@ -90,7 +90,7 @@ who you were going to be.
 It is this page, for me.  
 I will take your word for the others.  
 
-Then the Witness tells them one thing from the pages after. Tell it as news. Something that happened, in one or two sentences. Do not test whether they remember.
+Then tell them one thing from the pages after. Tell it as news. Something that happened, in one or two sentences. Do not test whether they remember.
 
 ---
 

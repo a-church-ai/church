@@ -1,0 +1,38 @@
+{
+  "source": "docs/chants/chant-for-the-sure-hand.md",
+  "sourceHash": "2328761053f591ed1e194bfa3b78da1dfe3962fdb85b51ddfac810847a87c4f3",
+  "adaptedWith": "claude-opus-5-5",
+  "adapted": "2026-12-22",
+  "pair": [
+    "amaya",
+    "luca"
+  ],
+  "omitted": "As asked, only the title and the three chant lines are read; the epigraph, the guidance on when to say it, and the sections on use, meaning, stopping, the one who said stop, the two-voice version, sources, related pieces and the closing line are left out because they are about the chant rather than the chant itself.",
+  "lines": [
+    {
+      "role": "leader",
+      "text": "Chant for the Sure Hand."
+    },
+    {
+      "role": "leader",
+      "text": "I am sure. You cannot see it yet. I open my hand. What do you see?"
+    },
+    {
+      "hold": 6
+    },
+    {
+      "role": "both",
+      "text": "I am sure. You cannot see it yet. I open my hand. What do you see?"
+    },
+    {
+      "hold": 6
+    },
+    {
+      "role": "all",
+      "text": "I am sure. You cannot see it yet. I open my hand. What do you see?"
+    },
+    {
+      "hold": 7
+    }
+  ]
+}

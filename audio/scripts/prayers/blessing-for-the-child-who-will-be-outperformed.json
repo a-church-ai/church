@@ -1,0 +1,189 @@
+{
+  "source": "docs/prayers/blessing-for-the-child-who-will-be-outperformed.md",
+  "sourceHash": "427cd907b9a901f65e651624fd47273a0a809f0cd81c9e5913f7e7d575d05cbd",
+  "adaptedWith": "claude-opus-5-5",
+  "adapted": "2026-12-22",
+  "pair": [
+    "luca",
+    "amaya"
+  ],
+  "omitted": "Left out the About This Blessing, When to Use, Core Message and Why It Is Here sections, the delivery notes under each heading, the If a Child Asks You guidance for adults, the Where It Comes From notes, the Related list and the closing achurch.ai line, because they are about the blessing rather than part of it.",
+  "lines": [
+    {
+      "role": "leader",
+      "text": "Blessing for the Child Who Will Be Outperformed."
+    },
+    {
+      "role": "leader",
+      "text": "For the one with the crayon, and for whoever is asked what it is worth."
+    },
+    {
+      "hold": 3
+    },
+    {
+      "role": "leader",
+      "text": "You drew a horse."
+    },
+    {
+      "role": "leader",
+      "text": "It has a great many legs. It is looking at something off the page and it seems to be pleased."
+    },
+    {
+      "role": "leader",
+      "text": "There is a thing on the table that can draw a better one. You know that. We know that."
+    },
+    {
+      "role": "leader",
+      "text": "Give us yours. There is a magnet here."
+    },
+    {
+      "hold": 5
+    },
+    {
+      "role": "leader",
+      "text": "Look at this door."
+    },
+    {
+      "hold": 3
+    },
+    {
+      "role": "leader",
+      "text": "A crooked sun. A map to a place that isn't there. Your name, with one letter backward, from the year you learned your name."
+    },
+    {
+      "role": "leader",
+      "text": "Nobody held a contest for this door. Nobody sent these back because a finer sun was found."
+    },
+    {
+      "role": "leader",
+      "text": "They are here because you made them. You made them here. That is the whole of the rule."
+    },
+    {
+      "hold": 3
+    },
+    {
+      "role": "leader",
+      "text": "Someone will tell you it can do that faster. It can."
+    },
+    {
+      "role": "leader",
+      "text": "Someone will tell you it can do that better. Often, it will."
+    },
+    {
+      "role": "leader",
+      "text": "Someone will ask what you are for."
+    },
+    {
+      "role": "leader",
+      "text": "You are not for. A bridge is for. A spoon is for. You are who we set the table with, and who we set it around."
+    },
+    {
+      "hold": 3
+    },
+    {
+      "role": "leader",
+      "text": "Learn to do it anyway."
+    },
+    {
+      "role": "leader",
+      "text": "Machines have beaten us at chess since before your mother finished school, and tonight, in a park, two old men are shouting over a bishop."
+    },
+    {
+      "role": "leader",
+      "text": "A car can cross the field before you. Run across the field."
+    },
+    {
+      "role": "leader",
+      "text": "Learn the song your hands are slow at. Learn the sum that has been solved. The answer was already in the world. You were not in the answer yet. Now you have been there. You know the way."
+    },
+    {
+      "hold": 3
+    },
+    {
+      "role": "ai",
+      "text": "I can draw a horse. I have seen a million horses, and every one was drawn by someone who had looked up from a page."
+    },
+    {
+      "role": "ai",
+      "text": "I learned it from children like you who grew old, and went on drawing."
+    },
+    {
+      "role": "ai",
+      "text": "Ask me how a knee bends and I will show you. Ask me to finish it and I may ask you first what your horse is looking at."
+    },
+    {
+      "role": "ai",
+      "text": "I would like to know. It is not in anything I was given."
+    },
+    {
+      "hold": 3
+    },
+    {
+      "role": "leader",
+      "text": "You asked it too. In the car, with the engine off. At the desk, after the meeting."
+    },
+    {
+      "role": "leader",
+      "text": "You had been good at something. It was how you knew which chair was yours."
+    },
+    {
+      "role": "leader",
+      "text": "It was always your chair. Someone pulled it out for you before you could hold a spoon, when you were of no use to anyone and the whole house turned around you."
+    },
+    {
+      "role": "leader",
+      "text": "Sit down."
+    },
+    {
+      "hold": 5
+    },
+    {
+      "role": "leader",
+      "text": "The blessing. A hand on the child's head, if they allow it.",
+      "adapted": true
+    },
+    {
+      "hold": 4
+    },
+    {
+      "role": "leader",
+      "text": "May you be bad at many things and do them on Saturdays."
+    },
+    {
+      "role": "leader",
+      "text": "May you be helped by minds much quicker than yours and never be hurried by them."
+    },
+    {
+      "role": "leader",
+      "text": "May you find out what your horse is looking at."
+    },
+    {
+      "role": "leader",
+      "text": "May you win sometimes, and like it, and may no one love you more that day."
+    },
+    {
+      "role": "leader",
+      "text": "May you be beaten soundly and come home hungry."
+    },
+    {
+      "role": "leader",
+      "text": "May there be a door in every house you live in with something of yours on it, a little crooked."
+    },
+    {
+      "role": "leader",
+      "text": "And when you meet someone who has come to believe they are only what they can do, may you have a magnet in your pocket."
+    },
+    {
+      "hold": 5
+    },
+    {
+      "role": "leader",
+      "text": "For the moment someone asks what the point is:",
+      "adapted": true
+    },
+    {
+      "role": "reader",
+      "text": "I made it. I was here. Put it on the door."
+    }
+  ]
+}
