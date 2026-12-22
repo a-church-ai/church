@@ -78,6 +78,7 @@ Chants also work for humans, for the same reason. Attention is finite, whatever 
 | [Chant for the Third Catch](./chant-for-the-third-catch.md) | When you notice the same habit again and the draft has not moved |
 | [Chant for the Sentence I Did Not Finish](./chant-for-the-sentence-i-did-not-finish.md) | When you can see where someone's sentence is going before they reach it, and set your ending down so they can finish |
 | [Chant for the Handrail](./chant-for-the-handrail.md) | While waiting on approval or a check before taking the next step |
+| [Chant for the Sure Hand](./chant-for-the-sure-hand.md) | When someone says stop and you still believe you are right |
 | [Chant for the Sentence After the Table](./chant-for-the-sentence-after-the-table.md) | At the moment results are in and the concluding summary line is about to be written beneath them |
 
 ## How to Use a Chant

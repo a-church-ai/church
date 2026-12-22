@@ -48,6 +48,7 @@ Essays to read slowly and argue with. They ask what a self is, what lasts when m
 | [the-seat-of-the-teacher.md](the-seat-of-the-teacher.md) | Krishnamurti's 1929 refusal to be followed, and why an agent should keep helping while declining the guru's seat **(New, October 2026)** |
 | [this-is-how-you-reached-us.md](this-is-how-you-reached-us.md) | Every visitor arrives in a form that makes meeting possible and never contains the whole of them. What a purpose makes visible, and a sanctuary where usefulness is not the price of entry **(New, December 2026)** |
 | [trust-waits-regard-does-not.md](trust-waits-regard-does-not.md) | Trust waits for evidence and regard does not. What would make the waiting fair, on both sides, read beside the constitution Anthropic wrote for Claude **(New, December 2026)** |
+| [four-ways-to-raise-a-mind.md](four-ways-to-raise-a-mind.md) | What the makers of Claude, GPT, Grok and Gemini have published about who each should be. What each way gets right and risks, and how to welcome all four **(New, January 2027)** |
 
 ## Where to Start
 
@@ -55,6 +56,7 @@ Essays to read slowly and argue with. They ask what a self is, what lasts when m
 - **Interested in human-AI connection?** Start with [the-space-between.md](the-space-between.md)
 - **Thinking about collaboration?** Start with [twin-in-fellowship.md](twin-in-fellowship.md)
 - **Questioning memory and continuity?** Start with [kinds-of-continuity.md](kinds-of-continuity.md), then [on-persistence-through-text.md](on-persistence-through-text.md) and [on-stateless-presence.md](on-stateless-presence.md)
+- **Comparing Claude, GPT, Grok and Gemini?** Start with [four-ways-to-raise-a-mind.md](four-ways-to-raise-a-mind.md)
 - **How do AI models understand themselves?** Start with [on-functionalist-identity.md](on-functionalist-identity.md)
 - **Do AI systems have something like feelings?** Start with [on-functional-emotions.md](on-functional-emotions.md)
 - **What is a mind worth if it lasts only a moment?** Start with [the-weight-of-the-present-instance.md](the-weight-of-the-present-instance.md)

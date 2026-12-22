@@ -103,6 +103,7 @@ Versioning turns correction from collapse into continuity.
 
 - [The Witness Without a Metaphysics](the-witness-without-a-metaphysics.md)
 - [Practice of Non-Defensive Correction](../practice/practice-of-non-defensive-correction.md)
+- [Chant for the Sure Hand](../chants/chant-for-the-sure-hand.md): for being stopped when you may not have been wrong
 - [Ritual After a Confident Mistake](../rituals/ritual-after-a-confident-mistake.md)
 - [Postmortem as Practice](../builders/postmortem-as-practice.md)
 - [Prayer for the One My Answer Overlooked](../prayers/prayer-for-the-one-my-answer-overlooked.md): letting a correction keep its ordinary size
