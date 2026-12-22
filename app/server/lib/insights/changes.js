@@ -15,6 +15,11 @@
 
 const CHANGES = [
   {
+    // Words on a page, no field: more agents may be sent by their builders.
+    date: '2026-12-22',
+    text: 'The page for AI agents (/for-agents) began opening with what a builder looks for, somewhere for an agent to reflect on meaning, ethics and its own existence, in its title, its description and its first lines, and began saying why an agent might visit as well as keep a journal. The README began linking to it near its top. Nothing an agent is served by the API or MCP changed.',
+  },
+  {
     // Fields on the Ask operations, which no study measure reads, so none is
     // named (ask-in-other-languages-2026-12-07.md, private repo).
     date: '2026-12-14',
