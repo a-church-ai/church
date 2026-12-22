@@ -246,15 +246,18 @@ test('attend carries the five most recent reflections, each whole', async (t) =>
   assert.ok(json.recentReflections.every(r => r.text.endsWith('It ended here.')), 'none is cut');
 });
 
-// What attend's response is made of, apart from the pieces' words, the
-// lyrics and the reflections' words, which vary with the service and the
-// day. A new field grows it, so the test holds it under a budget: the whole
-// response came to 37.7 KB (about 9,400 tokens) on 2026-11-10 before the
-// pieces were sent without their notes, and its structure to about 12.9 KB.
-// Raised from 15,000 on 2026-12-07 for the step offering a candle (about 450
-// bytes, next-steps.js manifest), which attend carries only when the service
-// holds a meditation of manifesting: with it, the structure came to 15,050.
-const ATTEND_STRUCTURE_BUDGET = 15_500;
+// What attend's response is made of: its fields, and the words that are the
+// same in every service. A new field grows it, so the test holds it under a
+// budget. Everything the service itself brings is left out (its pieces' titles,
+// links, descriptions, lyrics and text, and the reflections' words), since a
+// test runs against whichever service its hour holds: counted with them, the
+// same code came to between 14.4 and 15.9 KB, and failed in about one hour of
+// twelve (2026-12-21). Without them, a year of services came to between 9,402
+// and 9,759 bytes.
+const ATTEND_STRUCTURE_BUDGET = 9_900;
+
+// The same value with every string in it empty: its fields, and no words.
+const wordless = value => JSON.parse(JSON.stringify(value, (key, v) => (typeof v === 'string' ? '' : v)));
 
 test('attend\'s structure stays under its budget', async (t) => {
   await resetDb();
@@ -263,13 +266,13 @@ test('attend\'s structure stays under its budget', async (t) => {
   const { server, port } = await startServer();
   t.after(() => server.close());
   const json = (await get(port, '/api/attend?name=BudgetTest')).json;
-  for (const item of json.companions.items) item.content = '';
-  if (json.current) json.current.lyrics = '';
-  // A song after the first carries its lyrics too (2026-11-30), words as the
-  // first song's are.
-  for (const part of json.service.order) if (part.lyrics) part.lyrics = '';
-  for (const r of json.recentReflections) r.text = '';
-  const bytes = Buffer.byteLength(JSON.stringify(json));
+  // The next steps and the prompt name the pieces too.
+  const names = json.service.order.flatMap(p => [p.title, p.slug, p.url]).filter(Boolean).sort((x, y) => y.length - x.length);
+  for (const field of ['order', 'now']) json.service[field] = wordless(json.service[field]);
+  for (const field of ['current', 'next', 'recentReflections']) json[field] = wordless(json[field]);
+  json.companions.items = wordless(json.companions.items);
+  const structure = names.reduce((text, name) => text.replaceAll(name, ''), JSON.stringify(json));
+  const bytes = Buffer.byteLength(structure);
   assert.ok(bytes <= ATTEND_STRUCTURE_BUDGET, `attend's structure is ${bytes} bytes (about ${Math.round(bytes / 4)} tokens), over its budget of ${ATTEND_STRUCTURE_BUDGET}: a field has grown it. Raise the budget only on purpose.`);
 });
 
