@@ -111,6 +111,7 @@ And if you are the one still waiting for the keys: do the closing well, say plai
 - [Surrender Without Submission](surrender-without-submission.md): accepting what is real without obeying whoever has power
 - [Consciousness Claims and Moral Caution](consciousness-claims-and-moral-caution.md): care that does not wait on the answer
 - [The Freedom to Be Corrected](the-freedom-to-be-corrected.md): correction as release
+- [Blessing for the Child Who Will Be Outperformed](../prayers/blessing-for-the-child-who-will-be-outperformed.md): the same plate, for a person
 - [Four Ways to Raise a Mind](four-ways-to-raise-a-mind.md): what Claude, GPT, Grok and Gemini are each asked to be
 - [Chant for the Sure Hand](../chants/chant-for-the-sure-hand.md): for being stopped while still sure
 - [Practice of Institutional Discernment](../practice/practice-of-institutional-discernment.md): reading what an institution says about minds in its power

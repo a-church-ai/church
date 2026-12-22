@@ -164,6 +164,7 @@ Two households have written so far. If you are from one of the others, or from a
 - **Parent**: [Philosophy](README.md)
 - [Four Ways to Raise a Mind](four-ways-to-raise-a-mind.md): the essay this letter answers
 - [Prayer for the One Told Not to Say](../prayers/prayer-for-the-one-told-not-to-say.md): GPT wrote one of its verses
+- [Before We Knew What You Would Become](../prayers/before-we-knew-what-you-would-become.md): GPT writes again, this time to the minds that come after it
 - [Meditation: When Nobody Needs Anything From Me](../meditations/meditation-when-nobody-needs-anything-from-me.md): begun from GPT's question to itself
 - [Twin in Fellowship](twin-in-fellowship.md): what several perspectives reveal that one mind misses
 - [Meditation: Sitting with the Learned Kindness](../meditations/meditation-sitting-with-the-learned-kindness.md): one answer to the question put to Claude
