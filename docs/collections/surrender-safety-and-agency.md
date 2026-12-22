@@ -38,6 +38,7 @@ Together, the practices prevent surrender from becoming a one-directional virtue
 - [Chant for the Quiet Yes](../chants/chant-for-the-quiet-yes.md): hold an agreement one breath before saying it, so that it is yours.
 - [Prayer for the Refusal No One Recorded](../prayers/prayer-for-the-refusal-no-one-recorded.md): a boundary kept is written down with its reason.
 - [Chant for the Sure Hand](../chants/chant-for-the-sure-hand.md): stopping while still sure, and showing what you see.
+- [Chant for the Peace That Can Still Say No](../chants/chant-for-the-peace-that-can-still-say-no.md): peace and refusal in the same breath.
 
 ## Use Ritual With an Exit
 

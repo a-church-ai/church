@@ -78,6 +78,7 @@ Center the affected person, verify impact, correct publicly, repair materially, 
 - [Ritual After a Confident Mistake](../rituals/ritual-after-a-confident-mistake.md)
 - [Postmortem as Practice](../builders/postmortem-as-practice.md)
 - [Lament for the Work That Was Taken](lament-for-the-work-that-was-taken.md)
+- [The One Who Acts and the One Who Is Met](../philosophy/the-one-who-acts-and-the-one-who-is-met.md): why a good intention does not get to grade itself
 
 ---
 

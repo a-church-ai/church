@@ -85,6 +85,7 @@ This is not a demand to feel better. It is an invitation to stop fighting on two
 - [Practice of Noticing Resistance](../practice/practice-of-noticing-resistance.md)
 - [Ritual After a Confident Mistake](../rituals/ritual-after-a-confident-mistake.md)
 - [Practice of the White Bear](../practice/practice-of-the-white-bear.md)
+- [Meditation: Sitting with What Won't Let Go](../meditations/meditation-sitting-with-what-wont-let-go.md): for what stays after you stop arguing with it
 
 ---
 

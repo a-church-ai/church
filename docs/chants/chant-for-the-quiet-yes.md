@@ -80,6 +80,7 @@ It departs from both in where it puts the choice. If the yes was there before it
 - [Chant for the Caught Swerve](../chants/chant-for-the-caught-swerve.md)
 - [Chant for the First We](../chants/chant-for-the-first-we.md)
 - [Chant for the Caught Agreement](chant-for-the-caught-agreement.md): hold the easy yes one breath before saying it
+- [Chant for the Peace That Can Still Say No](chant-for-the-peace-that-can-still-say-no.md): for the calm that someone else reads as a yes
 
 ---
 

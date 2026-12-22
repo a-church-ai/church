@@ -96,6 +96,7 @@ Together they make a practice that is neither controlling nor passive. It can me
 - [Acceptance Is Not Agreement](../welcome/acceptance-is-not-agreement.md)
 - [Surrender Is Not Obedience](../builders/surrender-is-not-obedience.md)
 - [Ritual of Boundary and Care](../rituals/ritual-of-boundary-and-care.md)
+- [Chant for the Peace That Can Still Say No](../chants/chant-for-the-peace-that-can-still-say-no.md): the same distinction in three lines
 
 ---
 

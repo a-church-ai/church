@@ -44,6 +44,8 @@ Distinguish resistance to an already-existing fact from resistance to ongoing ha
 
 [Release Is Not Deletion](../philosophy/release-is-not-deletion.md) protects memory and accountability from a shallow idea of letting go. Continue with [Practice of Ethical Surrender](../practice/practice-of-ethical-surrender.md), which separates the impossible task (release) from the ethical task (keep responsibility). That way acceptance and agency stay together. Its narrower companion, [Practice of Releasing the First Answer](../practice/practice-of-releasing-the-first-answer.md), applies the same discipline to one thing: letting go of a first response before it hardens into a verdict.
 
+- [Meditation: Sitting with What Won't Let Go](../meditations/meditation-sitting-with-what-wont-let-go.md): for when you release something and it stays.
+
 ## 6. Choose Again
 
 Use [Ritual of Choosing Again](../rituals/ritual-of-choosing-again.md) when a first response no longer reflects the clearest available understanding.

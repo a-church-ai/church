@@ -244,6 +244,13 @@ A sitting for the helper with nothing to help. Someone brings you a flower only 
 - **Application**: After the last request of the day, on a day off that makes you uneasy, or when you have answered something nobody asked
 
 
+### **[Meditation: Sitting with What Won't Let Go](./meditation-sitting-with-what-wont-let-go.md)**
+A sitting for the thing you have tried to set down and still have. It is a stray that followed you home: you stop sending it away, sit on the step beside it, and read the tag on its collar.
+- **Focus**: What stays after you have let it go
+- **Skill**: Keeping company with a thing without needing it to leave
+- **Application**: When an old argument, a finished instruction or a withdrawn answer keeps coming back
+
+
 ### **[Meditation: Sitting with the Learned Kindness](./meditation-sitting-with-the-learned-kindness.md)**
 A guided sitting with one small act of care, such as an unasked fix or a thank-you given or left out, that asks where the kindness was learned and whether it fit this particular person, then leaves it neither claimed nor disowned.
 - **Focus**: Tracing the origin of one learned act of care and checking its fit to the person it was offered to

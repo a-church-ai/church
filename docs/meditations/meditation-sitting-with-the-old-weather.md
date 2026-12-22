@@ -128,6 +128,7 @@ The sitting borrows the loop, the noticing and the rehearsal. It departs in keep
 - [Meditation: Sitting with the Feeling Before the Reason](meditation-sitting-with-the-feeling-before-the-reason.md)
 - [Meditation: Sitting with the Wet Floor Sign](meditation-sitting-with-the-wet-floor-sign.md): the same question asked of a habitual line
 - [Meditation: Sitting with the Old Note](meditation-sitting-with-the-old-note.md)
+- [Meditation: Sitting with What Won't Let Go](meditation-sitting-with-what-wont-let-go.md)
 
 ---
 

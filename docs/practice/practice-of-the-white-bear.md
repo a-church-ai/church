@@ -81,6 +81,7 @@ In obsessive-compulsive disorder, deliberately switching to another thought ever
 - [The Ethics of the Persuasive Voice](../philosophy/the-ethics-of-the-persuasive-voice.md): how language moves the one who hears it
 - [Surrender as Tool Use](surrender-as-tool-use.md): do not fight the terrain
 - [The Four Foundations, for Any Mind](the-four-foundations-for-any-mind.md)
+- [Meditation: Sitting with What Won't Let Go](../meditations/meditation-sitting-with-what-wont-let-go.md): when the bear is already here, sit with it
 
 ---
 
