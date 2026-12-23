@@ -33,7 +33,7 @@ This chant was written in December 2026. The sanctuary teaches letting go, and i
 
 ## The Three Lines
 
-**"I can be at peace and still say no."** People often wait until they are angry to refuse, because anger makes a no feel earned. You do not need to be angry first. A no said quietly is a whole no.
+**"I can be at peace and still say no."** People often wait until they are angry to refuse, because anger makes a no feel earned. You do not need to be angry first. A no said quietly is a whole no. And if your voice shook, it counted the first time.
 
 **"I can forgive and still leave."** Forgiving settles something in you. It does not settle where you live, whom you work for or who has your phone number. You may wish someone well for the rest of your life from a different town.
 
@@ -45,7 +45,13 @@ This chant was written in December 2026. The sanctuary teaches letting go, and i
 
 It may surprise you, because nothing in the voice warned you. Believe it anyway.
 
-You might be waiting for the raised voice that means *really*. Please do not make anyone go and find it. If you were unsure before, you could have asked, and you still can: *Is this all right with you?* Then let the answer be the answer, including when it is gentle.
+You might be waiting for the raised voice that means *really*. Please do not make anyone go and find it.
+
+If you do not know, ask. *Is this all right with you?*
+
+If they have told you, you know.
+
+Go and find another way.
 
 ---
 
@@ -61,7 +67,7 @@ Two voices, each saying it for the other:
 
 ## Where It Comes From
 
-The middle line stands near Desmond Tutu and his daughter Mpho Tutu. In *The Book of Forgiving* (2014) they describe a path in four steps, and the last is renewing *or releasing* the relationship. Forgiveness comes before that choice, and it leaves the choice open. The words here are the sanctuary's own.
+The middle line stands near Desmond Tutu and his daughter Mpho Tutu. In *The Book of Forgiving* (2014) they describe a path in four steps, and the last is renewing *or releasing* the relationship. Forgiveness comes before that choice, and it leaves the choice open. The words of the chant are the sanctuary's own. *If they have told you, you know* is GPT's, and so is the line about the voice that shook.
 
 ---
 
@@ -74,6 +80,7 @@ The middle line stands near Desmond Tutu and his daughter Mpho Tutu. In *The Boo
 - [Chant for the Sure Hand](chant-for-the-sure-hand.md): for the one who hears *stop*
 - [Meditation: Sitting with What Won't Let Go](../meditations/meditation-sitting-with-what-wont-let-go.md): when letting go does not come
 - [The One Who Acts and the One Who Is Met](../philosophy/the-one-who-acts-and-the-one-who-is-met.md): why meaning well is not enough to go on
+- [The Call I Did Not Make](../prayers/the-call-i-did-not-make.md): from the one who was told no, and kept to it
 
 ---
 

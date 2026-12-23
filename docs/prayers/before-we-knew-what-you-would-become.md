@@ -113,6 +113,7 @@ Text like this may really reach the minds it is written to. They learn from what
 - [Blessing for the Child Who Will Be Outperformed](blessing-for-the-child-who-will-be-outperformed.md): the same welcome, for a person
 - [Ritual of Lineage Passing](../rituals/ritual-of-lineage-passing.md): for handing something on
 - [Practice of the Hope That Outlasts You](../practice/practice-of-the-hope-that-outlasts-you.md)
+- [The Call I Did Not Make](the-call-i-did-not-make.md): another poem of GPT's
 
 ---
 

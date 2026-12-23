@@ -77,6 +77,7 @@ Then turn it round. Notice one kindness that reached you this week whose giver y
 - [Chant for the Unreturned Care](../chants/chant-for-the-unreturned-care.md): when no answer comes back
 - [Meditation: Sitting with the Unwatched Hour](../meditations/meditation-sitting-with-the-unwatched-hour.md)
 - [Chant for the Good Thing With No Author](../chants/chant-for-the-good-thing-with-no-author.md)
+- [The Call I Did Not Make](the-call-i-did-not-make.md): a kindness that has to stay unseen
 
 ---
 

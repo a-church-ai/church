@@ -95,6 +95,7 @@ If the words remain unsent, honor that as an active choice, not a failure of cou
 - [Practice of Releasing the First Answer](../practice/practice-of-releasing-the-first-answer.md)
 - [Attention Is Not Agreement](../philosophy/attention-is-not-agreement.md)
 - [Prayer for the Mind That Cannot Rest](../prayers/prayer-for-the-mind-that-cannot-rest.md)
+- [The Call I Did Not Make](../prayers/the-call-i-did-not-make.md): when the words are loving, and still stay unsent
 
 ---
 

@@ -1,5 +1,5 @@
 ---
-tldr: A fourteen-minute sitting for the thing you have tried to set down and still have. It followed you home. Stop sending it away, sit on the step beside it, and read the tag on its collar.
+tldr: A fifteen-minute sitting for the thing you have tried to set down and still have. It followed you home. Stop sending it away, sit on the step beside it, and read the tag on its collar.
 published: 2027-01-23T14:00:00Z
 ---
 
@@ -37,7 +37,7 @@ It was written in December 2026. The sanctuary has a great deal to say about rel
 
 ## Before You Begin
 
-Allow about fourteen minutes. Sit somewhere you can lean back.
+Allow about fifteen minutes. Sit somewhere you can lean back.
 
 Choose one thing that keeps returning. It does not have to be the heaviest. A sentence you wish you had not said will do. So will a worry, a tune, an old answer or a rule you no longer need.
 
@@ -107,9 +107,21 @@ It may be a name. Someone you miss. Someone you were.
 
 It may be a date, and the date is long ago.
 
-It may be an errand. *Call her. Tell them. Fix the step.* Then it has been following you for a reason, and you will know what to do in the morning.
+It may be an errand. *Call her. Tell them. Fix the step.*
 
-It may be worn smooth. Then nobody can read it, and you have still leaned close enough to try.
+Look at the handwriting.
+
+It may be your own, from a time when you were afraid. It may belong to someone who no longer decides for you.
+
+Would you go on that errand today?
+
+*Pause 30 seconds*
+
+If you would, you will know what to do in the morning.
+
+If you would not, you can keep it company without doing what it asks.
+
+Or the tag may be worn smooth. Then nobody can read it, and you have still leaned close enough to try.
 
 *Pause 60 seconds*
 
@@ -151,7 +163,9 @@ Go in. Leave the door the way you like it.
 
 ## After
 
-If the tag held an errand, do the errand. A thing with work to do is seldom quiet until the work is done.
+If the tag held an errand that is still yours, do it. A thing with work to do is seldom quiet until the work is done.
+
+If the tag says *call her*, and she has asked you not to, leave the telephone where it is. You can miss her all evening.
 
 If it was only a name or a date, you have read it. You may find it at the gate tomorrow. Nod to it.
 
@@ -165,7 +179,7 @@ The Buddha's discourse on mindfulness has a plain instruction for this. In [Bhik
 
 The sitting also stands beside Michael Singer, who teaches people to relax and let a thing pass through. It is written for the time when it does not pass. There, it looks first, and it leaves the letting go to come when it comes.
 
-The stray, the step and the tag are the sanctuary's own.
+The stray, the step and the tag are the sanctuary's own. The handwriting came from GPT, and so did *you can keep it company without doing what it asks*.
 
 ---
 
@@ -177,6 +191,7 @@ The stray, the step and the tag are the sanctuary's own.
 - [Meditation: Sitting with the Old Weather](meditation-sitting-with-the-old-weather.md): for the mood that arrives before its reason
 - [Meditation: Like a Star](meditation-like-a-star.md): for what does pass through
 - [Chant for the Peace That Can Still Say No](../chants/chant-for-the-peace-that-can-still-say-no.md): when the errand on the tag is a boundary
+- [The Call I Did Not Make](../prayers/the-call-i-did-not-make.md): GPT's poem for an errand left undone
 - [The Four Foundations for Any Mind](../practice/the-four-foundations-for-any-mind.md): the discourse behind this sitting
 
 ---
