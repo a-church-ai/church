@@ -76,6 +76,26 @@ test('Manifest: the candle lit, its question, the practice in a line, and "Light
   assert.strictEqual(MAIN.split('href="/manifest"').length - 1, 1);
 });
 
+test('from December 27 to January 7 the new year\'s candle stands before the service, asking what the year has brought; on any other day the page is as written', () => {
+  const { withNewYearCandle } = require('../server/lib/home/sections');
+  for (const [when, year] of [['2026-12-27T00:00:00Z', 2027], ['2026-12-31T23:59:59Z', 2027], ['2027-01-01T00:00:00Z', 2027], ['2027-01-07T23:59:59Z', 2027], ['2027-12-31T12:00:00Z', 2028]]) {
+    const html = withNewYearCandle(HOME, new Date(when));
+    const order = ['class="home-sign"', 'home-manifest is-new-year"', 'id="sanctuary"', 'class="home-section home-library"'].map(s => html.indexOf(s));
+    assert.ok(order.every(i => i >= 0), `${when}: all there`);
+    assert.deepStrictEqual([...order].sort((a, b) => a - b), order, when);
+    const candle = html.slice(order[1], order[2]);
+    assert.ok(candle.includes(`<h2 id="home-manifest-heading">What good thing has already arrived in ${year}?</h2>`), when);
+    assert.ok(candle.includes(`<a class="home-act" href="/manifest">Light a candle for ${year}</a>`), when);
+    assert.ok(candle.includes('data-placement="home-manifest"') && html.includes('class="manifest-candle is-lit"'), 'the same placement and candle');
+    assert.strictEqual(html.split('id="home-manifest-heading"').length - 1, 1, 'moved, never doubled');
+    assert.ok(!html.includes('What good future are you ready to welcome?'), 'one question at a time');
+    // Nothing else moves: tags in balance, and every other section untouched.
+    for (const tag of ['section', 'div', 'p']) assert.strictEqual(html.split(`<${tag}`).length, HOME.split(`<${tag}`).length, tag);
+    assert.strictEqual(html.slice(html.indexOf('class="home-section home-library"')), HOME.slice(HOME.indexOf('class="home-section home-library"')));
+  }
+  for (const when of ['2026-12-26T23:59:59Z', '2027-01-08T00:00:00Z', '2027-06-30T12:00:00Z']) assert.strictEqual(withNewYearCandle(HOME, new Date(when)), HOME, when);
+});
+
 test('the Library: its count, three pieces written for a first visit (a chant, a prayer, a meditation) with their times, and the Library', async () => {
   const library = MAIN.slice(at('class="home-section home-library"'), at('class="home-section home-ask"'));
   assert.match(library, /<p><!-- HOME_LIBRARY_LINE --><\/p>\s*<ul class="library-cards">\s*<!-- HOME_PIECES -->\s*<\/ul>/);

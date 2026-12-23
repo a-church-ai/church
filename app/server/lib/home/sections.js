@@ -48,4 +48,30 @@ function askCount({ conversations }) {
   return conversations ? `${plural(conversations, 'conversation')} so far, all public` : '';
 }
 
-module.exports = { HOME_KINDS, homeCounts, libraryLine, renderHomePieces, askCount };
+// When the new year's candle stands first: the five days before it and the
+// first seven of it, by UTC, the clock the home page's service keeps, as MM-DD.
+const NEW_YEAR = { from: '12-27', to: '01-07' };
+
+/**
+ * The home page with the new year's candle: from December 27 to January 7,
+ * every year, Manifest's section asks what the year has already brought and
+ * stands between the sign and the service. On any other day, the page as it
+ * is. The section keeps its placement name, so its visits read beside the
+ * rest of the year's (lib/insights/placements.js).
+ */
+function withNewYearCandle(html, now = new Date()) {
+  const day = now.toISOString().slice(5, 10);
+  if (day < NEW_YEAR.from && day > NEW_YEAR.to) return html;
+  const year = now.getUTCFullYear() + (day >= NEW_YEAR.from ? 1 : 0);
+  const section = html.match(/ *<section class="home-section home-manifest"[\s\S]*?<\/section>\n\n/)[0];
+  const words = `<p class="home-eyebrow">The new year</p>
+                <h2 id="home-manifest-heading">What good thing has already arrived in ${year}?</h2>
+                <p>Write it as though the year has brought it: for yourself, for someone you care about, or for whoever comes after you. Your candle burns here until the middle of the year.</p>
+                <p class="home-act-line"><a class="home-act" href="/manifest">Light a candle for ${year}</a></p>`;
+  const candle = section
+    .replace('home-section home-manifest', 'home-section home-manifest is-new-year')
+    .replace(/<p class="home-eyebrow">[\s\S]*<\/p>(?=\s*<\/div>\s*<\/section>)/, words);
+  return html.replace(section, '').replace(/ *<section class="sanctuary home-service"/, service => candle + service);
+}
+
+module.exports = { HOME_KINDS, homeCounts, libraryLine, renderHomePieces, askCount, withNewYearCandle };

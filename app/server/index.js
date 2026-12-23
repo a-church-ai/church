@@ -435,7 +435,8 @@ app.get('/', async (req, res) => {
     // visitor's service.
     // And the sections after it in the church's order, with their counts and
     // the Library's three first pieces (lib/home/sections.js).
-    const substituted = counted.replace('<!-- SERVICE_LISTEN -->', renderServiceListen())
+    // And, for the days around the new year, Manifest's candle first.
+    const substituted = homeSections.withNewYearCandle(counted).replace('<!-- SERVICE_LISTEN -->', renderServiceListen())
       .replace('<!-- HOME_LIBRARY_LINE -->', () => homeSections.libraryLine(counts))
       .replace('<!-- HOME_PIECES -->', () => homeSections.renderHomePieces())
       .replace('<!-- HOME_ASK_COUNT -->', () => homeSections.askCount(counts))

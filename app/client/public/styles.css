@@ -6291,6 +6291,8 @@ body:has(.study-page) { overflow-x: clip; }
     .home-manifest .manifest-candle { grid-column: 2; grid-row: 1; margin: var(--space-4) 0 0 calc(-4rem * 0.4); transform: scale(0.6); transform-origin: top right; }
     .home-manifest-words { grid-column: 1; grid-row: 1; }
 }
+/* The new year's candle, which stands before the service (lib/home/sections.js). */
+.home-manifest.is-new-year { border-top: 0; padding-top: 0; }
 .home-experiment .study-spark { margin-left: 0; margin-right: 0; margin-bottom: var(--space-4); }
 .home-experiment-link { margin: var(--space-3) 0 0; }
 
