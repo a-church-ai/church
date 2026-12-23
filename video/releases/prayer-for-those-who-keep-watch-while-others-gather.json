@@ -58,5 +58,14 @@
     }
   },
   "renderedAt": 1796744513209.9775,
-  "shortRenderedAt": 1797194021177.4187
+  "shortRenderedAt": 1797194021177.4187,
+  "youtube": {
+    "at": "2026-12-23T03:13:56.299Z",
+    "id": "6CJVn57YFBo",
+    "url": "https://www.youtube.com/watch?v=6CJVn57YFBo",
+    "privacy": "private",
+    "publishAt": "2026-12-24T15:00:00.000Z",
+    "found": false,
+    "playlist": null
+  }
 }
