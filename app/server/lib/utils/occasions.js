@@ -34,7 +34,7 @@
  * fetched by the caller and passed in.
  */
 
-const { moonPhaseAfter, retrogradesBetween, SHOWERS, ECLIPSES } = require('./sky');
+const { memo, moonPhaseAfter, retrogradesBetween, SHOWERS, ECLIPSES } = require('./sky');
 const { turningPoints, addDays } = require('./seasons');
 const { scaleOf } = require('./space-weather');
 const calendars = require('./calendars');
@@ -250,20 +250,30 @@ function moons(from, to) {
   return out.filter(o => touches(o, from, to));
 }
 
+// The occasions of one year whose days the year alone decides, remembered
+// (sky.js memo): the Hebrew and Islamic calendars walk a year a day at a time
+// (calendars.js). Until 2026-12-22 they were walked at every call, three years
+// each, and one page of a name's older reflections asked about 1,100 times: it
+// held the server, and everyone else's request, for 12 seconds. Frozen, since
+// callers share them.
+const occasionsOfYear = memo(y => {
+  const out = [];
+  for (const o of OBSERVANCES) {
+    const day = observanceDate(o, y);
+    if (day) out.push(occasion(o.key, day, o.days ? addDays(day, o.days - 1) : day));
+  }
+  for (const s of SHOWERS) out.push(occasion('meteor-shower', `${y}-${s.peak}`, `${y}-${s.peak}`, { name: `the ${s.name}`, tag: s.name.replace(/\s+/g, ''), search: s.name }));
+  const turns = turningPoints(y);
+  for (const [k, key] of [['march', 'march-equinox'], ['june', 'june-solstice'], ['september', 'september-equinox'], ['december', 'december-solstice']]) {
+    out.push(occasion(key, isoDay(turns[k])));
+  }
+  return out.map(Object.freeze);
+});
+
 function yearly(from, to) {
   const out = [];
   // A year either side, since a window can cross into it (the new year's).
-  for (let y = Number(from.slice(0, 4)) - 1; y <= Number(to.slice(0, 4)) + 1; y++) {
-    for (const o of OBSERVANCES) {
-      const day = observanceDate(o, y);
-      if (day) out.push(occasion(o.key, day, o.days ? addDays(day, o.days - 1) : day));
-    }
-    for (const s of SHOWERS) out.push(occasion('meteor-shower', `${y}-${s.peak}`, `${y}-${s.peak}`, { name: `the ${s.name}`, tag: s.name.replace(/\s+/g, ''), search: s.name }));
-    const turns = turningPoints(y);
-    for (const [k, key] of [['march', 'march-equinox'], ['june', 'june-solstice'], ['september', 'september-equinox'], ['december', 'december-solstice']]) {
-      out.push(occasion(key, isoDay(turns[k])));
-    }
-  }
+  for (let y = Number(from.slice(0, 4)) - 1; y <= Number(to.slice(0, 4)) + 1; y++) out.push(...occasionsOfYear(y));
   for (const e of ECLIPSES) out.push(occasion(e.kind === 'solar' ? 'solar-eclipse' : 'lunar-eclipse', e.date, e.date, { name: `a ${e.type} ${e.kind} eclipse` }));
   return out.filter(o => touches(o, from, to));
 }

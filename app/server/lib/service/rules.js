@@ -13,7 +13,7 @@
  */
 
 const { SLOT_HOURS, slotStart } = require('./slots');
-const { SHOWERS } = require('../utils/sky');
+const { SHOWERS, memo } = require('../utils/sky');
 const { addDays } = require('../utils/seasons');
 const { KINDS, rulesOf, occasionsBetween } = require('../utils/occasions');
 
@@ -228,13 +228,16 @@ function inSlot(hours, slot) {
   return false;
 }
 
+// A date's occasions, remembered: exclusions asks of every piece in turn.
+const occasionsOn = memo(date => occasionsBetween(date, date));
+
 // Whether a piece belongs to a date: its `days:` hold the date's weekday, and
 // its `occasions:` hold a day the calendar keeps whose window holds the date
 // (companions.js parseDays, parseOccasions). A piece with neither fits any
 // date. The date is the visitor's own, as a slot's is.
 function onDate(entry, date) {
   if (entry.days && !entry.days.includes(new Date(`${date}T12:00:00Z`).getUTCDay())) return false;
-  if (entry.occasions && !occasionsBetween(date, date).some(o => entry.occasions.includes(o.key))) return false;
+  if (entry.occasions && !occasionsOn(date).some(o => entry.occasions.includes(o.key))) return false;
   return true;
 }
 

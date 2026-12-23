@@ -298,5 +298,6 @@ function voyagersNear(date) {
 }
 
 module.exports = {
+  memo,
   moonPhaseAfter, moonOn, showersNear, eclipsesNear, planetsOn, planetEventsNear, retrogradesBetween, voyagersNear, lightHoursOn, SHOWERS, ECLIPSES, VOYAGER_DATES,
 };

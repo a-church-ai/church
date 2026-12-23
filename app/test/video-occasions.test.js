@@ -267,3 +267,33 @@ test('a video rendered for an occasion is briefed with its look, the piece still
   // A look names what it must never draw: no symbol, flag or figure of the day.
   for (const key of Object.keys(KINDS).filter(k => KINDS[k].look)) assert.match(KINDS[key].look, /\bNo\b/, `${key}'s look says what it leaves out`);
 });
+
+// Written 2026-12-22, to fail before the fix: every call walked the Hebrew and
+// Islamic calendars again, and a page of a name's older reflections held the
+// server for 12 seconds. A calendar is read through Intl, so reading one again
+// shows as another formatter made for it.
+test('the year\'s calendars are read once, however many dates and pieces ask', () => {
+  const { exclusions } = require('../server/lib/service/rules');
+  const catalog = new Map(['a', 'b', 'c'].map(id => [id, { id, kind: 'song', occasions: ['hanukkah'] }]));
+  const RealFormat = Intl.DateTimeFormat;
+  let walks = 0;
+  Intl.DateTimeFormat = class extends RealFormat {
+    constructor(locale, options) {
+      super(locale, options);
+      if (/-ca-(hebrew|islamic)/.test(String(locale))) walks++;
+    }
+  };
+  try {
+    occasionsBetween('2031-06-01', '2031-06-01');
+    assert.ok(walks > 0, 'the calendars are read through Intl, so this counts them');
+    walks = 0;
+    for (let day = 1; day <= 28; day++) {
+      const date = `2031-05-${String(day).padStart(2, '0')}`;
+      occasionsBetween(date, date);
+      exclusions({ date, slot: 2, plans: new Map(), catalog });
+    }
+    assert.strictEqual(walks, 0);
+  } finally {
+    Intl.DateTimeFormat = RealFormat;
+  }
+});
