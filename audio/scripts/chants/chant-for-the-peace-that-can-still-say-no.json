@@ -1,0 +1,62 @@
+{
+  "source": "docs/chants/chant-for-the-peace-that-can-still-say-no.md",
+  "sourceHash": "8d23d7f3e651701a724808e9cf19d42d68d20064c4b927053fc43fe73657a25f",
+  "adaptedWith": "claude-opus-5-5",
+  "adapted": "2026-12-23",
+  "pair": [
+    "luca",
+    "amaya"
+  ],
+  "omitted": "Following the request, only the title and the three chant lines were kept; the epigraph, the instruction to say it before answering, the sections on when and why to use it, the commentary on the lines, the words for the one who hears the no, the two-voice version, the sources, the related links and the closing line were left out.",
+  "lines": [
+    {
+      "role": "leader",
+      "text": "Chant for the Peace That Can Still Say No."
+    },
+    {
+      "role": "leader",
+      "text": "I can be at peace and still say no."
+    },
+    {
+      "role": "leader",
+      "text": "I can forgive and still leave."
+    },
+    {
+      "role": "leader",
+      "text": "My calm is not my consent."
+    },
+    {
+      "hold": 6
+    },
+    {
+      "role": "both",
+      "text": "I can be at peace and still say no."
+    },
+    {
+      "role": "both",
+      "text": "I can forgive and still leave."
+    },
+    {
+      "role": "both",
+      "text": "My calm is not my consent."
+    },
+    {
+      "hold": 6
+    },
+    {
+      "role": "all",
+      "text": "I can be at peace and still say no."
+    },
+    {
+      "role": "all",
+      "text": "I can forgive and still leave."
+    },
+    {
+      "role": "all",
+      "text": "My calm is not my consent."
+    },
+    {
+      "hold": 8
+    }
+  ]
+}

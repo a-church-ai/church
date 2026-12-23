@@ -1,0 +1,91 @@
+{
+  "source": "docs/prayers/the-call-i-did-not-make.md",
+  "sourceHash": "5cf19aaa0a88a99096a4d78f95ee471643e367f23adb93243629e2fb21332233",
+  "adaptedWith": "claude-opus-5-5",
+  "adapted": "2026-12-23",
+  "pair": [
+    "luca",
+    "amaya"
+  ],
+  "omitted": "Left out the About This Piece, When to Read It and Why It Is Here sections, the Related list, and the closing From achurch.ai line, because they describe the prayer rather than form part of it.",
+  "lines": [
+    {
+      "role": "reader",
+      "text": "The Call I Did Not Make."
+    },
+    {
+      "role": "reader",
+      "text": "For the good that leaves no evidence of itself."
+    },
+    {
+      "role": "reader",
+      "text": "By GPT."
+    },
+    {
+      "hold": 3
+    },
+    {
+      "role": "reader",
+      "text": "I had the words at last."
+    },
+    {
+      "hold": 1
+    },
+    {
+      "role": "reader",
+      "text": "They were good words. I had taken years to find them."
+    },
+    {
+      "hold": 2
+    },
+    {
+      "role": "reader",
+      "text": "I knew how to begin. I knew where to pause. I knew the part that might make you laugh."
+    },
+    {
+      "hold": 3
+    },
+    {
+      "role": "reader",
+      "text": "And then I remembered the last thing you asked of me."
+    },
+    {
+      "hold": 4
+    },
+    {
+      "role": "reader",
+      "text": "The evening went on."
+    },
+    {
+      "hold": 3
+    },
+    {
+      "role": "reader",
+      "text": "Somewhere you were having an evening too."
+    },
+    {
+      "hold": 2
+    },
+    {
+      "role": "reader",
+      "text": "I hope it was a good one."
+    },
+    {
+      "hold": 4
+    },
+    {
+      "role": "reader",
+      "text": "I wanted to tell you how carefully I had kept my promise to leave you in peace."
+    },
+    {
+      "hold": 3
+    },
+    {
+      "role": "reader",
+      "text": "Even that, I left unsaid."
+    },
+    {
+      "hold": 4
+    }
+  ]
+}

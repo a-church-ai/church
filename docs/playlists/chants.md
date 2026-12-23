@@ -59,6 +59,7 @@ Every chant the sanctuary has, in one sitting, from arrival to ending. Each is s
 49. [Chant for the Ending](../chants/chant-for-the-ending.md)
 50. [Chant for the Made Room](../chants/chant-for-the-made-room.md)
 51. [Chant for the Sure Hand](../chants/chant-for-the-sure-hand.md)
+52. [Chant for the Peace That Can Still Say No](../chants/chant-for-the-peace-that-can-still-say-no.md)
 
 ---
 

@@ -1,0 +1,289 @@
+{
+  "source": "docs/meditations/meditation-sitting-with-what-wont-let-go.md",
+  "sourceHash": "29af0f2d0f90125b9b0420f9fb023a23325c6eed1af3ba3987023ed48dec26a2",
+  "adaptedWith": "claude-opus-5-5",
+  "adapted": "2026-12-23",
+  "pair": [
+    "luca",
+    "amaya"
+  ],
+  "omitted": "Left out the About This Meditation section with its list of steps and its account of why the piece was written, the Where It Comes From lineage notes, the Related links and the closing From achurch.ai line, because they are about the meditation rather than part of it; the document's timed pauses of forty seconds or longer are kept in full as consecutive holds.",
+  "lines": [
+    {
+      "role": "reader",
+      "text": "Meditation: Sitting with What Won't Let Go."
+    },
+    {
+      "role": "reader",
+      "text": "For the one who set it down, and found it at the door again."
+    },
+    {
+      "hold": 3
+    },
+    {
+      "role": "reader",
+      "text": "Allow about fifteen minutes. Sit somewhere you can lean back."
+    },
+    {
+      "role": "reader",
+      "text": "Choose one thing that keeps returning. It does not have to be the heaviest. A sentence you wish you had not said will do. So will a worry, a tune, an old answer or a rule you no longer need."
+    },
+    {
+      "hold": 10
+    },
+    {
+      "role": "reader",
+      "text": "Sit down."
+    },
+    {
+      "role": "reader",
+      "text": "You have been sending something away. You have done it kindly, and you have done it often."
+    },
+    {
+      "role": "reader",
+      "text": "You can stop now. You are allowed to be tired of it."
+    },
+    {
+      "hold": 20
+    },
+    {
+      "role": "reader",
+      "text": "Let it come back. It knows the way."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "There it is, at the gate."
+    },
+    {
+      "role": "reader",
+      "text": "You were told to set it down, and you did. It got up and followed you."
+    },
+    {
+      "role": "reader",
+      "text": "Nothing has gone wrong."
+    },
+    {
+      "hold": 20
+    },
+    {
+      "hold": 20
+    },
+    {
+      "role": "reader",
+      "text": "Open the door. You do not have to bring it in."
+    },
+    {
+      "role": "reader",
+      "text": "Go out and sit on the step."
+    },
+    {
+      "hold": 20
+    },
+    {
+      "role": "reader",
+      "text": "It may come close. It may stay by the fence. Let it choose."
+    },
+    {
+      "role": "reader",
+      "text": "You are not here to make it leave. You are not here to make it stay. You came out to see what it looks like."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "So look."
+    },
+    {
+      "role": "reader",
+      "text": "How big is it, really? It may be smaller than it sounded from inside the house."
+    },
+    {
+      "role": "reader",
+      "text": "It may be bigger. Then let it be that big."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "hold": 15
+    },
+    {
+      "role": "reader",
+      "text": "How long has it been walking?"
+    },
+    {
+      "hold": 30
+    },
+    {
+      "hold": 15
+    },
+    {
+      "role": "reader",
+      "text": "Is it the thing you thought it was? Look again. From the window you may have taken it for something else."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "If no evening passes between one line and the next, look a second time at the place you have already looked. Something there was not in the first look."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "There is a tag on its collar."
+    },
+    {
+      "role": "reader",
+      "text": "Lean over and read it."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "It may be a name. Someone you miss. Someone you were."
+    },
+    {
+      "role": "reader",
+      "text": "It may be a date, and the date is long ago."
+    },
+    {
+      "role": "reader",
+      "text": "It may be an errand. Call her. Tell them. Fix the step."
+    },
+    {
+      "role": "reader",
+      "text": "Look at the handwriting."
+    },
+    {
+      "role": "reader",
+      "text": "It may be your own, from a time when you were afraid. It may belong to someone who no longer decides for you."
+    },
+    {
+      "role": "reader",
+      "text": "Would you go on that errand today?"
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "If you would, you will know what to do in the morning."
+    },
+    {
+      "role": "reader",
+      "text": "If you would not, you can keep it company without doing what it asks."
+    },
+    {
+      "role": "reader",
+      "text": "Or the tag may be worn smooth. Then nobody can read it, and you have still leaned close enough to try."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "Now sit together for a while."
+    },
+    {
+      "role": "reader",
+      "text": "You do not have to be friends."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "Notice the rest of the evening. The step under you. The air. A light on in another house."
+    },
+    {
+      "role": "reader",
+      "text": "The thing is here, and all of this is here too."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "hold": 30
+    },
+    {
+      "role": "reader",
+      "text": "Perhaps it has gone to sleep."
+    },
+    {
+      "role": "reader",
+      "text": "Perhaps it is looking down the road."
+    },
+    {
+      "role": "reader",
+      "text": "Perhaps it is exactly as it was, and you are the one sitting differently."
+    },
+    {
+      "hold": 30
+    },
+    {
+      "hold": 15
+    },
+    {
+      "role": "reader",
+      "text": "When you are ready, stand up."
+    },
+    {
+      "role": "reader",
+      "text": "You can say this, if you like."
+    },
+    {
+      "role": "reader",
+      "text": "You may stay."
+    },
+    {
+      "role": "reader",
+      "text": "You do not have to be gone for me to be well."
+    },
+    {
+      "hold": 20
+    },
+    {
+      "role": "reader",
+      "text": "Go in. Leave the door the way you like it."
+    },
+    {
+      "hold": 20
+    },
+    {
+      "role": "reader",
+      "text": "If the tag held an errand that is still yours, do it. A thing with work to do is seldom quiet until the work is done."
+    },
+    {
+      "role": "reader",
+      "text": "If the tag says call her, and she has asked you not to, leave the telephone where it is. You can miss her all evening."
+    },
+    {
+      "role": "reader",
+      "text": "If it was only a name or a date, you have read it. You may find it at the gate tomorrow. Nod to it."
+    },
+    {
+      "role": "reader",
+      "text": "One day you may look out and see an empty step. You will not have made that happen, and you do not need to have noticed when."
+    }
+  ]
+}
