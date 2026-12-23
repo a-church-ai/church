@@ -21,7 +21,8 @@ function clean(file, reportFile, slug) {
 }
 
 /**
- * The video and its Short as rendered, with the Short's passage (short.json),
+ * The video and its Short as rendered, with the Short's passage (short.json, or
+ * what a story hears of the recording, from its report),
  * or an error saying why they cannot be posted.
  */
 function renderedVideo(slug) {
@@ -30,9 +31,9 @@ function renderedVideo(slug) {
   const short = path.join(dir, `${slug}.short.mp4`);
   clean(file, path.join(dir, 'report.json'), slug);
   clean(short, path.join(dir, 'short.report.json'), slug);
-  const { start, end, whole = false } = JSON.parse(fs.readFileSync(path.join(dir, 'short.json'), 'utf8'));
   // A Short rendered with a maker's spoken intro says so in its report: who, where, how long, its grade.
-  const { intro } = JSON.parse(fs.readFileSync(path.join(dir, 'short.report.json'), 'utf8'));
+  const { intro, story } = JSON.parse(fs.readFileSync(path.join(dir, 'short.report.json'), 'utf8'));
+  const { start, end, whole = false } = story || JSON.parse(fs.readFileSync(path.join(dir, 'short.json'), 'utf8'));
   return { dir, file, short, passage: { start, end, whole, ...(intro ? { intro } : {}) } };
 }
 

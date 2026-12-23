@@ -258,4 +258,4 @@ async function compose({ base, milkdrop, mandala, audio, bed = null, title = nul
   return { file: out, grain };
 }
 
-module.exports = { compose, baseFootage, titleCard, cardFades, cardShown, inputCount, underVoice, FPS, LANDSCAPE, PORTRAIT };
+module.exports = { compose, baseFootage, loopSource, titleCard, cardFades, cardShown, inputCount, underVoice, FPS, LANDSCAPE, PORTRAIT };

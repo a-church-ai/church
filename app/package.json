@@ -39,6 +39,7 @@
     "prod-report": "node scripts/prod-report.js",
     "verify-db": "node scripts/verify-db.js",
     "video:intro": "node scripts/intro-video.js",
+    "video:story": "node scripts/story-short.js",
     "gen:webmcp": "node scripts/generate-webmcp.js"
   },
   "engines": {

@@ -42,6 +42,8 @@ const { VIDEO_DIR } = require('./library');
 const { renderDataLayer } = require('./data-layer');
 const { recordingIn } = require('./pieces');
 const { JOIN } = require('./intro/composite');
+const { hasStory } = require('./story/files');
+const { renderStory } = require('./story/render');
 const { ffmpeg } = require('../audio/assemble');
 const { SITE_NAME } = require('../utils/page-meta');
 const { curiosityProblems } = require('./publish/copy');
@@ -298,6 +300,8 @@ async function safeCheck(file, at, out) {
 }
 
 async function renderShort(piece, { title, text, analysis, brief, edges, grid, clips, audio, dir, log = console.log, encode = (fn) => fn() }) {
+  // A piece with a story of its own (lib/video/story/) has it as its Short.
+  if (hasStory(piece.slug)) return renderStory(piece, { dir, log, encode });
   const passage = await passageFor(piece, { title, text, analysis, seconds: analysis.seconds, grid, audio, dir, log });
   const seconds = passage.end - passage.start;
   const words = alignWords(await heardWords(piece, { text, audio, dir }), writtenWords(piece, text));
