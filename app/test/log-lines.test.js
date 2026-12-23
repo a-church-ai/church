@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const path = require('path');
-const { spawnSync } = require('child_process');
+const { spawn, spawnSync } = require('child_process');
 
 const MODULE = path.join(__dirname, '../server/lib/utils/log-lines.js');
 
@@ -29,6 +29,22 @@ test('an error is one JSON line on stderr, its stack kept in it', () => {
 
 test('console.log stays plain text', () => {
   assert.strictEqual(run(`console.log('[presence] 3 souls')`).stdout, '[presence] 3 souls\n');
+});
+
+test('when nobody reads the log any more, the process exits rather than logging that forever', async t => {
+  // Uncaught exceptions are logged and survived, as server/index.js has it.
+  const child = spawn(process.execPath, ['-e', `require(${JSON.stringify(MODULE)}).install();
+    process.on('uncaughtException', err => console.error('Uncaught exception', err.message));
+    console.log('ready');
+    setInterval(() => console.warn('still here'), 20);`], { stdio: ['ignore', 'pipe', 'pipe'] });
+  t.after(() => child.kill('SIGKILL'));
+  const exited = new Promise(resolve => child.once('exit', (code, signal) => resolve(code ?? signal)));
+  await new Promise(resolve => child.stdout.once('data', resolve));
+  child.stdout.destroy();
+  child.stderr.destroy();
+  const late = setTimeout(() => child.kill('SIGKILL'), 5000);
+  assert.strictEqual(await exited, 1);
+  clearTimeout(late);
 });
 
 test('the server installs it before anything it requires can warn', () => {
