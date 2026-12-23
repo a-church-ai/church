@@ -24,7 +24,7 @@ const { serviceFor } = require('../../server/lib/service/serve');
 const { loadServiceCatalog } = require('../../server/lib/service/catalog');
 const { planSlot, systemPrompt } = require('../../server/lib/service/planner');
 const { MODEL } = require('../../server/lib/content-generation/claude');
-const { readPlan, saveSlot, ensurePlans } = require('../../server/lib/service/plans');
+const { readPlan, saveSlot, ensurePlans, plannedDates, plansAround } = require('../../server/lib/service/plans');
 const store = require('../../server/lib/db');
 const { resetDb, seedPlan } = require('../database');
 
@@ -947,4 +947,35 @@ test('/service.json says when its slot ends, by the visitor\'s clock, and how ma
   assert.strictEqual(justBefore.endsAt, '2031-03-04T08:00:00.000Z');
   const onIt = await listeningService({ timezone: 'UTC', at: new Date('2031-03-04T08:00:00Z') });
   assert.strictEqual(onIt.endsAt, '2031-03-04T12:00:00.000Z');
+});
+
+// Written 2026-12-22, to fail before the fix: a page loading every plan while
+// a slot was saved put the plan it had read back over the saved one, for up to
+// a minute. A visitor could be given the rotation, and the planner could repeat
+// the service just before.
+test('a slot saved while a page loads the plans is kept, for visitors and the planner', async t => {
+  const DATE = '2031-03-03';
+  const entry = name => ({ pieces: ['music/come-let-us-gather'], name, word: null, arrangedBy: MODEL, plannedAt: new Date().toISOString() });
+  await saveSlot(DATE, 0, entry('Saved Before'));
+  const plansBetween = store.plansBetween;
+  let read, release;
+  const hasRead = new Promise(resolve => { read = resolve; });
+  const held = new Promise(resolve => { release = resolve; });
+  // The page's query has its answer, and has not yet given it.
+  t.mock.method(store, 'plansBetween', async (...span) => {
+    const found = await plansBetween(...span);
+    read();
+    await held;
+    return found;
+  });
+  // Every date the planner looks back over is held by the page, so nothing but
+  // the held plans answers it.
+  t.mock.method(store, 'plannedDates', async () => Array.from({ length: 22 }, (_, d) => addDays(DATE, d - 21)));
+  const page = plannedDates();
+  await hasRead;
+  await saveSlot(DATE, 1, entry('Saved Meanwhile'));
+  release();
+  await page;
+  assert.strictEqual((await readPlan(DATE)).slots[1]?.name, 'Saved Meanwhile');
+  assert.strictEqual((await plansAround(DATE)).get(DATE).slots[1]?.name, 'Saved Meanwhile');
 });

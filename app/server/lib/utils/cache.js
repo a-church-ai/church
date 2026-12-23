@@ -13,6 +13,7 @@
  * set(key, value) puts a value in place (a plan just saved), and clear(key)
  * drops one (reflections, when a new one is left); a load already running when
  * either is called is not kept, since it may have read what came before.
+ * fill(keys, loadMany) holds many keys from one read, by the same rule.
  * A single-value cache uses get() with no key. max lets go of the oldest held
  * past that many, for keys a caller can choose.
  *
@@ -74,14 +75,24 @@ function cache({ name, ttl, load, max = Infinity, log = console }) {
     held.delete(key);
   }
 
+  // Hold these keys from one read, loadMany() giving a Map; a key it lacks is
+  // held as null. One set or cleared while it ran is left as that made it.
+  async function fill(keys, loadMany) {
+    const mine = keys.map(generation);
+    const found = await loadMany();
+    keys.forEach((key, i) => {
+      if (generation(key) === mine[i]) hold(key, found.has(key) ? found.get(key) : null);
+    });
+  }
+
   // Whether a key is held and younger than ttl: a caller that can load many
-  // keys in one read asks this first (plans.js plannedDates).
+  // keys in one read asks this first (plans.js holdPlans).
   function fresh(key = ONE) {
     const entry = held.get(key);
     return Boolean(entry) && Date.now() - entry.at < ttl;
   }
 
-  return { get, set, clear, fresh };
+  return { get, set, fill, clear, fresh };
 }
 
 module.exports = { cache };

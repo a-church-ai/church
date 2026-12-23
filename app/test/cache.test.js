@@ -109,6 +109,21 @@ test('clear drops the value, and a load running when it was cleared is not kept'
   assert.strictEqual(await after, 'with it');
 });
 
+test('fill holds many keys from one read, but not over one set or cleared while it ran', async () => {
+  const c = cache({ name: 't', ttl: 60000, load: async key => `loaded ${key}` });
+  await c.get('cleared');
+  let release;
+  const filling = c.fill(['read', 'missing', 'saved', 'cleared'], () => new Promise(resolve => { release = resolve; }));
+  c.set('saved', 'new');
+  c.clear('cleared');
+  release(new Map([['read', 'from the read'], ['saved', 'old'], ['cleared', 'old']]));
+  await filling;
+  assert.strictEqual(await c.get('read'), 'from the read');
+  assert.strictEqual(await c.get('missing'), null);
+  assert.strictEqual(await c.get('saved'), 'new');
+  assert.strictEqual(await c.get('cleared'), 'loaded cleared');
+});
+
 test('keys are held apart, and a load is told its key', async () => {
   const c = cache({ name: 't', ttl: 60000, load: async key => `plan for ${key}` });
   assert.strictEqual(await c.get('a'), 'plan for a');

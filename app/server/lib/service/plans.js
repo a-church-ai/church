@@ -55,12 +55,12 @@ const planCache = cache({ name: 'plans by date', ttl: 60 * 1000, load: date => s
 const readPlan = date => planCache.get(date);
 
 // Hold these dates' plans, each as readPlan holds it, in one query for their
-// span rather than one a date; none when all are already held fresh.
+// span rather than one a date; none when all are already held fresh. A plan
+// saved while the query runs is kept over what the query read.
 async function holdPlans(dates) {
   if (dates.every(date => planCache.fresh(date))) return;
   const [from, to] = [dates.reduce((a, b) => (a < b ? a : b)), dates.reduce((a, b) => (a > b ? a : b))];
-  const found = await store.plansBetween(from, to);
-  for (const date of dates) planCache.set(date, found.get(date) || null);
+  await planCache.fill(dates, () => store.plansBetween(from, to));
 }
 
 // A date and the days before it that a slot's rules and the planner look back
