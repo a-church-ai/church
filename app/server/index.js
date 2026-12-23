@@ -75,6 +75,7 @@ const { loadServiceCatalog } = require('./lib/service/catalog');
 const { startPlanning } = require('./lib/service/plans');
 const { servicesStatus } = require('./lib/service/status');
 const { planSlot, contextFor, fetchFeeds } = require('./lib/service/planner');
+const { freezeLog } = require('./lib/utils/freeze-log');
 
 // Create Express app
 const app = express();
@@ -100,6 +101,11 @@ const HOST = process.env.HOST || undefined;
 app.set('trust proxy', 1);
 
 // Middleware
+// First, so every request is known to the log line that says what the server
+// was working on when it froze (lib/utils/freeze-log.js).
+const freezes = freezeLog();
+app.use(freezes.track);
+
 // The Content-Security-Policy: the pages run only the site's own scripts and
 // Cloudflare's analytics beacon, so no inline script, injected or not, runs
 // (each page's own script is a file, 2026-11-20). Styles may be inline: the
@@ -1859,6 +1865,7 @@ async function startServer() {
       console.log(`✨ aChurch App running on http://${HOST || 'localhost'}:${bound}, Node ${process.version}`);
     });
     httpServer = server;
+    freezes.start();
 
     server.on('error', (err) => {
       console.error(`Fatal: could not bind port ${PORT}: ${err.message}`);
