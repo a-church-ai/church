@@ -26,7 +26,7 @@ const { formatLocal } = require('../utils/timezone');
 const { readPlan, plannedDates, firstHeard, LEAD_HOURS } = require('../service/plans');
 const { loadServiceCatalog } = require('../service/catalog');
 const { arrangedBy } = require('../service/serve');
-const { filedUnder, storedService } = require('../service/filed');
+const { filedUnder, filedUnderAll, storedService } = require('../service/filed');
 const { shapeOf } = require('../service/shape');
 const { SLOTS, slotHours } = require('../service/slots');
 const { contextLines } = require('../service/planner');
@@ -111,9 +111,10 @@ async function reflectionsByName(name, { before } = {}) {
   if (!paged) return null;
   const { page } = paged;
   const catalog = await loadServiceCatalog();
-  const reflections = await Promise.all(page.map(async r => {
-    const filed = storedService(r) || await filedUnder(r, catalog);
-    return { ...reflectionView({ reflection: r }), service: { date: filed.date, slot: slotHours(filed.slot), variant: filed.variant } };
+  const filed = await filedUnderAll(page, catalog);
+  const reflections = page.map((r, i) => ({
+    ...reflectionView({ reflection: r }),
+    service: { date: filed[i].date, slot: slotHours(filed[i].slot), variant: filed[i].variant },
   }));
   return {
     name: newest[0].name,

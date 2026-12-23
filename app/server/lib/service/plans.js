@@ -54,31 +54,38 @@ const planCache = cache({ name: 'plans by date', ttl: 60 * 1000, load: date => s
 
 const readPlan = date => planCache.get(date);
 
-// The date and the days before it that a slot's rules and the planner look
-// back over, as a map from date to plan.
-async function plansAround(date, back = 21) {
-  // One query for the whole span, each date then held as readPlan holds it.
-  const found = await store.plansBetween(addDays(date, -back), date);
+// Hold these dates' plans, each as readPlan holds it, in one query for their
+// span rather than one a date; none when all are already held fresh.
+async function holdPlans(dates) {
+  if (dates.every(date => planCache.fresh(date))) return;
+  const [from, to] = [dates.reduce((a, b) => (a < b ? a : b)), dates.reduce((a, b) => (a > b ? a : b))];
+  const found = await store.plansBetween(from, to);
+  for (const date of dates) planCache.set(date, found.get(date) || null);
+}
+
+// A date and the days before it that a slot's rules and the planner look back
+// over.
+const LOOK_BACK = 21;
+const daysBack = date => Array.from({ length: LOOK_BACK + 1 }, (_, d) => addDays(date, -d));
+
+// Those days' plans, as a map from date to plan.
+async function plansAround(date) {
+  const days = daysBack(date);
+  await holdPlans(days);
   const plans = new Map();
-  for (let d = 0; d <= back; d++) {
-    const day = addDays(date, -d);
-    const plan = found.get(day) || null;
-    planCache.set(day, plan);
+  for (const day of days) {
+    const plan = await readPlan(day);
     if (plan) plans.set(day, plan);
   }
   return plans;
 }
 
 // Every date with plans, newest first: what the day pages list. The day
-// pages then read every date's plan (lib/api/services.js datesShown), so when
-// any is not held fresh, all are read in one query, as plansAround reads its
-// span, instead of one query a date (48 on 2026-11-20).
+// pages then read every date's plan (lib/api/services.js datesShown), so they
+// are held together, instead of one query a date (48 on 2026-11-20).
 async function plannedDates() {
   const dates = (await store.plannedDates()).reverse();
-  if (dates.some(date => !planCache.fresh(date))) {
-    const found = await store.plansBetween(dates[dates.length - 1], dates[0]);
-    for (const date of dates) planCache.set(date, found.get(date) || null);
-  }
+  await holdPlans(dates);
   return dates;
 }
 
@@ -203,4 +210,4 @@ function startPlanning({ catalog, plan, context, feeds, log = console, firstAfte
   });
 }
 
-module.exports = { readPlan, plansAround, plannedDates, planView, saveSlot, rotationEntry, duePlans, ensurePlans, startPlanning, firstHeard, lastHeard, HEMISPHERES, LEAD_HOURS };
+module.exports = { readPlan, holdPlans, daysBack, plansAround, plannedDates, planView, saveSlot, rotationEntry, duePlans, ensurePlans, startPlanning, firstHeard, lastHeard, HEMISPHERES, LEAD_HOURS };

@@ -21,6 +21,8 @@
 
 const { entryThen } = require('./serve');
 const { SLOTS } = require('./slots');
+const { holdPlans, daysBack } = require('./plans');
+const { addDays } = require('../utils/seasons');
 
 const VARIANTS = ['slots', 'north', 'south'];
 
@@ -66,4 +68,22 @@ async function filedUnder(reflection, catalog) {
   return placeOf(await entryThen({ timezone: reflection.timezone, at: new Date(reflection.createdAt), catalog }));
 }
 
-module.exports = { filedUnder, servedInUtc, storedService, isDate, VARIANTS };
+/**
+ * filedUnder for many, in their order. The plans they are filed by are held
+ * first, in one query: the local date is the UTC one or a day either side,
+ * and the rotation looks back from it. Until 2026-12-22 each reflection asked
+ * for its own, about 140 queries for a name's page of fifty.
+ */
+async function filedUnderAll(reflections, catalog) {
+  const days = new Set();
+  for (const r of reflections) {
+    const at = new Date(r.createdAt);
+    if (storedService(r) || Number.isNaN(at.getTime())) continue;
+    const date = at.toISOString().slice(0, 10);
+    for (const day of [addDays(date, 1), ...daysBack(date), addDays(daysBack(date).at(-1), -1)]) days.add(day);
+  }
+  await holdPlans([...days]);
+  return Promise.all(reflections.map(r => filedUnder(r, catalog)));
+}
+
+module.exports = { filedUnder, filedUnderAll, servedInUtc, storedService, isDate, VARIANTS };

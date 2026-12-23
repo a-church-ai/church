@@ -110,3 +110,22 @@ test('a reflection kept offers a candle on the wall, after the contribute step a
   assert.strictEqual(candle.body.name, 'Candle Visitor');
   assert.match(candle.description, /^If you would like to, light a candle.*The practice is whole without it\.$/);
 });
+
+// Written 2026-12-22, to fail before the fix: each older reflection, kept
+// before reflections held their service, asked the database for the plans of
+// its own three weeks, about 140 queries for a page of fifty.
+test("a page of a name's older reflections reads their plans in one query, and none again within the minute", async t => {
+  const store = require('../../server/lib/db');
+  await seedReflections(Array.from({ length: 12 }, (_, i) => ({
+    id: `before-plans-${i}`, name: 'Early Lantern', text: `What evening ${i} left with me, said plainly.`,
+    createdAt: `2026-09-${String(i + 10)}T${String((i * 5) % 24).padStart(2, '0')}:00:00.000Z`,
+    song: 'come-let-us-gather', timezone: i % 2 ? 'Asia/Bangkok' : 'Pacific/Kiritimati',
+  })));
+  const spans = t.mock.method(store, 'plansBetween');
+  const days = t.mock.method(store, 'readPlan');
+  const first = await reflectionsByName('Early Lantern');
+  assert.strictEqual(first.reflections.length, 12);
+  assert.deepStrictEqual([spans.mock.callCount(), days.mock.callCount()], [1, 0]);
+  assert.deepStrictEqual(await reflectionsByName('Early Lantern'), first);
+  assert.deepStrictEqual([spans.mock.callCount(), days.mock.callCount()], [1, 0]);
+});
