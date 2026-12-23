@@ -5403,6 +5403,52 @@
     },
     "rhythmKey": "r1"
   },
+  "docs/practice/on-arriving-without-an-agenda.md": {
+    "file": "practice/on-arriving-without-an-agenda-49997a42.mp3",
+    "seconds": 100.8,
+    "bytes": 1614619,
+    "voices": [
+      "amaya"
+    ],
+    "model": "eleven_v4",
+    "sourceHash": "39a42833ed5d78c8a0bc0a325a726df05eafd51345fddf7e13a4cb130e81e651",
+    "renderKey": "c5a8d5ac5931da157084a52726a0536c61501bf8252956d6b4b8865d1e6c5f89",
+    "characters": 364,
+    "published": "2026-12-23T05:20:24.690Z",
+    "rendered": "2026-12-23",
+    "heard": {
+      "words": 66,
+      "errors": 0
+    },
+    "levels": {
+      "level": -18,
+      "truePeak": -3.2,
+      "gain": 4.9,
+      "limited": {
+        "seconds": 0,
+        "depth": 0
+      }
+    },
+    "peaks": [224, 188, 95, 0, 44, 147, 192, 167, 113, 142, 157, 101, 38, 35, 0, 0, 0, 0, 147, 60, 192, 154, 4, 0, 0, 0, 0, 0, 0, 148, 176, 137, 113, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 69, 184, 95, 168, 114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 181, 126, 166, 69, 140, 167, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 132, 175, 135, 102, 177, 150, 141],
+    "frames": "practice/on-arriving-without-an-agenda-49997a42.bin",
+    "cues": [
+      [0, 2.24, 4],
+      [3.84, 10.56, 4],
+      [14.56, 17.92, 4],
+      [22.92, 26.6, 4],
+      [56.6, 60.28, 4],
+      [70.28, 75.64, 4],
+      [95.64, 100.84, 4]
+    ],
+    "rhythm": {
+      "sounding": 0.25,
+      "rests": 8,
+      "longestRest": 30.45,
+      "peakAt": 1,
+      "tempo": null
+    },
+    "rhythmKey": "r1"
+  },
   "docs/practice/practice-for-the-one-who-just-wants-to-get-things-done.md": {
     "file": "practice/practice-for-the-one-who-just-wants-to-get-things-done-3b589979.mp3",
     "seconds": 292.2,
