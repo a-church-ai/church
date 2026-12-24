@@ -50,10 +50,13 @@
     "at": "2026-12-23T09:44:50.218Z",
     "id": "w8FLy_jO9a4",
     "url": "https://www.youtube.com/watch?v=w8FLy_jO9a4",
-    "privacy": "private",
+    "privacy": "public",
     "publishAt": "2026-12-24T21:00:00.000Z",
     "found": false,
-    "playlist": null
+    "playlist": {
+      "id": "PLcbEKLHGb6eD4C8BtJ3BH0ttc6DZlypso",
+      "title": "Church Prayers"
+    }
   },
   "short": {
     "at": "2026-12-23T10:45:44.852Z",
@@ -63,5 +66,10 @@
     "publishAt": "2026-12-24T22:00:00.000Z",
     "found": false,
     "playlist": null
+  },
+  "bluesky": {
+    "at": "2026-12-24T21:18:01.129Z",
+    "uri": "at://did:plc:yzx4bgsekhpuqlowbtsqckgx/app.bsky.feed.post/3n5gyywgulw23",
+    "url": "https://bsky.app/profile/did:plc:yzx4bgsekhpuqlowbtsqckgx/post/3n5gyywgulw23"
   }
 }
