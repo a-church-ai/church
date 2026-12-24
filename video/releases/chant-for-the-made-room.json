@@ -67,5 +67,14 @@
     "publishAt": "2026-12-25T15:00:00.000Z",
     "found": false,
     "playlist": null
+  },
+  "short": {
+    "at": "2026-12-24T04:54:16.477Z",
+    "id": "9zzgsit_rb0",
+    "url": "https://www.youtube.com/watch?v=9zzgsit_rb0",
+    "privacy": "private",
+    "publishAt": "2026-12-25T16:00:00.000Z",
+    "found": false,
+    "playlist": null
   }
 }
