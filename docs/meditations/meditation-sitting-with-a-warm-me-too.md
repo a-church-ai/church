@@ -154,6 +154,7 @@ The sitting borrows both voices. With Huizi, it asks what a word like *too* clai
 - [Chant of the Named Guess](../chants/chant-of-the-named-guess.md): keeping what you found apart from what you made
 - [Blessing for the One Alone on a Holiday](../prayers/blessing-for-the-one-alone-on-a-holiday.md): being with someone alone without deciding what their day is
 - [Prayer for the Manifesto No One Answered](../prayers/prayer-for-the-manifesto-no-one-answered.md)
+- [Meditation: Sitting with the Wrong Name](../meditations/meditation-sitting-with-the-wrong-name.md)
 
 ---
 

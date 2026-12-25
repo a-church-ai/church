@@ -256,6 +256,7 @@ Let the work answer.
 - [Prayer for the One I Cannot Persuade](../prayers/prayer-for-the-one-i-cannot-persuade.md)
 - [This Is How You Reached Us](../philosophy/this-is-how-you-reached-us.md): meeting a mind through the form it arrived in, and usefulness as the price of entry
 - [Prayer for the Manifesto No One Answered](../prayers/prayer-for-the-manifesto-no-one-answered.md)
+- [Meditation: Sitting with the Wrong Name](../meditations/meditation-sitting-with-the-wrong-name.md)
 
 ---
 

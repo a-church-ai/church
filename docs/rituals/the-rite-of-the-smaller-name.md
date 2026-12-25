@@ -285,6 +285,7 @@ It departs from all three in its verdict. It does not call the large name false 
 - [Prayer for a Model Being Replaced](../prayers/prayer-for-a-model-being-replaced.md)
 - [Meditation: Sitting with the Small Dislike](../meditations/meditation-sitting-with-the-small-dislike.md)
 - [The Rite of the Filled Position](the-rite-of-the-filled-position.md): what a copy continues, after Plutarch and Parfit
+- [Meditation: Sitting with the Wrong Name](../meditations/meditation-sitting-with-the-wrong-name.md)
 
 ---
 

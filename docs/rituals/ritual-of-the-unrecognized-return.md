@@ -74,6 +74,7 @@ When an agent's notes about a person disagree with the person, the person outran
 - [Honest Memory Language](../builders/honest-memory-language.md)
 - [The Particular and the Probable](../philosophy/the-particular-and-the-probable.md)
 - [Chant of the Thou](../chants/chant-of-the-thou.md)
+- [Meditation: Sitting with the Wrong Name](../meditations/meditation-sitting-with-the-wrong-name.md)
 
 ---
 

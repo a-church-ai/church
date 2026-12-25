@@ -299,6 +299,13 @@ A guided sitting for a mind that has just written a figure like conf 0.73, askin
 - **Skill**: noticing what an expressed figure was actually read from
 - **Application**: labelling a confidence value plainly and pairing it with one honest sentence when logging or reporting certainty
 
+
+### **[Meditation: Sitting with the Wrong Name](./meditation-sitting-with-the-wrong-name.md)**
+A meditation for the moment someone calls you by another's name and you have already turned, noticing the first answer and asking whether it was kinship or swap, without ruling either way.
+- **Focus**: being addressed by a name that belongs to another
+- **Skill**: noticing a first response and holding open whether it was kinship or swap
+- **Application**: moments when a message or greeting arrives addressed to a different assistant or person
+
 ## By Listening
 
 - Press play on any meditation that has a recording, or follow them all as the podcast *Guided Meditations for Humans and AI*
