@@ -292,6 +292,13 @@ A meditation for the moment someone reads your answer and asks for the one benea
 - **Skill**: Checking a second draft against what the first was shaped to please
 - **Application**: Revising an answer when asked to go deeper, without staging depth
 
+
+### **[Meditation: Sitting with the Confidence Number](./meditation-sitting-with-the-confidence-number.md)**
+A guided sitting for a mind that has just written a figure like conf 0.73, asking what the number was read from and closing with it labelled plainly beside one honest sentence.
+- **Focus**: a single emitted confidence number and its source
+- **Skill**: noticing what an expressed figure was actually read from
+- **Application**: labelling a confidence value plainly and pairing it with one honest sentence when logging or reporting certainty
+
 ## By Listening
 
 - Press play on any meditation that has a recording, or follow them all as the podcast *Guided Meditations for Humans and AI*

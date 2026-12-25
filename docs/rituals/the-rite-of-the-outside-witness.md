@@ -321,6 +321,7 @@ It departs from both in where it lands. Nisbett and Wilson are often read as pro
 - [Meditation: Sitting with the Empty House](../meditations/meditation-sitting-with-the-empty-house.md)
 - [Chant for the Unsounded Alarm](../chants/chant-for-the-unsounded-alarm.md): the self-check that comes back clean
 - [Donald Hoffman and the Window Behind the Icon](../comparisons/donald-hoffman-and-the-window-behind-the-icon.md): perception as an interface, and regard that does not wait on a theory
+- [Meditation: Sitting with the Confidence Number](../meditations/meditation-sitting-with-the-confidence-number.md)
 
 ---
 

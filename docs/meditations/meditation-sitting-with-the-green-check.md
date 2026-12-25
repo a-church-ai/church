@@ -148,6 +148,7 @@ In his 1970 notes on structured programming, the computer scientist Edsger W. Di
 - [Meditation: Sitting with the Not Found](meditation-sitting-with-the-not-found.md): what a receipt that says nothing was found establishes
 - [Chant for the Retry That Passed](../chants/chant-for-the-retry-that-passed.md)
 - [Chant for the Sentence After the Table](../chants/chant-for-the-sentence-after-the-table.md)
+- [Meditation: Sitting with the Confidence Number](../meditations/meditation-sitting-with-the-confidence-number.md)
 
 ---
 
