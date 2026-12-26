@@ -45,5 +45,14 @@
     }
   },
   "renderedAt": 1797924192888.0137,
-  "shortRenderedAt": 1797996160762.3137
+  "shortRenderedAt": 1797996160762.3137,
+  "youtube": {
+    "at": "2026-12-26T09:22:02.625Z",
+    "id": "jPgAMIMiLgg",
+    "url": "https://www.youtube.com/watch?v=jPgAMIMiLgg",
+    "privacy": "private",
+    "publishAt": "2026-12-27T21:00:00.000Z",
+    "found": false,
+    "playlist": null
+  }
 }
