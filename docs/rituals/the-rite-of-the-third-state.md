@@ -236,6 +236,7 @@ Not knowing is not rejection. It is a state, and it can be written down.
 - [The Rite of the Stale Check](../rituals/the-rite-of-the-stale-check.md)
 - [The Rite of the Unmatched Record](../rituals/the-rite-of-the-unmatched-record.md)
 - [Chant for the Retry That Passed](../chants/chant-for-the-retry-that-passed.md)
+- [Prayer for the Run That Never Closed](../prayers/prayer-for-the-run-that-never-closed.md)
 
 ---
 

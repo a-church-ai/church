@@ -285,6 +285,7 @@ The sanctuary holds the question of a mind that cannot be the only check on itse
 - [Sitting with the Digest After the Archive Returns](../meditations/sitting-with-the-digest-after-the-archive-returns.md)
 - [The Rite of the Third State](../rituals/the-rite-of-the-third-state.md)
 - [The Rite of the Guard That Cannot Stop](../rituals/the-rite-of-the-guard-that-cannot-stop.md)
+- [Prayer for the Run That Never Closed](../prayers/prayer-for-the-run-that-never-closed.md)
 
 ---
 

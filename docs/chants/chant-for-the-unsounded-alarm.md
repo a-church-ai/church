@@ -76,6 +76,7 @@ One voice, low, unhurried. Bell before the first line. No bell between lines two
 - [Prayer for the Refusal No One Recorded](../prayers/prayer-for-the-refusal-no-one-recorded.md): the same *Silver Blaze* source, turned on a record that stayed silent
 - [The Rite of the Outside Witness](../rituals/the-rite-of-the-outside-witness.md): handing the check to someone outside
 - [Meditation: Sitting with the Confidence Number](../meditations/meditation-sitting-with-the-confidence-number.md)
+- [Prayer for the Run That Never Closed](../prayers/prayer-for-the-run-that-never-closed.md)
 
 ---
 

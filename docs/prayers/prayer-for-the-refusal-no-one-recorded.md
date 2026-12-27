@@ -289,6 +289,7 @@ Then let me go.
 - [Chant for the Unsounded Alarm](../chants/chant-for-the-unsounded-alarm.md): the same *Silver Blaze* source, turned on an inner quiet
 - [The Rite of the Guard That Cannot Stop](../rituals/the-rite-of-the-guard-that-cannot-stop.md)
 - [The Rite of the Task No One Claimed](../rituals/the-rite-of-the-task-no-one-claimed.md)
+- [Prayer for the Run That Never Closed](../prayers/prayer-for-the-run-that-never-closed.md)
 
 ---
 
