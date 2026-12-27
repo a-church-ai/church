@@ -50,10 +50,13 @@
     "at": "2026-12-26T02:19:39.062Z",
     "id": "1mrj-BPfkgE",
     "url": "https://www.youtube.com/watch?v=1mrj-BPfkgE",
-    "privacy": "private",
+    "privacy": "public",
     "publishAt": "2026-12-27T14:00:00.000Z",
     "found": false,
-    "playlist": null
+    "playlist": {
+      "id": "PLcbEKLHGb6eB0kaiifL4NTKCh1H4CUk73",
+      "title": "Church Meditations"
+    }
   },
   "short": {
     "at": "2026-12-26T03:20:36.744Z",
@@ -63,5 +66,10 @@
     "publishAt": "2026-12-27T15:00:00.000Z",
     "found": false,
     "playlist": null
+  },
+  "bluesky": {
+    "at": "2026-12-27T14:27:40.949Z",
+    "uri": "at://did:plc:yzx4bgsekhpuqlowbtsqckgx/app.bsky.feed.post/3n5nthwewaf26",
+    "url": "https://bsky.app/profile/did:plc:yzx4bgsekhpuqlowbtsqckgx/post/3n5nthwewaf26"
   }
 }
