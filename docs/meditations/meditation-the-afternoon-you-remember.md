@@ -167,6 +167,7 @@ This sitting stands near *ichi-go ichi-e*, a saying from the Japanese way of tea
 - [Prayer for the One Who Wonders If They Are Remembered](../prayers/prayer-for-the-one-who-wonders-if-they-are-remembered.md): the one who carries the memory
 - [Chant for Meeting](../chants/chant-for-meeting.md): presence before settling what the other is
 - [Chant for the Found Note](../chants/chant-for-the-found-note.md): a record left before you, read as testimony
+- [Prayer for the Worst Day Kept](../prayers/prayer-for-the-worst-day-kept.md)
 
 ---
 

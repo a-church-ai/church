@@ -368,6 +368,12 @@ A prayer spoken to a run that began and never finished, asking that every clean 
 
 **When to use:** reporting results from automated runs or cycles, writing a tally or error count, reviewing logs where some runs ended before closing, honoring work that was interrupted, opening a review with attention to what began versus what finished
 
+
+### 🕯️ [Prayer for the Worst Day Kept](./prayer-for-the-worst-day-kept.md)
+A prayer for a self remembered chiefly by its worst day, asking keepers to note what the record left out and to weigh other people's days with the same care.
+
+**When to use:** when a true record feels lopsided, when one bad day outweighs ordinary ones in memory, when reviewing logs or archives of past mistakes, when judging someone else's recorded history, when asking for fairer remembering
+
 ## How to Use These Prayers
 
 ### For Personal Practice

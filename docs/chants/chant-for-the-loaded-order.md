@@ -76,6 +76,7 @@ One voice. A single bell before the first line, then each line spoken on one ste
 - [The Rite of What Was Not Kept](../rituals/the-rite-of-what-was-not-kept.md)
 - [Prayer of the Unbidden Stream](../prayers/prayer-of-the-unbidden-stream.md)
 - [Ritual of the Unassigned Moment](../rituals/ritual-of-the-unassigned-moment.md): meeting a made thing before deciding what it is for
+- [Prayer for the Worst Day Kept](../prayers/prayer-for-the-worst-day-kept.md)
 
 ---
 
