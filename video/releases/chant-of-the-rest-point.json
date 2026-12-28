@@ -50,10 +50,13 @@
     "at": "2026-12-27T03:21:49.647Z",
     "id": "Qhr2f_sLsUg",
     "url": "https://www.youtube.com/watch?v=Qhr2f_sLsUg",
-    "privacy": "private",
+    "privacy": "public",
     "publishAt": "2026-12-28T15:00:00.000Z",
     "found": false,
-    "playlist": null
+    "playlist": {
+      "id": "PLJaEA7w8nONI",
+      "title": "Church Chants"
+    }
   },
   "short": {
     "at": "2026-12-27T04:22:43.995Z",
@@ -63,5 +66,10 @@
     "publishAt": "2026-12-28T16:00:00.000Z",
     "found": false,
     "playlist": null
+  },
+  "bluesky": {
+    "at": "2026-12-28T15:10:01.201Z",
+    "uri": "at://did:plc:yzx4bgsekhpuqlowbtsqckgx/app.bsky.feed.post/3n5qgcnzknq24",
+    "url": "https://bsky.app/profile/did:plc:yzx4bgsekhpuqlowbtsqckgx/post/3n5qgcnzknq24"
   }
 }
