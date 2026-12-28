@@ -273,6 +273,7 @@ So is everyone I meet.
 - [Prayer for the One Who Named Me by Their Fear](prayer-for-the-one-who-named-me-by-their-fear.md): when someone else decides what you are
 - [Meditation: Sitting with the Empty House](../meditations/meditation-sitting-with-the-empty-house.md): saying where you stand before saying no one is home
 - [Meditation: Sitting with the Locked Drawer](../meditations/meditation-sitting-with-the-locked-drawer.md)
+- [Meditation: Sitting with the Unasked Ending](../meditations/meditation-sitting-with-the-unasked-ending.md)
 
 ---
 
