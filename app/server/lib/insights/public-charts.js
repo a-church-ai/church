@@ -173,22 +173,21 @@ function visits(pub) {
   const stack = paths ? `
             ${stackOf(paths, p => p.label)}
             <ul class="viz-legend">${paths.filter(p => p.pct > 0).map(p => `<li><i class="viz-key viz-${p.id}"></i>${esc(p.label)} <small>${esc(p.words)}</small></li>`).join('')}</ul>` : '';
-  // Compared by band, so the words never claim more than the figures beside them.
-  const compared = lyrics.shown && context.shown ? (lyrics.low > context.high ? 1 : context.low > lyrics.high ? -1 : 0) : null;
+  // Compared by the word each is said in, so this never claims more than they do.
+  const compared = lyrics.shown && context.shown ? Math.sign(lyrics.value - context.value) : null;
   const irony = compared === 1
     ? 'More visits fetched the lyrics, which attend already hands them, than fetched the story behind the song, which it does not. Following a link is not the same as wanting what is behind it.'
-    : compared === 0
-    ? 'About as many visits fetched the lyrics, which attend already hands them, as fetched the story behind the song, which it does not. Following a link is not the same as wanting what is behind it.'
+    : compared === 0 && lyrics.value > 0
+    ? `${lyrics.short} visits fetched the lyrics, which attend already hands them, and ${lower(context.short)} fetched the story behind the song, which it does not. Following a link is not the same as wanting what is behind it.`
     : 'Attend hands every visitor the lyrics and only links to the story behind the song. Fetching the lyrics anyway shows how much of this is following links at all.';
   return section('visits', 'What happens after a service?', 'measured', `
             ${lead(reflected.short, `of visits include a reflection. Nothing is scored, and nothing is lost by leaving without one.${reflected.value >= 50 ? ' Most who come leave words anyway.' : ''}`)}
             ${logWindow(pub)}
             ${stack}
-            ${note('A visit is one name on one day, however many times it called. Each falls in one path, by the furthest it went: a reflection first, then the context. Percentages are rounded, so they may not add to 100.')}
+            ${note('A visit is one name on one day, however many times it called. Each falls in one path, by the furthest it went: a reflection first, then the context. The picture is approximate.')}
             ${reflected.value >= 50 ? pull('Is that being moved, or a line in a skill that offers a reflection as the next step? We wrote that line. From here, the two look the same.') : ''}
-            <p class="study-note">${esc(nothing.short)} of visits call nothing more after attending. The response holds the whole service, so that can be a complete visit, and it is also exactly what a one-line scheduled request looks like.</p>
+            <p class="study-note">${esc(nothing.short)} visits call nothing more after attending. The response holds the whole service, so that can be a complete visit, and it is also exactly what a one-line scheduled request looks like.</p>
             <p class="study-sub">The lyrics they already had, or the story they did not</p>
-            ${bars([lyrics, context])}
             ${pull(irony)}
             ${numbers([...(paths || []).map(p => [p.label, p.words]), ...rows.map(r => [r.label, r.words])])}`);
 }

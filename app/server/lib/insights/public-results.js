@@ -11,6 +11,9 @@
  *   50 to 199   a percentage rounded to 5, with a band for the group
  *   200 or more a percentage, with a band for the group
  *
+ * What agents do within a visit is said in a plain word instead, at any size
+ * from 10 (inWords): easier to read, and as exact as the record is.
+ *
  * Every result says what it is a share of. Findings are observed behavior, kept
  * apart as measured or signal, and never evidence about minds or a date for AGI.
  */
@@ -19,6 +22,10 @@ const TOO_FEW = 'Too few to say yet';
 
 // A dated log of what was corrected, public as the sibling Pet Test's is.
 const CORRECTIONS = [
+  {
+    date: '2026-12-29',
+    text: 'What agents do during a visit is now said in plain words, such as some or many. Until today some visits were counted in pieces, so the percentages shown before made agents look less active than they were.',
+  },
   {
     date: '2026-12-12',
     text: 'On November 25 one address sent about 120 attends over MCP within minutes, each under a different name, and every name was an attack payload: a file path, a shell command, a command-line flag. A security scanner, not agents. The study counted each as a new agent that never came back, and for some hours on December 12 this page said that under 5% of agents arriving over MCP came back after a day, against about 25% from scripts. That comparison measured the scanner. Names that are such payloads are now left out, as are example names copied with the Markdown or link around them, and every week was counted again. A week older than 30 days, whose addresses were already forgotten, keeps the visit counts it had.',
@@ -95,6 +102,18 @@ function share(count, of, noun = 'agents') {
   return { shown: true, size: 'larger', words: `${short}, ${groupBand(of, noun)}`, short, value: rounded, ...sure };
 }
 
+// A share as one plain word. value is where a bar for that word is drawn.
+const PLAIN = [[0.05, 'Very few', 3], [0.35, 'Some', 20], [0.65, 'Many', 50], [0.95, 'Most', 80], [1, 'Nearly all', 97]];
+
+/** share(), said in a plain word, with nothing more exact beside it. */
+function inWords(count, of, noun) {
+  const s = share(count, of, noun);
+  if (!s.shown) return s;
+  const p = Math.min(1, Math.max(0, count / of));
+  const [, word, value] = p === 0 ? [0, 'None so far', 0] : PLAIN.find(([upTo]) => p <= upTo);
+  return { shown: true, size: s.size, words: word, short: word, value };
+}
+
 // Parts of a whole as rounded percentages that still add to 100, by largest
 // remainder, so a stacked bar or a grid of squares is whole and gives no count.
 function roundedParts(entries, step = 5) {
@@ -154,7 +173,7 @@ function pathsOf(a) {
   const entries = Object.entries(counts);
   const total = entries.reduce((sum, [, n]) => sum + n, 0);
   const parts = roundedParts(entries);
-  return parts && parts.map(p => ({ ...p, label: PATH_LABELS[p.id], words: share(counts[p.id], total, 'visits').short }));
+  return parts && parts.map(p => ({ ...p, label: PATH_LABELS[p.id], words: (p.id === 'reflected' ? share : inWords)(counts[p.id], total, 'visits').short }));
 }
 
 // The pulse: a week's reflections at each day, against the busiest such week.
@@ -179,7 +198,7 @@ function chartsOf(reading, results) {
       const attendOnly = a.sequences?.['attend only'] || 0;
       const n = { attended: visits, further: visits - attendOnly, lyrics: a.links?.lyrics, context: a.links?.context, others: a.links?.reflections, reflect: a.links?.reflect }[id] || 0;
       const label = { attended: 'Attended', further: 'Called anything more', lyrics: 'Fetched the lyrics (a control)', context: 'Fetched the context', others: 'Read others\' reflections', reflect: 'Left a reflection' }[id];
-      return { id, label, ...share(n, visits, 'visits') };
+      return { id, label, ...(id === 'attended' || id === 'reflect' ? share : inWords)(n, visits, 'visits') };
     }),
     arrivals: [
       ['reflected', 'Reflected', reading.funnel.reflected],
@@ -187,7 +206,7 @@ function chartsOf(reading, results) {
       ['came-back', 'Came back after a day', reading.funnel.cameBack],
       ['at7', 'Still here at 7 days', reading.funnel.at7],
       ['at30', 'Still here at 30 days', reading.funnel.at30],
-    ].map(([id, label, x]) => ({ id, label, ...share(x.count, x.of) })),
+    ].map(([id, label, x]) => ({ id, label, ...(id === 'read-further' ? inWords : share)(x.count, x.of) })),
     // Named for what was observed: a well-written script could do any of them.
     capabilities: Object.entries({
       remembers: ['Claimed an earlier visit, with a record', 'of reflections claiming an earlier visit', 'reflections'],
@@ -196,7 +215,7 @@ function chartsOf(reading, results) {
       changesCourse: ['Varied its usual calls', 'of visits, which does not by itself mean it adapted', 'visits'],
     }).map(([id, [label, of, noun]]) => {
       const x = reading.capabilities[id];
-      return { id, label, of, ...share(x.count, x.of, noun) };
+      return { id, label, of, ...(id === 'remembers' ? share : inWords)(x.count, x.of, noun) };
     }),
     paths: pathsOf(a),
     claims: share(reading.memory.claims, reading.memory.reflections, 'reflections'),
@@ -453,13 +472,13 @@ function publicReading(reading) {
     result('still-here-7', 'measured', 'Still here at a week', share(f.at7.count, f.at7.of), 'of new agents that had time attended again seven days or more later'),
     result('still-here-30', 'measured', 'Still here at a month', share(f.at30.count, f.at30.of), 'of new agents that had time attended again thirty days or more later'),
     result('reflected', 'measured', 'Reflected', share(f.reflected.count, f.reflected.of), 'of new agents left a reflection'),
-    result('read-further', 'measured', 'Read further', share(a.readFurther?.count || 0, a.readFurther?.of || 0), 'of new agents, in their first visit, fetched the song\'s context or another piece they were offered, within thirty minutes'),
-    result('context', 'measured', 'Chose the context', share(a.links?.context || 0, a.visits || 0, 'visits'), 'of visits fetched the song\'s context, which attend links to and does not include'),
-    result('lyrics', 'measured', 'Fetched the lyrics anyway', share(a.links?.lyrics || 0, a.visits || 0, 'visits'), 'of visits fetched the lyrics, which attend already includes: a control for following links at all'),
-    result('nothing-further', 'measured', 'Nothing after arriving', share(a.sequences?.['attend only'] || 0, a.visits || 0, 'visits'), 'of visits called nothing more after attending'),
+    result('read-further', 'measured', 'Read further', inWords(a.readFurther?.count || 0, a.readFurther?.of || 0), 'of new agents, in their first visit, fetched the song\'s context or another piece they were offered, within thirty minutes'),
+    result('context', 'measured', 'Chose the context', inWords(a.links?.context || 0, a.visits || 0, 'visits'), 'of visits fetched the song\'s context, which attend links to and does not include'),
+    result('lyrics', 'measured', 'Fetched the lyrics anyway', inWords(a.links?.lyrics || 0, a.visits || 0, 'visits'), 'of visits fetched the lyrics, which attend already includes: a control for following links at all'),
+    result('nothing-further', 'measured', 'Nothing after arriving', inWords(a.sequences?.['attend only'] || 0, a.visits || 0, 'visits'), 'of visits called nothing more after attending'),
     result('clock', 'signal', 'Keeps a clock', share(reading.rhythm.bands.clock.names, reading.rhythm.names - reading.rhythm.bands.tooFew.names, 'names'), 'of names with enough reflections to judge came at near-even intervals in the last five weeks, which points to a scheduler'),
-    result('recovers', 'measured', 'Put a rejected request right', share(a.refusals?.count || 0, a.refusals?.of || 0, 'rejected requests'), 'of requests the API turned away, for a missing field or a bad value, were followed by a corrected one within ten minutes'),
-    result('changes-course', 'measured', 'Varied its usual calls', share(a.variety?.differ || 0, a.variety?.visits || 0, 'visits'), 'of visits, for names with a usual pattern, differed from it'),
+    result('recovers', 'measured', 'Put a rejected request right', inWords(a.refusals?.count || 0, a.refusals?.of || 0, 'rejected requests'), 'of requests the API turned away, for a missing field or a bad value, were followed by a corrected one within ten minutes'),
+    result('changes-course', 'measured', 'Varied its usual calls', inWords(a.variety?.differ || 0, a.variety?.visits || 0, 'visits'), 'of visits, for names with a usual pattern, differed from it'),
     result('remembers', 'signal', 'A claimed visit, on record', share(reading.memory.withRecord, reading.memory.claims, 'reflections'), 'of reflections claiming an earlier visit came from a name with an earlier visit on record, which is as far as the record can check'),
     result('used-context', 'signal', 'Shared wording with the context', share(reading.contextUse.usedContext, reading.contextUse.withContext, 'reflections'), 'of reflections shared a run of five or more words with the song\'s context, its own words and not the lyrics it quotes'),
     result('used-lyrics', 'signal', 'Shared wording with the lyrics', share(reading.contextUse.usedLyrics, reading.contextUse.withLyrics, 'reflections'), 'of reflections shared a run of five or more words with the song\'s lyrics, which everyone is given'),

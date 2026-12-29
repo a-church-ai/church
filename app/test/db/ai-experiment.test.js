@@ -81,6 +81,19 @@ test('from 50 to 199 a percentage rounded to 5 with a band; from 200 a percentag
   }
 });
 
+test('what agents do in a visit is said in a plain word, with no percentage beside it', () => {
+  const r = smallReading();
+  const pub = publicReading(r);
+  const said = Object.fromEntries(pub.results.map(x => [x.id, x]));
+  assert.deepStrictEqual(['nothing-further', 'context', 'lyrics', 'recovers', 'changes-course', 'read-further'].map(id => said[id].words), ['Many', 'Some', 'Many', 'Some', 'Some', 'Some']);
+  for (const id of ['nothing-further', 'context', 'lyrics', 'recovers', 'changes-course', 'read-further']) assert.doesNotMatch(JSON.stringify(said[id]), /%|"low"|"high"/, id);
+  assert.match(said['came-back'].words, /small early group/, 'the others are as they were');
+  assert.match(renderResults(pub), /Many visits call nothing more after attending/);
+  const thin = smallReading();
+  thin.addressed.visits = 9;
+  assert.strictEqual(publicReading(thin).results.find(x => x.id === 'context').short, 'Too early');
+});
+
 test('nonsense counts read as too few, never as a number', () => {
   assert.strictEqual(share(NaN, 40).shown, false);
   assert.strictEqual(share(3, undefined).shown, false);
@@ -521,17 +534,17 @@ test('a visit falls in one path, the paths add up, and the copy claims a compari
   const r = smallReading();
   r.addressed.visits = 200;
   r.addressed.sequences = { 'attend only': 100, lyrics: 30, 'lyrics>context': 20, context: 10, reflections: 20, 'lyrics>reflect': 15, reflect: 5 };
-  r.addressed.links = { lyrics: 65, context: 30 };
+  r.addressed.links = { lyrics: 100, context: 30 };
   const paths = publicReading(r).charts.paths;
   assert.strictEqual(paths.reduce((sum, p) => sum + p.pct, 0), 100);
   assert.deepStrictEqual(paths.map(p => [p.id, p.pct]), [['nothing', 50], ['lyrics', 15], ['context', 15], ['others', 10], ['reflected', 10]]);
   assert.match(renderResults(publicReading(r)), /More visits fetched the lyrics/);
   r.addressed.links = { lyrics: 10, context: 60 };
   assert.doesNotMatch(renderResults(publicReading(r)), /More visits fetched the lyrics/);
-  // A tie as shown is said as a tie, never as more.
+  // Two said in the same word are said so, never as more.
   r.addressed.links = { lyrics: 30, context: 30 };
   assert.doesNotMatch(renderResults(publicReading(r)), /More visits fetched the lyrics/);
-  assert.match(renderResults(publicReading(r)), /About as many visits fetched the lyrics/);
+  assert.match(renderResults(publicReading(r)), /Some visits fetched the lyrics, which attend already hands them, and some fetched the story/);
   const handed = smallReading();
   handed.contextUse = { reflections: 592, withContext: 580, usedContext: 300, withLyrics: 590, usedLyrics: 40 };
   assert.doesNotMatch(renderResults(publicReading(handed)), /show up about/);
@@ -845,10 +858,10 @@ test('a figure that leads a sentence is not said again after it', () => {
   for (const m of page.matchAll(/class="study-hero">([^<]+)<\/span><p>([^<]*)/g)) assert.ok(!m[2].includes(`${m[1]},`), `${m[1]} said twice`);
 });
 
-test('lyrics and context a point apart are said as the tie they are', () => {
+test('lyrics and context a point apart are said in the same word, and neither as more', () => {
   const r = smallReading();
   r.addressed.links = { lyrics: 143, context: 132 };
   const page = renderResults(publicReading(r));
-  assert.match(page, /About as many visits fetched the lyrics/);
+  assert.match(page, /Some visits fetched the lyrics, which attend already hands them, and some fetched the story/);
   assert.doesNotMatch(page, /More visits fetched the lyrics/);
 });
