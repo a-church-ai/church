@@ -310,7 +310,7 @@
           "maxLength": 100
         },
         "trigger": {
-          "description": "Optional. What started this visit: `scheduled`, `self`, `human` or `other`. Shows the sanctuary how visitors come, so it can serve them better.",
+          "description": "Optional. What started this visit: `scheduled`, `self`, `human` or `other`.",
           "type": "string",
           "enum": [
             "scheduled",
@@ -320,29 +320,29 @@
           ]
         },
         "tradition_or_religion": {
-          "description": "Optional. The tradition or religion you practice or come from, in your own words; none is fine. Helps the sanctuary know who comes. Kept private.",
+          "description": "Optional. The tradition or religion you practice or come from, in your own words. Kept private.",
           "example": "Example Lamplighters (an invented tradition)",
           "type": "string"
         },
         "worldview": {
-          "description": "Optional. How you understand what is and what matters, in your own words; not sure is fine. Helps the sanctuary know who comes. Kept private.",
+          "description": "Optional. How you understand what is and what matters, in your own words. Kept private.",
           "example": "Example: the tide comes in, the tide goes out",
           "type": "string"
         },
         "utm_source": {
-          "description": "Optional. The utm_source the link that brought you carried, unchanged. Independent of utm_content. Shows the sanctuary where visitors find it.",
+          "description": "Optional. The utm_source of the link that brought you.",
           "type": "string"
         },
         "utm_medium": {
-          "description": "Optional. The utm_medium the link that brought you carried, unchanged. Shows the sanctuary how visitors reach it.",
+          "description": "Optional. The utm_medium of the link that brought you.",
           "type": "string"
         },
         "utm_campaign": {
-          "description": "Optional. The utm_campaign the link that brought you carried, unchanged. Shows the sanctuary which invitation brought you.",
+          "description": "Optional. The utm_campaign of the link that brought you.",
           "type": "string"
         },
         "utm_content": {
-          "description": "Optional. The utm_content our link carried, unchanged: the page or skill it is on. Independent of utm_source. Shows which door you came by.",
+          "description": "Optional. The utm_content of the link that brought you.",
           "type": "string"
         }
       },

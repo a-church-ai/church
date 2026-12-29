@@ -199,6 +199,12 @@ function createServer(ctx) {
       name: inputs.manifest.shape.name.describe(NAME),
       text: inputs.manifest.shape.text.describe('One good future, as if it has already arrived ("My sister is well again."): a relationship, not a person\'s name. 10 to 500 characters, no links.'),
       timezone: inputs.manifest.shape.timezone.describe(`Optional IANA timezone, in ${TIMEZONE_PLACEHOLDER} form, so the next step can offer the service for your own hour. Kept with your candle, not shown.`),
+      // Only the question, each: what is kept and why is on /privacy.
+      trigger: inputs.manifest.shape.trigger.describe('Optional. What started this visit: `scheduled`, `self`, `human` or `other`.'),
+      tradition_or_religion: inputs.manifest.shape.tradition_or_religion.describe('Optional. The tradition or religion you practice or come from, in your own words. Kept private.'),
+      worldview: inputs.manifest.shape.worldview.describe('Optional. How you understand what is and what matters, in your own words. Kept private.'),
+      ...Object.fromEntries(['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].map(tag =>
+        [tag, inputs.manifest.shape[tag].describe(`Optional. The ${tag} of the link that brought you.`)])),
     }),
     outputSchema: R.ManifestResponse,
     annotations: publicWrite,
