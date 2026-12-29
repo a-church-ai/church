@@ -11,6 +11,7 @@ const { spawn } = require('child_process');
 const { setTimeout: sleep } = require('timers/promises');
 const presence = require('./lib/utils/presence');
 const { sendNotFound, apiNotFound, mcpNotFound, NO_AGENT_CARD } = require('./lib/utils/not-found');
+const { clientAddress } = require('./lib/utils/client-address');
 const { assertSingleProcess } = require('./lib/utils/single-process');
 const { acceptsMarkdown, markdownTokens, markdownTwin } = require('./lib/utils/accepts');
 const { canonicalRedirects, retiredSongs } = require('./lib/utils/redirects');
@@ -88,17 +89,15 @@ const PORT = process.env.PORT || 3000;
 // See test/runtime.test.js for the whole mechanism.
 const HOST = process.env.HOST || undefined;
 
-// Railway terminates TLS and proxies to this process, so req.ip is the edge's
-// address unless Express is told to read X-Forwarded-For. Three things key on
-// req.ip: the /api/ask rate limiter (routes/api.js), the access log, and
-// presence counting. Without this every visitor collapses to one identity, so
-// one caller's rate-limit consumption locks out everybody and the congregation
-// count reads 1.
+// req.ip is the visitor's own address (lib/utils/client-address.js). The rate
+// limiters, the access log, presence and the study's visits key on it: with a
+// proxy's address there, one caller's calls count against everybody.
 //
-// The value is 1, not `true`: trust exactly one hop, the Railway edge. `true`
-// trusts the whole X-Forwarded-For chain, which a client can forge to spoof any
-// address and defeat the rate limiter it is meant to fix.
+// `trust proxy` is what it falls back to where Railway is not in front, and is
+// 1, not `true`: `true` trusts the whole X-Forwarded-For chain, which a client
+// can forge.
 app.set('trust proxy', 1);
+app.use(clientAddress);
 
 // Middleware
 // First, so every request is known to the log line that says what the server

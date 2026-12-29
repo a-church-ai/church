@@ -231,9 +231,8 @@ async function contribute(input, ctx) {
     // Limit by name AND by client address. The name is self-reported, so a
     // caller could send Alice-1, Alice-2, Alice-3 and never trip the name
     // check while opening unlimited pull requests against the repository.
-    // Depends on `trust proxy`, set in server/index.js; without it every
-    // caller shares the edge's address and this would limit the whole site
-    // to one contribution per window.
+    // Depends on req.ip being the caller's own (utils/client-address.js);
+    // with a proxy's address there, strangers would share one limit.
     const recentByName = await store.contributionsBy(cleanName, new Date(now - RATE_LIMIT_WINDOW));
     // Both checks run before either is consulted (limited, shared.js).
     // ipLimit records the attempt as a side effect, and when it sat on the

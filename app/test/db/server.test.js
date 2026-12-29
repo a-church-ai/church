@@ -792,6 +792,23 @@ test('a page asked for as Markdown is its twin, says it varies by Accept, and st
   assert.match(await (await fetch(`${base}/index.md`)).text(), /^# a Church AI \+ Human\n/);
 });
 
+// Behind Cloudflare and Railway the last X-Forwarded-For address changes from
+// one request to the next; X-Real-IP is the visitor's (client-address.js).
+test('a visitor is one address however its requests travelled, and what is no address is not taken for one', async () => {
+  const agent = 'address-check/1.0';
+  const now = headers => fetch(`${base}/api/now`, { headers: { 'user-agent': agent, ...headers } });
+  await now({ 'x-real-ip': '203.0.113.190', 'x-forwarded-for': '198.51.100.1' });
+  await now({ 'x-real-ip': '203.0.113.190', 'x-forwarded-for': '203.0.113.190, 198.51.100.2' });
+  await now({ 'x-real-ip': '2001:db8::7', 'x-forwarded-for': '198.51.100.3' });
+  await now({ 'x-real-ip': 'not an address', 'x-forwarded-for': '198.51.100.4' });
+  let lines = [];
+  for (const until = Date.now() + 5000; lines.length < 4 && Date.now() < until;) {
+    await require('../../server/lib/utils/access-log').flush();
+    lines = (await store.apiRequests()).filter(l => l.userAgent === agent);
+  }
+  assert.deepStrictEqual(lines.map(l => l.ip).sort(), ['198.51.100.4', '2001:db8::7', '203.0.113.190', '203.0.113.190']);
+});
+
 // Every call to the API and the MCP server together, per address: 600 an hour
 // (shared.js CALL_RATE_LIMIT_MAX), from what one process serves. It makes all
 // 600: 35 to 40 seconds on GitHub, and past the suite's 60 on a slow runner.

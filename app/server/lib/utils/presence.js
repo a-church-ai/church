@@ -30,9 +30,9 @@
  * The count is still per process: a second worker would count its own visitors
  * and save over the first's row. See single-process.js.
  *
- * Keys depend on req.ip being the real client, which is why the app sets
- * `trust proxy`. Without it every visitor behind the Railway edge collapses to
- * one key and the count reads 1.
+ * Keys depend on req.ip being the real client (client-address.js). With a
+ * proxy's address there, one visitor is counted again at each address it is
+ * seen from.
  */
 
 const crypto = require('crypto');
