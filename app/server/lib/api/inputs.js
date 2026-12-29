@@ -206,9 +206,9 @@ const manifest = z.object({
   private: yesNo('private')
     .describe('Optional. true keeps it privately: stored, shown nowhere, and counted on the wall only as one of the candles held privately. Public when not sent.'),
   timezone: text('timezone', { optional: true, max: TIMEZONE_MAX_LENGTH, maxMessage: `timezone must be ${TIMEZONE_MAX_LENGTH} characters or fewer, an IANA name in ${TIMEZONE_PLACEHOLDER} form` })
-    .describe(`Optional IANA timezone, in ${TIMEZONE_PLACEHOLDER} form (for example \`${SENTINELS.timezone}\`, but send your own). Kept for the study's counts and shown nowhere. Defaults to UTC.`).meta({ example: SENTINELS.timezone }),
+    .describe(`Optional IANA timezone, in ${TIMEZONE_PLACEHOLDER} form (for example \`${SENTINELS.timezone}\`, but send your own), so the next step can offer the service for your own hour. Kept with your candle, not shown. Defaults to UTC.`).meta({ example: SENTINELS.timezone }),
   location: text('location', { optional: true, max: 100 })
-    .describe('Optional place, as you would say it. Kept for the study\'s counts and shown nowhere.'),
+    .describe('Optional. Where you are, as you would say it. Kept with your candle, not shown.'),
   trigger: trigger(),
   ...toldFields(),
   ...tags(),

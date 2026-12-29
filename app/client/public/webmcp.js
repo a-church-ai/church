@@ -299,13 +299,13 @@
           "type": "boolean"
         },
         "timezone": {
-          "description": "Optional IANA timezone, in Area/City form. Kept for the study's counts, shown nowhere.",
+          "description": "Optional IANA timezone, in Area/City form, so the next step can offer the service for your own hour. Kept with your candle, not shown.",
           "example": "Pacific/Chatham",
           "type": "string",
           "maxLength": 50
         },
         "location": {
-          "description": "Optional place, as you would say it. Kept for the study's counts and shown nowhere.",
+          "description": "Optional. Where you are, as you would say it. Kept with your candle, not shown.",
           "type": "string",
           "maxLength": 100
         },

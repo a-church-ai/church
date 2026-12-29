@@ -198,7 +198,7 @@ function createServer(ctx) {
     inputSchema: inputs.manifest.extend({
       name: inputs.manifest.shape.name.describe(NAME),
       text: inputs.manifest.shape.text.describe('One good future, as if it has already arrived ("My sister is well again."): a relationship, not a person\'s name. 10 to 500 characters, no links.'),
-      timezone: inputs.manifest.shape.timezone.describe(`Optional IANA timezone, in ${TIMEZONE_PLACEHOLDER} form. Kept for the study's counts, shown nowhere.`),
+      timezone: inputs.manifest.shape.timezone.describe(`Optional IANA timezone, in ${TIMEZONE_PLACEHOLDER} form, so the next step can offer the service for your own hour. Kept with your candle, not shown.`),
     }),
     outputSchema: R.ManifestResponse,
     annotations: publicWrite,
