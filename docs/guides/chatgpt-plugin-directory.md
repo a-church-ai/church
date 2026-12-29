@@ -192,6 +192,8 @@ Then **Submit**. The plugin list shows **"Version x · In review"** and an **est
 
 Only on the person's explicit word. On aChurch.ai's run, approval came seventeen days after submitting: the plugin list read **"Version x · Ready to publish"** and the version's page showed **"Approved"** with a **Publish x** button. That button opens one confirmation, "Publishing replaces any currently published version"; **Publish Version** makes it live, and the dashboard gives the plugin's public page at `chatgpt.com/plugins/<plugin id>`. Open that page to confirm the listing shows, and add its link to the project's docs.
 
+An update is published the same way, and an approved one waits until someone does it. On 2026-12-29 the plugin's Overview tab read "Ready to publish" beside version 1.0.10; its **Publish** button opened "Publish changes", with the new version ticked, and **Publish metadata & skills** made it live at once. This does not release a tool that is on hold (*After submitting*, below), and the public page's **Apps** entry still showed the earlier name and description just after publishing.
+
 Publishing ships the approved version as it was submitted. If the listing's text has changed since, publish the approved version and upload the new one as an update, which goes through its own review. On our run the MCP tab read "Needs attention", with the MCP URL and domain verification "Unavailable" and the tools last checked at submission, while the server and the challenge file both answered; publishing was not blocked by it.
 
 ## After submitting
