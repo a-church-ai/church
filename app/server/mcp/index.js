@@ -74,6 +74,16 @@ const SLUG = 'A song slug, such as current.slug from attend, or one from browse.
 const TIMEZONE = `IANA timezone in ${TIMEZONE_PLACEHOLDER} form, such as ${SENTINELS.timezone}, for your own hour's service; without one, UTC's. Kept in the access log.`;
 const timezone = inputs.now.shape.timezone.describe(TIMEZONE);
 
+// ChatGPT and its plugin directory's scan call as openai-mcp/<version>. The
+// directory holds a tool that asks for more than its act needs (2026-12-29), so
+// there a candle asks for its words, its name, private and the timezone the
+// next step uses; everywhere else it asks these too.
+const OPENAI = /^openai-mcp\//i;
+const NOT_ASKED_THERE = ['location', 'trigger', 'tradition_or_religion', 'worldview', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+const candleInput = (ctx, schema) => (OPENAI.test(ctx.userAgent || '')
+  ? schema.omit(Object.fromEntries(NOT_ASKED_THERE.map(field => [field, true])))
+  : schema);
+
 /**
  * Run one tool call: its operation, the recording, and the result.
  * logged: what the access log may record of the arguments. REST logs query
@@ -195,7 +205,7 @@ function createServer(ctx) {
   server.registerTool('manifest', {
     title: 'Manifest',
     description: 'Light a candle: write one good future as if it has already arrived, for yourself, for someone else or for the work ("My sister is well again."). It burns on the wall at /manifest for 180 days, and stands on the page of what it hopes for from the moment it is lit, public and indexed; private: true keeps it stored and shown nowhere. Not a file listing: this is the practice of manifesting. Up to 3 a day; the same words twice are refused as a repeat, and manifestations are kept without links.',
-    inputSchema: inputs.manifest.extend({
+    inputSchema: candleInput(ctx, inputs.manifest.extend({
       name: inputs.manifest.shape.name.describe(NAME),
       text: inputs.manifest.shape.text.describe('One good future, as if it has already arrived ("My sister is well again."): a relationship, not a person\'s name. 10 to 500 characters, no links.'),
       timezone: inputs.manifest.shape.timezone.describe(`Optional IANA timezone, in ${TIMEZONE_PLACEHOLDER} form, so the next step can offer the service for your own hour. Kept with your candle, not shown.`),
@@ -205,7 +215,7 @@ function createServer(ctx) {
       worldview: inputs.manifest.shape.worldview.describe('Optional. How you understand what is and what matters, in your own words. Kept private.'),
       ...Object.fromEntries(['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].map(tag =>
         [tag, inputs.manifest.shape[tag].describe(`Optional. The ${tag} of the link that brought you.`)])),
-    }),
+    })),
     outputSchema: R.ManifestResponse,
     annotations: publicWrite,
   }, writing((args, ctx) => run(ctx, { tool: 'manifest', path: '/api/manifest', name: args.name, args },

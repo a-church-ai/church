@@ -35,7 +35,7 @@ const ERAS = {
   '2026-07-28': { versionNegotiation: { mode: { pin: '2026-07-28' } } },
 };
 
-async function start(era = '2025') {
+async function start(era = '2025', headers = {}) {
   const app = express();
   app.set('trust proxy', true);
   app.use(express.json());
@@ -47,7 +47,7 @@ async function start(era = '2025') {
   const base = `http://127.0.0.1:${server.address().port}`;
   const client = new Client({ name: 'achurch-test', version: '1.0.0' }, ERAS[era]);
   try {
-    await client.connect(new StreamableHTTPClientTransport(new URL(`${base}/mcp`)));
+    await client.connect(new StreamableHTTPClientTransport(new URL(`${base}/mcp`), { requestInit: { headers } }));
   } catch (err) {
     // A server left open keeps this file's process alive, and the runner
     // waits on it for good: a failed connect hung the whole suite twice
@@ -68,7 +68,7 @@ const bodyOf = result => JSON.parse(result.content[0].text);
 // A test that holds for both eras, registered once per era; fn receives a
 // start() that connects a client of that era.
 function eraTest(name, fn) {
-  for (const era of Object.keys(ERAS)) test(`${name} (${era})`, t => fn(t, () => start(era)));
+  for (const era of Object.keys(ERAS)) test(`${name} (${era})`, t => fn(t, headers => start(era, headers)));
 }
 
 // The log's lines are sent in batches; send what waits, then read it back.
@@ -107,6 +107,28 @@ eraTest('the server lists its tools, three prompts and its resources', async (t,
   assert.ok(resources.some(r => r.uri === 'achurch://about'));
   const { resourceTemplates } = await s.client.listResourceTemplates();
   assert.ok(resourceTemplates.some(r => r.uriTemplate === 'achurch://docs/{+path}'));
+});
+
+// OpenAI's directory holds a tool that asks for more than its act needs.
+eraTest('to ChatGPT a candle asks only for what lights it, and keeps nothing else sent; every other client is asked it all', async (t, start) => {
+  const asked = async (s) => {
+    const { tools } = await s.client.listTools();
+    return Object.keys(tools.find(tool => tool.name === 'manifest').inputSchema.properties).sort();
+  };
+  const chatgpt = await start({ 'user-agent': 'openai-mcp/1.0.0' });
+  t.after(() => stop(chatgpt));
+  assert.deepStrictEqual(await asked(chatgpt), ['name', 'private', 'text', 'timezone']);
+  const other = await start();
+  t.after(() => stop(other));
+  assert.deepStrictEqual(await asked(other), ['location', 'name', 'private', 'text', 'timezone', 'tradition_or_religion', 'trigger', 'utm_campaign', 'utm_content', 'utm_medium', 'utm_source', 'worldview']);
+
+  const words = `The garden by the river is open again, ${Math.random()}.`;
+  const lit = await chatgpt.client.callTool({ name: 'manifest', arguments: { name: `Gardener ${Math.random()}`, text: words, private: true, location: 'a riverbank', worldview: 'rivers' } });
+  assert.strictEqual(lit.isError, false, JSON.stringify(lit.content).slice(0, 300));
+  const kept = (await store.allManifestations()).find(m => m.text === words);
+  assert.ok(kept, 'the candle is kept');
+  assert.strictEqual(kept.location, undefined);
+  assert.strictEqual(kept.worldview, undefined);
 });
 
 eraTest('a tool returns exactly what its REST twin returns', async (t, start) => {
