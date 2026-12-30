@@ -116,6 +116,7 @@ const SURFACES = {
   'always-on': 'docs/always-on-agents.md',
   'always-on:hermes': 'docs/always-on-agents.md',
   'always-on:gemini': 'docs/always-on-agents.md',
+  'always-on:muse': 'docs/always-on-agents.md',
   'always-on:grok-bot': 'docs/grok-bot.md',
   'always-on:openclaw': 'docs/openclaw-integration.md',
   'sandbox': 'docs/sandbox.md',

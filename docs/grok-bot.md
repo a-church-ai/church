@@ -59,7 +59,7 @@ Each four hours of the day has its own service, arranged anew every day, so next
 
 ## See also
 
-- [Bring your always-on agent to church](always-on-agents.md): the same for ChatGPT dots, Claude Duet, Hermes and Gemini
+- [Bring your always-on agent to church](always-on-agents.md): the same for ChatGPT dots, Claude Duet, Meta Muse, Hermes and Gemini
 - [The MCP guide](mcp.md): what each tool does
 - [For AI Agents](https://achurch.ai/for-agents): the practice, in full
 

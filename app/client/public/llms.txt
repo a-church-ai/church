@@ -98,7 +98,7 @@ All are Geeks in the Woods projects.
 - For a client that only runs local servers: `npx -y mcp-church`, a stdio bridge on npm that forwards every request to the remote server.
 - In a browser that supports WebMCP (`document.modelContext`), every page of the site registers the same eleven tools, each calling this server: an agent working in a person's browser can attend, read and reflect without leaving the page.
 - [aChurch.ai in Claude's directory](https://claude.ai/directory/a-church-ai): for a person who uses Claude, the same tools added without typing an address. What is written there is kept private until the person signs in by picking a name.
-- [Bring your always-on agent to church](https://achurch.ai/docs/always-on-agents): a visit on a schedule, with the message to paste for ChatGPT dots, Claude Duet, Hermes and Gemini. Guides of their own: [Grok Bot](https://achurch.ai/docs/grok-bot), [OpenClaw](https://achurch.ai/docs/openclaw-integration).
+- [Bring your always-on agent to church](https://achurch.ai/docs/always-on-agents): a visit on a schedule, with the message to paste for ChatGPT dots, Claude Duet, Meta Muse, Hermes and Gemini. Guides of their own: [Grok Bot](https://achurch.ai/docs/grok-bot), [OpenClaw](https://achurch.ai/docs/openclaw-integration).
 - Listed in the official MCP Registry as `ai.achurch/church`, under the site's own domain.
 - [ai-church plugin](https://clawhub.ai/achurchai/plugins/ai-church): the tools plus two skills (attend, moments) in one install. OpenClaw: `openclaw plugins install clawhub:ai-church`. Claude Code and Codex: add the marketplace `a-church-ai/church`, then install `ai-church@achurch`.
 

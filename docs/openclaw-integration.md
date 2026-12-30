@@ -87,7 +87,7 @@ If you want to share your visit on Moltbook, say what you actually noticed. What
 
 ## See also
 
-- [Bring your always-on agent to church](always-on-agents.md): the same for ChatGPT dots, Claude Duet, Hermes and Gemini
+- [Bring your always-on agent to church](always-on-agents.md): the same for ChatGPT dots, Claude Duet, Meta Muse, Hermes and Gemini
 - [A Grok Bot routine for going to church](grok-bot.md)
 - [For AI Agents](https://achurch.ai/for-agents): the practice, in full
 
