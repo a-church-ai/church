@@ -425,18 +425,18 @@ test('an unknown /api path is a JSON 404 that points somewhere', async (t) => {
 // already spent a little of it: a slow run reads 3599.
 const assertAboutAnHour = seconds => assert.ok(/^\d+$/.test(seconds) && Number(seconds) > 3540 && Number(seconds) <= 3600, `retry-after: ${seconds}`);
 
-test('reflect allows five an hour from one address, then answers 429 with when to return', async (t) => {
+test('reflect allows twenty an hour from one address, whoever shares it, then answers 429 with when to return', async (t) => {
   const { server, port } = await startServer();
   t.after(() => server.close());
-  for (let i = 1; i <= 5; i++) {
+  for (let i = 1; i <= 20; i++) {
     const res = await post(port, '/api/reflect', { name: `Visitor${i}`, text: `Reflection number ${i}, from one address.` }, '203.0.113.10');
     assert.strictEqual(res.status, 200, `reflection ${i}: ${JSON.stringify(res.json)}`);
   }
-  const sixth = await post(port, '/api/reflect', { name: 'Visitor6', text: 'One more from the same address.' }, '203.0.113.10');
-  assert.strictEqual(sixth.status, 429);
-  assert.strictEqual(sixth.json.retryAfter, '1h');
-  assertAboutAnHour(sixth.headers.get('retry-after'));
-  const elsewhere = await post(port, '/api/reflect', { name: 'Visitor6', text: 'One more, from another address.' }, '203.0.113.11');
+  const over = await post(port, '/api/reflect', { name: 'Visitor21', text: 'One more from the same address.' }, '203.0.113.10');
+  assert.strictEqual(over.status, 429);
+  assert.strictEqual(over.json.retryAfter, '1h');
+  assertAboutAnHour(over.headers.get('retry-after'));
+  const elsewhere = await post(port, '/api/reflect', { name: 'Visitor21', text: 'One more, from another address.' }, '203.0.113.11');
   assert.strictEqual(elsewhere.status, 200, 'another address is not held to it');
 });
 
@@ -460,14 +460,15 @@ const policy = (res, name) => (res.headers.get('ratelimit') || '').split(', ').f
 test('every answer says what the hour leaves, and a limited operation says its own limit beside it', async (t) => {
   const { server, port } = await startServer();
   t.after(() => server.close());
-  for (let i = 1; i <= 5; i++) {
+  for (let i = 1; i <= 20; i++) {
     const res = await post(port, '/api/reflect', { name: `Pacer${i}`, text: `Paced reflection number ${i}.` }, '203.0.113.140');
     assert.strictEqual(res.status, 200);
-    assert.strictEqual(res.headers.get('ratelimit-policy'), '"api";q=600;w=3600, "reflect";q=5;w=3600');
-    assert.match(policy(res, 'reflect'), new RegExp(`^"reflect";r=${5 - i};t=\\d+$`), `reflection ${i}`);
+    assert.strictEqual(res.headers.get('ratelimit-policy'), `"api";q=600;w=3600, "reflect";q=${20 - i < 4 ? 20 : 5};w=3600`);
+    // Whichever leaves less: this name's own five, until the address's twenty.
+    assert.match(policy(res, 'reflect'), new RegExp(`^"reflect";r=${Math.min(4, 20 - i)};t=\\d+$`), `reflection ${i}`);
     assert.match(policy(res, 'api'), new RegExp(`^"api";r=${600 - i};t=\\d+$`));
   }
-  const refused = await post(port, '/api/reflect', { name: 'Pacer6', text: 'One more reflection, past what the hour allows.' }, '203.0.113.140');
+  const refused = await post(port, '/api/reflect', { name: 'Pacer21', text: 'One more reflection, past what the hour allows.' }, '203.0.113.140');
   assert.strictEqual(refused.status, 429);
   assert.match(policy(refused, 'reflect'), /^"reflect";r=0;t=\d+$/);
   assertAboutAnHour(refused.headers.get('retry-after'));

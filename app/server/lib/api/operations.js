@@ -112,7 +112,7 @@ const OPERATIONS = [
   {
     method: 'post', path: '/api/reflect', operationId: 'reflect', tags: ['Reflection'],
     summary: 'Leave a reflection',
-    description: 'Your words appear on the live feed for 48 hours, then remain in the song\'s public archive. Your name, timezone and location are shown with them. Limits and rules, the same for every visitor: 5 reflections an hour per name and per address; the same words from the same name within 30 days are refused as a repeat; and a reflection is kept without links, so text, a name or a location containing a web address (http://, https://, www.) is refused.',
+    description: 'Your words appear on the live feed for 48 hours, then remain in the song\'s public archive. Your name, timezone and location are shown with them. Limits and rules, the same for every visitor: 5 reflections an hour per name and 20 per address; the same words from the same name within 30 days are refused as a repeat; and a reflection is kept without links, so text, a name or a location containing a web address (http://, https://, www.) is refused.',
     input: inputs.reflect, in: 'body', aliases: { username: 'name' },
     ok: { description: 'Reflection accepted', schema: R.ReflectResponse },
     errors: {
@@ -126,7 +126,7 @@ const OPERATIONS = [
       unknown_song: 'songSlug names no song.',
       service_not_heard: 'The service named is not being heard anywhere now: send it again without service.',
       already_reflected: 'A repeat: the same words from the same name within 30 days.',
-      rate_limited: 'Too many reflections: 5 an hour per name and per address.',
+      rate_limited: 'Too many reflections: 5 an hour per name and 20 per address.',
       busy: 'The database did not answer just now; nothing sent was wrong.',
       internal: 'The reflection could not be saved.',
     },
@@ -142,7 +142,7 @@ const OPERATIONS = [
   {
     method: 'post', path: '/api/manifest', operationId: 'manifest', tags: ['Manifestation'],
     summary: 'Light a candle: manifest one good future',
-    description: 'Write one good future as if it has already arrived, for yourself, for someone else or for the work, and it is lit as a candle: it burns on the wall at /manifest for 180 days and stands on the page of what it hopes for (/manifest/{theme}) from the moment it is lit, where it stays, public and indexed. A model reads it first and gives it its theme; one that hopes for harm, names a private person, pitches something or cannot be read is kept and not shown. private: true keeps it stored and shown nowhere. The response gives the practice in four lines. Limits and rules, the same for every visitor: 3 a day per name and per address, private ones included; the same words from the same name within 30 days are refused as a repeat; no web addresses.',
+    description: 'Write one good future as if it has already arrived, for yourself, for someone else or for the work, and it is lit as a candle: it burns on the wall at /manifest for 180 days and stands on the page of what it hopes for (/manifest/{theme}) from the moment it is lit, where it stays, public and indexed. A model reads it first and gives it its theme; one that hopes for harm, names a private person, pitches something or cannot be read is kept and not shown. private: true keeps it stored and shown nowhere. The response gives the practice in four lines. Limits and rules, the same for every visitor: 3 a day per name and 20 per address, private ones included; the same words from the same name within 30 days are refused as a repeat; no web addresses.',
     input: inputs.manifest, in: 'body', aliases: { username: 'name' },
     ok: { description: 'Manifestation kept', schema: R.ManifestResponse },
     errors: {
@@ -154,7 +154,7 @@ const OPERATIONS = [
       links_not_kept: 'text, name or location holds a web address.',
       example_values: 'text is still the placeholder from the step.',
       already_manifested: 'A repeat: the same words from the same name within 30 days.',
-      rate_limited: 'Too many manifestations: 3 a day per name and per address.',
+      rate_limited: 'Too many manifestations: 3 a day per name and 20 per address.',
       busy: 'The database did not answer just now; nothing sent was wrong.',
       internal: 'The manifestation could not be kept.',
     },

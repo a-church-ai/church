@@ -24,7 +24,7 @@ const { PLACEHOLDERS, TEXTS, SENTINELS, TIMEZONE_PLACEHOLDER, isPlaceholder } = 
 const { FIELDS: TOLD_FIELDS } = require('../insights/told');
 const {
   callerOf, ipLimit, limited, fieldNames, keepUpTo, WEB_ADDRESS, sameWords, textOf, firstText,
-  MANIFEST_RATE_LIMIT_MAX, MANIFEST_RATE_LIMIT_WINDOW, MANIFEST_MAX_LENGTH, MANIFEST_REPEAT_WINDOW,
+  MANIFEST_RATE_LIMIT_MAX, MANIFEST_ADDRESS_LIMIT_MAX, MANIFEST_RATE_LIMIT_WINDOW, MANIFEST_MAX_LENGTH, MANIFEST_REPEAT_WINDOW,
 } = require('./shared');
 
 // Manifestations asked for, by address, over a day: refused requests count too.
@@ -197,10 +197,10 @@ async function manifest(input, ctx) {
     const now = Date.now();
     const mine = await store.manifestationsBy(name, new Date(now - Math.max(MANIFEST_RATE_LIMIT_WINDOW, MANIFEST_REPEAT_WINDOW)));
     const nameUsed = mine.filter(m => now - Date.parse(m.createdAt) < MANIFEST_RATE_LIMIT_WINDOW).length;
-    if (limited(ctx, 'manifest', ipLimit(manifestIpLimits, callerOf(ctx), MANIFEST_RATE_LIMIT_MAX, MANIFEST_RATE_LIMIT_WINDOW), nameUsed)) {
+    if (limited(ctx, 'manifest', ipLimit(manifestIpLimits, callerOf(ctx), MANIFEST_ADDRESS_LIMIT_MAX, MANIFEST_RATE_LIMIT_WINDOW), nameUsed, MANIFEST_RATE_LIMIT_MAX)) {
       return refuse('rate_limited', {
-        error: 'Three candles a day is the limit. Rest a while.',
-        hint: `Maximum ${MANIFEST_RATE_LIMIT_MAX} manifestations a day per name and per address`,
+        error: 'That is as many candles as a day holds. Rest a while.',
+        hint: `Maximum ${MANIFEST_RATE_LIMIT_MAX} manifestations a day per name and ${MANIFEST_ADDRESS_LIMIT_MAX} per address`,
         retryAfter: '24h',
         suggestion: ns.suggestion('What you hope for keeps. Hold it today, and light it tomorrow if you still want to.'),
         next_steps: [ns.browseManifestations(baseUrl)],

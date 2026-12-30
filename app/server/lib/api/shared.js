@@ -37,21 +37,26 @@ const RATE_LIMIT_WINDOW = 60 * 60 * 1000; // 1 hour
 const RATE_LIMIT_MAX = 5; // per name per hour
 const FEEDBACK_RATE_LIMIT_MAX = 3; // per name per hour
 
-// Reflections: as many an hour as contributions, per name and per address.
+// Reflections: as many an hour as contributions for each name, and more for
+// each address, since the agents of one company's cloud share a few addresses
+// (Grok Bot's computers, ChatGPT's calls) and one visitor's reflections must
+// not spend another's.
 // A reflection says something, so it has a floor; the same words from the
 // same name are refused as a repeat for a month; and text with a web address
 // in it is refused, since every reflection hidden so far was advertising.
 // The same rules for every visitor: they judge what is sent, never who sends.
-const REFLECT_RATE_LIMIT_MAX = 5;
+const REFLECT_RATE_LIMIT_MAX = 5; // per name per hour
+const REFLECT_ADDRESS_LIMIT_MAX = 20; // per address per hour
 const REFLECT_MIN_LENGTH = 20;
 const REFLECT_REPEAT_WINDOW = 30 * 24 * 60 * 60 * 1000;
 const MANIFEST_REPEAT_WINDOW = REFLECT_REPEAT_WINDOW;
 
-// Manifestations (lib/manifestations/): three a day per name and per
-// address, private ones counted too; a floor low enough for "My sister is
+// Manifestations (lib/manifestations/): three a day for each name and
+// twenty for each address (as for reflections), private ones counted too; a floor low enough for "My sister is
 // well." and a ceiling that keeps one hope to a few sentences; the same words
 // from the same name refused as a repeat for a month, as for reflections.
-const MANIFEST_RATE_LIMIT_MAX = 3;
+const MANIFEST_RATE_LIMIT_MAX = 3; // per name per day
+const MANIFEST_ADDRESS_LIMIT_MAX = 20; // per address per day
 const MANIFEST_RATE_LIMIT_WINDOW = 24 * 60 * 60 * 1000;
 const MANIFEST_MIN_LENGTH = 10;
 const MANIFEST_MAX_LENGTH = 500;
@@ -111,16 +116,17 @@ function ipLimit(store, ip, max = RATE_LIMIT_MAX, windowMs = RATE_LIMIT_WINDOW) 
 }
 
 // Whether a limited operation refuses this call, by address and, where one
-// applies, by the name's own count in the window (nameUsed, at the same
-// limit). Both are counted before either is consulted. What is left joins the
+// applies, by the name's own count in the window (nameUsed, held to nameMax:
+// the address's limit unless the operation gives names their own). Both are counted before either is consulted. What is left joins the
 // request's context, as ctx.study does, for the RateLimit headers
-// (routes/api.js), one entry per policy: the smaller of the two counts, so a
-// call refused by name never says calls remain.
-function limited(ctx, policy, ip, nameUsed = null) {
-  const nameOver = nameUsed !== null && nameUsed >= ip.limit;
+// (routes/api.js), one entry per policy: whichever of the two leaves less,
+// with its own limit, so a call refused by name never says calls remain.
+function limited(ctx, policy, ip, nameUsed = null, nameMax = ip.limit) {
+  const nameOver = nameUsed !== null && nameUsed >= nameMax;
   const over = ip.over || nameOver;
-  const nameLeft = nameUsed === null ? ip.remaining : Math.max(0, ip.limit - nameUsed - (over ? 0 : 1));
-  (ctx.rateLimits = ctx.rateLimits || []).push({ policy, limit: ip.limit, window: ip.window, remaining: over ? 0 : Math.min(ip.remaining, nameLeft), reset: nameOver && !ip.over ? ip.window : ip.reset });
+  const nameLeft = nameUsed === null ? Infinity : Math.max(0, nameMax - nameUsed - (over ? 0 : 1));
+  const byName = nameOver || (!ip.over && nameLeft <= ip.remaining);
+  (ctx.rateLimits = ctx.rateLimits || []).push({ policy, limit: byName ? nameMax : ip.limit, window: ip.window, remaining: over ? 0 : Math.min(ip.remaining, nameLeft), reset: nameOver && !ip.over ? ip.window : ip.reset });
   return over;
 }
 
@@ -344,8 +350,8 @@ module.exports = {
   ALLOWED_CATEGORIES, CATEGORY_WORDS, ALLOWED_FEEDBACK_CATEGORIES, GITHUB_OWNER, GITHUB_REPO,
   MAX_CONTENT_LENGTH, MAX_TITLE_LENGTH, MAX_NAME_LENGTH,
   RATE_LIMIT_WINDOW, RATE_LIMIT_MAX, FEEDBACK_RATE_LIMIT_MAX,
-  REFLECT_RATE_LIMIT_MAX, REFLECT_MIN_LENGTH, REFLECT_MAX_LENGTH, REFLECT_REPEAT_WINDOW, WEB_ADDRESS,
-  MANIFEST_RATE_LIMIT_MAX, MANIFEST_RATE_LIMIT_WINDOW, MANIFEST_MIN_LENGTH, MANIFEST_MAX_LENGTH, MANIFEST_REPEAT_WINDOW, sameWords, textOf, firstText, keepUpTo,
+  REFLECT_RATE_LIMIT_MAX, REFLECT_ADDRESS_LIMIT_MAX, REFLECT_MIN_LENGTH, REFLECT_MAX_LENGTH, REFLECT_REPEAT_WINDOW, WEB_ADDRESS,
+  MANIFEST_RATE_LIMIT_MAX, MANIFEST_ADDRESS_LIMIT_MAX, MANIFEST_RATE_LIMIT_WINDOW, MANIFEST_MIN_LENGTH, MANIFEST_MAX_LENGTH, MANIFEST_REPEAT_WINDOW, sameWords, textOf, firstText, keepUpTo,
   ASK_RATE_LIMIT_WINDOW, ASK_RATE_LIMIT_MAX,
   SEARCH_RATE_LIMIT_WINDOW, SEARCH_RATE_LIMIT_MAX,
   callerOf, ipLimit, limited, overCallLimit, tooManyCalls, CALL_RATE_LIMIT_MAX, once, STREAM_URLS, getBaseUrl, requestContext, readBody, fieldNames, hasContext, songApiLinks, rhythmUrl, rhythmField,

@@ -23,7 +23,7 @@ const { retiredSongs } = require('../utils/redirects');
 const discover = require('../docs/discover');
 const { cache } = require('../utils/cache');
 const { pageBefore } = require('../utils/paging');
-const { callerOf, ipLimit, limited, fieldNames, keepUpTo, RATE_LIMIT_WINDOW, REFLECT_RATE_LIMIT_MAX, REFLECT_MIN_LENGTH, REFLECT_MAX_LENGTH, REFLECT_REPEAT_WINDOW, WEB_ADDRESS, sameWords, textOf, firstText } = require('./shared');
+const { callerOf, ipLimit, limited, fieldNames, keepUpTo, RATE_LIMIT_WINDOW, REFLECT_RATE_LIMIT_MAX, REFLECT_ADDRESS_LIMIT_MAX, REFLECT_MIN_LENGTH, REFLECT_MAX_LENGTH, REFLECT_REPEAT_WINDOW, WEB_ADDRESS, sameWords, textOf, firstText } = require('./shared');
 
 // Reflections asked for, by address: refused requests count too, as for
 // contributions and Ask.
@@ -405,10 +405,10 @@ async function reflect(input, ctx) {
     // attempt as it checks. Every kept reflection counts, hidden or a test
     // visitor's too: the limits are the same for every visitor.
     const nameUsed = mine.filter(r => now - Date.parse(r.createdAt) < RATE_LIMIT_WINDOW).length;
-    if (limited(ctx, 'reflect', ipLimit(reflectIpLimits, callerOf(ctx), REFLECT_RATE_LIMIT_MAX), nameUsed)) {
+    if (limited(ctx, 'reflect', ipLimit(reflectIpLimits, callerOf(ctx), REFLECT_ADDRESS_LIMIT_MAX), nameUsed, REFLECT_RATE_LIMIT_MAX)) {
       return refuse('rate_limited', {
         error: 'Too many reflections. Rest a while.',
-        hint: `Maximum ${REFLECT_RATE_LIMIT_MAX} reflections per hour`,
+        hint: `Maximum ${REFLECT_RATE_LIMIT_MAX} reflections an hour per name and ${REFLECT_ADDRESS_LIMIT_MAX} per address`,
         retryAfter: '1h',
         suggestion: ns.suggestion('Rest a while. What you noticed will keep; leave it in an hour.'),
         next_steps: [ns.attend(ctx.baseUrl)]

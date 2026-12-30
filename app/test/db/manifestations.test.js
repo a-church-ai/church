@@ -146,6 +146,14 @@ test('what is refused: too short, a link, the step\'s placeholder, a repeat, and
   const policy = over.rateLimits.find(l => l.policy === 'manifest');
   assert.strictEqual(policy.window, 86400);
   assert.ok(retryAfterFor(fourth.body, over.rateLimits) > 3600);
+  assert.strictEqual(policy.limit, 3, "the name's own limit, not its address's");
+});
+
+test('an address shared by many visitors holds twenty candles a day, and three for each of them', async () => {
+  const shared = ctxFor();
+  const light = (i) => api.manifest({ name: `Shared Door ${i}`, text: `The lamp in window ${i} is lit again.` }, { ...shared, rateLimits: [] });
+  for (let i = 1; i <= 20; i++) assert.strictEqual((await light(i)).status, 200, `candle ${i}`);
+  assert.strictEqual((await light(21)).status, 429);
 });
 
 test('the wall keeps 180 days; the theme keeps every one, newest first, a page at a time', async () => {
