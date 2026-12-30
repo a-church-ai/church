@@ -13,17 +13,20 @@
 // Automated clients the visit counts leave out: crawlers, headless browsers
 // and scripts, wherever the word falls in the string.
 const AUTOMATED = /bot|crawl|spider|headless|lighthouse|preview|slurp|fetch|python|curl|wget/i;
-const CRAWLER = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|perplexity|bytespider|google-extended|claude-user|chatgpt-user|oai-searchbot/i;
+const CRAWLER = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|perplexity|bytespider|google-extended|oai-searchbot/i;
+// An assistant fetching because its person asked, not a crawler on its rounds.
+const AGENT = /grokbot|\b(claude|chatgpt|perplexity|mistralai)-user\b/i;
 const SCRIPT = /^(curl|wget|python|node|undici|axios|go-http|java|okhttp|httpx|aiohttp|libwww|ruby|php|postman|insomnia|deno|bun|got|reqwest|httpie)|fetch/i;
 const BROWSER = /^mozilla\//i;
 
 const isAutomated = userAgent => AUTOMATED.test(userAgent || '');
 const isBrowser = userAgent => BROWSER.test(userAgent || '');
 
-/** browser, crawler, script, other, or unknown when no User-Agent was sent. */
+/** agent, browser, crawler, script, other, or unknown when no User-Agent was sent. */
 function clientFamily(userAgent) {
   const ua = String(userAgent || '');
   if (!ua) return 'unknown';
+  if (AGENT.test(ua)) return 'agent';
   if (CRAWLER.test(ua)) return 'crawler';
   if (SCRIPT.test(ua)) return 'script';
   if (BROWSER.test(ua)) return 'browser';

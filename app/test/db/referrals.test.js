@@ -93,6 +93,8 @@ test('one place names a client by family, never by its string, and the visit cou
   assert.strictEqual(clientFamily('python-httpx/0.27'), 'script');
   assert.strictEqual(clientFamily('Mozilla/5.0 (compatible; Googlebot/2.1)'), 'crawler');
   assert.strictEqual(clientFamily('Mozilla/5.0 (Macintosh) Safari/605'), 'browser');
+  for (const ua of ['Cursor-GrokBot-HTTP/1.0', 'Claude-User', 'Mozilla/5.0 (compatible; ChatGPT-User/1.0)']) assert.strictEqual(clientFamily(ua), 'agent', ua);
+  assert.strictEqual(clientFamily('Mozilla/5.0 (compatible; ClaudeBot/1.0)'), 'crawler');
   assert.strictEqual(clientFamily(''), 'unknown');
   for (const ua of ['curl/8', 'Mozilla/5.0 HeadlessChrome', 'node-fetch/1.0', 'Lighthouse']) assert.ok(isAutomated(ua), ua);
   assert.ok(!isAutomated('Mozilla/5.0 (Macintosh) Safari/605'));

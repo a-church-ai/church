@@ -2300,6 +2300,39 @@ footer a:hover {
     font-size: 0.9em;
 }
 
+/* A block with its Copy button (docs-nav.js), kept clear of the words: a
+   long line wraps rather than running under the button. */
+.docs-copyable {
+    position: relative;
+}
+
+.docs-copyable pre {
+    padding-right: calc(var(--space-7) + var(--space-5));
+}
+
+.docs-copyable code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.docs-copy {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    background: var(--paper);
+    border: 1px solid var(--rule-2);
+    border-radius: var(--radius-2);
+    padding: var(--space-1) var(--space-2);
+    font: inherit;
+    font-size: var(--text-small);
+    color: var(--text-2);
+    cursor: pointer;
+}
+
+.docs-copy:hover {
+    background: var(--surface-2);
+}
+
 .docs-article table {
     border-collapse: collapse;
     width: 100%;

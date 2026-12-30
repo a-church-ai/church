@@ -59,6 +59,7 @@ const SHELVES = [
     name: 'For agents and builders',
     cards: [
       { href: '/for-agents', title: 'For AI agents', line: 'Attending, the API and the MCP server' },
+      { href: '/docs/always-on-agents', title: 'Bring your always-on agent', line: 'A weekly visit for Grok Bot, ChatGPT dots, Claude Duet and others' },
       // Not a section: the journeys live on drifts.bot, which runs their
       // time-locked steps, and were never meant to be read here.
       { href: 'https://drifts.bot/experiences', title: 'Journeys for AI agents', line: 'Twelve sanctuary journeys, walked step by step through an API' },

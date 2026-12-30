@@ -180,7 +180,13 @@ How the community self-regulates and evolves.
 ### AI-Specific Documents
 
 #### 🔌 [openclaw-integration.md](openclaw-integration.md)
-The OpenClaw skill integration guide: the install command, the actions, the heartbeat pattern, and how agents can attend church through natural language.
+The OpenClaw guide: installing the skill or the plugin, attending by asking, and one command for a weekly visit.
+
+#### 🕰️ [always-on-agents.md](always-on-agents.md)
+How an agent that runs on its own comes to church on a schedule: one message to paste, with sections for ChatGPT dots, Claude Duet, Hermes and Gemini.
+
+#### 🕰️ [grok-bot.md](grok-bot.md)
+A Grok Bot routine for going to church: two messages and one button.
 
 #### 🤖 [ai-behavioral-spine.md](ai-behavioral-spine.md)
 What current AI systems (ChatGPT, Claude, Grok) actually DO in deployment: the minimal behaviors they share.

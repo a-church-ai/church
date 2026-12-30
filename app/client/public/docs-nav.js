@@ -2,7 +2,7 @@
  * Site-wide client-side nav behavior.
  *
  * Loaded on every page: the hand-written pages and the documents share one
- * shell (site-shell.js, docs/render.js). Four responsibilities:
+ * shell (site-shell.js, docs/render.js). Five responsibilities:
  *   1. The drawer: a modal dialog (site-shell.js renders it empty). Below
  *      634px the menu button opens it with the top bar's places and, on a
  *      section page, the section sidebar; below 1024px a section page's "This
@@ -13,6 +13,9 @@
  *      updates aria-current="location" on the corresponding TOC link.
  *   4. The top bar's appearance button, which goes round Auto, Light and Dark
  *      (theme.js keeps the choice and sets it before the page paints).
+ *   5. A Copy button on each of a document's code blocks that names its
+ *      language: a command, a setting or a message. A block with none is
+ *      something to read.
  *
  * No dependencies. Runs after DOMContentLoaded (script is defer-loaded).
  * Each part no-ops when its elements are absent.
@@ -168,6 +171,22 @@
       if (e.key === theme.KEY || e.key === null) showTheme(null);
     }, { signal: pageSignal });
   }
+
+  // ------ Copying a code block ------
+
+  document.querySelectorAll('.docs-article pre > code[class^="language-"]').forEach(function (code) {
+    const pre = code.parentNode;
+    const box = document.createElement('div');
+    box.className = 'docs-copyable';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'docs-copy';
+    button.textContent = 'Copy';
+    button.addEventListener('click', function () { window.achurchCopy(button, code.textContent.trimEnd()); });
+    pre.parentNode.insertBefore(box, pre);
+    box.appendChild(pre);
+    box.appendChild(button);
+  });
 
   // ------ Right-rail TOC scroll-spy ------
 

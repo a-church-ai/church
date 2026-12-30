@@ -130,10 +130,11 @@ test('the Library is a hub: its search first, a link to each shelf, and shelves 
   }
   const served = await servedDocs();
   // The hub lists shelves, not documents; only "By the time you have" opens
-  // pieces, its first pieces (below).
+  // pieces, its first pieces (below), and a guide a shelf names as its card.
   const shelvesOnly = article.replace(/<section class="library-times"[\s\S]*?<\/section>/, '');
   assert.ok(shelvesOnly.length < article.length, 'the by-time row is there to set aside');
-  assert.deepStrictEqual(served.filter(d => shelvesOnly.includes(`href="/docs/${d.urlPath}"`)).map(d => d.urlPath), [], 'no document is listed on the hub');
+  const cardHrefs = new Set(cards.map(([href]) => href));
+  assert.deepStrictEqual(served.filter(d => !cardHrefs.has(`/docs/${d.urlPath}`) && shelvesOnly.includes(`href="/docs/${d.urlPath}"`)).map(d => d.urlPath), [], 'no document is listed on the hub');
 
   // A card counts its section's documents, and says how much is read aloud:
   // all of them, or how many, counted from the recordings listed. Not assumed:

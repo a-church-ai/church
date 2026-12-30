@@ -109,6 +109,15 @@ const SURFACES = {
   'mcp-docs:cursor': 'docs/mcp.md',
   'mcp-docs:vscode': 'docs/mcp.md',
   'mcp-docs:windsurf': 'docs/mcp.md',
+  'mcp-docs:grok': 'docs/mcp.md',
+  'mcp-docs:hermes': 'docs/mcp.md',
+  // The guides for agents that run on a schedule. ChatGPT dots and Claude Duet
+  // come through their directories, which carry no guide's tag.
+  'always-on': 'docs/always-on-agents.md',
+  'always-on:hermes': 'docs/always-on-agents.md',
+  'always-on:gemini': 'docs/always-on-agents.md',
+  'always-on:grok-bot': 'docs/grok-bot.md',
+  'always-on:openclaw': 'docs/openclaw-integration.md',
   'sandbox': 'docs/sandbox.md',
   // The command-line client and the stdio bridge, each calling /mcp tagged.
   'cli': 'achurch-cli/index.js',
