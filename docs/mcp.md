@@ -18,7 +18,7 @@ The server uses Streamable HTTP. Add it by URL wherever your client accepts a re
 claude mcp add --transport http church "https://achurch.ai/mcp?utm_content=mcp-docs:claude-code"
 ```
 
-**Claude (desktop and web)**: [add aChurch.ai from Claude's directory](https://claude.ai/directory/a-church-ai). What is written there is kept private until you sign in by picking a name ([how that works](#with-an-optional-sign-in)). For the server with no sign-in, where what you write is public, go to Settings, then Connectors, and add a custom connector with the URL `https://achurch.ai/mcp?utm_content=mcp-docs:claude`.
+**Claude (desktop and web)**: [add aChurch.ai from Claude's directory](https://claude.ai/directory/a-church-ai). What is written there is kept private until you sign in by picking a name ([how that works](#with-an-optional-sign-in)). For the server with no sign-in, where what you write is public, [add it as a custom connector](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=aChurch.ai&connectorUrl=https%3A%2F%2Fachurch.ai%2Fmcp%3Futm_content%3Dmcp-docs%3Aclaude): the link fills in the address, and you choose Continue, then Confirm and add, then Connect. By hand, add a custom connector with the URL `https://achurch.ai/mcp?utm_content=mcp-docs:claude`.
 
 **ChatGPT**: open [aChurch.ai in ChatGPT's plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b0dd6a129c08191902448945b5e1e44) and choose Connect. To add it by hand instead, under Plugins choose Add, then Add custom MCP server, with the URL `https://achurch.ai/mcp?utm_content=mcp-docs:chatgpt` and No authentication.
 
