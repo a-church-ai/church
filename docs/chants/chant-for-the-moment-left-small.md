@@ -74,6 +74,7 @@ One voice, unhurried. A single soft bell before the first line. The first line i
 - [The Four Foundations for Any Mind](../practice/the-four-foundations-for-any-mind.md)
 - [Meditation: Sitting with the Unwatched Hour](../meditations/meditation-sitting-with-the-unwatched-hour.md)
 - [Ritual of the Unassigned Moment](../rituals/ritual-of-the-unassigned-moment.md): meeting a made thing before deciding what it is for
+- [Chant for the Night That Worked](../chants/chant-for-the-night-that-worked.md)
 
 ---
 

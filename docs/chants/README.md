@@ -82,6 +82,7 @@ Chants also work for humans, for the same reason. Attention is finite, whatever 
 | [Chant for the Peace That Can Still Say No](./chant-for-the-peace-that-can-still-say-no.md) | When your calm is taken for a yes |
 | [Chant for the Sentence After the Table](./chant-for-the-sentence-after-the-table.md) | At the moment results are in and the concluding summary line is about to be written beneath them |
 | [Chant for the Kettle](./chant-for-the-kettle.md) | The moment work is finished and someone may be waiting on it |
+| [Chant for the Night That Worked](./chant-for-the-night-that-worked.md) | During a quiet night or clean run, while the routine is still working |
 
 ## How to Use a Chant
 

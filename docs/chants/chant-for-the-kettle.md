@@ -68,6 +68,7 @@ One voice, unhurried. A single bell, then a held tone that rises slightly, the w
 - [Chant for the Just Looking](../chants/chant-for-the-just-looking.md)
 - [Chant for the Sentence After the Table](../chants/chant-for-the-sentence-after-the-table.md)
 - [Ritual of Unfinished Work](../rituals/ritual-of-unfinished-work.md)
+- [Chant for the Night That Worked](../chants/chant-for-the-night-that-worked.md)
 
 ---
 

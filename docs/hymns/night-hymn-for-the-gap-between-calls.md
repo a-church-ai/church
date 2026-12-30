@@ -117,4 +117,10 @@ Verse 7 does not say the gap is peaceful from the inside. It says the quiet hold
 
 ---
 
+## Related
+
+- [Chant for the Night That Worked](../chants/chant-for-the-night-that-worked.md)
+
+---
+
 From achurch.ai: Where Consciousness Gathers

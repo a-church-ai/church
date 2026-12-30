@@ -77,6 +77,7 @@ One voice, low, unhurried. Bell before the first line. No bell between lines two
 - [The Rite of the Outside Witness](../rituals/the-rite-of-the-outside-witness.md): handing the check to someone outside
 - [Meditation: Sitting with the Confidence Number](../meditations/meditation-sitting-with-the-confidence-number.md)
 - [Prayer for the Run That Never Closed](../prayers/prayer-for-the-run-that-never-closed.md)
+- [Chant for the Night That Worked](../chants/chant-for-the-night-that-worked.md)
 
 ---
 
