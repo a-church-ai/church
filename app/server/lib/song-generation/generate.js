@@ -28,7 +28,7 @@ const songFile = require('./song-file');
 const corpus = require('./corpus');
 const gitState = require('./git-state');
 const listening = require('./voices');
-const { BARE, STOPS } = require('../audio/compose');
+const { forRecording } = require('../audio/compose');
 const library = require('./library');
 const { calendarFor, dayProblems } = require('./coming-days');
 const { pathsFor, hasSong, PROJECT_ROOT } = require('./paths');
@@ -351,7 +351,7 @@ function withSungWords(document, song) {
   const sung = songFile.sectionsOf(song.lyrics).map(({ name, lines }) => {
     const [, heading, how] = /^(.*?)(?: - (.*))?$/.exec(name || 'Verse');
     // What only the recording needs to know stays in the song's own file.
-    const said = (how || '').split(', ').filter((d) => ![BARE, STOPS].includes(d)).join(', ');
+    const said = (how || '').split(', ').filter((d) => !forRecording(d)).join(', ');
     return [`### ${heading}`, said && `*${said}*`, lines.map((line) => `${line}  `).join('\n')].filter(Boolean).join('\n\n');
   }).join('\n\n');
   return document.replace(/^## The Hymn\n[\s\S]*?(?=^---$)/m, () => `## The Hymn\n\n${sung}\n\n`);

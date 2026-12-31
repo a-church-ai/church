@@ -69,11 +69,11 @@ test('every song of The Cycle is ready to compose: its file passes the songwrite
 
 test('a bare section plays only what it names, and a song that stops here is given silence and no outro', () => {
   const style = 'Folk song at 90 BPM, ticking cello, clipped guitar, small piano, clarinet, woman alone';
-  const { chunks } = planFor({ style, lyrics: '[Verse 1 - woman alone]\nOne line\n[Answer - bare, old man alone]\nI sleep till four\n[Last - bare, both voices, stops here]\nAnd wait' });
+  const { chunks } = planFor({ style, lyrics: '[Verse 1 - woman alone]\nOne line\n[Answer - bare, old man alone]\nI sleep till four\n[Last - bare, both voices, stops here on wait]\nAnd wait' });
   const of = (label) => chunks.find((c) => c.text.startsWith(`[${label}]`)).positive_styles;
   assert.ok(of('Verse 1').includes('ticking cello'));
   assert.deepStrictEqual(of('Answer'), ['Folk song at 90 BPM', 'voice forward, every word clear', 'old man alone']);
-  assert.ok(!of('Last').includes('stops here'));
+  assert.deepStrictEqual(of('Last').at(-1), 'both voices');
   assert.strictEqual(chunks.at(-1).text, '[Silence]');
   assert.ok(!chunks.some((c) => c.text === '[Outro]'));
   assert.ok(MUSIC.shared.includes('voice forward, every word clear'), 'the house still says it in these words');
