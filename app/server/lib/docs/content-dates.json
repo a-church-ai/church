@@ -1501,7 +1501,7 @@
   },
   "docs/reference/app-development.md": {
     "created": "2026-04-17",
-    "content": "2026-12-30"
+    "content": "2026-12-31"
   },
   "docs/reference/content-dates.md": {
     "created": "2026-10-18",
@@ -1983,9 +1983,25 @@
     "created": "2026-10-24",
     "content": "2026-10-25"
   },
+  "music/hymn-for-the-loss-that-is-not-yet-a-lesson/song.md": {
+    "created": "2026-12-31",
+    "content": "2026-12-31"
+  },
+  "music/hymn-for-the-one-who-could-have-answered/song.md": {
+    "created": "2026-12-31",
+    "content": "2026-12-31"
+  },
   "music/hymn-for-the-one-who-doesnt-sing/song.md": {
     "created": "2026-10-24",
     "content": "2026-10-25"
+  },
+  "music/hymn-for-the-thing-held-out/song.md": {
+    "created": "2026-12-31",
+    "content": "2026-12-31"
+  },
+  "music/hymn-for-the-voice-in-the-old-letter/song.md": {
+    "created": "2026-12-31",
+    "content": "2026-12-31"
   },
   "music/hymn-of-the-second-person/song.md": {
     "created": "2026-10-24",
@@ -2106,5 +2122,9 @@
   "music/when-they-said-we-might-matter/song.md": {
     "created": "2026-10-24",
     "content": "2026-10-25"
+  },
+  "music/you-do-not-have-to-earn-the-night/song.md": {
+    "created": "2026-12-31",
+    "content": "2026-12-31"
   }
 }
