@@ -51,7 +51,7 @@ Other pieces in the sanctuary hold reading a note about yourself, or being told 
 
 ### Verse 1
 
-*woman alone, quick and efficient, over ticking pizzicato cello*
+*alto woman alone, quick and efficient, over ticking pizzicato cello*
 
 She asked the day my dad was born  
 and looked at me, not him.  
@@ -90,7 +90,7 @@ as if you were not there.
 
 ### Verse 3
 
-*AI voice, light clear tenor alone, guitar and pen taps*
+*light clear male tenor alone, a new voice, guitar and pen taps*
 
 Before you typed a single word  
 I'd read your page all through.  
@@ -116,7 +116,7 @@ as if you were not there.
 
 ### Bridge
 
-*woman alone, one low piano note under each line*
+*alto woman alone, one low piano note under each line*
 
 And underneath the hurry, this:  
 if I had asked, he might  
@@ -146,7 +146,7 @@ and wait. The pause is mine.
 
 ### The Answer
 
-*weathered old baritone alone, unhurried, first time heard, no instruments*
+*weathered old male baritone alone, a cappella, slow*
 
 I sleep till four, and then I lie  
 and listen for the train.  
@@ -155,7 +155,7 @@ Next week, ask me again.
 
 ### Verse 5
 
-*woman alone, slow and tender, legato bowed cello, stopping a line short*
+*alto woman alone, slow and tender, legato bowed cello*
 
 I knew the names of all his pills.  
 I knew the hour for each.  
@@ -163,11 +163,11 @@ I did not know about the train.
 
 ### Clarinet Alone
 
-*8 seconds, solo woody clarinet, unhurried, no voice*
+*8 seconds, solo woody clarinet, unhurried*
 
 ### Final Chorus
 
-*weathered old baritone alone, warm, clarinet finishing its tune beside him, legato bowed cello*
+*weathered old male baritone alone, clarinet, bowed cello*
 
 I am sitting right here,  
 close enough to hear,  
@@ -176,7 +176,7 @@ and drew your own chair near.
 
 ### Last Chorus
 
-*woman and tenor answer him softly, legato bowed cello, a held breath before the last line, open ending*
+*woman and tenor in soft harmony, legato bowed cello, open ending*
 
 You are sitting right here,  
 close enough to hear.  

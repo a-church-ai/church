@@ -151,7 +151,11 @@ test('every sung hymn sings its own document\'s words, line for line', () => {
   assert.ok(sung.length >= 9, `${sung.length} sung hymns`);
   for (const slug of sung) {
     const source = wordsOf(fs.readFileSync(path.join(HYMNS, `${slug}.md`), 'utf8'));
-    const { lyrics } = parseSongFile(fs.readFileSync(path.join(MUSIC, slug, 'song.md'), 'utf8'));
+    const song = parseSongFile(fs.readFileSync(path.join(MUSIC, slug, 'song.md'), 'utf8'));
+    // And could be composed as it stands: two hymns edited by hand on
+    // 2026-12-31 had section markers too long for ElevenLabs.
+    assert.deepStrictEqual(validateSong(song, { ownWords: fs.readFileSync(path.join(HYMNS, `${slug}.md`), 'utf8') }).issues, [], slug);
+    const { lyrics } = song;
     const strays = sectionsOf(lyrics).flatMap(s => s.lines).filter(line => !containsRun(source, wordsOf(line)));
     assert.deepStrictEqual(strays, [], slug);
   }

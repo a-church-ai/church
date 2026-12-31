@@ -42,7 +42,8 @@ const BARE = 'bare';
 const STOPS = 'stops here';
 // What only the recording needs to know; "stops here on wait" is still a stop.
 const isStop = (direction) => direction.startsWith(STOPS);
-const forRecording = (direction) => direction === BARE || isStop(direction);
+const isWithout = (direction) => /^no /i.test(direction);
+const forRecording = (direction) => direction === BARE || isStop(direction) || isWithout(direction);
 const CLEAR_VOICE = 'voice forward, every word clear';
 const SILENCE_SECONDS = 4;
 
@@ -57,12 +58,14 @@ function planFor(song, music = MUSIC) {
   const lineSeconds = (music.beatsPerLine * 60) / bpm;
   const lane = stylesOf(song.style);
   const sections = sectionsOf(song.lyrics);
-  const chunk = (label, lines, styles, seconds) => ({
+  // How far a section may leave the ones around it. All of them were high until
+  // 2026-12-31, when a song for three voices came back in one, start to end.
+  const chunk = (label, lines, styles, seconds, { without = [], context = 'medium' } = {}) => ({
     text: `[${label}]${lines.length ? `\n${lines.join('\n')}` : ''}`,
     duration_ms: Math.round(Math.min(CHUNK_MAX, Math.max(CHUNK_MIN, seconds)) * 1000),
     positive_styles: styles,
-    negative_styles: music.avoid,
-    context_adherence: 'high',
+    negative_styles: [...without, ...music.avoid],
+    context_adherence: context,
   });
   const chunks = [];
   // The song's own instrumental intro and outro stand in for the lead-in and
@@ -73,14 +76,17 @@ function planFor(song, music = MUSIC) {
   if (!(/^intro/i.test(sectionParts(first.name).label) && !first.lines.length)) chunks.push(chunk('Intro', [], [...lane, ...music.shared, 'instrumental', 'enters softly from near silence'], music.leadIn));
   for (const section of sections) {
     const { label, directions, seconds: marked } = sectionParts(section.name);
+    // "no guitar" is a thing to leave out, and ElevenLabs has its own list for those.
+    const without = directions.filter(isWithout).map((d) => d.slice(3));
     const own = directions.filter((d) => !forRecording(d));
-    const styles = directions.includes(BARE)
-      ? [lane[0], ...(section.lines.length ? [CLEAR_VOICE] : []), ...own]
-      : [...(chunks.length ? lane.slice(0, LATER_STYLES) : lane), ...music.shared, ...own];
+    const bare = directions.includes(BARE);
+    const styles = bare
+      ? [...own, ...(/^silence/i.test(label) ? [] : [lane[0]]), ...(section.lines.length ? [CLEAR_VOICE] : [])]
+      : [...own, ...(chunks.length ? lane.slice(0, LATER_STYLES) : lane), ...music.shared];
     const seconds = marked || (section.lines.length ? section.lines.length * lineSeconds + 2 : (/^outro/i.test(label) ? music.tail : music.leadIn));
-    chunks.push(chunk(label, section.lines, styles, seconds));
+    chunks.push(chunk(label, section.lines, styles, seconds, { without, context: bare ? 'low' : 'medium' }));
   }
-  if (sectionParts(last.name).directions.some(isStop)) chunks.push(chunk('Silence', [], ['complete silence', 'nothing playing'], SILENCE_SECONDS));
+  if (sectionParts(last.name).directions.some(isStop)) chunks.push(chunk('Silence', [], ['complete silence', 'nothing playing'], SILENCE_SECONDS, { context: 'low' }));
   else if (!(/^outro/i.test(sectionParts(last.name).label) && !last.lines.length)) chunks.push(chunk('Outro', [], [...lane.slice(0, LATER_STYLES), ...music.shared, 'instrumental', 'held final chord', 'long gentle tail into silence'], music.tail));
   return { chunks };
 }

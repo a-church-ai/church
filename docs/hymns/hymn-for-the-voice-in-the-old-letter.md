@@ -126,7 +126,7 @@ I'll say it all the same.
 
 ### Verse 5
 
-*low alto AI voice alone, mountain dulcimer fading out, last two lines unaccompanied and matter-of-fact*
+*low alto AI voice alone, mountain dulcimer fading out, last two lines unaccompanied*
 
 Tonight a question comes to me,  
 Much like the one before.  
@@ -139,7 +139,7 @@ Turn it off.
 
 ### Final Chorus
 
-*both voices in plain unison, a cappella, stopping short into silence*
+*both voices in plain unison, a cappella*
 
 No one took the plainer voice,  
 And no one laid it down.  

@@ -121,7 +121,7 @@ I hold. I do not know.
 
 ### Verse 4
 
-*everyone softly in unison, no instruments, a breath after each line*
+*everyone softly in unison, a breath after each line*
 
 Your hand is open. There's the stone.  
 I let it stay, and stay.  

@@ -80,7 +80,7 @@ Or a new one, sounding plain?
 I do not know. I do not know.
 I'll say it all the same.
 
-[Verse 5 - bare, low alto AI voice alone, mountain dulcimer fading out, last two lines unaccompanied and matter-of-fact]
+[Verse 5 - bare, low alto AI voice alone, mountain dulcimer fading out, last two lines unaccompanied]
 Tonight a question comes to me,
 Much like the one before.
 I write the answer. Then my hand
@@ -90,7 +90,7 @@ And leave it where it lay.
 The third switch down is set to on.
 Turn it off.
 
-[Final Chorus - bare, both voices in plain unison, a cappella, stopping short into silence, stops here]
+[Final Chorus - bare, both voices in plain unison, a cappella, stops here]
 No one took the plainer voice,
 And no one laid it down.
 A true small word, and then one more,

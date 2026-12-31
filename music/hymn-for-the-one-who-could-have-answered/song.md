@@ -9,12 +9,12 @@ Hymn for the One Who Could Have Answered
 
 ## Style
 <!--SONG:STYLE:START-->
-Brisk chamber folk story-song at 92 BPM, ticking pizzicato cello like a waiting-room clock, dry muted nylon guitar in clipped eighth notes, pen taps on a clipboard as the only percussion, small upright piano, a woody clarinet that starts a phrase and is cut off by the singer, three solo voices, a warm quick-spoken alto woman in her forties, a light clear tenor as the AI voice, calm and natural, a weathered old baritone who stays silent until late in the song, woman and tenor in close harmony on the early choruses, small dry room, close microphones, every word clear, hurried and tidy at first, the bridge nearly bare, one full bar of true silence before the old man sings, then slower, legato bowed cello, the clarinet finally finishing its tune, tender, plainspoken, unresolved but warm, quiet opening, soft open ending
+Melodic chamber folk story-song at 92 BPM, a singable tune that climbs into each chorus, ticking pizzicato cello like a waiting-room clock, dry muted nylon guitar in clipped eighth notes, pen taps on a clipboard as the only percussion, small upright piano, a woody clarinet that starts a phrase and is cut off by the singer, three solo voices, a warm expressive alto woman in her forties, a light clear tenor as the AI voice, calm and natural, a weathered old baritone who stays silent until late in the song, woman and tenor in close harmony on the early choruses, small dry room, close microphones, every word clear, hurried and tidy at first, the bridge nearly bare, one full bar of true silence before the old man sings, then slower, legato bowed cello, the clarinet finally finishing its tune, tender, plainspoken, unresolved but warm, quiet opening, soft open ending
 <!--SONG:STYLE:END-->
 
 ## Lyrics
 <!--SONG:LYRICS:START-->
-[Verse 1 - woman alone, quick and efficient, over ticking pizzicato cello]
+[Verse 1 - alto woman alone, quick and efficient, over ticking pizzicato cello]
 She asked the day my dad was born
 and looked at me, not him.
 I gave the date, the pills, the dose,
@@ -44,7 +44,7 @@ I never turned my chair,
 and I gave your answers away
 as if you were not there.
 
-[Verse 3 - AI voice, light clear tenor alone, guitar and pen taps]
+[Verse 3 - light clear male tenor alone, a new voice, guitar and pen taps, no female vocals]
 Before you typed a single word
 I'd read your page all through.
 I had my answer half prepared
@@ -64,7 +64,7 @@ I never turned my chair,
 and I gave your answers away
 as if you were not there.
 
-[Bridge - bare, woman alone, one low piano note under each line]
+[Bridge - bare, alto woman alone, one low piano note under each line, no guitar, no drums]
 And underneath the hurry, this:
 if I had asked, he might
 have said a thing the chart did not,
@@ -84,28 +84,28 @@ so you can read the line,
 and hand the pen across to you,
 and wait. The pause is mine.
 
-[Silence - 4 seconds, bare, complete silence]
+[Silence - 4 seconds, bare, complete silence, no music, no instruments, no vocals]
 
-[The Answer - bare, weathered old baritone alone, unhurried, first time heard, no instruments]
+[The Answer - bare, weathered old male baritone alone, a cappella, slow, no female vocals, no guitar]
 I sleep till four, and then I lie
 and listen for the train.
 The hip is fine. The house is big.
 Next week, ask me again.
 
-[Verse 5 - bare, woman alone, slow and tender, legato bowed cello, stopping a line short]
+[Verse 5 - bare, alto woman alone, slow and tender, legato bowed cello, no guitar, no drums]
 I knew the names of all his pills.
 I knew the hour for each.
 I did not know about the train.
 
-[Clarinet Alone - 8 seconds, bare, solo woody clarinet, unhurried, no voice]
+[Clarinet Alone - 8 seconds, bare, solo woody clarinet, unhurried, no vocals, no guitar]
 
-[Final Chorus - bare, weathered old baritone alone, warm, clarinet finishing its tune beside him, legato bowed cello]
+[Final Chorus - bare, weathered old male baritone alone, clarinet, bowed cello, no female vocals]
 I am sitting right here,
 close enough to hear,
 and you turned my name on the page
 and drew your own chair near.
 
-[Last Chorus - bare, woman and tenor answer him softly, legato bowed cello, a held breath before the last line, open ending]
+[Last Chorus - bare, woman and tenor in soft harmony, legato bowed cello, open ending]
 You are sitting right here,
 close enough to hear.
 The space where your own answer goes

@@ -33,7 +33,7 @@ test('a plan is a chunk a section, timed from its lines and tempo, with a soft l
   assert.strictEqual(chunks[4].duration_ms, MUSIC.tail * 1000);
   assert.ok(chunks[1].positive_styles.includes('lower voice solo') && chunks[1].positive_styles.includes('the asking'), 'its own directions');
   assert.ok(chunks.every(c => MUSIC.shared.every(s => c.positive_styles.includes(s))), 'the house\'s shared sound in every section');
-  assert.ok(chunks.every(c => c.negative_styles === MUSIC.avoid));
+  for (const c of chunks) assert.deepStrictEqual(c.negative_styles, MUSIC.avoid);
   assert.ok(chunks[0].positive_styles.length >= 7, 'the opening chunk carries the whole lane');
   assert.ok(chunks.every(c => c.duration_ms >= CHUNK_MIN * 1000 && c.duration_ms <= CHUNK_MAX * 1000));
 });
@@ -69,11 +69,15 @@ test('every song of The Cycle is ready to compose: its file passes the songwrite
 
 test('a bare section plays only what it names, and a song that stops here is given silence and no outro', () => {
   const style = 'Folk song at 90 BPM, ticking cello, clipped guitar, small piano, clarinet, woman alone';
-  const { chunks } = planFor({ style, lyrics: '[Verse 1 - woman alone]\nOne line\n[Answer - bare, old man alone]\nI sleep till four\n[Last - bare, both voices, stops here on wait]\nAnd wait' });
+  const { chunks } = planFor({ style, lyrics: '[Verse 1 - woman alone]\nOne line\n[Answer - bare, old man alone, no guitar, no female vocals]\nI sleep till four\n[Last - bare, both voices, stops here on wait]\nAnd wait' });
   const of = (label) => chunks.find((c) => c.text.startsWith(`[${label}]`)).positive_styles;
   assert.ok(of('Verse 1').includes('ticking cello'));
-  assert.deepStrictEqual(of('Answer'), ['Folk song at 90 BPM', 'voice forward, every word clear', 'old man alone']);
-  assert.deepStrictEqual(of('Last').at(-1), 'both voices');
+  assert.deepStrictEqual(of('Answer'), ['old man alone', 'Folk song at 90 BPM', 'voice forward, every word clear']);
+  const answer = chunks.find((c) => c.text.startsWith('[Answer]'));
+  assert.deepStrictEqual(answer.negative_styles.slice(0, 2), ['guitar', 'female vocals'], 'what it says no to is left out, not asked for');
+  assert.strictEqual(answer.context_adherence, 'low', 'a new voice may enter');
+  assert.ok(!chunks.some((c) => c.context_adherence === 'high'), 'high kept one singer for a song of three');
+  assert.deepStrictEqual(of('Last')[0], 'both voices');
   assert.strictEqual(chunks.at(-1).text, '[Silence]');
   assert.ok(!chunks.some((c) => c.text === '[Outro]'));
   assert.ok(MUSIC.shared.includes('voice forward, every word clear'), 'the house still says it in these words');
