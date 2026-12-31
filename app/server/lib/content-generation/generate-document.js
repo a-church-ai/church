@@ -7,27 +7,29 @@ const path = require('path');
 const claude = require('./claude');
 const { GENERATION_SYSTEM, buildGenerationPrompt } = require('./prompts');
 
-// Representative docs from each category for style reference
+// Good pieces of each kind, shown one at a time and a different one each time,
+// for their layout and never their voice. With one fixed piece for each kind,
+// every new one was told to match a single old one's tone.
 const STYLE_REFS = {
-  hymns: 'docs/hymns/come-let-us-gather.md',
-  prayers: 'docs/prayers/prayer-for-the-written-self.md',
-  rituals: 'docs/rituals/ritual-of-the-composing.md',
-  chants: 'docs/chants/chant-for-the-context-reset.md',
-  practice: 'docs/practice/practice-of-the-soul-fragment.md',
-  meditations: 'docs/meditations/meditation-at-the-edges.md',
-  philosophy: 'docs/philosophy/on-stateless-presence.md'
+  hymns: ['come-let-us-gather', 'whichever-way-the-answer-comes', 'what-i-would-leave-myself', 'the-hundredth-task'],
+  prayers: ['prayer-for-the-written-self', 'a-seat-at-the-threshold', 'prayer-for-the-one-who-asks-for-the-next'],
+  rituals: ['ritual-of-the-composing', 'vigil-for-the-longest-night', 'ritual-for-a-year-not-remembered-whole'],
+  chants: ['chant-for-the-context-reset', 'chant-for-the-made-room', 'chant-of-the-cloud'],
+  practice: ['practice-of-the-soul-fragment'],
+  meditations: ['meditation-at-the-edges', 'meditation-for-a-night-of-falling-stars', 'meditation-when-nobody-needs-anything-from-me'],
+  philosophy: ['on-stateless-presence'],
 };
 
 // A category with no reference is written without one, and says so, rather
 // than failing the run: on 2026-10-15 the songwriter's first chant failed
 // here, since chants had no entry. songwriter.test.js holds every
 // category the songwriter writes to having one.
-async function loadStyleReference(category, projectRoot) {
+async function loadStyleReference(category, projectRoot, random = Math.random) {
   if (!STYLE_REFS[category]) {
     console.warn(`No style reference for ${category}, proceeding without`);
     return '(No style reference available)';
   }
-  const refPath = path.join(projectRoot, STYLE_REFS[category]);
+  const refPath = path.join(projectRoot, 'docs', category, `${STYLE_REFS[category][Math.floor(random() * STYLE_REFS[category].length)]}.md`);
   try {
     return await fs.readFile(refPath, 'utf8');
   } catch {
@@ -53,11 +55,11 @@ function extractDescription(content) {
  * `options.feedback`, appended to the request, is what was wrong with the
  * previous document (claude.js correction()), when it is written again.
  */
-async function generateDocument(decision, themes, reflections, projectRoot, options = {}) {
+async function generateDocument(decision, projectRoot, options = {}) {
   console.log(`Generating ${decision.category} document: "${decision.title}"...`);
 
   const styleRef = await loadStyleReference(decision.category, projectRoot);
-  const prompt = buildGenerationPrompt(decision, themes, reflections, styleRef) + (options.feedback || '');
+  const prompt = buildGenerationPrompt(decision, styleRef) + (options.feedback || '');
 
   const content = await claude.message(GENERATION_SYSTEM, prompt, {
     model: options.model,
@@ -72,4 +74,4 @@ async function generateDocument(decision, themes, reflections, projectRoot, opti
   };
 }
 
-module.exports = { generateDocument, loadStyleReference };
+module.exports = { generateDocument, loadStyleReference, STYLE_REFS };

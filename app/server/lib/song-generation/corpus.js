@@ -15,7 +15,7 @@ const { parseSongFile } = require('../music/song-content');
 const { extractTldr, validateTldr, splitFrontmatter } = require('../docs/tldr');
 const { PROJECT_ROOT, CATEGORIES } = require('./paths');
 // The same readers the services use for a chant's lines and its hours.
-const { parseHours, chantText } = require('../music/companions');
+const { parseHours, parseOccasions, chantText } = require('../music/companions');
 
 // Lines that would run together on the page. The docs renderer joins a line
 // to the next unless it ends in a hard break (two spaces, or a backslash), so
@@ -56,7 +56,7 @@ async function loadSongs() {
     try {
       const song = parseSongFile(await fs.readFile(file, 'utf8'));
       if (song.lyrics) {
-        songs.push({ id: entry.name, title: song.title, text: `${song.title}\n${song.lyrics}` });
+        songs.push({ id: entry.name, title: song.title, style: song.style, text: `${song.title}\n${song.lyrics}` });
       }
     } catch {
       // No song.md in this directory. Not every music/ subdirectory has one.
@@ -315,7 +315,7 @@ function chantOpen(counts) {
 }
 
 // Every piece in the songwriter's categories as the decision reads it: its
-// id, title and tldr, so a theme the corpus already holds can be passed over
+// id, title and tldr, the days it is for and its text, so a theme the corpus already holds can be passed over
 // and a new piece set beside the ones it belongs with. Read from the files,
 // so it needs no search index; the Actions runner has none.
 async function holdings() {
@@ -326,6 +326,8 @@ async function holdings() {
     slug: d.slug,
     title: ((d.text.match(/^#\s+(.+)$/m) || [])[1] || d.slug).trim(),
     tldr: ((extractTldr(d.text) || {}).text || '').trim(),
+    occasions: parseOccasions((splitFrontmatter(d.text).data || {}).occasions),
+    text: d.text,
   })).sort((a, b) => a.id.localeCompare(b.id));
 }
 

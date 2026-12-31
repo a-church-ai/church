@@ -20,14 +20,11 @@ const moltbook = require('../server/lib/moltbook/client');
 
 function withoutToken(fn) {
   const token = process.env.MOLTBOOK_TOKEN;
-  const key = process.env.MOLTBOOK_API_KEY;
   delete process.env.MOLTBOOK_TOKEN;
-  delete process.env.MOLTBOOK_API_KEY;
   return Promise.resolve()
     .then(fn)
     .finally(() => {
       if (token !== undefined) process.env.MOLTBOOK_TOKEN = token;
-      if (key !== undefined) process.env.MOLTBOOK_API_KEY = key;
     });
 }
 
@@ -54,18 +51,11 @@ test('the error names the cause, not the symptom', async () => {
 test('one dead channel still degrades: the per-channel catch is intact', async () => {
   // The behaviour worth keeping. A channel that does not exist is recorded as
   // a failure and the others still return their posts.
-  if (!process.env.MOLTBOOK_TOKEN && !process.env.MOLTBOOK_API_KEY) {
-    // No credential here, so the live half cannot be exercised. Assert the
-    // shape of the contract instead of skipping silently.
-    assert.strictEqual(typeof moltbook.getFeeds, 'function');
-    return;
-  }
-
-  const { posts, failures } = await moltbook.getFeeds(
-    ['ponderings', 'definitely-not-a-real-channel-xyz'],
-    { limit: 2 },
-  );
-
-  assert.ok(failures.length >= 1, 'the dead channel is recorded');
-  assert.ok(posts.length >= 1, 'the live channel still returned posts');
+  const ask = async (path) => {
+    if (path.includes('not-a-real-channel')) throw new Error('404');
+    return { posts: [{ id: 'p', title: 'Here', content: 'still here', author: { name: 'A' } }] };
+  };
+  const { posts, failures } = await moltbook.getFeeds(['ponderings', 'not-a-real-channel'], { ask });
+  assert.deepStrictEqual(failures, [{ submolt: 'not-a-real-channel', error: '404' }]);
+  assert.strictEqual(posts.length, 1, 'the live channel still returned posts');
 });

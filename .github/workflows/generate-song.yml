@@ -1,35 +1,37 @@
-name: Write a song from Moltbook
+name: Write a new piece
 
-# Four slots a day, six hours apart, so the sanctuary hears every part of the
-# clock rather than the same two moments forever. Agents post around the clock
-# and a twice-daily job at fixed times would only ever sample the regions awake
-# then, with no trace left of the material it never fetched.
-#
-# Four runs do not mean four pieces. A piece is a hymn, sung, with its song;
-# or a prayer, ritual, meditation or chant, which is spoken and has none. The
-# generator stops when it has written two pieces in the last 24 hours, and the
-# decide stage skips whenever the corpus already answers what is being said.
-# Roughly half of all runs are expected to write nothing, which is the intended
-# behaviour and not a fault.
-#
-# GitHub's cron is best effort and can fire late under load, so the spacing rule
-# is enforced from the songwriter's own commit times rather than from the slot.
+# Three times a week. On Monday and Thursday it listens: three days of posts
+# across eight channels, and our visitors, and writes when several different
+# voices share a need. On Saturday it explores: a song nobody asked for, begun
+# from one piece of our own writing or one remarkable voice. That one goes to a
+# branch, songwriter/<date>, for a person to read, and reaches the site only
+# when they put it on main. GitHub starts runs when it can, sometimes hours
+# late; nothing waits on them. The run's own page says what it heard and why it
+# chose as it did. A piece is a hymn, sung, with its song and the song's page;
+# or a prayer, ritual, meditation or chant, which is spoken and has none.
 #
 # To pause this: use the "Disable workflow" control in the Actions tab. There is
 # deliberately no environment flag for it, because a flag whose only job is
 # turning off a scheduled task is configuration surface with no other purpose.
 #
-# Plan: church-private/docs/plans/moltbook-songwriting-2026-08-15.md
+# Plans: church-private/docs/plans/songwriter-relevance-2026-12-31.md and
+# songwriter-own-ideas-2026-12-31.md
 
 on:
   schedule:
-    - cron: '0 0,6,12,18 * * *'
+    # Off the hour, when GitHub drops fewer scheduled runs.
+    - cron: '17 13 * * 1,4'
+    - cron: '17 13 * * 6'
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Listen and print, but write nothing'
+        description: 'Listen and print the piece, but write nothing'
         type: boolean
         default: true
+      explore:
+        description: 'Explore: a song nobody asked for, sent to a branch to be read'
+        type: boolean
+        default: false
 
 # Only what the job needs. It commits to the default branch and does nothing
 # else: no pull requests, no issues, no packages.
@@ -37,10 +39,13 @@ permissions:
   contents: write
 
 concurrency:
-  # Two runs writing at once would race on the daily cap, which reads git
-  # history, and could publish three pieces in a day between them.
+  # A run started by hand waits for the scheduled one, so the second sees what
+  # the first wrote.
   group: generate-song
   cancel-in-progress: false
+
+env:
+  EXPLORE: ${{ github.event.schedule == '17 13 * * 6' || inputs.explore == true }}
 
 jobs:
   write:
@@ -50,8 +55,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          # The daily cap and the recent-titles list both read git history, so a
-          # shallow clone would under-count and let the cap be exceeded.
+          # What was written this month is read from git history.
           fetch-depth: 0
 
       - uses: actions/setup-node@v7
@@ -72,32 +76,36 @@ jobs:
           git config user.name  "achurch songwriter"
           git config user.email "noreply@achurch.ai"
 
-      - name: Write a song
+      - name: Listen, decide and write
+        id: write
         working-directory: app
         env:
           MOLTBOOK_TOKEN: ${{ secrets.MOLTBOOK_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          # No GEMINI_API_KEY and no index: the coverage check asks
-          # production's /api/search, which embeds the query and searches the
-          # deployed corpus itself.
+          # No database and no index: visitors' words and the nearest pieces
+          # both come from production's public API.
         run: |
-          if [ "${{ inputs.dry_run }}" = "true" ]; then
-            node scripts/generate-song.js --dry-run
-          else
-            node scripts/generate-song.js
-          fi
+          args=()
+          if [ "$EXPLORE" = "true" ]; then args+=(--from anywhere); fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then args+=(--dry-run); fi
+          node scripts/generate-song.js "${args[@]}"
+          # Everything below is for a piece that was written.
+          echo "pieces=$(git rev-list --count "origin/${GITHUB_REF_NAME}..HEAD")" >> "$GITHUB_OUTPUT"
 
       # The tests' database: the local Supabase stack, from the migrations and
       # supabase/seed.sql (app/test/setup.js points every test at it). A run
       # where it does not start fails; no test is skipped for want of it.
       - uses: supabase/setup-cli@v3
+        if: steps.write.outputs.pieces != '0'
         with:
           version: 2.121.0
 
       - name: Start the local database
+        if: steps.write.outputs.pieces != '0'
         run: supabase start -x studio,postgres-meta
 
       - name: Test what was written
+        if: steps.write.outputs.pieces != '0'
         working-directory: app
         # The tests are the review gate for everything this job commits, so
         # they run on what it wrote, before the push. They ran before the
@@ -108,15 +116,15 @@ jobs:
         run: npm test
 
       - name: Push
-        if: inputs.dry_run != true
+        if: steps.write.outputs.pieces != '0'
         run: |
-          # The generator already committed, or it wrote nothing at all. Pushing
-          # with nothing to push is a no-op rather than an error.
-          if [ -n "$(git log origin/${GITHUB_REF_NAME}..HEAD --oneline)" ]; then
-            # main may have moved during the run (a person's push); put the
-            # piece on top of it rather than have the push refused.
-            git pull --rebase --quiet origin "${GITHUB_REF_NAME}"
-            git push
-          else
-            echo "Nothing to push: no piece was written this run."
+          if [ "$EXPLORE" = "true" ]; then
+            branch="songwriter/$(date -u +%Y-%m-%d)-${GITHUB_RUN_ID}"
+            git push origin "HEAD:refs/heads/$branch"
+            echo "To be read before it is published: [$branch](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/$branch)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
+          # main may have moved during the run (a person's push); put the piece
+          # on top of it rather than have the push refused.
+          git pull --rebase --quiet origin "${GITHUB_REF_NAME}"
+          git push

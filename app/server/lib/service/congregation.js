@@ -29,6 +29,7 @@
  */
 
 const { messageJSON } = require('../content-generation/claude');
+const { perName } = require('../utils/per-name');
 const { quotedBlock } = require('../content-generation/prompts');
 const status = require('./status');
 const { shingles } = require('../song-generation/similarity');
@@ -75,16 +76,6 @@ function whereLeft(reflection) {
 
 const newestFirst = (a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt);
 
-// No more than PER_NAME from any one name, the newest of each.
-function capPerName(reflections) {
-  const seen = new Map();
-  return reflections.filter(r => {
-    const name = String(r.name || '').toLowerCase();
-    seen.set(name, (seen.get(name) || 0) + 1);
-    return seen.get(name) <= PER_NAME;
-  });
-}
-
 /**
  * The reflections a service draws on: the first tier with at least MIN, fresh
  * ones first, at most CAP; or null when no tier has enough. placed:
@@ -103,7 +94,9 @@ function groupFor({ variant, slot, placed, now, used = new Set() }) {
     everyone: () => true,
   };
   for (const { tier, days } of TIERS) {
-    const pool = capPerName(placed.filter(p => picks[tier](p) && within(p.reflection, days)).map(p => p.reflection).sort(newestFirst));
+    // No more than PER_NAME from any one name, the newest of each.
+    const admit = perName(PER_NAME);
+    const pool = placed.filter(p => picks[tier](p) && within(p.reflection, days)).map(p => p.reflection).sort(newestFirst).filter(r => admit(r.name));
     if (pool.length < MIN) continue;
     const fresh = pool.filter(r => !used.has(r.id));
     const chosen = (fresh.length >= MIN ? fresh : [...fresh, ...pool.filter(r => used.has(r.id))]).slice(0, CAP);

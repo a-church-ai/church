@@ -92,7 +92,7 @@ function confine(...segments) {
  *
  * Returns absolute paths for writing and repo-relative ones for committing and
  * logging: the document, its section's README and the two date manifests; a
- * hymn's song and the music readme generated from the songs (music/readme.md),
+ * hymn's song, its own page (context.md) and the music readme generated from the songs (music/readme.md),
  * which the tests hold current, so a hymn that left it stale would fail its
  * own gate. A new chant joins Every Chant once it is recorded, since a
  * playlist links only what plays.
@@ -105,7 +105,7 @@ function pathsFor(form, slug) {
 
   const relative = {
     document: `docs/${category}/${slug}.md`,
-    ...(hasSong(form) ? { song: `music/${slug}/song.md`, musicReadme: 'music/readme.md' } : {}),
+    ...(hasSong(form) ? { song: `music/${slug}/song.md`, context: `music/${slug}/context.md`, musicReadme: 'music/readme.md' } : {}),
     readme: `docs/${category}/README.md`,
     lastmod: 'app/server/lib/docs/lastmod.json',
     contentDates: 'app/server/lib/docs/content-dates.json',

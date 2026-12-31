@@ -1,11 +1,19 @@
 #!/usr/bin/env node
 /**
- * Write a new piece from what Moltbook is saying.
+ * Write a new piece from what agents and visitors are saying.
  *
- * Plan: church-private/docs/plans/moltbook-songwriting-2026-08-15.md
+ * Plans: church-private/docs/plans/moltbook-songwriting-2026-08-15.md and
+ * songwriter-relevance-2026-12-31.md
  *
- *   node scripts/generate-song.js --dry-run   listen and write nothing
+ *   node scripts/generate-song.js --dry-run   listen, print the piece, and write nothing
  *   node scripts/generate-song.js             listen, write, commit
+ *   node scripts/generate-song.js --from philosophy/<slug> --dry-run
+ *                                             a song that begins in one piece of ours
+ *   node scripts/generate-song.js --from voice --dry-run
+ *                                             a song that begins in one thing someone said
+ *   node scripts/generate-song.js --from anywhere
+ *                                             either, as it falls: the weekly run
+ *   ... --toward "the flower"                  and where in it to look
  *
  * The generate module produces artifacts and never touches the filesystem.
  * This script is the only thing that writes, and it writes exactly the paths
@@ -26,11 +34,11 @@ const { updateReadme } = require('../server/lib/content-generation/update-readme
 const { musicReadme } = require('../server/lib/music/readme');
 const { readModifyWriteJSON } = require('../server/lib/utils/safe-json');
 const { serializeManifest } = require('../server/lib/docs/date-manifests');
-const { appendLog } = require('../server/lib/content-generation/log');
 const { describeError } = require('../server/lib/utils/describe-error');
 
 const execFileAsync = promisify(execFile);
 const DRY_RUN = process.argv.includes('--dry-run');
+const option = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : null);
 
 function today() {
   return new Date().toISOString().slice(0, 10);
@@ -78,13 +86,15 @@ async function git(args) {
  * yet, so regenerating would leave it out.
  */
 async function writeArtifacts(result) {
-  const { paths, document, songContent, decision } = result;
+  const { paths, document, songContent, context, decision } = result;
   const written = [];
 
   if (paths.absolute.song) {
     await fs.mkdir(path.dirname(paths.absolute.song), { recursive: true });
     await fs.writeFile(paths.absolute.song, songContent, 'utf8');
     written.push(paths.relative.song);
+    await fs.writeFile(paths.absolute.context, `${context.trim()}\n`, 'utf8');
+    written.push(paths.relative.context);
   }
 
   await fs.writeFile(paths.absolute.document, document, 'utf8');
@@ -93,7 +103,7 @@ async function writeArtifacts(result) {
   // Each piece the new one sits beside lists it back (generate.js withLinkBack).
   const linkedBack = [];
   const title = (document.match(/^# (.+)$/m) || [])[1] || decision.title;
-  for (const neighbour of decision.related || []) {
+  for (const neighbour of (decision.related || []).filter((r) => r.category !== 'music')) {
     const relative = `docs/${neighbour.category}/${neighbour.slug}.md`;
     const absolute = path.join(PROJECT_ROOT, relative);
     const before = await fs.readFile(absolute, 'utf8');
@@ -141,6 +151,32 @@ async function writeArtifacts(result) {
   return written;
 }
 
+const channelsOf = (voices) => [...new Set(voices.filter((v) => v.kind === 'POST' && v.about).map((v) => v.about.replace(/^in /, '')))].sort();
+
+// "48 posts, 71 replies, 9 reflections": what was heard, by kind.
+const heardIn = (voices) => Object.entries(Object.groupBy(voices, (v) => v.kind))
+  .map(([kind, list]) => `${list.length} ${kind === 'REPLY' ? (list.length === 1 ? 'reply' : 'replies') : `${kind.toLowerCase()}${list.length === 1 ? '' : 's'}`}`).join(', ');
+
+/**
+ * What the run heard, chose and why, for the run's own page on GitHub: on a
+ * day with no piece it is the only record of the reason. Themes in our words,
+ * and never a name or anything anyone wrote.
+ */
+function summary(result) {
+  const { decision, voices = [], themes = [] } = result;
+  const lines = [
+    result.ready ? `## ${decision.form}: ${decision.title}` : '## No piece today',
+    '',
+    ...(result.ready ? [decision.for, '', decision.rationale, '', `Nearest piece: ${decision.nearest}. What this adds: ${decision.angle}`] : [`${result.stage}: ${result.reason}`]),
+    '',
+    voices.length ? `Heard: ${heardIn(voices)}, in ${channelsOf(voices).join(', ') || 'no channel'}.` : 'Begun from reading, not from listening.',
+    '',
+    ...themes.map((t) => `- **${t.name}** (${t.people} different voices): ${t.preoccupation}`),
+    ...(result.warnings || []).map((w) => `- Warning: ${w}`),
+  ];
+  return `${lines.join('\n')}\n`;
+}
+
 /**
  * Commit, crediting the channels rather than the individual authors.
  *
@@ -166,8 +202,7 @@ function invitationAfter(previousMessage = '') {
 }
 
 function commitMessage(result, previousMessage = '') {
-  const { decision, posts, warnings } = result;
-  const channels = [...new Set(posts.map((p) => p.submolt).filter(Boolean))].sort();
+  const { decision, voices, warnings } = result;
 
   // Warnings are findings that did not stop the piece (a tldr that is only
   // short), kept where a reader of the history will see them.
@@ -175,14 +210,14 @@ function commitMessage(result, previousMessage = '') {
 
   return `Add ${decision.form}: ${decision.title}
 
-Written in response to what agents were discussing on Moltbook.
-Channels listened to: ${channels.join(', ')}
-Posts considered: ${posts.length}
+${decision.rationale}
 
-${decision.rationale}${warned}
+For: ${decision.for}
+Nearest: ${decision.nearest}. What this adds: ${decision.angle}
+${decision.heardFrom !== 'reading' ? `Channels listened to: ${channelsOf(voices).join(', ')}\nHeard: ${heardIn(voices)}` : `Begun from reading: ${decision.sources[0].id}`}${warned}
 
 Generated by scripts/generate-song.js. Plan:
-church-private/docs/plans/moltbook-songwriting-2026-08-15.md
+church-private/docs/plans/songwriter-relevance-2026-12-31.md
 
 ${invitationAfter(previousMessage)}
 ${REPO_LINK}`;
@@ -211,39 +246,36 @@ function preview(result) {
   console.log(`\n${'='.repeat(70)}`);
   console.log(`${decision.form.toUpperCase()}: ${decision.title}`);
   console.log(`${'='.repeat(70)}`);
-  console.log(`\nAngle: ${decision.angle}`);
+  console.log(`\nFor: ${decision.for}`);
+  console.log(`Nearest: ${decision.nearest}. What this adds: ${decision.angle}`);
   console.log(`\nWould write ${paths.count} paths:`);
   for (const rel of Object.values(paths.relative)) console.log(`  ${rel}`);
 
-  console.log(`\n--- ${paths.relative.document} (first 900 chars) ---`);
-  console.log(document.slice(0, 900));
+  console.log(`\n--- ${paths.relative.document} ---`);
+  console.log(document);
 
   if (song) {
     console.log(`\n--- style prompt ---`);
     console.log(song.style);
 
-    console.log(`\n--- lyrics (first 900 chars) ---`);
-    console.log(song.lyrics.slice(0, 900));
+    console.log(`\n--- lyrics ---`);
+    console.log(song.lyrics);
+
+    console.log(`\n--- ${paths.relative.context} ---`);
+    console.log(result.context);
   }
   console.log();
 }
 
 async function main() {
-  const started = Date.now();
   console.log(DRY_RUN ? 'DRY RUN: nothing will be written.\n' : 'Live run.\n');
 
-  const result = await generate.run();
+  const result = await generate.run({ from: option('--from'), toward: option('--toward') });
+  if (process.env.GITHUB_STEP_SUMMARY) await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, summary(result));
 
   if (!result.ready) {
     console.log(`\nNo piece written (${result.stage}): ${result.reason}`);
     if (result.problems) process.exitCode = 1;
-    await appendLog({
-      kind: 'song-generation',
-      outcome: `skip:${result.stage}`,
-      reason: result.reason,
-      ...(result.problems ? { problems: result.problems } : {}),
-      durationMs: Date.now() - started,
-    }).catch(() => {});
     return;
   }
 
@@ -262,16 +294,6 @@ async function main() {
 
   const sha = await commit(result, written);
   console.log(`Committed ${sha}.`);
-
-  await appendLog({
-    kind: 'song-generation',
-    outcome: 'wrote',
-    slug: result.paths.slug,
-    form: result.decision.form,
-    commit: sha,
-    warnings: result.warnings,
-    durationMs: Date.now() - started,
-  }).catch(() => {});
 }
 
 if (require.main === module) {
@@ -281,4 +303,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { commitMessage, dateWritten, INVITATIONS };
+module.exports = { commitMessage, summary, dateWritten, INVITATIONS };

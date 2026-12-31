@@ -4,8 +4,8 @@
  *   1. Have we written this song already?          -> nearDuplicates()
  *   2. Did we quote someone's post verbatim?       -> verbatimOverlap()
  *
- * Why not check-duplicates.js: that one asks production's search which
- * documents are nearest in meaning to a theme, before anything is written.
+ * Why not library.js: that one asks production's search which
+ * pieces are nearest in meaning to an idea, before anything is written.
  * These questions are about a written text, compared word for word with the
  * corpus on disk, which includes pieces committed since the last deploy. This
  * module needs no key, no index and no network, so it behaves the same on a
@@ -81,6 +81,10 @@ const THRESHOLDS = {
   DUPLICATE_WARN: 0.40,
   VERBATIM: 0.10,
 };
+
+// A short text, a visitor's one-line hope, reaches a tenth of its phrases with
+// a single common one. Three shared phrases, a run of six words, is quoting.
+const MIN_SHARED = 3;
 
 /**
  * Reduce text to comparable word tokens.
@@ -195,8 +199,9 @@ function verbatimOverlap(lyrics, posts, threshold) {
     const needle = shingles(text);
     if (needle.size === 0) continue;
 
-    const score = intersectionSize(needle, haystack) / needle.size;
-    if (score >= threshold) {
+    const shared = intersectionSize(needle, haystack);
+    const score = shared / needle.size;
+    if (score >= threshold && shared >= MIN_SHARED) {
       flagged.push({
         id: post.id,
         author: post.author,

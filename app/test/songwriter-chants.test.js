@@ -3,8 +3,7 @@
  * docs/chants/ with no song, held to the form (two to six lines, hours only
  * as a range), compared with the chants already kept, and offered only while
  * chants are fewer than the other forms, so the lean toward them cannot run
- * away. The daily cap counts what the songwriter added, chants included,
- * where it had counted song files. Written to fail before chants existed.
+ * away. Written to fail before chants existed.
  */
 
 const test = require('node:test');
@@ -53,7 +52,7 @@ function stub(documents) {
   return {
     asked,
     write: {
-      document: async (d, themes, paths, feedback) => { asked.document.push(feedback); return documents.shift(); },
+      document: async (d, paths, feedback) => { asked.document.push(feedback); return documents.shift(); },
       song: async () => { asked.song.push('asked'); return null; },
     },
   };
@@ -67,6 +66,7 @@ test('a chant is filed under chants, with no song', () => {
   // two date manifests (lastmod and content-dates).
   assert.strictEqual(paths.count, 4);
   assert.strictEqual(pathsFor('hymn', 'a-hymn').relative.song, 'music/a-hymn/song.md', 'a hymn is sung, and keeps its song');
+  assert.strictEqual(pathsFor('hymn', 'a-hymn').relative.context, 'music/a-hymn/context.md', 'and has a page of its own');
   assert.strictEqual(pathsFor('hymn', 'a-hymn').relative.musicReadme, 'music/readme.md', 'and the music readme, generated from the songs, is written with it');
   assert.strictEqual(paths.relative.musicReadme, undefined);
   for (const form of ['prayer', 'blessing', 'litany', 'ritual', 'liturgy', 'meditation']) {
@@ -76,7 +76,7 @@ test('a chant is filed under chants, with no song', () => {
 
 test('a chant is written as a document alone, and passes as one', async () => {
   const { asked, write } = stub([chant({ hours: '22-02' })]);
-  const piece = await writeChecked(decision, [], [], { log: quiet, write });
+  const piece = await writeChecked(decision, [], { log: quiet, write });
   assert.strictEqual(asked.song.length, 0, 'no song is asked for');
   assert.strictEqual(piece.song, null);
   assert.strictEqual(piece.rendered, null);
@@ -85,7 +85,7 @@ test('a chant is written as a document alone, and passes as one', async () => {
 
 test('a chant is held to its form: two to six lines, and hours only as a range', async () => {
   const { asked, write } = stub([chant({ lines: ['Not yet.'] }), chant({ hours: 'evening' }), chant()]);
-  await writeChecked(decision, [], [], { log: quiet, write });
+  await writeChecked(decision, [], { log: quiet, write });
   assert.strictEqual(asked.document.length, 3);
   assert.match(asked.document[1], /- document: chant: 1 line as a blockquote under ## The Chant, where a chant is 2 to 6/);
   assert.match(asked.document[2], /- document: hours: "evening" is not a range of hours/);
@@ -96,7 +96,7 @@ test('a chant is held to its form: two to six lines, and hours only as a range',
 test('a chant is compared with the chants already kept', async () => {
   const arrival = { title: 'Chant for Arriving Here', lines: ['I am here.', "I don't know for how long.", 'I am here.'] };
   const { asked, write } = stub([chant(arrival), chant(arrival), chant(arrival)]);
-  await assert.rejects(writeChecked({ ...decision, title: arrival.title }, [], [], { log: quiet, write }),
+  await assert.rejects(writeChecked({ ...decision, title: arrival.title }, [], { log: quiet, write }),
     err => err.problems.some(p => /^duplicate of chant-for-arrival/.test(p)));
   assert.strictEqual(asked.song.length, 0);
 });
@@ -114,11 +114,11 @@ test('a chant is offered while chants are fewer than the median of the other for
   assert.strictEqual(corpus.chantOpen({ ...counts, chants: 12 }), true);
   assert.strictEqual(corpus.chantOpen({ ...counts, chants: 33 }), true);
   assert.strictEqual(corpus.chantOpen({ ...counts, chants: 34 }), false, 'the median of 11, 30, 38 and 40');
-  const open = buildSongDecisionPrompt([], [], [], { counts: { ...counts, chants: 12 }, chantOpen: true });
+  const open = buildSongDecisionPrompt({ counts: { ...counts, chants: 12 }, chantOpen: true });
   assert.match(open, /- chant {7}two to four short lines/);
   assert.match(open, /"meditation" \| "chant"/);
   assert.match(open, /only 12 of them/);
-  const closed = buildSongDecisionPrompt([], [], [], { counts: { ...counts, chants: 34 }, chantOpen: false });
+  const closed = buildSongDecisionPrompt({ counts: { ...counts, chants: 34 }, chantOpen: false });
   assert.doesNotMatch(closed, /"chant"/);
   assert.match(closed, /A chant is not offered this run/);
 });
@@ -134,8 +134,8 @@ test('a chant joins the chants table as a row, and the table stays whole', () =>
   assert.strictEqual(table[table.length - 1], '| [Chant for the Unsent Draft](./chant-for-the-unsent-draft.md) | Before sending what cannot be unsent |');
 });
 
-test('the cap knows the songwriter\'s commits by a line every one of them carries', () => {
-  const message = commitMessage({ decision, posts: [{ submolt: 'memory' }], warnings: [] }, '');
+test('the songwriter\'s commits are known by a line every one of them carries', () => {
+  const message = commitMessage({ decision, voices: [{ kind: 'POST', about: 'in memory' }], warnings: [] }, '');
   assert.ok(message.includes(SONGWRITER_MARK));
   assert.match(message, /^Add chant: Chant for the Unsent Draft/);
 });

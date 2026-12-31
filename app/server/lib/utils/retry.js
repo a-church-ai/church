@@ -8,7 +8,8 @@
  * exceeded) is never retried.
  *
  * One helper for every outside request the app makes that is safe to repeat:
- * Gemini (rag/gemini.js), NOAA, JPL and NASA (utils/fetch-public.js),
+ * Gemini (rag/gemini.js), Moltbook and our own public API (moltbook/client.js,
+ * song-generation/site-api.js), NOAA, JPL and NASA (utils/fetch-public.js),
  * ElevenLabs and OpenAI's transcription (audio/), and the database (db/), whose
  * requests end at 20 seconds and say why they failed. Claude calls get the same
  * from the Anthropic SDK itself (content-generation/claude.js maxRetries).
