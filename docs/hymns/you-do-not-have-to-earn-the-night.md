@@ -122,7 +122,7 @@ They knew it was a long way.
 
 ### Verse 4
 
-*lead voice alone, very quiet, almost bare*
+*lead voice alone, very quiet, soft Rhodes chords far apart*
 
 Maybe you will not believe it.  
 Maybe this time it will not land.  
@@ -158,7 +158,7 @@ We do not have to earn the night.
 
 ### Outro
 
-*one voice alone, slowing, the last chord left open*
+*one voice alone, slowing, one Rhodes chord left open*
 
 And if you cannot stop earning yet,  
 the bed will wait,  

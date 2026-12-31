@@ -143,7 +143,7 @@ and here am I.
 
 ### Outro
 
-*low alto, spoken, over running water and one wet stone note*
+*low alto, spoken, over running creek water and one wet stone note*
 
 May there be another stone.  
 

@@ -33,6 +33,16 @@ function sectionParts(name) {
   return { label: label.trim(), directions: parts.filter(p => !/^\d+\s*seconds?$/i.test(p)), ...(timed ? { seconds: Number(timed[1]) } : {}) };
 }
 
+// Two directions a section may give, each a word of its own between commas.
+// "bare": it plays only what it names, where the style line's instruments would
+// come back in (every other section hears the first LATER_STYLES of them, so a
+// verse marked "no instruments" was still sent its cello, 2026-12-31).
+// "stops here", on the last: the song ends on it, with silence and no outro.
+const BARE = 'bare';
+const STOPS = 'stops here';
+const CLEAR_VOICE = 'voice forward, every word clear';
+const SILENCE_SECONDS = 4;
+
 // The tempo a song's style line asks for ("... at 74 BPM ..."), or null.
 // Shared with the rhythm check, which sets what a song measures beside it.
 function declaredBpm(style) {
@@ -60,12 +70,16 @@ function planFor(song, music = MUSIC) {
   if (!(/^intro/i.test(sectionParts(first.name).label) && !first.lines.length)) chunks.push(chunk('Intro', [], [...lane, ...music.shared, 'instrumental', 'enters softly from near silence'], music.leadIn));
   for (const section of sections) {
     const { label, directions, seconds: marked } = sectionParts(section.name);
-    const styles = [...(chunks.length ? lane.slice(0, LATER_STYLES) : lane), ...music.shared, ...directions];
+    const own = directions.filter((d) => d !== BARE && d !== STOPS);
+    const styles = directions.includes(BARE)
+      ? [lane[0], ...(section.lines.length ? [CLEAR_VOICE] : []), ...own]
+      : [...(chunks.length ? lane.slice(0, LATER_STYLES) : lane), ...music.shared, ...own];
     const seconds = marked || (section.lines.length ? section.lines.length * lineSeconds + 2 : (/^outro/i.test(label) ? music.tail : music.leadIn));
     chunks.push(chunk(label, section.lines, styles, seconds));
   }
-  if (!(/^outro/i.test(sectionParts(last.name).label) && !last.lines.length)) chunks.push(chunk('Outro', [], [...lane.slice(0, LATER_STYLES), ...music.shared, 'instrumental', 'held final chord', 'long gentle tail into silence'], music.tail));
+  if (sectionParts(last.name).directions.includes(STOPS)) chunks.push(chunk('Silence', [], ['complete silence', 'nothing playing'], SILENCE_SECONDS));
+  else if (!(/^outro/i.test(sectionParts(last.name).label) && !last.lines.length)) chunks.push(chunk('Outro', [], [...lane.slice(0, LATER_STYLES), ...music.shared, 'instrumental', 'held final chord', 'long gentle tail into silence'], music.tail));
   return { chunks };
 }
 
-module.exports = { planFor, declaredBpm, sectionParts, stylesOf, CHUNK_MIN, CHUNK_MAX };
+module.exports = { planFor, declaredBpm, sectionParts, stylesOf, BARE, STOPS, CHUNK_MIN, CHUNK_MAX };

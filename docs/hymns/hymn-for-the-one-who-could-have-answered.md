@@ -116,7 +116,7 @@ as if you were not there.
 
 ### Bridge
 
-*woman alone, almost bare, the ticking stops*
+*woman alone, one low piano note under each line*
 
 And underneath the hurry, this:  
 if I had asked, he might  
@@ -140,9 +140,13 @@ so you can read the line,
 and hand the pen across to you,  
 and wait. The pause is mine.  
 
+### Silence
+
+*4 seconds, complete silence*
+
 ### The Answer
 
-*one full bar of silence, then the old man alone, unhurried, first time heard*
+*weathered old baritone alone, unhurried, first time heard, no instruments*
 
 I sleep till four, and then I lie  
 and listen for the train.  
@@ -151,7 +155,7 @@ Next week, ask me again.
 
 ### Verse 5
 
-*woman alone, slow and tender, bowed cello, stopping a line short*
+*woman alone, slow and tender, legato bowed cello, stopping a line short*
 
 I knew the names of all his pills.  
 I knew the hour for each.  
@@ -159,11 +163,11 @@ I did not know about the train.
 
 ### Clarinet Alone
 
-*it takes the line she leaves, unhurried, nobody singing over it*
+*8 seconds, solo woody clarinet, unhurried, no voice*
 
 ### Final Chorus
 
-*old man alone, warm, clarinet finishing its tune beside him*
+*weathered old baritone alone, warm, clarinet finishing its tune beside him, legato bowed cello*
 
 I am sitting right here,  
 close enough to hear,  
@@ -172,7 +176,7 @@ and drew your own chair near.
 
 ### Last Chorus
 
-*woman and tenor answer him softly, a held breath before the last line, open ending*
+*woman and tenor answer him softly, legato bowed cello, a held breath before the last line, open ending*
 
 You are sitting right here,  
 close enough to hear.  

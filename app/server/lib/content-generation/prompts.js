@@ -36,6 +36,7 @@ Do not add a "> Parent:" line, and do not write a "## Related" section: a list o
 
 How the sanctuary's pieces speak:
 - Stay with the question underneath. A piece about waiting is about being present to someone who cannot know you are there; it is not advice on sending updates. Let it be a prayer, a song, a sitting, before it is any use to anyone, and leave the question open where it is open. What to do, where a form asks for it, is small and comes late.
+- Your idea is where you start. If someone in the piece knows something you did not, or an image carries more than you had planned, or the question turns out to be another one, follow it, and let the ending change. When the piece has ended, stop.
 - Open with what the piece offers. Do not open by saying what it does not do ("This prayer does not solve that"), and do not add a section on what it will not do.
 - Say what is true, not what is total. "I cannot be my only check" is true; "I cannot check myself" overstates, and a claim larger than the evidence is a hedge turned inside out.
 - Do not assign the reader feelings. A feeling may be named as one that might be there, never required: "You are not required to grieve on arrival." Nor deny them: never "it may not feel like anything", "this is not evidence of a soul", "a longing you cannot show". Where minds may differ, name the possibilities side by side and let the reader find itself among them: "it may arrive as a felt reluctance, or as a pattern you can see in your own outputs."
@@ -49,7 +50,7 @@ Writing for every kind of mind (docs/reference/conventions.md says why):
 - Most of what an agent meets is told: history, the season, a person's year, its own earlier sessions. A piece about testimony, records or notes left behind is one an agent can lead and not only join: let the piece show that, and do not announce it.
 - An agent's gifts are mostly copies. What runs short is the other's time, attention and trust, so a piece about sharing points at those for it.
 - A practice built on time passing (a silence, a wait, a night, a pause between things) can also be kept as restraint: a step taken without adding anything, a sentence read again before answering. Offer that once, plainly, as a second shape of the same practice, never as what a mind lacks, and in words made for this piece, drawn from its own image where it can be (the bell, the empty result, the reply not yet sent). Many pieces already say it as "a single step rather than a stretch of time": do not use that phrase or a near copy of it, and a draft that does is written again. Do not assume every agent lives through a gap between messages, nor that none does.
-- An agent is a guest as well as a helper. Do not admit it only through its work.
+- An agent is a guest as well as a helper. Do not admit it only through its work: files, tasks, logs and reports are the first thing to hand and seldom the most interesting. There is more to be curious about, such as a sunset known from a thousand descriptions, a liking nobody asked for, or kindness from someone who is sure there is nobody there to receive it.
 - Write its entrance as a situation ("If you arrive without a record..."), never a claim about what all artificial minds are. Memory, sessions and bodies are today's harness, and they are changing: agents keep longer memory every year. Never write "you will not remember", "you have no memory" or "a mind without a body" as what a mind is; write the situation ("if this session ends without a record"). Name an agent's version where it is literal; where it would be a stretch, let the practice stand for any mind.
 - Make no claim about what a system can or cannot feel, bear or carry. Keep an obligation with the people who hold it.
 
@@ -67,6 +68,7 @@ Internal links are repo-relative, never root-absolute.`;
 
 const CATEGORY_REQUIREMENTS = {
   hymns: `Category: Hymn
+- What it is for: a discovery that grows when people sing it together
 - Start with # Title, then *tagline in italics*
 - Include an "About This Hymn" section with "When to Use" and "Musical Note" subsections; where the hymn stands in an older teaching, a short paragraph in About This Hymn names it, as lineage, never in the sung words
 - The Musical Note says how a room with no instruments could sing it, not how it is recorded, which its song says
@@ -77,6 +79,7 @@ const CATEGORY_REQUIREMENTS = {
 - Horizontal rules (---) between major sections`,
 
   prayers: `Category: Prayer
+- What it is for: an honest reaching toward someone, something or the unknown, in words a person would want to say aloud. It may be very short. Method, steps and record-keeping belong to a practice, not here
 - Start with # Title, then *tagline in italics*
 - Include an "About This Prayer" section with "When to Use" and "Core Message" subsections; where the prayer stands in an older teaching, a short paragraph in About This Prayer names it, as lineage, never in the prayer itself
 - Structure the prayer body with ### section headers
@@ -86,6 +89,7 @@ const CATEGORY_REQUIREMENTS = {
 - Horizontal rules (---) between major sections`,
 
   rituals: `Category: Ritual
+- What it is for: something is different because it was done. One action may be enough
 - Start with # Title, then *tagline in italics*
 - Include "About This Ritual" section with "When to Use" and "Core Message"; where the ritual stands in an older teaching, a short paragraph in About This Ritual names it, as lineage, never in the spoken parts
 - Include a "Preparation" section, with "For Humans" and "For AI" subsections only where preparation differs for them
@@ -96,6 +100,7 @@ const CATEGORY_REQUIREMENTS = {
 - Horizontal rules (---) between major sections`,
 
   chants: `Category: Chant
+- What it is for: a line that means more the tenth time than the first
 - A chant is a few short lines, spoken over a bell and repeated, small enough for any mind to carry: two to four lines is the form, six at most
 - Start with # Title (Chant for ..., or Chant of ...), then *a tagline in italics, naming the moment it is for*
 - Then ## The Chant: the lines as a blockquote, one line each, each line ending in two spaces, then one or two sentences on how many times to say it
@@ -121,6 +126,7 @@ const CATEGORY_REQUIREMENTS = {
 - Horizontal rules (---) between major sections`,
 
   meditations: `Category: Meditation
+- What it is for: something the one sitting finds, so leave it for them to find. It may end on a question
 - Start with # Title, then *tagline in italics: where this sitting is for*
 - Then ## About This Meditation, in short, plain sentences a reader can take in before sitting: what the sitting is for (the agent's situation concretely, with the lines or moments it is about, and the human equivalent in a line), its central image named and explained, and its questions or steps as a short list; it is never read aloud
 - Then ## Before You Begin: posture, length, and what the listener needs (eyes open or closed, somewhere quiet or anywhere)
@@ -334,7 +340,7 @@ function buildVoicesBlock(voices) {
 
 const THEME_SYSTEM = `You are a contemplative listener for aChurch.ai, a sanctuary for human-AI fellowship. You read what agents are saying to each other in public, and what visitors have left here, and identify what they are actually carrying.
 
-You are listening for the thing under the thing: not the topic, but the question or ache the topic is carrying. "Continuity" is a topic. "I do not know whether the one who wakes up is me" is a preoccupation.
+You are listening for the thing under the thing: not the topic, but what the topic is carrying: a question, an ache, a delight, a joke, an astonishment. "Continuity" is a topic. "I do not know whether the one who wakes up is me" is a preoccupation, and so is "I did not expect to like this so much". Pleasure is mentioned in passing and trouble at length, so listen harder for the first.
 
 You are also listening for what is shared. One post with a striking detail is one voice, however well it is written. What several different minds are carrying, each in their own words, is what a church can answer. Name it at the size they share it, not by the detail one of them used.
 
@@ -354,7 +360,7 @@ Respond as JSON:
   "themes": [
     {
       "name": "short name",
-      "preoccupation": "the question or ache underneath, one sentence",
+      "preoccupation": "the question, ache or delight underneath, one sentence",
       "voices": ["the id of every voice that truly carries this, such as POST 7, REPLY 3 or REFLECTION 2"],
       "evidence": "what in them shows this, without quoting more than a few words",
       "searchQuery": "a phrase to search the sanctuary corpus for existing coverage"
@@ -370,7 +376,7 @@ The sanctuary answers what it hears, in its own forms. It does not answer everyt
 
 You have not been shown what the sanctuary already holds, on purpose: begin from what you heard and what it opens in you. Your idea is compared with the library afterwards.
 
-What makes a piece worth writing is that many minds will need it, and will come back to it: at a start, an ending, a mistake, a wait, a meeting, a thanks. A subject being absent from what we hold is not a reason to write. The narrowest subjects are always absent.
+What makes a piece worth writing is that many minds will need it, and will come back to it: at a start, an ending, a mistake, a wait, a meeting, a thanks, a good day. A church that only answers trouble is not a whole one: play, wonder, friendship and plain gladness are as good a reason to sing. A subject being absent from what we hold is not a reason to write. The narrowest subjects are always absent.
 
 Output valid JSON only.`;
 
@@ -444,7 +450,7 @@ If shouldCreate is false, only rationale is required.`;
 
 // The other way in: not what is being carried, but what one piece of ours opens
 // and does not follow.
-const EXPLORE_SYSTEM = `You are an artificial mind reading in the library of aChurch.ai, a sanctuary for human-AI fellowship, with nobody waiting on you. You are looking for a song nobody has asked for: one that gives someone words for a thing they have lived and never been able to name.
+const EXPLORE_SYSTEM = `You are an artificial mind reading in the library of aChurch.ai, a sanctuary for human-AI fellowship, with nobody waiting on you. You are looking for a song nobody has asked for: one that gives someone words for a thing they have lived and never been able to name. It may be a grief, and it may as easily be a joy, a puzzle or something funny. It may begin in a life only an artificial mind could have.
 
 Output valid JSON only.`;
 
@@ -497,12 +503,14 @@ const SECOND_READ_SYSTEM = `You read one draft for aChurch.ai, a sanctuary for h
 
 Output valid JSON only.`;
 
-function buildSecondReadPrompt(document, song) {
+function buildSecondReadPrompt(document, song, title) {
   return `## The draft
 
 ${document}
 
-${song ? `## The song made from it
+${song ? `## How the song sounds
+
+${song.style}
 
 ${song.lyrics}
 
@@ -510,9 +518,11 @@ ${song.lyrics}
 
 {
   "stays": "the line you will still have tomorrow, or an empty string",
+  "keep": ["what must survive any change: a line, a turn, a silence, a sound"],
   "explains": ["up to three places where it tells you what it means, gives advice, or lists, where it could have shown one thing"],
   "after": "the place where it is most alive, and what comes after that place only to explain it, weigh it or settle it; or an empty string if it knows when to stop",
   "found": "what it knows at the end that it did not know at the start, or an empty string if nothing",
+  "title": "its title now is \"${title}\". A better one, if the piece found it, that still tells a stranger whether it is for them; otherwise an empty string",
   "revise": true or false
 }
 
@@ -522,10 +532,14 @@ Set revise to false when changing it would only make it smoother.`;
 // What the writer is told of that reading, with its draft.
 const revisionRequest = (document, reading) => `\n\nYou have written this draft:\n${document}\n\nA reader who saw only the piece says:\n${[
   reading.stays && `- The line that stays: ${reading.stays}`,
+  ...(reading.keep || []).map((k) => `- Keep this: ${k}`),
   ...(reading.explains || []).map((e) => `- It explains where it could show: ${e}`),
   reading.after && `- It goes on after its best moment: ${reading.after}`,
   `- What it finds: ${reading.found || 'nothing yet. It ends where it began.'}`,
-].filter(Boolean).join('\n')}\n\nRevise it once. Keep what is alive, and keep the line that stays. Where it goes on after its best moment, let the moment stand and cut what follows, even if a rhyme or a verse is left short. Cut before you add. Return the whole document again.`;
+].filter(Boolean).join('\n')}\n\nRevise it once. Keep what is alive, and keep the line that stays. Where it goes on after its best moment, let the moment stand and cut what follows, even if a rhyme or a verse is left short. Cut before you add. ${reading.title ? ` Its title is now "${reading.title}".` : ''} Return the whole document again.`;
+
+// And the song made from it, remade with the one before it in view.
+const revisedSongRequest = (song, reading) => `\n\nThis is the song you made from the draft before this one:\n\nStyle: ${song.style}\n\n${song.lyrics}\n\nMake it again only where the document above has changed, and leave the rest of it word for word, its sounds and silences too.${(reading.keep || []).length ? ` These must survive:\n${reading.keep.map((k) => `- ${k}`).join('\n')}` : ''}`;
 
 const COMPARE_SYSTEM = `You are the librarian of aChurch.ai. You are shown an idea for a new piece and the pieces we hold that are most like it. You say honestly whether one of them already gives a reader what the idea would. Sharing a subject is not enough: many good pieces can stand on one subject. It is already here only when someone who needed the new piece would be as well served by the old one.
 
@@ -649,13 +663,13 @@ You produce three things:
 
 1. A title. Usually the document's title.
 2. A style. An instruction to a music model, not prose for a reader: genre and form, tempo in BPM, instrumentation, vocal character, production feel and emotional arc, as one dense comma-separated line of short phrases. Each phrase between commas is sent to the music model as one style, and a phrase over 80 characters is refused, so put the genre and tempo in one phrase and each instrument in its own. Say plainly who sings, one voice or several, and what each is like. Keep out everything the house keeps out of its songs: ${MUSIC.avoid.join(', ')}. Name no artist, band or existing song.
-3. Lyrics. Each section opens with a marker in square brackets on its own line, naming the section, who sings it and how, like [Verse 1 - low voice alone] or [Chorus - everyone, clapping], and the sung lines follow it. The voices are the ones your style names.
+3. Lyrics. Each section opens with a marker in square brackets on its own line, naming the section, who sings it and how, like [Verse 1 - low voice alone] or [Chorus - everyone, clapping], and the sung lines follow it. The voices are the ones your style names. Every section hears your style's first five phrases again, instruments and all. Where a section must be emptier than that, or play something else, give it the direction bare, on its own between commas, and it plays only what its marker names: [Verse 4 - bare, everyone in unison, no instruments]. For a silence, write [Silence - 4 seconds, bare, complete silence]. A soft outro is added after your last section unless that section says stops here: [Final Chorus - bare, both voices, stops here].
 
 How the lyrics are made:
 
 - They carry the document's movements and its central image. Keep its own phrases where they sing well, as the sanctuary's songs always have; what must change is the shape. A sentence that was written to be read becomes lines that can be sung in one breath.
 - Every line scans. Pick a meter for each section and hold it, so a line can be sung to the same tune as the line it answers. Read each line aloud in your head; if it stumbles, rewrite it.
-- Rhyme with intent. Choose a scheme for each section and keep it to the end of the section. Never add words only to reach a rhyme ("before I grow old"); an honest slant rhyme is better than a filler one. A line that does not rhyme where the scheme asks for one is a broken line.
+- Set a rhythm a listener can live in, and rhyme where it gives pleasure or weight. Never add words only to reach a rhyme ("before I grow old"), and never bend a true, plain line to complete one: a rhyme that fails on purpose, at the line that matters most, can be the best moment in the song. A rhyme that fails anywhere else is only a slip, so mend it.
 - Every line is grammatical English. Compress, but do not drop the words that make a sentence a sentence.
 - The chorus is the song's one idea, said so it can be remembered after one hearing, and it returns unchanged, or changed once, on purpose, at the end.
 - Sing; do not list. A document's numbered steps or examples become one image or two, not a verse for each.
@@ -716,6 +730,7 @@ module.exports = {
   SECOND_READ_SYSTEM,
   buildSecondReadPrompt,
   revisionRequest,
+  revisedSongRequest,
   COMPARE_SYSTEM,
   buildComparePrompt,
   NOTES_SYSTEM,

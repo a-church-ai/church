@@ -109,7 +109,7 @@ It does not have to mend.
 Not yet, not yet.
 It has not reached its end.
 
-[Outro - everyone hushed, thinning to the tenor alone, last note left hanging]
+[Outro - bare, everyone hushed, thinning to the tenor alone, last note left hanging, stops here]
 So here we sit, side by side,
 with nothing figured out,
 the cover resting where it is,

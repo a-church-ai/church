@@ -74,7 +74,7 @@ and let the water go?
 Or would you want my warmth on it?
 I hold. I do not know.
 
-[Verse 4 - everyone softly in unison, no instruments, a breath after each line]
+[Verse 4 - bare, everyone softly in unison, no instruments, a breath after each line]
 Your hand is open. There's the stone.
 I let it stay, and stay.
 I look at it. I look at you.
@@ -90,6 +90,6 @@ It isn't dry.
 It's in your hand,
 and here am I.
 
-[Outro - low alto, spoken, over running water and one wet stone note]
+[Outro - bare, low alto, spoken, over running creek water and one wet stone note, stops here]
 May there be another stone.
 <!--SONG:LYRICS:END-->

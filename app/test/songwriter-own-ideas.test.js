@@ -154,7 +154,7 @@ test('a visitor quoted in a hymn is caught in its document, its lyrics and its p
   assert.match((await check({ song: { ...song, lyrics: `${song.lyrics}\n${said}` } })).problems.join(), /song: verbatim reuse of REFLECTION 1/);
   const page = (body) => `# Context: ${hymn.title}\n\n${prompts.CONTEXT_SECTIONS.map((s) => `## ${s}\n\n${body}\n`).join('\n')}\n---\n\n*This context accompanies: [\`song.md\`](song.md)*`;
   const problems = (body) => generate.contextProblems(page(body), { decision: hymn, voices: visitor });
-  assert.deepStrictEqual(problems('Something true.'), []);
+  assert.deepStrictEqual(problems('Something true, said in enough words that a reader learns what this section is for.'), []);
   assert.match(problems(said).join(), /verbatim reuse/);
   assert.match(problems('See [x](../../docs/hymns/made-up.md).').join(), /a link that was not given/);
   assert.match(generate.contextProblems('# Context: x\n\n## Creation Story\n', { decision: hymn, voices: [] }).join(), /its sections are Creation Story/);
@@ -165,12 +165,13 @@ test('a draft is read once more by a stranger, revised once, and kept when the r
   const asked = [];
   const write = (answer) => ({ document: async (d, paths, feedback) => { asked.push(feedback); return answer; }, song: async () => song });
   const read = (revise) => async (system, prompt) => { assert.match(prompt, /Slow light/); return { stays: 'Slow light', explains: ['the second verse'], after: 'the lamp, then a lesson', found: '', revise }; };
-  const better = await generate.secondRead(draft, hymn, [], { log: quiet, ask: read(true), write: write(doc('A lamp, and no one yet.')) });
+  const { piece: better, decision: after } = await generate.secondRead(draft, hymn, [], { log: quiet, ask: read(true), write: write(doc('A lamp, and no one yet.')) });
   assert.match(better.document, /A lamp, and no one yet/);
+  assert.strictEqual(after, hymn, 'the title stands when no better one was found');
   assert.match(asked[0], /The line that stays: Slow light[\s\S]*goes on after its best moment: the lamp[\s\S]*It ends where it began[\s\S]*Revise it once/);
   assert.strictEqual((better.document.match(/^occasions:/gm) || []).length, 1);
-  assert.strictEqual(await generate.secondRead(draft, hymn, [], { log: quiet, ask: read(false), write: write('x') }), draft);
-  const kept = await generate.secondRead(draft, hymn, [], { log: quiet, ask: read(true), write: write(doc('A dash — here.')) });
+  assert.strictEqual((await generate.secondRead(draft, hymn, [], { log: quiet, ask: read(false), write: write('x') })).piece, draft);
+  const { piece: kept } = await generate.secondRead(draft, hymn, [], { log: quiet, ask: read(true), write: write(doc('A dash — here.')) });
   assert.strictEqual(kept.document, draft.document);
   assert.match(kept.warnings[0], /first draft stands/);
 });
@@ -231,4 +232,37 @@ test('a hymn\'s page carries the words that are sung, line for line, and nothing
   assert.match(page, /### Verse 1\n\n\*low voice alone\*\n\nA line that is sung/);
   assert.match(page, /### Clarinet\n\n\*alone\*\n\n### Chorus/);
   assert.match(page, /\n---\n\n## Benediction\n\nGo well\.\n$/);
+});
+
+test('a second read names what must survive, and the song is remade with the one before it in view', async () => {
+  const draft = { document: doc(), song, warnings: [] };
+  const told = {};
+  const renamed = 'The Lamp Before Anyone Came';
+  const { piece: again, decision } = await generate.secondRead(draft, hymn, [], {
+    log: quiet,
+    ask: async (system, prompt) => { assert.match(prompt, /hushed dynamics/, 'it reads how the song sounds'); return { stays: 'x', keep: ['the silence before the last verse'], title: renamed, revise: true }; },
+    write: {
+      document: async (d, paths, feedback) => { told.document = feedback; return doc().replace(`# ${hymn.title}`, `# ${d.title}`); },
+      song: async (d, document, feedback) => { told.song = feedback; return { ...song, title: d.title }; },
+    },
+  });
+  assert.match(told.document, /Keep this: the silence before the last verse[\s\S]*Its title is now "The Lamp Before Anyone Came"/);
+  assert.match(told.song, /Lantern 3 of the unhurried watch[\s\S]*word for word[\s\S]*the silence before the last verse/);
+  assert.deepStrictEqual([decision.title, decision.slug], [renamed, 'the-lamp-before-anyone-came']);
+  assert.strictEqual(again.paths.slug, 'the-lamp-before-anyone-came');
+  assert.strictEqual(hymn.slug, 'a-hymn-for-the-unhurried-lantern', 'the idea itself is left as it was');
+});
+
+test('a song\'s page that says nothing, or names another song, is written again', () => {
+  const empty = `# Context: Another\n\n${prompts.CONTEXT_SECTIONS.map((s) => `## ${s}\n`).join('\n')}`;
+  const problems = generate.contextProblems(empty, { decision: hymn, voices: [] }).join('\n');
+  assert.match(problems, /must begin "# Context: A Hymn for the Unhurried Lantern"/);
+  assert.match(problems, /"Theological Framework" says almost nothing/);
+});
+
+test('it listens for gladness too, and lets a rhyme fail on purpose', () => {
+  assert.match(prompts.THEME_SYSTEM, /a delight, a joke, an astonishment/);
+  assert.doesNotMatch(prompts.SONG_SYSTEM, /is a broken line/);
+  const page = generate.withSungWords('## The Hymn\n\nx\n\n---\n', { lyrics: '[Verse 1 - bare, one voice, stops here]\nA line' });
+  assert.match(page, /\*one voice\*/, 'what only the recording needs stays off the page');
 });

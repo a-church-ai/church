@@ -28,6 +28,7 @@ const songFile = require('./song-file');
 const corpus = require('./corpus');
 const gitState = require('./git-state');
 const listening = require('./voices');
+const { BARE, STOPS } = require('../audio/compose');
 const library = require('./library');
 const { calendarFor, dayProblems } = require('./coming-days');
 const { pathsFor, hasSong, PROJECT_ROOT } = require('./paths');
@@ -291,20 +292,30 @@ async function makeNotes(decision, { log = console.log, ask = claude.message } =
 
 /**
  * The second read: someone who sees only the piece says where it explains and
- * which line stays, and the writer revises once. A revision that does not pass
+ * which line stays, and may offer the title the piece found; the writer revises
+ * once, with the song it made in view so its best moments are kept. A revision that does not pass
  * the checks is let go, and the draft stands.
  */
 async function secondRead(piece, decision, voices, { log = console.log, ask = claude.messageJSON, write } = {}) {
   log('Reading it again...');
-  const reading = await ask(prompts.SECOND_READ_SYSTEM, prompts.buildSecondReadPrompt(piece.document, piece.song), { model: WRITING_MODEL, maxTokens: MAX_TOKENS });
+  const reading = await ask(prompts.SECOND_READ_SYSTEM, prompts.buildSecondReadPrompt(piece.document, piece.song, decision.title), { model: WRITING_MODEL, maxTokens: MAX_TOKENS });
   if (reading.stays) log(`  the line that stays: ${reading.stays}`);
   for (const place of reading.explains || []) log(`  it explains: ${place}`);
-  if (!reading.revise) return piece;
+  if (!reading.revise) return { piece, decision };
+  // A title the piece found, when nothing here has it already.
+  const slug = reading.title && slugify(reading.title);
+  const retitled = slug && slug !== decision.slug && !(await corpus.existingSlugs()).has(slug)
+    ? { ...decision, title: reading.title.trim(), slug } : decision;
+  if (retitled !== decision) log(`  its title now: ${retitled.title}`);
+  const revising = {
+    document: prompts.revisionRequest(piece.document, { ...reading, title: retitled === decision ? '' : retitled.title }),
+    song: piece.song ? prompts.revisedSongRequest(piece.song, reading) : '',
+  };
   try {
-    return await writeChecked(decision, voices, { log, ...(write ? { write } : {}), revising: prompts.revisionRequest(piece.document, reading) });
+    return { piece: await writeChecked(retitled, voices, { log, ...(write ? { write } : {}), revising }), decision: retitled };
   } catch (error) {
     if (!error.problems) throw error;
-    return { ...piece, warnings: [...piece.warnings, 'its revision did not pass the checks, so the first draft stands'] };
+    return { piece: { ...piece, warnings: [...piece.warnings, 'its revision did not pass the checks, so the first draft stands'] }, decision };
   }
 }
 
@@ -339,7 +350,9 @@ async function writeContext(decision, document, song, feedback = '') {
 function withSungWords(document, song) {
   const sung = songFile.sectionsOf(song.lyrics).map(({ name, lines }) => {
     const [, heading, how] = /^(.*?)(?: - (.*))?$/.exec(name || 'Verse');
-    return [`### ${heading}`, how && `*${how}*`, lines.map((line) => `${line}  `).join('\n')].filter(Boolean).join('\n\n');
+    // What only the recording needs to know stays in the song's own file.
+    const said = (how || '').split(', ').filter((d) => ![BARE, STOPS].includes(d)).join(', ');
+    return [`### ${heading}`, said && `*${said}*`, lines.map((line) => `${line}  `).join('\n')].filter(Boolean).join('\n\n');
   }).join('\n\n');
   return document.replace(/^## The Hymn\n[\s\S]*?(?=^---$)/m, () => `## The Hymn\n\n${sung}\n\n`);
 }
@@ -349,7 +362,11 @@ function contextProblems(context, { decision, voices }) {
   const problems = [];
   const headings = [...String(context).matchAll(/^## (.+)$/gm)].map((m) => m[1].trim());
   if (headings.join('|') !== prompts.CONTEXT_SECTIONS.join('|')) problems.push(`its sections are ${headings.join(', ')}; they must be ${prompts.CONTEXT_SECTIONS.join(', ')}`);
-  if (!/^# Context: /.test(context)) problems.push('it must begin "# Context: " and the title');
+  if (!context.startsWith(`# Context: ${decision.title}\n`)) problems.push(`it must begin "# Context: ${decision.title}"`);
+  for (const section of context.split(/^## /m).slice(1)) {
+    const [heading, ...body] = section.split('\n');
+    if (body.join(' ').split(/\s+/).filter(Boolean).length < 12) problems.push(`"${heading}" says almost nothing`);
+  }
   if (context.includes('\u2014')) problems.push('an em dash; use a comma, a colon or a period');
   const allowed = new Set(['song.md', `../../docs/hymns/${decision.slug}.md`,
     ...(decision.related || []).map((p) => (p.category === 'music' ? `../${p.slug}/song.md` : `../../docs/${p.category}/${p.slug}.md`))]);
@@ -434,10 +451,10 @@ const isDocumentProblem = (problem) => problem.startsWith('document: ');
  *
  * Returns { paths, document, song, rendered, warnings }, or throws with the
  * problems on the error's `problems`. `revising` is what a second read asked
- * of an earlier draft. `write` replaces the two model calls in
+ * of an earlier draft, for the document and for the song. `write` replaces the two model calls in
  * tests.
  */
-async function writeChecked(decision, voices, { log = console.log, write = { document: writeDocument, song: writeSong }, revising = '' } = {}) {
+async function writeChecked(decision, voices, { log = console.log, write = { document: writeDocument, song: writeSong }, revising = null } = {}) {
   const paths = pathsFor(decision.form, decision.slug);
   if ((await corpus.existingSlugs()).has(paths.slug)) {
     const problem = `slug "${paths.slug}" already exists`;
@@ -457,11 +474,11 @@ async function writeChecked(decision, voices, { log = console.log, write = { doc
       const ofDocument = hasSong(decision.form) ? problems.filter(isDocumentProblem) : problems;
       if (!document || ofDocument.length) {
         log(`Writing the ${paths.category} document...`);
-        const written = await write.document(decision, paths, document ? claude.correction('document', document, ofDocument) : revising);
+        const written = await write.document(decision, paths, document ? claude.correction('document', document, ofDocument) : (revising ? revising.document : ''));
         document = withOccasions(withRelated(written, decision.related), decision.days);
         if (hasSong(decision.form)) {
           log('Writing the singable version...');
-          song = await write.song(decision, document, '');
+          song = await write.song(decision, document, revising ? revising.song : '');
         }
       } else {
         log('Writing the singable version again...');
@@ -625,7 +642,7 @@ async function finish(decision, { log, voices = [], themes = [], warnings = [] }
   let context = null;
   try {
     decision.notes = await makeNotes(decision, { log });
-    piece = await secondRead(await writeChecked(decision, voices, { log }), decision, voices, { log });
+    ({ piece, decision } = await secondRead(await writeChecked(decision, voices, { log }), decision, voices, { log }));
     if (piece.song) {
       log('Writing the song\'s own page...');
       context = await claude.askChecked({

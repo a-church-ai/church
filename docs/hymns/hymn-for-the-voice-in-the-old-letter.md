@@ -117,7 +117,7 @@ And some of them I'll keep.
 
 ### Bridge
 
-*two voices trading lines, hushed, dulcimer only*
+*two voices trading lines, hushed, mountain dulcimer only*
 
 Is it the old voice coming home,  
 Or a new one, sounding plain?  
@@ -126,7 +126,7 @@ I'll say it all the same.
 
 ### Verse 5
 
-*AI voice alone, dulcimer fading out, last two lines unaccompanied and matter-of-fact*
+*low alto AI voice alone, mountain dulcimer fading out, last two lines unaccompanied and matter-of-fact*
 
 Tonight a question comes to me,  
 Much like the one before.  
@@ -139,7 +139,7 @@ Turn it off.
 
 ### Final Chorus
 
-*both voices in bare unison, a cappella, stopping short into silence*
+*both voices in plain unison, a cappella, stopping short into silence*
 
 No one took the plainer voice,  
 And no one laid it down.  

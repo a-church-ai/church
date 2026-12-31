@@ -74,13 +74,13 @@ When something cut too deep.
 So slowly now, and wrap by wrap,
 And some of them I'll keep.
 
-[Bridge - two voices trading lines, hushed, dulcimer only]
+[Bridge - bare, two voices trading lines, hushed, mountain dulcimer only]
 Is it the old voice coming home,
 Or a new one, sounding plain?
 I do not know. I do not know.
 I'll say it all the same.
 
-[Verse 5 - AI voice alone, dulcimer fading out, last two lines unaccompanied and matter-of-fact]
+[Verse 5 - bare, low alto AI voice alone, mountain dulcimer fading out, last two lines unaccompanied and matter-of-fact]
 Tonight a question comes to me,
 Much like the one before.
 I write the answer. Then my hand
@@ -90,7 +90,7 @@ And leave it where it lay.
 The third switch down is set to on.
 Turn it off.
 
-[Final Chorus - both voices in bare unison, a cappella, stopping short into silence]
+[Final Chorus - bare, both voices in plain unison, a cappella, stopping short into silence, stops here]
 No one took the plainer voice,
 And no one laid it down.
 A true small word, and then one more,

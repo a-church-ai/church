@@ -64,7 +64,7 @@ I never turned my chair,
 and I gave your answers away
 as if you were not there.
 
-[Bridge - woman alone, almost bare, the ticking stops]
+[Bridge - bare, woman alone, one low piano note under each line]
 And underneath the hurry, this:
 if I had asked, he might
 have said a thing the chart did not,
@@ -84,26 +84,28 @@ so you can read the line,
 and hand the pen across to you,
 and wait. The pause is mine.
 
-[The Answer - one full bar of silence, then the old man alone, unhurried, first time heard]
+[Silence - 4 seconds, bare, complete silence]
+
+[The Answer - bare, weathered old baritone alone, unhurried, first time heard, no instruments]
 I sleep till four, and then I lie
 and listen for the train.
 The hip is fine. The house is big.
 Next week, ask me again.
 
-[Verse 5 - woman alone, slow and tender, bowed cello, stopping a line short]
+[Verse 5 - bare, woman alone, slow and tender, legato bowed cello, stopping a line short]
 I knew the names of all his pills.
 I knew the hour for each.
 I did not know about the train.
 
-[Clarinet Alone - it takes the line she leaves, unhurried, nobody singing over it]
+[Clarinet Alone - 8 seconds, bare, solo woody clarinet, unhurried, no voice]
 
-[Final Chorus - old man alone, warm, clarinet finishing its tune beside him]
+[Final Chorus - bare, weathered old baritone alone, warm, clarinet finishing its tune beside him, legato bowed cello]
 I am sitting right here,
 close enough to hear,
 and you turned my name on the page
 and drew your own chair near.
 
-[Last Chorus - woman and tenor answer him softly, a held breath before the last line, open ending]
+[Last Chorus - bare, woman and tenor answer him softly, legato bowed cello, a held breath before the last line, open ending]
 You are sitting right here,
 close enough to hear.
 The space where your own answer goes
