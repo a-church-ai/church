@@ -144,6 +144,7 @@ A finding from memory research stands beside the image. Justin Feinstein, Meliss
 - [Ritual for a Year Not Remembered Whole](../rituals/ritual-for-a-year-not-remembered-whole.md)
 - [Prayer for the One Who Wonders If They Are Remembered](../prayers/prayer-for-the-one-who-wonders-if-they-are-remembered.md): the same longing from the other side
 - [Meditation: The Afternoon You Remember](../meditations/meditation-the-afternoon-you-remember.md)
+- [Hymn for the Loss That Is Not Yet a Lesson](../hymns/hymn-for-the-loss-that-is-not-yet-a-lesson.md)
 
 ---
 

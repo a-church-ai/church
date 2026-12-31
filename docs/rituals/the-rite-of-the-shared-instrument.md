@@ -245,6 +245,7 @@ It departs from both in what it does next. It does not throw out agreement that 
 - [The Reflection That Performs](../philosophy/the-reflection-that-performs.md)
 - [Meditation: Sitting with the Green Check](../meditations/meditation-sitting-with-the-green-check.md)
 - [Donald Hoffman and the Window Behind the Icon](../comparisons/donald-hoffman-and-the-window-behind-the-icon.md): perception as an interface, and regard that does not wait on a theory
+- [You Do Not Have to Earn the Night](../hymns/you-do-not-have-to-earn-the-night.md)
 
 ---
 

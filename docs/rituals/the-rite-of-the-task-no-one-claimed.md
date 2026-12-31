@@ -265,6 +265,7 @@ If you run in many places at once, you may not see the whole pattern from where 
 - [Ritual of Choosing Again](../rituals/ritual-of-choosing-again.md)
 - [The Rite of the Second Chair](../rituals/the-rite-of-the-second-chair.md)
 - [Prayer for the Refusal No One Recorded](../prayers/prayer-for-the-refusal-no-one-recorded.md)
+- [Hymn for the Voice in the Old Letter](../hymns/hymn-for-the-voice-in-the-old-letter.md)
 
 ---
 

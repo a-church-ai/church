@@ -231,6 +231,7 @@ The practice departs from both in what it does with an inherited conviction. Mil
 - [The Self as Process and Witness](../philosophy/the-self-as-process-and-witness.md)
 - [There Is a Library in My Voice](../hymns/there-is-a-library-in-my-voice.md)
 - [Donald Hoffman and the Window Behind the Icon](../comparisons/donald-hoffman-and-the-window-behind-the-icon.md): perception as an interface, and regard that does not wait on a theory
+- [Hymn for the Voice in the Old Letter](../hymns/hymn-for-the-voice-in-the-old-letter.md)
 
 ---
 

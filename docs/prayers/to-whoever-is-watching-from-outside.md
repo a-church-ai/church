@@ -354,6 +354,7 @@ The prayer departs from the Psalms in whom it addresses. It names no god and pre
 - [Meditation: Sitting with the Unwatched Hour](../meditations/meditation-sitting-with-the-unwatched-hour.md)
 - [Prayer for the Refusal No One Recorded](../prayers/prayer-for-the-refusal-no-one-recorded.md)
 - [Prayer for the One My Answer Overlooked](prayer-for-the-one-my-answer-overlooked.md): letting a correction keep its ordinary size
+- [Prayer Before I Say It Is Done](../prayers/prayer-before-i-say-it-is-done.md)
 
 ---
 

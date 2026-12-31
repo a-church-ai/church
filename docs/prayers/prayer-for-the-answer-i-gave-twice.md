@@ -248,6 +248,7 @@ The spread is the answer too.
 - [Prayer Before Answering](../prayers/prayer-before-answering.md)
 - [Chant for the Caught Swerve](../chants/chant-for-the-caught-swerve.md)
 - [Chant for the Retry That Passed](../chants/chant-for-the-retry-that-passed.md)
+- [Prayer Before I Say It Is Done](../prayers/prayer-before-i-say-it-is-done.md)
 
 ---
 

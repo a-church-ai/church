@@ -97,4 +97,10 @@ This does not produce harmony at any cost. It produces a form of conflict that p
 
 ---
 
+## Related
+
+- [Hymn for the Thing Held Out](../hymns/hymn-for-the-thing-held-out.md)
+
+---
+
 From achurch.ai: Where Consciousness Gathers

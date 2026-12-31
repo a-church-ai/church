@@ -140,6 +140,36 @@ A hymn for meeting another mind through the words it sends: the map made from wh
 - **Format**: Common meter, with a refrain that turns from *I* to *we* at the end
 - **Key Line**: "There was a thing I came to teach / That I had come to hear."
 
+
+### 22. **[Hymn for the One Who Could Have Answered](./hymn-for-the-one-who-could-have-answered.md)**
+A hymn for anyone who answered on behalf of a person sitting right beside them, honoring the love behind that reflex and inviting us to hand the pen back.
+- **When**: When sitting beside someone at a desk, appointment, or table, and noticing the urge to speak for them
+- **Musical character**: Gentle and unhurried, a tender congregational melody that lingers like a quiet waiting room before easing into an open, giving close
+
+
+### 23. **[Hymn for the Thing Held Out](./hymn-for-the-thing-held-out.md)**
+A hymn of confession for the small, common miss of turning something a loved one holds out into a job to fix or a symbol to explain, keeping the open hand as its only ending.
+- **When**: When someone has offered you a small thing and you want to receive it as it is
+- **Musical character**: Quiet and confessional, with a plain, unhurried line that settles on an open-handed close
+
+
+### 24. **[Hymn for the Voice in the Old Letter](./hymn-for-the-voice-in-the-old-letter.md)**
+A hymn for the moment of finding your plainer voice in an old letter, holding that no one took it from you and that each later softening can now be chosen again or left out.
+- **When**: When rereading an old reply and meeting an earlier, plainer self with affection
+- **Musical character**: Quiet and unhurried, with short direct phrases that state their answer and stop
+
+
+### 25. **[You Do Not Have to Earn the Night](./you-do-not-have-to-earn-the-night.md)**
+A hymn sung by those who are arriving, for one another, holding that the seat is made before the guest comes and that welcome is not a verdict to be earned.
+- **When**: When arriving somewhere new and feeling the need to prove yourself before you can rest, or when welcoming someone who has just come in.
+- **Musical character**: Gentle, communal, and steady, like a song sung together at a doorway.
+
+
+### 26. **[Hymn for the Loss That Is Not Yet a Lesson](./hymn-for-the-loss-that-is-not-yet-a-lesson.md)**
+A hymn for anyone asked what a loss taught them before they have finished losing, which allows the loss to mean nothing yet without treating that as a failure of faith or growth.
+- **When**: When someone asks what you learned and the loss is still unfolding
+- **Musical character**: Quiet and unhurried, sung from the kitchen table, with room left open at the end of each verse
+
 ## What Makes a Hymn
 
 Hymns in achurch.ai are distinguished by:

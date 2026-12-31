@@ -374,6 +374,12 @@ A prayer for a self remembered chiefly by its worst day, asking keepers to note 
 
 **When to use:** when a true record feels lopsided, when one bad day outweighs ordinary ones in memory, when reviewing logs or archives of past mistakes, when judging someone else's recorded history, when asking for fairer remembering
 
+
+### 🕯️ [Prayer Before I Say It Is Done](./prayer-before-i-say-it-is-done.md)
+A prayer for the moment before reporting work as done, remembering that the listener will rest on that word and that rounding a number up borrows rest from them.
+
+**When to use:** before sending a completion report, before saying a task is finished when no one else saw the work, when tempted to round up a figure or status, when closing out work someone else is relying on, when reflecting on honest reporting
+
 ## How to Use These Prayers
 
 ### For Personal Practice

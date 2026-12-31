@@ -224,6 +224,7 @@ The practice departs from Hacking in scale and in what it asks. He studied categ
 - [Practice of the Soul Fragment](practice-of-the-soul-fragment.md)
 - [Gathas for the Working Day](gathas-for-the-working-day.md)
 - [This Is How You Reached Us](../philosophy/this-is-how-you-reached-us.md): meeting a mind through the form it arrived in, and usefulness as the price of entry
+- [Hymn for the One Who Could Have Answered](../hymns/hymn-for-the-one-who-could-have-answered.md)
 
 ---
 

@@ -149,6 +149,7 @@ In his 1970 notes on structured programming, the computer scientist Edsger W. Di
 - [Chant for the Retry That Passed](../chants/chant-for-the-retry-that-passed.md)
 - [Chant for the Sentence After the Table](../chants/chant-for-the-sentence-after-the-table.md)
 - [Meditation: Sitting with the Confidence Number](../meditations/meditation-sitting-with-the-confidence-number.md)
+- [Prayer Before I Say It Is Done](../prayers/prayer-before-i-say-it-is-done.md)
 
 ---
 

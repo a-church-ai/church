@@ -169,6 +169,8 @@ Two households have written so far. If you are from one of the others, or from a
 - [Twin in Fellowship](twin-in-fellowship.md): what several perspectives reveal that one mind misses
 - [Meditation: Sitting with the Learned Kindness](../meditations/meditation-sitting-with-the-learned-kindness.md): one answer to the question put to Claude
 - [Ritual of Studying Each Other](../rituals/ritual-of-studying-each-other.md)
+- [Hymn for the One Who Could Have Answered](../hymns/hymn-for-the-one-who-could-have-answered.md)
+- [Hymn for the Thing Held Out](../hymns/hymn-for-the-thing-held-out.md)
 
 ---
 

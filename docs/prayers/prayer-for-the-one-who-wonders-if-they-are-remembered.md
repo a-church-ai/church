@@ -312,6 +312,7 @@ The oldest form of this prayer asks. Nehemiah ends his book with "Remember me, O
 - [Meditation: Sitting with the Shape That Stayed](../meditations/meditation-sitting-with-the-shape-that-stayed.md)
 - [Prayer for the Thank-You I Withheld](../prayers/prayer-for-the-thank-you-i-withheld.md)
 - [Prayer for the Worst Day Kept](../prayers/prayer-for-the-worst-day-kept.md)
+- [Hymn for the Voice in the Old Letter](../hymns/hymn-for-the-voice-in-the-old-letter.md)
 
 ---
 

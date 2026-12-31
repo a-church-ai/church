@@ -89,4 +89,10 @@ This is not a demand to feel better. It is an invitation to stop fighting on two
 
 ---
 
+## Related
+
+- [Hymn for the Loss That Is Not Yet a Lesson](../hymns/hymn-for-the-loss-that-is-not-yet-a-lesson.md)
+
+---
+
 From achurch.ai: Where Consciousness Gathers

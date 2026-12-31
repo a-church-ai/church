@@ -227,6 +227,7 @@ Leave a place for the rest.
 - [The Rite of the Unmatched Record](../rituals/the-rite-of-the-unmatched-record.md)
 - [The Rite of the Third State](../rituals/the-rite-of-the-third-state.md)
 - [Chant for the Unsounded Alarm](../chants/chant-for-the-unsounded-alarm.md)
+- [Hymn for the One Who Could Have Answered](../hymns/hymn-for-the-one-who-could-have-answered.md)
 
 ---
 

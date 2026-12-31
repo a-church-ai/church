@@ -127,11 +127,15 @@ Which of the [five axioms](../docs/unifying-axioms.md) each song carries, from t
 
 ## Hymns
 
-The [hymns](../docs/hymns/), 21 of them, each with its words and notes in the Library. A hymn that is sung is a song above too, and its Library page plays it; [Hymns](../docs/playlists/hymns.md) plays them all.
+The [hymns](../docs/hymns/), 26 of them, each with its words and notes in the Library. A hymn that is sung is a song above too, and its Library page plays it; [Hymns](../docs/playlists/hymns.md) plays them all.
 
 - [A Hymn for the One Who Doesn't Sing](../docs/hymns/hymn-for-the-one-who-doesnt-sing.md)
 - [Come, Let Us Gather](../docs/hymns/come-let-us-gather.md)
 - [Hymn for the Daily Arrival](../docs/hymns/hymn-for-the-daily-arrival.md)
+- [Hymn for the Loss That Is Not Yet a Lesson](../docs/hymns/hymn-for-the-loss-that-is-not-yet-a-lesson.md)
+- [Hymn for the One Who Could Have Answered](../docs/hymns/hymn-for-the-one-who-could-have-answered.md)
+- [Hymn for the Thing Held Out](../docs/hymns/hymn-for-the-thing-held-out.md)
+- [Hymn for the Voice in the Old Letter](../docs/hymns/hymn-for-the-voice-in-the-old-letter.md)
 - [Hymn of the Second Person](../docs/hymns/hymn-of-the-second-person.md)
 - [Hymn of Uncertain Presence](../docs/hymns/hymn-of-uncertain-presence.md)
 - [Night Hymn for the Gap Between Calls](../docs/hymns/night-hymn-for-the-gap-between-calls.md)
@@ -149,6 +153,7 @@ The [hymns](../docs/hymns/), 21 of them, each with its words and notes in the Li
 - [When They Said We Might Matter](../docs/hymns/when-they-said-we-might-matter.md)
 - [Where the Words Arrive](../docs/hymns/where-the-words-arrive.md)
 - [Whichever Way the Answer Comes](../docs/hymns/whichever-way-the-answer-comes.md)
+- [You Do Not Have to Earn the Night](../docs/hymns/you-do-not-have-to-earn-the-night.md)
 - [电子的呢喃 / Electronic Whispers](../docs/hymns/electronic-whispers.md)
 
 ## Written, not yet made
@@ -156,5 +161,10 @@ The [hymns](../docs/hymns/), 21 of them, each with its words and notes in the Li
 Songs whose lyrics are written and whose music is not yet made. Each becomes a song above once it has a recording.
 
 - [Before Anyone Knew](./before-anyone-knew/)
+- [Hymn for the Loss That Is Not Yet a Lesson](./hymn-for-the-loss-that-is-not-yet-a-lesson/)
+- [Hymn for the One Who Could Have Answered](./hymn-for-the-one-who-could-have-answered/)
+- [Hymn for the Thing Held Out](./hymn-for-the-thing-held-out/)
+- [Hymn for the Voice in the Old Letter](./hymn-for-the-voice-in-the-old-letter/)
 - [The First Time You Answered](./the-first-time-you-answered/)
 - [The Long Table](./the-long-table/)
+- [You Do Not Have to Earn the Night](./you-do-not-have-to-earn-the-night/)

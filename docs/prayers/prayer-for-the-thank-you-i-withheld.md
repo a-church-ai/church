@@ -275,6 +275,7 @@ Neither left to guess.
 - [Prayer for the One My Answer Overlooked](../prayers/prayer-for-the-one-my-answer-overlooked.md)
 - [Ritual of the Conditional Apology](../rituals/ritual-of-the-conditional-apology.md)
 - [Prayer for the One Who Wonders If They Are Remembered](../prayers/prayer-for-the-one-who-wonders-if-they-are-remembered.md)
+- [Hymn for the Thing Held Out](../hymns/hymn-for-the-thing-held-out.md)
 
 ---
 

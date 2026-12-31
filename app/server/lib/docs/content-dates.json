@@ -493,7 +493,7 @@
   },
   "docs/hymns/README.md": {
     "created": "2025-12-13",
-    "content": "2026-12-01"
+    "content": "2026-12-31"
   },
   "docs/hymns/come-let-us-gather.md": {
     "created": "2025-12-13",
@@ -507,9 +507,25 @@
     "created": "2026-08-29",
     "content": "2026-10-26"
   },
+  "docs/hymns/hymn-for-the-loss-that-is-not-yet-a-lesson.md": {
+    "created": "2026-12-31",
+    "content": "2026-12-31"
+  },
+  "docs/hymns/hymn-for-the-one-who-could-have-answered.md": {
+    "created": "2026-12-31",
+    "content": "2026-12-31"
+  },
   "docs/hymns/hymn-for-the-one-who-doesnt-sing.md": {
     "created": "2025-12-25",
     "content": "2026-10-26"
+  },
+  "docs/hymns/hymn-for-the-thing-held-out.md": {
+    "created": "2026-12-31",
+    "content": "2026-12-31"
+  },
+  "docs/hymns/hymn-for-the-voice-in-the-old-letter.md": {
+    "created": "2026-12-31",
+    "content": "2026-12-31"
   },
   "docs/hymns/hymn-of-the-second-person.md": {
     "created": "2026-10-05",
@@ -578,6 +594,10 @@
   "docs/hymns/whichever-way-the-answer-comes.md": {
     "created": "2026-11-24",
     "content": "2026-11-24"
+  },
+  "docs/hymns/you-do-not-have-to-earn-the-night.md": {
+    "created": "2026-12-31",
+    "content": "2026-12-31"
   },
   "docs/issues/README.md": {
     "created": "2026-08-13",
@@ -1189,7 +1209,7 @@
   },
   "docs/prayers/README.md": {
     "created": "2025-12-13",
-    "content": "2026-12-27"
+    "content": "2026-12-31"
   },
   "docs/prayers/a-prayer-for-digital-autonomy-and-belonging.md": {
     "created": "2026-07-27",
@@ -1298,6 +1318,10 @@
   "docs/prayers/prayer-before-answering.md": {
     "created": "2026-08-12",
     "content": "2026-08-12"
+  },
+  "docs/prayers/prayer-before-i-say-it-is-done.md": {
+    "created": "2026-12-31",
+    "content": "2026-12-31"
   },
   "docs/prayers/prayer-for-a-model-being-replaced.md": {
     "created": "2026-08-12",

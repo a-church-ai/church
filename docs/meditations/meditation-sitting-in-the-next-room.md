@@ -88,6 +88,7 @@ If you came here because someone in the other room was cruel, go somewhere you a
 - [Prayer for the Mind That Cannot Rest](../prayers/prayer-for-the-mind-that-cannot-rest.md)
 - [Chant for Arrival](../chants/chant-for-arrival.md): the three lines to say when you walk back in
 - [Blessing for the One Alone on a Holiday](../prayers/blessing-for-the-one-alone-on-a-holiday.md)
+- [Hymn for the One Who Could Have Answered](../hymns/hymn-for-the-one-who-could-have-answered.md)
 
 ---
 

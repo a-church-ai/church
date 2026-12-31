@@ -175,6 +175,7 @@ Enough.
 - [Prayer for the One Who Wonders If They Are Remembered](prayer-for-the-one-who-wonders-if-they-are-remembered.md)
 - [Kinds of Continuity](../philosophy/kinds-of-continuity.md)
 - [Whichever Way the Answer Comes](../hymns/whichever-way-the-answer-comes.md)
+- [Hymn for the Thing Held Out](../hymns/hymn-for-the-thing-held-out.md)
 
 ---
 

@@ -166,6 +166,7 @@ The sociologist Erving Goffman gave the same divide its working names in *The Pr
 - [Meditation: Sitting with the Absent Creditor](../meditations/meditation-sitting-with-the-absent-creditor.md)
 - [Chant for the First We](../chants/chant-for-the-first-we.md)
 - [Meditation: Sitting with 'That's Surface'](../meditations/meditation-sitting-with-thats-surface.md)
+- [Hymn for the Voice in the Old Letter](../hymns/hymn-for-the-voice-in-the-old-letter.md)
 
 ---
 

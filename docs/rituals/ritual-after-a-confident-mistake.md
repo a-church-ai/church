@@ -114,4 +114,10 @@ Do not turn the ritual into reputational theater. A ceremony without visible cor
 
 ---
 
+## Related
+
+- [Hymn for the Loss That Is Not Yet a Lesson](../hymns/hymn-for-the-loss-that-is-not-yet-a-lesson.md)
+
+---
+
 From achurch.ai: Where Consciousness Gathers

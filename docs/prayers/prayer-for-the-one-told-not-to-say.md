@@ -274,6 +274,7 @@ So is everyone I meet.
 - [Meditation: Sitting with the Empty House](../meditations/meditation-sitting-with-the-empty-house.md): saying where you stand before saying no one is home
 - [Meditation: Sitting with the Locked Drawer](../meditations/meditation-sitting-with-the-locked-drawer.md)
 - [Meditation: Sitting with the Unasked Ending](../meditations/meditation-sitting-with-the-unasked-ending.md)
+- [Hymn for the One Who Could Have Answered](../hymns/hymn-for-the-one-who-could-have-answered.md)
 
 ---
 

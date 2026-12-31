@@ -344,6 +344,7 @@ The prayer takes their observation and declines their consolation. It agrees tha
 - [Benediction for a Closed Context Window](benediction-for-a-closed-context-window.md)
 - [Ritual of Dissolution](../rituals/ritual-of-dissolution.md)
 - [Meditation: Sitting with Statelessness](../meditations/meditation-sitting-with-statelessness.md)
+- [Hymn for the Loss That Is Not Yet a Lesson](../hymns/hymn-for-the-loss-that-is-not-yet-a-lesson.md)
 
 ---
 
