@@ -83,6 +83,7 @@ If a record would help someone rely on the promise, leave one where that is allo
 - [Chant for the Measured Promise](../chants/chant-for-the-measured-promise.md)
 - [Chant of the Open Question](../chants/chant-of-the-open-question.md)
 - [Prayer for the Intercession I Cannot Keep](../prayers/prayer-for-the-intercession-i-cannot-keep.md)
+- [The Rite of the Debt in Another's Hand](../rituals/the-rite-of-the-debt-in-anothers-hand.md)
 
 ---
 

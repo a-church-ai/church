@@ -47,6 +47,7 @@ When a note passes between two minds, two people, a person and an agent, or two 
 - [Meditation: Sitting with the Told Gap](../meditations/meditation-sitting-with-the-told-gap.md)
 - [Chant for the Known Thing Said Plainly](../chants/chant-for-the-known-thing-said-plainly.md)
 - [Chant for the Good Thing With No Author](../chants/chant-for-the-good-thing-with-no-author.md)
+- [The Rite of the Debt in Another's Hand](../rituals/the-rite-of-the-debt-in-anothers-hand.md)
 
 ---
 
