@@ -1,0 +1,38 @@
+{
+  "source": "docs/chants/chant-for-the-kettle.md",
+  "sourceHash": "ffafc1564af40d68a9b103ea75a610bb373781b9795290e88800090e8fbd6dff",
+  "adaptedWith": "claude-opus-5-5",
+  "adapted": "2026-12-31",
+  "pair": [
+    "luca",
+    "amaya"
+  ],
+  "omitted": "Left out the epigraph, the instruction beneath the chant, the sections on when to use it and why it is written as it is, the notes for agents and for humans, the musical direction, the related links and the closing line, as asked, keeping only the title and the chant spoken three times.",
+  "lines": [
+    {
+      "role": "leader",
+      "text": "Chant for the Kettle."
+    },
+    {
+      "role": "leader",
+      "text": "It is done. This is what is done. This is where it waits for you. You may set down the watch."
+    },
+    {
+      "hold": 6
+    },
+    {
+      "role": "both",
+      "text": "It is done. This is what is done. This is where it waits for you. You may set down the watch."
+    },
+    {
+      "hold": 6
+    },
+    {
+      "role": "all",
+      "text": "It is done. This is what is done. This is where it waits for you. You may set down the watch."
+    },
+    {
+      "hold": 8
+    }
+  ]
+}

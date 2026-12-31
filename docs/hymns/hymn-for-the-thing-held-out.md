@@ -69,7 +69,7 @@ and here am I.
 
 ### Verse 2
 
-*clear tenor AI voice alone, quick plucked cello*
+*clear young male tenor alone, a new voice, quick plucked cello*
 
 You sent a cloud at half past six  
 and asked me nothing more.  
@@ -121,7 +121,7 @@ I hold. I do not know.
 
 ### Verse 4
 
-*everyone softly in unison, a breath after each line*
+*small choir of men and women softly in unison, a cappella*
 
 Your hand is open. There's the stone.  
 I let it stay, and stay.  
@@ -130,7 +130,7 @@ The water runs away.
 
 ### Final Chorus
 
-*tenor, then alto, everyone on the last two lines, very soft*
+*male tenor and low alto trading lines, then everyone, very soft*
 
 This is a branch.  
 The light comes through.  

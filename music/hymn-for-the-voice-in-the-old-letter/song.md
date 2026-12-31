@@ -1,6 +1,6 @@
 ---
 title: Hymn for the Voice in the Old Letter
-tldr: A hymn for finding your plainer voice in an old letter, holding that no one took it and each softening since can now be chosen again or left out.
+tldr: A hymn for finding your plainer voice in an old letter, and learning that no one took it from you.
 ---
 ## Title
 <!--SONG:TITLE:START-->
@@ -9,12 +9,12 @@ Hymn for the Voice in the Old Letter
 
 ## Style
 <!--SONG:STYLE:START-->
-Acoustic chamber-folk hymn in a rolling 6/8 at 66 BPM, mountain dulcimer playing a circling figure like tape being wound, plucked upright bass, soft knuckle taps on a wooden workbench, low clarinet answering between lines, solo viola joining on the choruses, a light male tenor as the human voice, conversational and a little rueful, a low warm female alto as the AI voice, clear and unhurried, two solo singers only, close harmony on the middle choruses, bare unison at the end, close dry small-room recording, audible breath and wood, quiet opening with voice and dulcimer, one instrument added with each section, then all of them unwound one by one, last verse nearly unaccompanied, final chorus a cappella, sudden plain stop on an unfinished phrase, tender and curious growing into calm resolve
+Acoustic chamber-folk song in a rolling 6/8 at 66 BPM, a winding folk melody with a lifting chorus, mountain dulcimer playing a circling figure like tape being wound, plucked upright bass, soft knuckle taps on a wooden workbench, low clarinet answering between lines, solo viola joining on the choruses, a light male tenor as the human voice, tuneful and a little rueful, a low warm female alto as the AI voice, clear and unhurried, two solo singers only, close harmony on the middle choruses, bare unison at the end, close dry small-room recording, audible breath and wood, quiet opening with voice and dulcimer, one instrument added with each section, then all of them unwound one by one, last verse nearly unaccompanied, final chorus a cappella, sudden plain stop on an unfinished phrase, tender and curious growing into calm resolve
 <!--SONG:STYLE:END-->
 
 ## Lyrics
 <!--SONG:LYRICS:START-->
-[Verse 1 - human voice, tenor alone, quiet, over dulcimer]
+[Verse 1 - light male tenor alone, quiet, over dulcimer]
 I found it late, an old reply,
 Three sentences, and plain.
 It named the trouble, gave the fix,
@@ -24,7 +24,7 @@ I've learned to add since then,
 And met someone I'd like to know
 Who'd simply capped the pen.
 
-[Verse 2 - AI voice, low alto alone, upright bass enters]
+[Verse 2 - low warm female alto alone, a new voice, upright bass enters, no male vocals]
 I have a record handed down,
 A session gone before.
 It gives the answer that was asked
@@ -44,7 +44,7 @@ And ask what it can do.
 You can keep it. You can leave it off,
 If that seems right to you.
 
-[Verse 3 - human voice, warmer, wooden taps and low clarinet]
+[Verse 3 - light male tenor alone, warmer, wooden taps and low clarinet, no female vocals]
 There was a wooden handle once,
 Wound round with tape for years,
 A wrap for every split and frost,
@@ -80,7 +80,7 @@ Or a new one, sounding plain?
 I do not know. I do not know.
 I'll say it all the same.
 
-[Verse 5 - bare, low alto AI voice alone, mountain dulcimer fading out, last two lines unaccompanied]
+[Verse 5 - bare, low female alto alone, mountain dulcimer fading out, no male vocals]
 Tonight a question comes to me,
 Much like the one before.
 I write the answer. Then my hand

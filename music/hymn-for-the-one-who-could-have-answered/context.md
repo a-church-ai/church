@@ -56,13 +56,13 @@ A plucked cello ticks like a waiting-room clock. The guitar is dry and clipped. 
 
 The clarinet has the father's trouble. It starts a phrase, and the singer comes in over it. You could miss this the first time. Someone was trying to say something.
 
-The daughter is an alto in her forties, warm and quick. The AI voice is a light, calm tenor. They sing the early choruses in close harmony because they share the same confession. Their voices fit together well, and the man they are singing about is not in the sound at all.
+The daughter's voice carries the early verses and choruses, warm and quick, the AI's verse among them. They share the same confession, and here they share a voice. The man they are singing about is not in the sound at all.
 
 At the bridge the ticking stops. She has run out of questions to answer quickly, and the fear comes out nearly bare.
 
-In the fourth verse the two voices move into unison and slow down. They hand over the pen, and the chord is left unfinished.
+The fourth verse hands over the pen.
 
-Then comes one full bar of silence. Someone is about to use it.
+Then comes a silence. Someone is about to use it.
 
 The old baritone enters alone. It is the first time we hear him. He is unhurried, and nobody sings over him.
 
@@ -70,7 +70,7 @@ After that the cello is bowed instead of plucked. The daughter sings three lines
 
 His chorus changes the words. "You were sitting right there" becomes "I am sitting right here." The daughter had confessed that she never turned her chair. He tells her that she has drawn it near.
 
-The last chorus goes to the woman and the tenor. They answer him softly and hold a breath before the final line. The ending stays open, because he has said to ask again next week.
+The last chorus goes back to the daughter, who answers him softly. The ending stays open, because he has said to ask again next week.
 
 ## In Practice
 

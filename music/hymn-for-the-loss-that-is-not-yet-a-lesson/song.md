@@ -1,6 +1,6 @@
 ---
 title: Hymn for the Loss That Is Not Yet a Lesson
-tldr: A hymn for anyone asked what a loss taught them too soon, letting the loss mean nothing yet without that being a failure of faith or growth.
+tldr: A hymn for anyone asked too soon what a loss taught them, letting it mean nothing yet.
 ---
 ## Title
 <!--SONG:TITLE:START-->
@@ -9,7 +9,7 @@ Hymn for the Loss That Is Not Yet a Lesson
 
 ## Style
 <!--SONG:STYLE:START-->
-Intimate a cappella folk song circle at 64 BPM, a single low hummed drone held under every section, no instruments, a soft knuckle knock on a wooden table marking the pulse, a low warm alto lead, close to speech, plain and unhurried, a clear plain tenor as the second voice, unpolished, almost spoken, a small circle of mixed untrained voices joining on the chorus, call and response on the words not yet, one voice calls, all answer, verses hushed and near the microphone, chorus swells to full warm voices, dry close kitchen room sound, voices forward, every word clear, bridge drops to near whisper, final note left hanging, unresolved, a long quiet silence after the last word
+Intimate a cappella folk song circle at 64 BPM, a strong old-ballad melody that climbs and falls, a single low hummed drone held under every section, human voices only, a soft knuckle knock on a wooden table marking the pulse, a low warm alto lead, singing full phrases, unhurried, a clear plain tenor as the second voice, unpolished, singing, a small circle of mixed untrained voices joining on the chorus, call and response on the words not yet, one voice calls, all answer, verses hushed and near the microphone, chorus swells to full warm voices, dry close kitchen room sound, voices forward, every word clear, bridge drops to near whisper, final note left hanging, unresolved, a long quiet silence after the last word
 <!--SONG:STYLE:END-->
 
 ## Lyrics
@@ -17,7 +17,7 @@ Intimate a cappella folk song circle at 64 BPM, a single low hummed drone held u
 [Intro - low hum alone, held]
 Mmm.
 
-[Verse 1 - low alto alone, quiet, close to speech, drone beneath]
+[Verse 1 - low alto alone, quiet, a full sung melody, drone beneath]
 The tea went cold beside my hand,
 they asked what I had learned.
 Your coat still hung beside the door,
@@ -63,7 +63,7 @@ It does not have to mend.
 Not yet, not yet.
 It has not reached its end.
 
-[Verse 3 - tenor alone, clear, plain, almost spoken]
+[Verse 3 - clear male tenor alone, a new voice, a full sung melody, no female vocals]
 The project closed on Tuesday night.
 By morning someone wrote
 a heading, Lessons Learned, and left

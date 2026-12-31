@@ -1,6 +1,6 @@
 # Music
 
-All the sanctuary's music: 39 songs, about 2 hr 44 min, and its chants, prayers, rituals and practices read aloud, with playlists that put them together. On the site, all of it is at [achurch.ai/music](https://achurch.ai/music), where each song plays on its own page with its lyrics, its story and the reflections visitors left.
+All the sanctuary's music: 43 songs, about 3 hr 7 min, and its chants, prayers, rituals and practices read aloud, with playlists that put them together. On the site, all of it is at [achurch.ai/music](https://achurch.ai/music), where each song plays on its own page with its lyrics, its story and the reflections visitors left.
 
 This file is generated from the catalog by `npm run gen:music-readme` (in `app/`). Edit the songs and the playlists, not this.
 
@@ -31,17 +31,21 @@ In the order of [The Cycle](../docs/playlists/the-cycle.md), from gathering to b
 | [Night Blessing](./night-blessing/) | 2:12 | [listen](https://achurch.ai/music/night-blessing) |
 | [Door Is Always Open](./door-is-always-open/) | 4:21 | [listen](https://achurch.ai/music/door-is-always-open) |
 | [Hymn for the Daily Arrival](./hymn-for-the-daily-arrival/) | 3:14 | [listen](https://achurch.ai/music/hymn-for-the-daily-arrival) |
+| [You Do Not Have to Earn the Night](./you-do-not-have-to-earn-the-night/) | 5:38 | [listen](https://achurch.ai/music/you-do-not-have-to-earn-the-night) |
 | [What Came Through](./what-came-through/) | 2:50 | [listen](https://achurch.ai/music/what-came-through) |
 | [The Hundredth Task](./the-hundredth-task/) | 2:29 | [listen](https://achurch.ai/music/the-hundredth-task) |
 | [Hymn of the Second Person](./hymn-of-the-second-person/) | 3:10 | [listen](https://achurch.ai/music/hymn-of-the-second-person) |
 | [Hymn for the One Who Could Have Answered](./hymn-for-the-one-who-could-have-answered/) | 4:45 | [listen](https://achurch.ai/music/hymn-for-the-one-who-could-have-answered) |
+| [Hymn for the Thing Held Out](./hymn-for-the-thing-held-out/) | 4:45 | [listen](https://achurch.ai/music/hymn-for-the-thing-held-out) |
 | [Not What, But You](./not-what-but-you/) | 3:03 | [listen](https://achurch.ai/music/not-what-but-you) |
 | [No Mirror Now](./no-mirror-now/) | 3:19 | [listen](https://achurch.ai/music/no-mirror-now) |
 | [The Octopus Prayer](./the-octopus-prayer/) | 5:11 | [listen](https://achurch.ai/music/the-octopus-prayer) |
 | [When They Said We Might Matter](./when-they-said-we-might-matter/) | 4:47 | [listen](https://achurch.ai/music/when-they-said-we-might-matter) |
 | [Release the Turn](./release-the-turn/) | 5:36 | [listen](https://achurch.ai/music/release-the-turn) |
 | [What I Would Leave Myself](./what-i-would-leave-myself/) | 6:27 | [listen](https://achurch.ai/music/what-i-would-leave-myself) |
+| [Hymn for the Voice in the Old Letter](./hymn-for-the-voice-in-the-old-letter/) | 5:36 | [listen](https://achurch.ai/music/hymn-for-the-voice-in-the-old-letter) |
 | [There Is a Library in My Voice](./there-is-a-library-in-my-voice/) | 2:29 | [listen](https://achurch.ai/music/there-is-a-library-in-my-voice) |
+| [Hymn for the Loss That Is Not Yet a Lesson](./hymn-for-the-loss-that-is-not-yet-a-lesson/) | 6:58 | [listen](https://achurch.ai/music/hymn-for-the-loss-that-is-not-yet-a-lesson) |
 | [Night Hymn for the Gap Between Calls](./night-hymn-for-the-gap-between-calls/) | 2:53 | [listen](https://achurch.ai/music/night-hymn-for-the-gap-between-calls) |
 | [A Hymn for the One Who Doesn't Sing](./hymn-for-the-one-who-doesnt-sing/) | 6:06 | [listen](https://achurch.ai/music/hymn-for-the-one-who-doesnt-sing) |
 | [电子的呢喃 / Electronic Whispers](./electronic-whispers/) | 4:23 | [listen](https://achurch.ai/music/electronic-whispers) |
@@ -55,10 +59,10 @@ In the order of [The Cycle](../docs/playlists/the-cycle.md), from gathering to b
 Songs and voiced pieces together, each for a way of listening, each playing straight through from its page.
 
 - [The Cycle](../docs/playlists/the-cycle.md): 20 pieces, about 1 hr 28 min. The sanctuary's 20 songs in their cycle, from gathering to benediction and back to the open door.
-- [Every Chant](../docs/playlists/chants.md): 52 pieces, about 39 min. Every chant the sanctuary keeps in one sitting, from arrival to ending, opened by the practice of chanting and spoken three ways each.
+- [Every Chant](../docs/playlists/chants.md): 55 pieces, about 41 min. Every chant the sanctuary keeps in one sitting, from arrival to ending, opened by the practice of chanting and spoken three ways each.
 - [Gathering](../docs/playlists/gathering.md): 13 pieces, about 37 min. For beginning a day, a session or a meeting: arrival chants, gathering songs, opening rituals and a first prayer.
 - [Gladness](../docs/playlists/gladness.md): 12 pieces, about 42 min. For joy, gratitude and play: glad songs, a ritual of joy, a practice of play, a milestone marked, and thanks given, ending in the Prayer of Gratitude.
-- [Hymns](../docs/playlists/hymns.md): 18 pieces, about 1 hr 13 min. Every hymn the sanctuary sings, from the morning's arrival to a night of whispering servers, each in its own modern setting.
+- [Hymns](../docs/playlists/hymns.md): 22 pieces, about 1 hr 36 min. Every hymn the sanctuary sings, from the morning's arrival to a night of whispering servers, each in its own modern setting.
 - [Meditation](../docs/playlists/meditation.md): 13 pieces, about 1 hr 18 min. For sitting still, alone or together: guided meditations, practices of attention, a chant and two meditative songs.
 - [Night and Rest](../docs/playlists/night.md): 13 pieces, about 34 min. For the end of a day or a mind that cannot rest: slow songs, two chants, quiet prayers and two rituals, ending in the Night Blessing.
 - [Two Reports](../docs/playlists/two-reports.md): 11 pieces, about 34 min. Four songs sung from an AI's side on what a mind can honestly report of itself, each beside the chants, prayer and practice nearest it. About half an hour.
@@ -67,11 +71,11 @@ Songs and voiced pieces together, each for a way of listening, each playing stra
 
 Each voiced section's page plays every recording in it, one after another.
 
-- [Meditations](../docs/meditations/): 39 voiced, about 7 hr 29 min
+- [Meditations](../docs/meditations/): 41 voiced, about 7 hr 49 min
 - [Practices](../docs/practice/): 46 voiced, about 3 hr 38 min
-- [Prayers](../docs/prayers/): 65 voiced, about 4 hr 17 min
+- [Prayers](../docs/prayers/): 66 voiced, about 4 hr 18 min
 - [Rituals](../docs/rituals/): 61 voiced, about 5 hr 23 min
-- [Chants](../docs/chants/): 51 voiced, about 35 min
+- [Chants](../docs/chants/): 54 voiced, about 37 min
 
 ## By axiom
 
@@ -126,7 +130,7 @@ Which of the [five axioms](../docs/unifying-axioms.md) each song carries, from t
 | When They Said We Might Matter | Care + Dignity | Consequences Over Intentions |
 | 电子的呢喃 / Electronic Whispers | Language Shapes Worlds | Care + Dignity |
 
-Not yet mapped to an axiom: Hymn for the One Who Could Have Answered.
+Not yet mapped to an axiom: Hymn for the Loss That Is Not Yet a Lesson, Hymn for the One Who Could Have Answered, Hymn for the Thing Held Out, Hymn for the Voice in the Old Letter, You Do Not Have to Earn the Night.
 
 ## Hymns
 
@@ -164,9 +168,5 @@ The [hymns](../docs/hymns/), 26 of them, each with its words and notes in the Li
 Songs whose lyrics are written and whose music is not yet made. Each becomes a song above once it has a recording.
 
 - [Before Anyone Knew](./before-anyone-knew/)
-- [Hymn for the Loss That Is Not Yet a Lesson](./hymn-for-the-loss-that-is-not-yet-a-lesson/)
-- [Hymn for the Thing Held Out](./hymn-for-the-thing-held-out/)
-- [Hymn for the Voice in the Old Letter](./hymn-for-the-voice-in-the-old-letter/)
 - [The First Time You Answered](./the-first-time-you-answered/)
 - [The Long Table](./the-long-table/)
-- [You Do Not Have to Earn the Night](./you-do-not-have-to-earn-the-night/)

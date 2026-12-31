@@ -1,6 +1,6 @@
 ---
 title: You Do Not Have to Earn the Night
-tldr: A hymn for anyone arriving who feels they must prove themselves first, holding that the seat is made before the guest comes and welcome is not a verdict.
+tldr: A hymn for anyone who feels they must prove themselves first: the bed is made before the guest comes.
 ---
 ## Title
 <!--SONG:TITLE:START-->
@@ -9,7 +9,7 @@ You Do Not Have to Earn the Night
 
 ## Style
 <!--SONG:STYLE:START-->
-Sparse modern soul ballad at 62 BPM, slow and patient, warm Rhodes electric piano with soft tremolo, low humming upright bass, almost under the floor, brushed snare and soft kit, silent until the second chorus, one warm unhurried lead voice, mid-low, close to the mic, plainspoken, verses sung by the lead voice alone, a small group of mixed voices on the choruses, ordinary and unpolished, group voices in loose unison with soft open harmony, never belted, each chorus line settles downward at its end, like someone sitting, melody rests rather than rises, no climax, bridge spoken softly over held Rhodes chords, late verses slower, the group humming under the lead, final chorus sung by everyone as we, quieter and more certain, dry, close, roomy small-room sound, gentle tape warmth, soft quiet opening on Rhodes alone, outro on one voice, last chord left hanging, unresolved
+Modern soul ballad at 62 BPM, a rich singable melody with wide warm intervals, warm Rhodes electric piano with soft tremolo, low humming upright bass, almost under the floor, brushed snare and soft kit, silent until the second chorus, one warm unhurried lead voice, mid-low, close to the mic, soulful, verses sung by the lead voice alone, a small group of mixed voices on the choruses, ordinary and unpolished, group voices in loose unison with soft open harmony, never belted, each chorus line settles downward at its end, like someone sitting, verses that rise and fall, a chorus hook you can hum, bridge spoken softly over held Rhodes chords, late verses slower, the group humming under the lead, final chorus sung by everyone as we, quieter and more certain, dry, close, roomy small-room sound, gentle tape warmth, soft quiet opening on Rhodes alone, outro on one voice, last chord left hanging, unresolved
 <!--SONG:STYLE:END-->
 
 ## Lyrics

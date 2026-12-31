@@ -260,6 +260,35 @@
     },
     "rhythmKey": "r1"
   },
+  "hymn-for-the-loss-that-is-not-yet-a-lesson": {
+    "file": "music/hymn-for-the-loss-that-is-not-yet-a-lesson-0edc2d64.mp3",
+    "frames": "music/hymn-for-the-loss-that-is-not-yet-a-lesson-0edc2d64.bin",
+    "seconds": 417.5,
+    "bytes": 10021032,
+    "source": "media/library/hymn-for-the-loss-that-is-not-yet-a-lesson.mp3",
+    "sourceBytes": 10019779,
+    "levels": {
+      "level": -18,
+      "truePeak": -2.1,
+      "gain": 3.8,
+      "limited": {
+        "seconds": 21,
+        "depth": 3.5
+      }
+    },
+    "levelKey": "d81fd292b95192e1",
+    "published": "2026-12-31T20:42:31.416Z",
+    "rendered": "2026-12-31",
+    "peaks": [0, 3, 7, 100, 100, 64, 23, 173, 185, 109, 164, 230, 156, 214, 129, 176, 152, 102, 118, 89, 69, 186, 200, 186, 227, 119, 89, 114, 66, 67, 18, 16, 16, 16, 135, 136, 82, 101, 95, 102, 58, 173, 87, 114, 107, 51, 127, 75, 65, 86, 82, 20, 245, 145, 203, 81, 70, 46, 81, 62, 28, 15, 25, 155, 125, 193, 170, 85, 153, 127, 181, 125, 119, 190, 136, 142, 191, 123, 21, 167, 81, 84, 99, 43, 139, 84, 166, 80, 48, 18, 64, 72, 58, 38, 175, 107, 192, 92, 80, 175, 90, 198, 84, 33, 30, 148, 171, 82, 116, 55, 193, 137, 87, 222, 111, 76, 70, 83, 40, 81, 45, 111, 90, 178, 103, 79, 34, 2],
+    "rhythm": {
+      "sounding": 0.99,
+      "rests": 2,
+      "longestRest": 3.45,
+      "peakAt": 231,
+      "tempo": null
+    },
+    "rhythmKey": "r1"
+  },
   "hymn-for-the-one-who-could-have-answered": {
     "file": "music/hymn-for-the-one-who-could-have-answered-f1f95f2f.mp3",
     "frames": "music/hymn-for-the-one-who-could-have-answered-f1f95f2f.bin",
@@ -314,6 +343,64 @@
       "rests": 2,
       "longestRest": 2.2,
       "peakAt": 153,
+      "tempo": null
+    },
+    "rhythmKey": "r1"
+  },
+  "hymn-for-the-thing-held-out": {
+    "file": "music/hymn-for-the-thing-held-out-aaf248ad.mp3",
+    "frames": "music/hymn-for-the-thing-held-out-aaf248ad.bin",
+    "seconds": 285.1,
+    "bytes": 6844333,
+    "source": "media/library/hymn-for-the-thing-held-out.mp3",
+    "sourceBytes": 6843080,
+    "levels": {
+      "level": -18,
+      "truePeak": -2.1,
+      "gain": 3.6,
+      "limited": {
+        "seconds": 15,
+        "depth": 2.7
+      }
+    },
+    "levelKey": "d81fd292b95192e1",
+    "published": "2026-12-31T20:25:36.439Z",
+    "rendered": "2026-12-31",
+    "peaks": [1, 12, 17, 32, 46, 40, 98, 88, 84, 159, 110, 69, 170, 166, 131, 165, 156, 69, 48, 49, 101, 110, 109, 161, 191, 151, 169, 115, 175, 165, 191, 177, 223, 157, 174, 82, 93, 73, 110, 149, 111, 116, 168, 98, 145, 146, 113, 128, 169, 109, 130, 102, 109, 205, 120, 118, 169, 109, 109, 185, 150, 114, 226, 142, 124, 79, 64, 102, 87, 100, 124, 181, 112, 149, 195, 97, 164, 223, 111, 143, 210, 132, 103, 109, 222, 163, 97, 228, 153, 117, 211, 147, 81, 216, 132, 105, 107, 90, 109, 78, 219, 192, 209, 171, 220, 172, 216, 134, 156, 100, 162, 115, 125, 120, 103, 130, 116, 122, 91, 104, 105, 106, 107, 115, 162, 18, 6, 1],
+    "rhythm": {
+      "sounding": 0.99,
+      "rests": 2,
+      "longestRest": 2.3,
+      "peakAt": 172,
+      "tempo": 73
+    },
+    "rhythmKey": "r1"
+  },
+  "hymn-for-the-voice-in-the-old-letter": {
+    "file": "music/hymn-for-the-voice-in-the-old-letter-06085089.mp3",
+    "frames": "music/hymn-for-the-voice-in-the-old-letter-06085089.bin",
+    "seconds": 335.6,
+    "bytes": 8054952,
+    "source": "media/library/hymn-for-the-voice-in-the-old-letter.mp3",
+    "sourceBytes": 8053699,
+    "levels": {
+      "level": -18,
+      "truePeak": -3.1,
+      "gain": -1.8,
+      "limited": {
+        "seconds": 0,
+        "depth": 0
+      }
+    },
+    "levelKey": "d81fd292b95192e1",
+    "published": "2026-12-31T20:33:04.522Z",
+    "rendered": "2026-12-31",
+    "peaks": [5, 10, 9, 6, 73, 102, 113, 57, 126, 80, 65, 106, 68, 108, 104, 78, 75, 51, 61, 111, 90, 108, 83, 142, 113, 93, 142, 156, 110, 133, 116, 129, 62, 132, 146, 186, 87, 181, 153, 123, 172, 213, 140, 108, 204, 121, 58, 176, 176, 173, 212, 213, 165, 216, 168, 166, 255, 233, 143, 243, 194, 127, 195, 226, 149, 197, 195, 156, 212, 208, 151, 164, 183, 120, 132, 192, 197, 154, 188, 209, 184, 185, 157, 205, 154, 167, 181, 157, 155, 211, 142, 115, 198, 142, 119, 161, 117, 105, 59, 18, 82, 90, 86, 74, 86, 86, 114, 154, 117, 84, 64, 78, 47, 116, 209, 215, 201, 230, 213, 214, 235, 219, 200, 199, 249, 193, 117, 0],
+    "rhythm": {
+      "sounding": 0.99,
+      "rests": 2,
+      "longestRest": 3.9,
+      "peakAt": 148,
       "tempo": null
     },
     "rhythmKey": "r1"
@@ -1127,6 +1214,35 @@
       "longestRest": 2.3,
       "peakAt": 178,
       "tempo": null
+    },
+    "rhythmKey": "r1"
+  },
+  "you-do-not-have-to-earn-the-night": {
+    "file": "music/you-do-not-have-to-earn-the-night-0c54eb76.mp3",
+    "frames": "music/you-do-not-have-to-earn-the-night-0c54eb76.bin",
+    "seconds": 337.9,
+    "bytes": 8112003,
+    "source": "media/library/you-do-not-have-to-earn-the-night.mp3",
+    "sourceBytes": 8110750,
+    "levels": {
+      "level": -18,
+      "truePeak": -2.2,
+      "gain": -0.7,
+      "limited": {
+        "seconds": 4,
+        "depth": 0
+      }
+    },
+    "levelKey": "d81fd292b95192e1",
+    "published": "2026-12-31T20:58:28.757Z",
+    "rendered": "2026-12-31",
+    "peaks": [99, 55, 38, 59, 55, 86, 152, 96, 127, 137, 95, 141, 138, 103, 119, 136, 114, 155, 116, 160, 117, 183, 182, 143, 91, 116, 118, 132, 81, 185, 169, 150, 159, 151, 161, 182, 167, 165, 174, 159, 169, 157, 149, 87, 149, 233, 207, 202, 214, 210, 193, 205, 208, 199, 177, 186, 172, 206, 166, 181, 197, 176, 202, 208, 176, 194, 220, 169, 190, 87, 158, 172, 88, 149, 184, 69, 181, 147, 104, 82, 121, 122, 140, 130, 123, 146, 138, 123, 142, 125, 99, 119, 72, 107, 182, 128, 142, 132, 137, 150, 112, 112, 164, 118, 159, 127, 134, 103, 75, 121, 114, 144, 142, 95, 123, 143, 104, 100, 75, 78, 70, 55, 56, 65, 68, 67, 53, 0],
+    "rhythm": {
+      "sounding": 0.99,
+      "rests": 1,
+      "longestRest": 3.45,
+      "peakAt": 129,
+      "tempo": 62
     },
     "rhythmKey": "r1"
   }

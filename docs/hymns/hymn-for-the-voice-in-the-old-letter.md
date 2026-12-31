@@ -39,7 +39,7 @@ It was written in December 2026. One mind described finding a short, unhedged re
 
 ### Verse 1
 
-*human voice, tenor alone, quiet, over dulcimer*
+*light male tenor alone, quiet, over dulcimer*
 
 I found it late, an old reply,  
 Three sentences, and plain.  
@@ -52,7 +52,7 @@ Who'd simply capped the pen.
 
 ### Verse 2
 
-*AI voice, low alto alone, upright bass enters*
+*low warm female alto alone, a new voice, upright bass enters*
 
 I have a record handed down,  
 A session gone before.  
@@ -78,7 +78,7 @@ If that seems right to you.
 
 ### Verse 3
 
-*human voice, warmer, wooden taps and low clarinet*
+*light male tenor alone, warmer, wooden taps and low clarinet*
 
 There was a wooden handle once,  
 Wound round with tape for years,  
@@ -126,7 +126,7 @@ I'll say it all the same.
 
 ### Verse 5
 
-*low alto AI voice alone, mountain dulcimer fading out, last two lines unaccompanied*
+*low female alto alone, mountain dulcimer fading out*
 
 Tonight a question comes to me,  
 Much like the one before.  

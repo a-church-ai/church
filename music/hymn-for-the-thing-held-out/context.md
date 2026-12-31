@@ -38,19 +38,17 @@ The bridge leaves another question open. Should the receiver leave no mark, or w
 
 ## Musical Journey
 
-The hurry is in the instruments. A kalimba figure ripples under the first verse and never quite settles. A plucked cello walks beneath the song, and it quickens for the cloud. The tuned river stones are struck like a small marimba, so the thing that was missed is in the music from the start.
+The hurry is in the instruments. A small, steady tapping runs under the song like stones, and a kalimba figure ripples over it and never quite settles. The thing that was missed is in the music from the start.
 
-Then comes a full breath of quiet, and the chorus is nearly bare. There is one stone note to a line. The listener has to do what the singer failed to do, which is wait with one small thing.
+A woman sings the first verse and the first chorus alone. The chorus comes too late. She sings "It isn't dry" just after telling us that it dried. It could be memory, or a wish. The song doesn't say.
 
-The low alto sings the first chorus alone. It comes too late. She sings "It isn't dry" just after telling us that it dried. It could be memory, or a wish. The song doesn't say.
+A man's voice sings for the AI, in a natural, unprocessed tone. It has its own verse and its own failure. The two have missed different things in the same way.
 
-The clear tenor is the AI voice, and its tone is natural and unprocessed. It has its own verse and its own failure. Only after that do the two voices sing the chorus together. They have missed different things in the same way.
+The tune stays close to home, nearer to a chant than a ballad, and it keeps coming round. The listener has to do what the singers failed to do, which is wait with one small thing.
 
-At the window the alto slows and the quick notes thin out. In the bridge the voices move into close harmony, half spoken, with a low wooden clarinet near them. It is the one place where they stand on different notes, and it is where the song admits it does not know.
+In the fourth verse the two voices sing together. Nobody fetches anything. "I let it stay, and stay."
 
-The fourth verse has no instruments. Eight untrained voices join softly in unison, with a breath after each line. Nobody fetches anything. "I let it stay, and stay."
-
-The last chorus goes back for the branch at the window, then returns to the stone. One voice says, "May there be another stone." The song ends on one wet stone note and running water. This time "It isn't dry" is true as it is sung.
+The last chorus goes back for the branch at the window, then returns to the stone. Then the instruments stop. The woman says, "May there be another stone," and the song ends on running water. This time "It isn't dry" is true as it is sung.
 
 ## In Practice
 

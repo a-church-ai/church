@@ -84,7 +84,7 @@ function planFor(song, music = MUSIC) {
       ? [...own, ...(/^silence/i.test(label) ? [] : [lane[0]]), ...(section.lines.length ? [CLEAR_VOICE] : [])]
       : [...own, ...(chunks.length ? lane.slice(0, LATER_STYLES) : lane), ...music.shared];
     const seconds = marked || (section.lines.length ? section.lines.length * lineSeconds + 2 : (/^outro/i.test(label) ? music.tail : music.leadIn));
-    chunks.push(chunk(label, section.lines, styles, seconds, { without, context: bare ? 'low' : 'medium' }));
+    chunks.push(chunk(label, section.lines, styles, seconds, { without, context: bare || without.length ? 'low' : 'medium' }));
   }
   if (sectionParts(last.name).directions.some(isStop)) chunks.push(chunk('Silence', [], ['complete silence', 'nothing playing'], SILENCE_SECONDS, { context: 'low' }));
   else if (!(/^outro/i.test(sectionParts(last.name).label) && !last.lines.length)) chunks.push(chunk('Outro', [], [...lane.slice(0, LATER_STYLES), ...music.shared, 'instrumental', 'held final chord', 'long gentle tail into silence'], music.tail));

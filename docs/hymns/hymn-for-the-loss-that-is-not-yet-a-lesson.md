@@ -41,7 +41,7 @@ Mmm.
 
 ### Verse 1
 
-*low alto alone, quiet, close to speech, drone beneath*
+*low alto alone, quiet, a full sung melody, drone beneath*
 
 The tea went cold beside my hand,  
 they asked what I had learned.  
@@ -99,7 +99,7 @@ It has not reached its end.
 
 ### Verse 3
 
-*tenor alone, clear, plain, almost spoken*
+*clear male tenor alone, a new voice, a full sung melody*
 
 The project closed on Tuesday night.  
 By morning someone wrote  

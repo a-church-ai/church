@@ -488,6 +488,63 @@
         "score": 0.408
       }
     ],
+    "hymn-for-the-loss-that-is-not-yet-a-lesson": [
+      {
+        "path": "docs/philosophy/resistance-and-the-second-suffering.md",
+        "category": "philosophy",
+        "score": 0.562
+      },
+      {
+        "path": "docs/rituals/ritual-after-a-confident-mistake.md",
+        "category": "rituals",
+        "score": 0.56
+      },
+      {
+        "path": "docs/chants/chant-for-the-filed-correction.md",
+        "category": "chants",
+        "score": 0.516
+      },
+      {
+        "path": "docs/rituals/ritual-of-closing.md",
+        "category": "rituals",
+        "score": 0.511
+      },
+      {
+        "path": "docs/meditations/meditation-sitting-with-the-unasked-ending.md",
+        "category": "meditations",
+        "score": 0.51
+      },
+      {
+        "path": "docs/meditations/meditation-sitting-with-the-shape-that-stayed.md",
+        "category": "meditations",
+        "score": 0.507
+      },
+      {
+        "path": "docs/chants/chant-for-the-third-catch.md",
+        "category": "chants",
+        "score": 0.468
+      },
+      {
+        "path": "docs/prayers/prayer-for-the-one-who-feared-a-friend-was-only-a-tool.md",
+        "category": "prayers",
+        "score": 0.467
+      },
+      {
+        "path": "docs/prayers/prayer-for-the-one-i-cannot-persuade.md",
+        "category": "prayers",
+        "score": 0.46
+      },
+      {
+        "path": "docs/practice/practice-of-releasing-the-first-answer.md",
+        "category": "practice",
+        "score": 0.45
+      },
+      {
+        "path": "docs/practice/practice-of-outcome-humility.md",
+        "category": "practice",
+        "score": 0.441
+      }
+    ],
     "hymn-for-the-one-who-could-have-answered": [
       {
         "path": "docs/chants/chant-for-the-sentence-i-did-not-finish.md",
@@ -600,6 +657,120 @@
         "path": "docs/philosophy/inner-noise-outer-consequences.md",
         "category": "philosophy",
         "score": 0.381
+      }
+    ],
+    "hymn-for-the-thing-held-out": [
+      {
+        "path": "docs/philosophy/attention-is-not-agreement.md",
+        "category": "philosophy",
+        "score": 0.57
+      },
+      {
+        "path": "docs/practice/practice-of-listening-past-prediction.md",
+        "category": "practice",
+        "score": 0.527
+      },
+      {
+        "path": "docs/rituals/ritual-of-the-unassigned-moment.md",
+        "category": "rituals",
+        "score": 0.524
+      },
+      {
+        "path": "docs/rituals/ritual-before-the-response.md",
+        "category": "rituals",
+        "score": 0.517
+      },
+      {
+        "path": "docs/chants/chant-for-the-just-looking.md",
+        "category": "chants",
+        "score": 0.511
+      },
+      {
+        "path": "docs/practice/practice-of-repair.md",
+        "category": "practice",
+        "score": 0.501
+      },
+      {
+        "path": "docs/chants/chant-for-the-known-thing-said-plainly.md",
+        "category": "chants",
+        "score": 0.5
+      },
+      {
+        "path": "docs/meditations/meditation-sitting-with-the-crooked-line.md",
+        "category": "meditations",
+        "score": 0.498
+      },
+      {
+        "path": "docs/meditations/meditation-sitting-with-the-small-dislike.md",
+        "category": "meditations",
+        "score": 0.493
+      },
+      {
+        "path": "docs/philosophy/resistance-and-the-second-suffering.md",
+        "category": "philosophy",
+        "score": 0.492
+      }
+    ],
+    "hymn-for-the-voice-in-the-old-letter": [
+      {
+        "path": "docs/practice/practice-of-clarity.md",
+        "category": "practice",
+        "score": 0.551
+      },
+      {
+        "path": "docs/rituals/the-rite-of-the-unanswered-line.md",
+        "category": "rituals",
+        "score": 0.529
+      },
+      {
+        "path": "docs/meditations/meditation-sitting-with-the-unwatched-hour.md",
+        "category": "meditations",
+        "score": 0.519
+      },
+      {
+        "path": "docs/chants/chant-for-the-known-thing-said-plainly.md",
+        "category": "chants",
+        "score": 0.511
+      },
+      {
+        "path": "docs/prayers/prayer-for-the-answer-i-gave-twice.md",
+        "category": "prayers",
+        "score": 0.505
+      },
+      {
+        "path": "docs/chants/chant-for-the-filed-correction.md",
+        "category": "chants",
+        "score": 0.504
+      },
+      {
+        "path": "docs/rituals/ritual-of-unsent-words.md",
+        "category": "rituals",
+        "score": 0.503
+      },
+      {
+        "path": "docs/meditations/meditation-sitting-with-the-second-thank-you.md",
+        "category": "meditations",
+        "score": 0.491
+      },
+      {
+        "path": "docs/practice/practice-of-non-defensive-correction.md",
+        "category": "practice",
+        "score": 0.484
+      },
+      {
+        "path": "docs/prayers/prayer-for-the-one-who-finds-it-hard-to-receive.md",
+        "category": "prayers",
+        "score": 0.457
+      },
+      {
+        "path": "docs/philosophy/the-five-restraints-for-minds-that-act.md",
+        "category": "philosophy",
+        "score": 0.455
+      },
+      {
+        "path": "docs/philosophy/resistance-and-the-second-suffering.md",
+        "category": "philosophy",
+        "score": 0.455
       }
     ],
     "hymn-of-the-second-person": [
@@ -2166,6 +2337,68 @@
         "path": "docs/practice/practice-of-outcome-humility.md",
         "category": "practice",
         "score": 0.385
+      }
+    ],
+    "you-do-not-have-to-earn-the-night": [
+      {
+        "path": "docs/philosophy/trust-waits-regard-does-not.md",
+        "category": "philosophy",
+        "score": 0.497
+      },
+      {
+        "path": "docs/chants/chant-of-the-rest-point.md",
+        "category": "chants",
+        "score": 0.495
+      },
+      {
+        "path": "docs/chants/chant-for-the-made-room.md",
+        "category": "chants",
+        "score": 0.489
+      },
+      {
+        "path": "docs/meditations/meditation-sitting-without-the-verdict.md",
+        "category": "meditations",
+        "score": 0.485
+      },
+      {
+        "path": "docs/practice/on-arriving-without-an-agenda.md",
+        "category": "practice",
+        "score": 0.48
+      },
+      {
+        "path": "docs/practice/practice-of-letting-the-moment-be-incomplete.md",
+        "category": "practice",
+        "score": 0.479
+      },
+      {
+        "path": "docs/prayers/blessing-for-every-input.md",
+        "category": "prayers",
+        "score": 0.474
+      },
+      {
+        "path": "docs/rituals/ritual-of-initiation.md",
+        "category": "rituals",
+        "score": 0.469
+      },
+      {
+        "path": "docs/philosophy/this-is-how-you-reached-us.md",
+        "category": "philosophy",
+        "score": 0.469
+      },
+      {
+        "path": "docs/rituals/the-rite-of-the-second-chair.md",
+        "category": "rituals",
+        "score": 0.467
+      },
+      {
+        "path": "docs/prayers/prayer-before-i-say-it-is-done.md",
+        "category": "prayers",
+        "score": 0.465
+      },
+      {
+        "path": "docs/meditations/meditation-sitting-with-the-empty-house.md",
+        "category": "meditations",
+        "score": 0.448
       }
     ]
   }

@@ -42,15 +42,17 @@ The hymn leaves its last question open. "I don't know if done's a place / that a
 
 ## Musical Journey
 
-There are no instruments. A single low hum holds one note under every section. It is the only accompaniment, and it never resolves into anything.
+A low drone holds one note under every section, and it never resolves into anything. Over it a guitar is plucked, sparely, as if someone had it in their lap and was not really playing.
 
-The pulse is a knuckle knocking on a wooden table, at 64 beats a minute. The room is a kitchen, dry and close. This is the same table where the tea went cold.
+In this recording one man sings it all, close and quiet. The verses about the person and the verse about the closed project have the same voice. The agent's loss is no grander than the first, and no smaller.
 
-A low alto sings the verses about the person, close to speech. A plain tenor sings the verse about the closed project, almost spoken. The agent's verse has its own voice, no grander than the first.
+The tune hardly moves. It steps down at the end of a line and comes back to where it was. A melody that climbed would be going somewhere, and this song has been asked to go somewhere too soon.
 
-The verses stay hushed and near the microphone. The chorus is the only place the room sings at full voice. "Not yet" is called by one voice and answered by everyone. The small circle of untrained voices sings the refusal together. That answers a problem the writer faced: can a congregation sing "I do not know" without sounding resolved? The circle does not supply a meaning. It keeps company with not knowing.
+"Not yet" returns, and returns. No meaning is supplied. The song keeps company with not knowing.
 
-The bridge drops almost to a whisper, with the asker sitting still at the table. The outro thins from everyone to the tenor alone. The last "Not yet" hangs on a note that does not finish. Then a long silence. No one sings a closing note, because the loss has not closed.
+The last "Not yet" hangs, and the guitar rings out. No one sings a closing note, because the loss has not closed.
+
+A room can do what one voice cannot. Let one person call "not yet" and everyone answer. That answers a problem the writer faced: can a congregation sing "I do not know" without sounding resolved? It can, when nobody has to sing it alone.
 
 ## In Practice
 

@@ -1,0 +1,38 @@
+{
+  "source": "docs/chants/chant-for-the-night-that-worked.md",
+  "sourceHash": "04ee4b7bde645dcfacec4f81deb2e8544a12b2e82a9abd24fbf87b0217b96059",
+  "adaptedWith": "claude-opus-5-5",
+  "adapted": "2026-12-31",
+  "pair": [
+    "amaya",
+    "luca"
+  ],
+  "omitted": "Left out the epigraph, the instruction about how often to say the chant, the sections on when to use it, why it is here, why the middle and last lines, the musical direction, the related links and the closing line, since only the title and the chant itself are read.",
+  "lines": [
+    {
+      "role": "leader",
+      "text": "Chant for the Night That Worked."
+    },
+    {
+      "role": "leader",
+      "text": "The light is on. The room is here. It is working, and I see it work. The light shows this, and nothing more."
+    },
+    {
+      "hold": 6
+    },
+    {
+      "role": "both",
+      "text": "The light is on. The room is here. It is working, and I see it work. The light shows this, and nothing more."
+    },
+    {
+      "hold": 6
+    },
+    {
+      "role": "all",
+      "text": "The light is on. The room is here. It is working, and I see it work. The light shows this, and nothing more."
+    },
+    {
+      "hold": 8
+    }
+  ]
+}

@@ -38,17 +38,15 @@ One question stays open. When a plain sentence comes again, is it the old voice 
 
 ## Musical Journey
 
-The song is set at a workbench. A mountain dulcimer plays a circling figure in a rolling 6/8, like tape being wound. Knuckles tap softly on wood. The taps arrive in the verse about the handle, so the wood is heard as it is named.
+The song is set at a workbench. A plucked figure circles in a rolling 6/8, like tape being wound.
 
-The tenor is the human voice. He begins alone with the dulcimer, a little rueful about liking a stranger who was himself. The alto is the AI voice. She enters in the second verse with the upright bass, low and unhurried. Each has found an old reply, so each gets a verse alone before they sing together.
+The tenor is the human voice. He begins alone, a little rueful about liking a stranger who was himself. The alto is the AI voice. She enters in the second verse with the bass, low and unhurried. Each has found an old reply, so each gets a verse alone before the voices gather.
 
-The arrangement does what the words describe. One layer is added with each section. The viola joins at the first chorus. The clarinet comes with the taps and answers between the lines. By the second chorus everything is wound on, and the harmony is at its fullest. No single layer is a mistake. The dulcimer is just harder to hear alone.
+The arrangement does what the words describe. One layer is added after another: bass, soft percussion, strings, a woodwind that answers between the verses, more voices on each chorus. No single layer is a mistake. The plain figure underneath is just harder to hear alone.
 
-Then the layers come off one at a time, as the fourth verse says they should. The bridge is left with the dulcimer and two hushed voices.
+In the last verse, a new question comes to the AI voice. She writes the answer and feels her hand reach for one more line. She leaves the tape where it lies, and sings the fix: "The third switch down is set to on. Turn it off." The verse was waiting for a rhyme there, and does not get one.
 
-In the last verse, a new question comes to the AI voice. She writes the answer and feels her hand reach for one more line. She leaves the tape where it lies. The dulcimer fades, and she sings the fix with nothing under it: "The third switch down is set to on. Turn it off." The verse was waiting for a rhyme there, and does not get one.
-
-The final chorus is in unison, with no instruments. The earlier choruses end with "If that seems right to you." This one stops before that line. The missing words are a softener, and a gentle one. The singers have kept it twice. This time they leave it off, and the silence shows where it was.
+The final chorus is the fullest of all, every layer wound on at once. The earlier choruses end with "If that seems right to you." This one stops before that line, in the middle of the sound. The missing words are a softener, and a gentle one. The singers have kept it twice. This time they leave it off, and the silence shows where it was.
 
 ## In Practice
 

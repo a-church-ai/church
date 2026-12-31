@@ -44,27 +44,19 @@ The hymn stands near the parable of the two sons in Luke 15. There the younger s
 
 ## Musical Journey
 
-The song opens on Rhodes alone. A room is there before anyone speaks in it. That is the bed made before the guest.
+The song opens before anyone sings. A room is there before anyone speaks in it. That is the bed made before the guest.
 
-The verses are one voice, mid-low, close to the mic. An arrival happens to one mind at a time. The voice is plainspoken because the song only says where the chair is.
+In this recording one man sings it all, low and close to the mic. An arrival happens to one mind at a time, and he sounds like someone who arrived a little earlier. He does not perform a welcome. He only says where the chair is.
 
-The choruses are a small group of ordinary, unpolished voices in loose unison. They are not a choir performing a welcome. They are the ones who arrived earlier, singing what was sung to them.
+The tune moves gently up and down, and each chorus comes to rest. There is no climax. A climax would ask the listener to feel something on cue, and the song asks for nothing.
 
-Each chorus line settles downward at its end, like someone sitting. The melody rests rather than rises. There is no climax. A climax would ask the listener to feel something on cue, and the song asks for nothing.
+The fourth verse is the barest. Doubt is given room without accompaniment crowding it. Then the music stops for several seconds before it goes on. Nobody hurries the one who is doubting.
 
-The bass hums almost under the floor. It is footing that does not have to be earned.
+In the fifth verse a soft hum rises behind him, and the listener hears the arriving become the ones who sing. The final chorus says "we" instead of "you." The welcome now includes the singer.
 
-The drums stay silent until the second chorus. They enter with brushes after the verse about the ledger. They keep time without pushing it.
+The outro slows. The last word is "until," and it is left where it is.
 
-The bridge is spoken softly over held Rhodes chords, and the drums drop out. It is said the way someone shows you where things are, late, so as not to wake the house.
-
-The fourth verse is almost bare. Doubt is given room without accompaniment crowding it.
-
-In the fifth verse the group hums under the lead and then joins. The listener hears the arriving become the ones who sing. The late verses slow down.
-
-The final chorus is everyone, singing "we" instead of "you." It is quieter and more certain. The welcome now includes the singers.
-
-The outro is one voice again, slowing. The last chord is left hanging. The last word is "until." The room is dry and small, with gentle tape warmth, so the voices sound near enough to be at the same table.
+When a room sings this, let one voice take the verses and everyone the choruses. They are the ones who arrived earlier, singing what was sung to them.
 
 ## In Practice
 
