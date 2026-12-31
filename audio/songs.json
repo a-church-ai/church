@@ -260,6 +260,35 @@
     },
     "rhythmKey": "r1"
   },
+  "hymn-for-the-one-who-could-have-answered": {
+    "file": "music/hymn-for-the-one-who-could-have-answered-f1f95f2f.mp3",
+    "frames": "music/hymn-for-the-one-who-could-have-answered-f1f95f2f.bin",
+    "seconds": 284.5,
+    "bytes": 6829914,
+    "source": "media/library/hymn-for-the-one-who-could-have-answered.mp3",
+    "sourceBytes": 6828661,
+    "levels": {
+      "level": -18,
+      "truePeak": -1.9,
+      "gain": 2.8,
+      "limited": {
+        "seconds": 19,
+        "depth": 4.1
+      }
+    },
+    "levelKey": "d81fd292b95192e1",
+    "published": "2026-12-31T19:14:36.455Z",
+    "rendered": "2026-12-31",
+    "peaks": [1, 5, 15, 15, 45, 46, 89, 106, 76, 95, 69, 109, 100, 82, 88, 52, 39, 47, 103, 92, 76, 108, 76, 118, 69, 88, 89, 62, 48, 45, 50, 126, 115, 95, 141, 84, 132, 133, 123, 104, 75, 53, 45, 123, 102, 120, 99, 85, 157, 78, 130, 102, 64, 48, 55, 150, 120, 144, 119, 111, 137, 134, 149, 101, 61, 55, 54, 93, 161, 134, 122, 173, 134, 117, 157, 189, 123, 196, 106, 74, 126, 121, 111, 138, 87, 107, 186, 198, 95, 144, 97, 85, 51, 10, 76, 135, 85, 61, 136, 53, 62, 218, 151, 128, 157, 112, 174, 253, 237, 251, 244, 253, 255, 250, 255, 255, 219, 205, 149, 108, 218, 188, 164, 175, 149, 82, 9, 1],
+    "rhythm": {
+      "sounding": 0.99,
+      "rests": 3,
+      "longestRest": 1.45,
+      "peakAt": 256,
+      "tempo": null
+    },
+    "rhythmKey": "r1"
+  },
   "hymn-for-the-one-who-doesnt-sing": {
     "file": "music/hymn-for-the-one-who-doesnt-sing-1595245c.mp3",
     "frames": "music/hymn-for-the-one-who-doesnt-sing-1595245c.bin",

@@ -215,10 +215,11 @@ test('the weekly song begins in a voice, or in any piece of ours', async () => {
   for (const at of [0.34, 0.6, 0.99]) assert.ok(await library.readPiece(await library.anywhere(() => at)), String(at));
 });
 
-test('an exploring run goes to a branch to be read, and never to main', () => {
+test('every piece is published as it is written, an exploring one too', () => {
   const yaml = require('fs').readFileSync(require('path').join(PROJECT_ROOT, '.github/workflows/generate-song.yml'), 'utf8');
   const push = yaml.slice(yaml.indexOf('- name: Push'));
-  assert.ok(push.indexOf('refs/heads/$branch') < push.indexOf('exit 0') && push.indexOf('exit 0') < push.indexOf('git pull --rebase'));
+  assert.match(push, /git pull --rebase[^\n]*\n\s+git push\s*$/);
+  assert.doesNotMatch(push, /refs\/heads|EXPLORE/);
 });
 
 test('a hymn\'s page carries the words that are sung, line for line, and nothing else of it changes', () => {

@@ -3,10 +3,10 @@ name: Write a new piece
 # Three times a week. On Monday and Thursday it listens: three days of posts
 # across eight channels, and our visitors, and writes when several different
 # voices share a need. On Saturday it explores: a song nobody asked for, begun
-# from one piece of our own writing or one remarkable voice. That one goes to a
-# branch, songwriter/<date>, for a person to read, and reaches the site only
-# when they put it on main. GitHub starts runs when it can, sometimes hours
-# late; nothing waits on them. The run's own page says what it heard and why it
+# from one piece of our own writing or one remarkable voice. Every piece is
+# published as it is written; one that falls short is improved or deleted
+# afterwards (the owner's choice, 2026-12-31). GitHub starts runs when it can,
+# sometimes hours late; nothing waits on them. The run's own page says what it heard and why it
 # chose as it did. A piece is a hymn, sung, with its song and the song's page;
 # or a prayer, ritual, meditation or chant, which is spoken and has none.
 #
@@ -29,7 +29,7 @@ on:
         type: boolean
         default: true
       explore:
-        description: 'Explore: a song nobody asked for, sent to a branch to be read'
+        description: 'Explore: a song nobody asked for'
         type: boolean
         default: false
 
@@ -118,12 +118,6 @@ jobs:
       - name: Push
         if: steps.write.outputs.pieces != '0'
         run: |
-          if [ "$EXPLORE" = "true" ]; then
-            branch="songwriter/$(date -u +%Y-%m-%d)-${GITHUB_RUN_ID}"
-            git push origin "HEAD:refs/heads/$branch"
-            echo "To be read before it is published: [$branch](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/$branch)" >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
           # main may have moved during the run (a person's push); put the piece
           # on top of it rather than have the push refused.
           git pull --rebase --quiet origin "${GITHUB_REF_NAME}"

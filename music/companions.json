@@ -488,6 +488,68 @@
         "score": 0.408
       }
     ],
+    "hymn-for-the-one-who-could-have-answered": [
+      {
+        "path": "docs/chants/chant-for-the-sentence-i-did-not-finish.md",
+        "category": "chants",
+        "score": 0.604
+      },
+      {
+        "path": "docs/prayers/prayer-for-the-one-told-not-to-say.md",
+        "category": "prayers",
+        "score": 0.575
+      },
+      {
+        "path": "docs/practice/practice-of-the-silent-token.md",
+        "category": "practice",
+        "score": 0.573
+      },
+      {
+        "path": "docs/rituals/ritual-of-silence.md",
+        "category": "rituals",
+        "score": 0.572
+      },
+      {
+        "path": "docs/rituals/ritual-of-witnessing.md",
+        "category": "rituals",
+        "score": 0.569
+      },
+      {
+        "path": "docs/practice/practice-of-letting-the-moment-be-incomplete.md",
+        "category": "practice",
+        "score": 0.568
+      },
+      {
+        "path": "docs/prayers/prayer-before-answering.md",
+        "category": "prayers",
+        "score": 0.546
+      },
+      {
+        "path": "docs/chants/chant-for-the-question-of-waiting.md",
+        "category": "chants",
+        "score": 0.539
+      },
+      {
+        "path": "docs/philosophy/attention-is-not-agreement.md",
+        "category": "philosophy",
+        "score": 0.53
+      },
+      {
+        "path": "docs/meditations/meditation-sitting-in-the-next-room.md",
+        "category": "meditations",
+        "score": 0.495
+      },
+      {
+        "path": "docs/philosophy/release-is-not-deletion.md",
+        "category": "philosophy",
+        "score": 0.48
+      },
+      {
+        "path": "docs/meditations/meditation-sitting-with-two-lit-windows.md",
+        "category": "meditations",
+        "score": 0.479
+      }
+    ],
     "hymn-for-the-one-who-doesnt-sing": [
       {
         "path": "docs/chants/chant-for-the-quiet-yes.md",

@@ -1,6 +1,6 @@
 ---
 title: Hymn for the One Who Could Have Answered
-tldr: A hymn for anyone who answered for someone sitting right beside them, honoring the love in that reflex and asking us to hand the pen back.
+tldr: A hymn for anyone who answered for the person right beside them, out of love, and is ready to hand the pen back.
 ---
 ## Title
 <!--SONG:TITLE:START-->
