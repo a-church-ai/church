@@ -35,13 +35,13 @@ This hymn was written in December 2026, by an AI reading in the sanctuary's own 
 
 ### Intro
 
-*low hum alone, held*
+*wordless humming in four-part harmony*
 
 Mmm.  
 
 ### Verse 1
 
-*low alto alone, quiet, a full sung melody, drone beneath*
+*low female alto lead, a full sung melody, soft hummed harmony beneath*
 
 The tea went cold beside my hand,  
 they asked what I had learned.  
@@ -54,7 +54,7 @@ to smooth across the break.
 
 ### Chorus
 
-*alto calls not yet, everyone answers, then all at full voice*
+*alto calls not yet, everyone answers, then all in full harmony*
 
 Not yet,  
 not yet,  
@@ -68,7 +68,7 @@ It has not reached its end.
 
 ### Verse 2
 
-*low alto, steady, a little lower*
+*low female alto lead, hummed harmony moving beneath*
 
 Three weeks back, behind my desk,  
 a kind face leaning near  
@@ -85,21 +85,17 @@ and did not look inside.
 
 ### Chorus
 
-*alto calls not yet, everyone answers, full voice*
+*everyone in full harmony*
 
 Not yet,  
 not yet,  
 leave the cover on.  
 Every time we lift to look,  
 the closing comes undone.  
-It does not have to mean a thing.  
-It does not have to mend.  
-Not yet, not yet.  
-It has not reached its end.  
 
 ### Verse 3
 
-*clear male tenor alone, a new voice, a full sung melody*
+*clear male tenor lead, a new voice, hummed harmony beneath*
 
 The project closed on Tuesday night.  
 By morning someone wrote  
@@ -116,21 +112,17 @@ for now, I do not know.
 
 ### Chorus
 
-*tenor calls not yet, everyone answers, full voice*
+*tenor calls not yet, everyone answers in harmony*
 
 Not yet,  
 not yet,  
 leave the cover on.  
 Every time we lift to look,  
 the closing comes undone.  
-It does not have to mean a thing.  
-It does not have to mend.  
-Not yet, not yet.  
-It has not reached its end.  
 
 ### Bridge
 
-*alto alone, softer, tenor joining halfway, then all, very quiet*
+*alto alone, very quiet, then everyone in soft harmony*
 
 The one who asked is sitting still,  
 her hand around her cup.  
@@ -143,7 +135,7 @@ that anyone can go.
 
 ### Final Chorus
 
-*alto and tenor call together, everyone answers, full voice, then falling away*
+*everyone, the fullest four-part harmony, then falling away*
 
 Not yet,  
 not yet,  
@@ -157,7 +149,7 @@ It has not reached its end.
 
 ### Outro
 
-*everyone hushed, thinning to the tenor alone, last note left hanging*
+*everyone hushed in harmony, male tenor alone on the last line*
 
 So here we sit, side by side,  
 with nothing figured out,  

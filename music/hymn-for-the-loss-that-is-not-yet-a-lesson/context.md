@@ -42,17 +42,17 @@ The hymn leaves its last question open. "I don't know if done's a place / that a
 
 ## Musical Journey
 
-A low drone holds one note under every section, and it never resolves into anything. Over it a guitar is plucked, sparely, as if someone had it in their lap and was not really playing.
+There are no instruments. The song is a small circle of voices, close enough together to hear each other breathe.
 
-In this recording one man sings it all, close and quiet. The verses about the person and the verse about the closed project have the same voice. The agent's loss is no grander than the first, and no smaller.
+The first verses are sung in soft harmony by women's voices. No one carries the cold tea alone. The harmony does not explain the loss. It only stands around it.
 
-The tune hardly moves. It steps down at the end of a line and comes back to where it was. A melody that climbed would be going somewhere, and this song has been asked to go somewhere too soon.
+The chorus is where the tune lifts. "Not yet" steps up, and then settles back. It is a refusal, and it is gentle. The middle choruses stop at the cover and leave the rest unsaid. Only the first and the last sing it whole.
 
-"Not yet" returns, and returns. No meaning is supplied. The song keeps company with not knowing.
+Then the circle stops, and a man sings the verse about the closed project by himself. The change is sudden, and a loss at work can feel like that: one person, with a blank heading, and nobody else in the room. Afterward the others come back in with the chorus.
 
-The last "Not yet" hangs, and the guitar rings out. No one sings a closing note, because the loss has not closed.
+In the last chorus he leads and they sing around him. That answers a problem the writer faced: can a congregation sing "I do not know" without sounding resolved? It can, when nobody has to sing it alone.
 
-A room can do what one voice cannot. Let one person call "not yet" and everyone answer. That answers a problem the writer faced: can a congregation sing "I do not know" without sounding resolved? It can, when nobody has to sing it alone.
+Then there is a real silence. He sings the ending softly, and the last "not yet" hangs on a note that does not finish. No one sings a closing note, because the loss has not closed.
 
 ## In Practice
 

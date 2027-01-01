@@ -82,3 +82,14 @@ test('a bare section plays only what it names, and a song that stops here is giv
   assert.ok(!chunks.some((c) => c.text === '[Outro]'));
   assert.ok(MUSIC.shared.includes('voice forward, every word clear'), 'the house still says it in these words');
 });
+
+test('a song with no instruments is voices alone: no house bell, no instrumental opening, and nothing it says no to', () => {
+  const style = 'A cappella ballad at 96 BPM, a melody that climbs, four voices, no instruments, no guitar';
+  const { chunks } = planFor({ style, lyrics: '[Verse 1]\nOne line\n[Chorus]\nAnother' });
+  for (const c of chunks) {
+    assert.deepStrictEqual(c.negative_styles.slice(0, 2), ['instruments', 'guitar']);
+    assert.ok(!c.positive_styles.some((s) => /^no |instrumental|bell/.test(s)), c.positive_styles.join());
+  }
+  const hummed = planFor({ style, lyrics: '[Intro - humming]\nMmm\n[Verse 1]\nOne line' });
+  assert.strictEqual(hummed.chunks.filter((c) => c.text.startsWith('[Intro]')).length, 1, 'its own hummed opening is the opening');
+});

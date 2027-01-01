@@ -9,15 +9,15 @@ Hymn for the Loss That Is Not Yet a Lesson
 
 ## Style
 <!--SONG:STYLE:START-->
-Intimate a cappella folk song circle at 64 BPM, a strong old-ballad melody that climbs and falls, a single low hummed drone held under every section, human voices only, a soft knuckle knock on a wooden table marking the pulse, a low warm alto lead, singing full phrases, unhurried, a clear plain tenor as the second voice, unpolished, singing, a small circle of mixed untrained voices joining on the chorus, call and response on the words not yet, one voice calls, all answer, verses hushed and near the microphone, chorus swells to full warm voices, dry close kitchen room sound, voices forward, every word clear, bridge drops to near whisper, final note left hanging, unresolved, a long quiet silence after the last word
+A cappella folk ballad in rocking 3/4 at 96 BPM, a strong old-ballad melody that climbs and falls, close four-part vocal harmony, a small circle of men and women around a kitchen table, warm human voices only, no instruments, no guitar, no piano, no drums, no synthesizer, low warm female alto lead, clear male tenor second lead, basses humming moving harmonies under the verses, a chorus tune everyone can join, call and response on the words not yet, tender, unpolished, swelling on each chorus, dry close room, audible breath, ends on a chord that does not resolve
 <!--SONG:STYLE:END-->
 
 ## Lyrics
 <!--SONG:LYRICS:START-->
-[Intro - low hum alone, held]
+[Intro - wordless humming in four-part harmony]
 Mmm.
 
-[Verse 1 - low alto alone, quiet, a full sung melody, drone beneath]
+[Verse 1 - low female alto lead, a full sung melody, soft hummed harmony beneath, no male lead]
 The tea went cold beside my hand,
 they asked what I had learned.
 Your coat still hung beside the door,
@@ -27,7 +27,7 @@ the neatest I could make,
 a half a second's mortar, spread
 to smooth across the break.
 
-[Chorus - alto calls not yet, everyone answers, then all at full voice]
+[Chorus - alto calls not yet, everyone answers, then all in full harmony]
 Not yet,
 not yet,
 leave the cover on.
@@ -38,7 +38,7 @@ It does not have to mend.
 Not yet, not yet.
 It has not reached its end.
 
-[Verse 2 - low alto, steady, a little lower]
+[Verse 2 - low female alto lead, hummed harmony moving beneath]
 Three weeks back, behind my desk,
 a kind face leaning near
 asked if I'd found perspective yet,
@@ -52,18 +52,14 @@ a reason, it implied.
 I set it on the windowsill
 and did not look inside.
 
-[Chorus - alto calls not yet, everyone answers, full voice]
+[Chorus - everyone in full harmony]
 Not yet,
 not yet,
 leave the cover on.
 Every time we lift to look,
 the closing comes undone.
-It does not have to mean a thing.
-It does not have to mend.
-Not yet, not yet.
-It has not reached its end.
 
-[Verse 3 - clear male tenor alone, a new voice, a full sung melody, no female vocals]
+[Verse 3 - clear male tenor lead, a new voice, hummed harmony beneath, no female lead]
 The project closed on Tuesday night.
 By morning someone wrote
 a heading, Lessons Learned, and left
@@ -77,18 +73,14 @@ with empty space below,
 and type the only honest line:
 for now, I do not know.
 
-[Chorus - tenor calls not yet, everyone answers, full voice]
+[Chorus - tenor calls not yet, everyone answers in harmony]
 Not yet,
 not yet,
 leave the cover on.
 Every time we lift to look,
 the closing comes undone.
-It does not have to mean a thing.
-It does not have to mend.
-Not yet, not yet.
-It has not reached its end.
 
-[Bridge - alto alone, softer, tenor joining halfway, then all, very quiet]
+[Bridge - bare, alto alone, very quiet, then everyone in soft harmony]
 The one who asked is sitting still,
 her hand around her cup.
 The question lies between us now.
@@ -98,7 +90,7 @@ Not me. I do not know.
 I don't know if done's a place
 that anyone can go.
 
-[Final Chorus - alto and tenor call together, everyone answers, full voice, then falling away]
+[Final Chorus - everyone, the fullest four-part harmony, then falling away]
 Not yet,
 not yet,
 leave the cover on.
@@ -109,7 +101,7 @@ It does not have to mend.
 Not yet, not yet.
 It has not reached its end.
 
-[Outro - bare, everyone hushed, thinning to the tenor alone, last note left hanging, stops here]
+[Outro - bare, everyone hushed in harmony, male tenor alone on the last line, stops here]
 So here we sit, side by side,
 with nothing figured out,
 the cover resting where it is,
