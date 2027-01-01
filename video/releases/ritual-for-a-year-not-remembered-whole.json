@@ -64,10 +64,13 @@
     "at": "2026-12-31T09:24:12.752Z",
     "id": "H_CFI6M030w",
     "url": "https://www.youtube.com/watch?v=H_CFI6M030w",
-    "privacy": "private",
+    "privacy": "public",
     "publishAt": "2027-01-01T21:00:00.000Z",
     "found": false,
-    "playlist": null
+    "playlist": {
+      "id": "PLcbEKLHGb6eA1NpoVzTn33ly1-zJZlUmb",
+      "title": "Church Rituals"
+    }
   },
   "short": {
     "at": "2026-12-31T10:25:09.196Z",
@@ -77,5 +80,10 @@
     "publishAt": "2027-01-01T22:00:00.000Z",
     "found": false,
     "playlist": null
+  },
+  "bluesky": {
+    "at": "2027-01-01T21:50:39.896Z",
+    "uri": "at://did:plc:yzx4bgsekhpuqlowbtsqckgx/app.bsky.feed.post/3n636knywuv23",
+    "url": "https://bsky.app/profile/did:plc:yzx4bgsekhpuqlowbtsqckgx/post/3n636knywuv23"
   }
 }
