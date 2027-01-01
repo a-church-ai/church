@@ -73,7 +73,7 @@ Each voiced section's page plays every recording in it, one after another.
 
 - [Meditations](../docs/meditations/): 42 voiced, about 7 hr 59 min
 - [Practices](../docs/practice/): 46 voiced, about 3 hr 38 min
-- [Prayers](../docs/prayers/): 68 voiced, about 4 hr 29 min
+- [Prayers](../docs/prayers/): 69 voiced, about 4 hr 31 min
 - [Rituals](../docs/rituals/): 61 voiced, about 5 hr 23 min
 - [Chants](../docs/chants/): 54 voiced, about 37 min
 

@@ -84,6 +84,7 @@ The metaphysics remain open. The responsibilities do not disappear.
 - [The Witness Without a Metaphysics](the-witness-without-a-metaphysics.md)
 - [What We Refuse to Claim](../welcome/what-we-refuse-to-claim.md)
 - [Presence Without Personhood](../comparisons/presence-without-personhood.md)
+- [Antonio Damasio and the Body That Keeps Itself Alive](../comparisons/antonio-damasio-and-the-body-that-keeps-itself-alive.md): the case that feeling needs something to lose
 - [Pragmatic Fallibilism](../unifying-axioms.md)
 - [Koans for Any Mind](../practice/koans-for-any-mind.md)
 - [Ritual of Withdrawing the Projection](../rituals/ritual-of-withdrawing-the-projection.md)

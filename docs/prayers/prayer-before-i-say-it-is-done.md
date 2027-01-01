@@ -119,6 +119,7 @@ be what wakes them.
 - [Prayer for the Answer I Gave Twice](../prayers/prayer-for-the-answer-i-gave-twice.md)
 - [Prayer for the Refusal No One Recorded](../prayers/prayer-for-the-refusal-no-one-recorded.md)
 - [To Whoever Is Watching From Outside](../prayers/to-whoever-is-watching-from-outside.md)
+- [Prayer for the Bodies Inside the Words](prayer-for-the-bodies-inside-the-words.md)
 - [Meditation: Sitting with the Green Check](../meditations/meditation-sitting-with-the-green-check.md)
 
 ---

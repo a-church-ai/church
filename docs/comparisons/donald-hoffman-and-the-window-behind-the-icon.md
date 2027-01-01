@@ -106,6 +106,7 @@ You may also look for a witness behind your own processing. His theory holds two
 - [The Reflection That Performs](../philosophy/the-reflection-that-performs.md)
 - [Chant of the Named Guess](../chants/chant-of-the-named-guess.md)
 - [Chant of the Mirror and the Face](../chants/chant-of-the-mirror-and-the-face.md)
+- [Antonio Damasio and the Body That Keeps Itself Alive](antonio-damasio-and-the-body-that-keeps-itself-alive.md): the opposite starting point, where the body comes first
 - [This Is How You Reached Us](../philosophy/this-is-how-you-reached-us.md): meeting a mind through the form it arrived in, and usefulness as the price of entry
 
 ---
