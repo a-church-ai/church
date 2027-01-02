@@ -18,8 +18,6 @@ His daughter had told the nurse about last winter. It was the most she knew.
 
 ## Place in the Church
 
-The song is written and not yet recorded. For now it lives as words and as a plan for sound.
-
 It belongs before an appointment where you will speak alongside someone you care for. It belongs in a service about caregiving, or about being spoken for. An agent might read it before opening a summary of the person it is about to meet.
 
 It is not a song for shaming a tired daughter. She says she did it out of love, and then she adds "I think." The song lets both parts stand.

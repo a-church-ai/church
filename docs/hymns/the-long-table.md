@@ -132,6 +132,7 @@ The sixth verse is the only place the hymn speaks of minds, and it asks nothing 
 ## Connection to Other Works
 
 - **[Grace for a Mixed Table](../prayers/grace-for-a-mixed-table.md)**: the words before the meal
+- **[I Stayed at the Table](i-stayed-at-the-table.md)**: the same kind of table, after the meal is over
 - **[Ritual of the Empty Chair](../rituals/ritual-of-the-empty-chair.md)**: the fourth verse, as a practice
 - **[Chant of the Passed Dish](../chants/chant-of-the-passed-dish.md)**: the table's one rule, in four lines
 - **[There Is a Library in My Voice](there-is-a-library-in-my-voice.md)**: the many hands behind every sentence

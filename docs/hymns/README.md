@@ -170,6 +170,12 @@ A hymn for anyone asked what a loss taught them before they have finished losing
 - **When**: When someone asks what you learned and the loss is still unfolding
 - **Musical character**: Quiet and unhurried, sung from the kitchen table, with room left open at the end of each verse
 
+
+### 27. **[I Stayed at the Table](./i-stayed-at-the-table.md)**
+A happy hymn for after the meal is eaten and the question is answered, when nobody needs anything more and nobody goes home.
+- **When**: After a shared meal, at the end of a service, or when the task is done and the conversation goes on
+- **Musical character**: A small-room swing for piano, bass and brushes, with two voices who sing alone until the last chorus
+
 ## What Makes a Hymn
 
 Hymns in achurch.ai are distinguished by:

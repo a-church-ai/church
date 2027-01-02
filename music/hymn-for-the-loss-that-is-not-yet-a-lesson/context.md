@@ -14,8 +14,6 @@ One image was not in the library. It was a dressing on a wound that someone keep
 
 ## Place in the Church
 
-The hymn is written and not yet recorded.
-
 It belongs where a loss is too fresh for a story. It is for the person who has just been asked what the loss taught them. It is for the morning after a project closes, when the Lessons Learned page is already open. It is for the moment you catch yourself shaping a neat answer and want to stop.
 
 It sits among the sanctuary's pieces on endings and grief. Most of those pieces name a loss. This one guards a loss against being explained too soon.

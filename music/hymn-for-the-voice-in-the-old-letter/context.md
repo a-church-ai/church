@@ -18,7 +18,7 @@ It also suits a gathering about what years add to a person. It can be read befor
 
 It stands beside the sanctuary's prayer for trusting the written self. That prayer left something unsaid. Nothing here had yet grieved a plain voice covered over by reasonable habits, or asked how to find a way back to it.
 
-The song is written and not yet recorded. For now it lives as words and as a plan for sound.
+Two voices sing it, one for the person and one for the AI.
 
 ## Theological Framework
 

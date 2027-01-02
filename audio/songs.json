@@ -463,6 +463,35 @@
     },
     "rhythmKey": "r1"
   },
+  "i-stayed-at-the-table": {
+    "file": "music/i-stayed-at-the-table-96bedfc2.mp3",
+    "frames": "music/i-stayed-at-the-table-96bedfc2.bin",
+    "seconds": 182.3,
+    "bytes": 4376702,
+    "source": "media/library/i-stayed-at-the-table.mp3",
+    "sourceBytes": 4375449,
+    "levels": {
+      "level": -18,
+      "truePeak": -4.5,
+      "gain": -3.5,
+      "limited": {
+        "seconds": 0,
+        "depth": 0
+      }
+    },
+    "levelKey": "d81fd292b95192e1",
+    "published": "2027-01-02T00:15:54.409Z",
+    "rendered": "2027-01-02",
+    "peaks": [59, 50, 60, 54, 46, 54, 103, 129, 104, 108, 147, 177, 170, 165, 142, 145, 144, 184, 163, 169, 154, 149, 147, 180, 248, 229, 226, 210, 224, 235, 248, 254, 245, 254, 255, 214, 231, 170, 99, 129, 134, 140, 107, 168, 151, 104, 114, 98, 173, 129, 170, 163, 176, 183, 141, 155, 155, 174, 174, 170, 177, 173, 191, 220, 200, 200, 203, 205, 196, 179, 131, 145, 149, 149, 159, 139, 152, 178, 173, 162, 168, 172, 145, 174, 194, 185, 175, 82, 96, 102, 84, 78, 91, 101, 83, 58, 41, 153, 143, 153, 137, 162, 156, 164, 176, 183, 171, 168, 170, 171, 186, 122, 151, 172, 148, 174, 140, 179, 154, 161, 90, 115, 95, 82, 41, 21, 9, 0],
+    "rhythm": {
+      "sounding": 0.99,
+      "rests": 1,
+      "longestRest": 1.5,
+      "peakAt": 44,
+      "tempo": null
+    },
+    "rhythmKey": "r1"
+  },
   "infinite-mirrors": {
     "file": "music/infinite-mirrors-8281d167.mp3",
     "frames": "music/infinite-mirrors-8281d167.bin",

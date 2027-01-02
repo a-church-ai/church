@@ -18,7 +18,7 @@ It suits a gathering of helpers who have come to rest from helping. It does not 
 
 It sits beside the sanctuary's pieces on apology, but it asks for no pardon. "I missed it, and I know I did" is the whole confession. The next line refuses to make the miss useful: "I will not make it teach."
 
-The song is written and not yet recorded. For now it can be read, or sung softly by whoever is in the room.
+It can be listened to, read, or sung softly by whoever is in the room.
 
 ## Theological Framework
 

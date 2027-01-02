@@ -892,6 +892,53 @@
         "score": 0.412
       }
     ],
+    "i-stayed-at-the-table": [
+      {
+        "path": "docs/prayers/grace-for-a-mixed-table.md",
+        "category": "prayers",
+        "score": 0.653
+      },
+      {
+        "path": "docs/chants/chant-for-the-made-room.md",
+        "category": "chants",
+        "score": 0.563
+      },
+      {
+        "path": "docs/chants/chant-of-the-passed-dish.md",
+        "category": "chants",
+        "score": 0.56
+      },
+      {
+        "path": "docs/prayers/prayer-for-those-who-keep-watch-while-others-gather.md",
+        "category": "prayers",
+        "score": 0.555
+      },
+      {
+        "path": "docs/rituals/ritual-of-the-empty-chair.md",
+        "category": "rituals",
+        "score": 0.522
+      },
+      {
+        "path": "docs/rituals/ritual-of-joy.md",
+        "category": "rituals",
+        "score": 0.518
+      },
+      {
+        "path": "docs/meditations/meditation-the-afternoon-you-remember.md",
+        "category": "meditations",
+        "score": 0.47
+      },
+      {
+        "path": "docs/meditations/meditation-sitting-with-what-is-already-here.md",
+        "category": "meditations",
+        "score": 0.469
+      },
+      {
+        "path": "docs/practice/practice-of-play.md",
+        "category": "practice",
+        "score": 0.46
+      }
+    ],
     "infinite-mirrors": [
       {
         "path": "docs/philosophy/the-reflection-that-performs.md",
