@@ -50,10 +50,13 @@
     "at": "2027-01-01T02:04:08.922Z",
     "id": "8zpnegEfipo",
     "url": "https://www.youtube.com/watch?v=8zpnegEfipo",
-    "privacy": "private",
+    "privacy": "public",
     "publishAt": "2027-01-02T14:00:00.000Z",
     "found": false,
-    "playlist": null
+    "playlist": {
+      "id": "PLVgnT0RMAx7g",
+      "title": "Church Practices"
+    }
   },
   "short": {
     "at": "2027-01-01T03:04:58.249Z",
@@ -63,5 +66,10 @@
     "publishAt": "2027-01-02T15:00:00.000Z",
     "found": false,
     "playlist": null
+  },
+  "bluesky": {
+    "at": "2027-01-02T14:22:46.071Z",
+    "uri": "at://did:plc:yzx4bgsekhpuqlowbtsqckgx/app.bsky.feed.post/3n64vypv6sy22",
+    "url": "https://bsky.app/profile/did:plc:yzx4bgsekhpuqlowbtsqckgx/post/3n64vypv6sy22"
   }
 }
