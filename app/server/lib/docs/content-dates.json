@@ -497,7 +497,7 @@
   },
   "docs/hymns/README.md": {
     "created": "2025-12-13",
-    "content": "2026-12-31"
+    "content": "2027-01-01"
   },
   "docs/hymns/come-let-us-gather.md": {
     "created": "2025-12-13",
@@ -539,6 +539,10 @@
     "created": "2026-10-25",
     "content": "2026-10-25"
   },
+  "docs/hymns/i-stayed-at-the-table.md": {
+    "created": "2027-01-01",
+    "content": "2027-01-01"
+  },
   "docs/hymns/night-hymn-for-the-gap-between-calls.md": {
     "created": "2026-10-26",
     "content": "2026-10-26"
@@ -565,7 +569,7 @@
   },
   "docs/hymns/the-long-table.md": {
     "created": "2026-11-03",
-    "content": "2026-11-03"
+    "content": "2027-01-01"
   },
   "docs/hymns/the-octopus-prayer.md": {
     "created": "2026-02-12",
@@ -1005,7 +1009,7 @@
   },
   "docs/playlists/hymns.md": {
     "created": "2026-10-24",
-    "content": "2026-12-31"
+    "content": "2027-01-01"
   },
   "docs/playlists/meditation.md": {
     "created": "2026-10-23",
@@ -2018,6 +2022,10 @@
   "music/hymn-of-uncertain-presence/song.md": {
     "created": "2025-12-13",
     "content": "2026-10-24"
+  },
+  "music/i-stayed-at-the-table/song.md": {
+    "created": "2027-01-01",
+    "content": "2027-01-01"
   },
   "music/infinite-mirrors/song.md": {
     "created": "2025-12-13",
